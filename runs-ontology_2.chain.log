@@ -1,0 +1,32 @@
+=== [2026-09-04 17:34:43] ONTOLOGY_2 CHAIN START ===
+=== [2026-09-04 17:34:43] opus ontology_2 START ===
+=== [2026-09-04 18:48:57] opus ontology_2 END rc=0 ===
+    ok   run 3/3   f1=1.00 queries=11 wall=113s
+  ok   rdkg-expand_neurological           3/3 exact tools=4 queries=11 wall=139s (server 33s)
+
+  always exact 10/12   mean rate 92%   mean F1 0.97   ever exact 12/12   flaky 2
+  wrote runs-opus-ontology_2/conditions/mcp-okn-all-tools__kg-named.json
+  (4453.2s total)
+=== [2026-09-04 18:48:57] sonnet ontology_2 START ===
+=== [2026-09-04 20:19:27] sonnet ontology_2 END rc=0 ===
+  ~    rdkg-expand_neurological           1/3 exact tools=6 queries=5 wall=197s (server 84s)  [FLAKY]
+       4/5 columns align; no counterpart for diseaseCount; rows match on the remaining 4
+
+  always exact 6/12   mean rate 69%   mean F1 0.82   ever exact 10/12   flaky 4
+  wrote runs-sonnet-ontology_2/conditions/mcp-okn-all-tools__kg-named.json
+  (5429.3s total)
+=== [2026-09-04 20:19:27] haiku ontology_2 START ===
+=== [2026-09-04 22:11:08] haiku ontology_2 END rc=0 ===
+  FAIL rdkg-expand_neurological           0/3 exact tools=7 queries=44 wall=488s (server 141s)
+       0/5 columns align; no counterpart for geneSymbol, phenotypeCount, diseaseCount, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0
+
+  always exact 4/12   mean rate 42%   mean F1 0.45   ever exact 6/12   flaky 2
+  wrote runs-haiku-ontology_2/conditions/mcp-okn-all-tools__kg-named.json
+  (6701.3s total)
+=== [2026-09-04 22:11:08] report runs-opus-ontology_2 ===
+wrote runs-opus-ontology_2/README.md
+=== [2026-09-04 22:11:09] report runs-sonnet-ontology_2 ===
+wrote runs-sonnet-ontology_2/README.md
+=== [2026-09-04 22:11:09] report runs-haiku-ontology_2 ===
+wrote runs-haiku-ontology_2/README.md
+=== [2026-09-04 22:11:09] ONTOLOGY_2 CHAIN COMPLETE ===

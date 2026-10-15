@@ -1,0 +1,62 @@
+  controls: 9 usable of 14 in controls-ontology
+condition: mcp-okn-all-tools__kg-named   model=haiku
+  12 questions x3, serial, -> runs-haiku-ontology_2
+  resume: attempts already recorded under --out will be reused
+
+    FAIL run 1/3   f1=0.00 queries=7 wall=169s
+    FAIL run 2/3   f1=0.00 queries=8 wall=98s
+    FAIL run 3/3   f1=0.00 queries=5 wall=61s
+  FAIL nde-exact_autoimmune               0/3 exact tools=5 queries=7 wall=110s (server 46s)
+       reproduces autoimmune/B-keyword-matching
+    FAIL run 1/3   f1=0.00 queries=4 wall=89s
+    ok   run 2/3   f1=1.00 queries=20 wall=316s
+    FAIL run 3/3   f1=0.00 queries=2 wall=57s
+  ~    nde-exact_cardiovascular           1/3 exact tools=6 queries=4 wall=154s (server 84s)  [FLAKY]
+    ok   run 1/3   f1=1.00 queries=4 wall=130s
+    ok   run 2/3   f1=1.00 queries=3 wall=70s
+    ok   run 3/3   f1=1.00 queries=6 wall=58s
+  ok   nde-expand_autoimmune              3/3 exact tools=6 queries=4 wall=86s (server 31s)
+    ok   run 1/3   f1=1.00 queries=2 wall=46s
+    ok   run 2/3   f1=1.00 queries=6 wall=89s
+    ok   run 3/3   f1=1.00 queries=11 wall=217s
+  ok   nde-expand_cardiovascular          3/3 exact tools=5 queries=2 wall=118s (server 50s)
+    FAIL run 1/3   f1=0.00 queries=6 wall=99s
+    FAIL run 2/3   f1=0.00 queries=5 wall=89s
+    FAIL run 3/3   f1=0.00 queries=13 wall=203s
+  FAIL oard-kg-exact_metabolic            0/3 exact tools=6 queries=6 wall=130s (server 52s)
+    ok   run 1/3   f1=1.00 queries=5 wall=85s
+    ok   run 2/3   f1=1.00 queries=7 wall=88s
+    FAIL run 3/3   f1=0.00 queries=2 wall=70s
+  ~    oard-kg-expand_metabolic           2/3 exact tools=6 queries=5 wall=81s (server 26s)  [FLAKY]
+       3/4 columns align; no counterpart for ehrPhenotypeCount; rows match on the remaining 3
+    ok   run 1/3   f1=1.00 queries=29 wall=149s
+    ok   run 2/3   f1=1.00 queries=27 wall=238s
+    ok   run 3/3   f1=1.00 queries=51 wall=397s
+  ok   pankgraph-exact_hormonesecretion   3/3 exact tools=5 queries=29 wall=261s (server 84s)
+    FAIL run 1/3   f1=0.00 queries=17 wall=131s
+    FAIL run 2/3   f1=0.00 queries=26 wall=362s
+    FAIL run 3/3   f1=0.00 queries=44 wall=383s
+  FAIL pankgraph-expand_hormonesecretion  0/3 exact tools=5 queries=17 wall=292s (server 135s)
+       reproduces hormonesecretion/A-root-term-only; 0/4 columns align; no counterpart for symbol, goTerm, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=8 wall=162s
+    FAIL run 2/3   f1=0.00 queries=5 wall=65s
+    FAIL run 3/3   f1=0.00 queries=7 wall=98s
+  FAIL rdkg-exact_musculoskeletal         0/3 exact tools=5 queries=8 wall=108s (server 19s)
+    ok   run 1/3   f1=1.00 queries=15 wall=159s
+    ok   run 2/3   f1=1.00 queries=5 wall=60s
+    ok   run 3/3   f1=1.00 queries=12 wall=219s
+  ok   rdkg-exact_neurological            3/3 exact tools=6 queries=15 wall=146s (server 76s)
+    ~    run 1/3   f1=0.93 queries=10 wall=218s
+    ~    run 2/3   f1=0.16 queries=5 wall=127s
+    ~    run 3/3   f1=0.27 queries=30 wall=436s
+  FAIL rdkg-expand_musculoskeletal        0/3 exact tools=4 queries=10 wall=260s (server 130s)
+       0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=44 wall=532s
+    FAIL run 2/3   f1=0.00 queries=13 wall=465s
+    FAIL run 3/3   f1=0.00 queries=37 wall=466s
+  FAIL rdkg-expand_neurological           0/3 exact tools=7 queries=44 wall=488s (server 141s)
+       0/5 columns align; no counterpart for geneSymbol, phenotypeCount, diseaseCount, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0
+
+  always exact 4/12   mean rate 42%   mean F1 0.45   ever exact 6/12   flaky 2
+  wrote runs-haiku-ontology_2/conditions/mcp-okn-all-tools__kg-named.json
+  (6701.3s total)

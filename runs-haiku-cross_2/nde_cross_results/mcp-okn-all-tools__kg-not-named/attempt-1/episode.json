@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 382.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Perfect! I have successfully compiled and submitted the results. The CSV contains all diseases that are both:\n\n1. **Recorded as health conditions** in nde (NIAID Data Ecosystem) datasets\n2. **Treated by compounds** in either spoke-okn or rdkg knowledge graphs\n3. **Matched on the exact same disease term** (same IRI) - no cross-ontology bridging\n\nThe results include **568 diseases** total, sorted by:\n1. Dataset count (descending)\n2. Compound count (descending)  \n3. Disease name (alphabetically)\n\n**Key findings:**\n- **Largest intersection**: Cancer (MONDO_0004992) with 17,374 datasets and 15 treating compounds\n- Most diseases are MONDO terms from the rdkg intersection\n- A few DOID diseases from spoke-okn (e.g., DOID_1612 with 79 datasets and 8 compounds, DOID_4159 with 129 datasets and 2 compounds)\n- The results respect the constraint that diseases are matched on their exact IRI without expansion to equivalent terms in other vocabularies\n\nThe file has been saved as CSV with columns: disease_name, disease_iri, dataset_count, and compound_count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

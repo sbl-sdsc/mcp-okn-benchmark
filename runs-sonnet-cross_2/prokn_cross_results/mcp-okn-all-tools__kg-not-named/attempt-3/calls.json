@@ -1,0 +1,81 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX chemrof: <https://chemkg.github.io/chemrof/>\\nSELECT ?p (COUNT(*) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> {\\n    ?c chemrof:inchi_key_string ?ik .\\n    ?c ?p ?o .\\n  }\\n} GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 1.026,
+      "ok": true,
+      "error": null,
+      "row_count": 22,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://www.w3.org/2004/02/skos/core#exactMatch\",\n      \"n\": 332015\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"n\": 318993\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"n\": 308687\n    },\n    {\n      \"p\": \"https://biolink.github.io/biolink-model/structure_type\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"https://biolink.github.io/biolink-model/DrugDeliveryEnum#oral\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"https://biolink.github.io/biolink-model/chembl_natural_product\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"https://biolink.github.io/biolink-model/black_box_warning\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"https://biolink.github.io/biolink-model/therapeutic_response\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"http://schema.org/smiles\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/type\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"https://chemkg.github.io/chemrof/inchi_key_string\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/MAXO_0001495\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/NCIT_C13344\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/MI_2025\",\n      \"n\": 304376\n    },\n    {\n      \"p\": \"https://biolink.github.io/biolink-model/chembl_availability_type\",\n      \"n\": 299149\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/NCIT_C41184\",\n      \"n\": 39465\n    },\n    {\n      \"p\": \"https://w3id.org/reproduceme#Phase\",\n      \"n\": 12693\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"n\": 4311\n    },\n    {\n      \"p\": \"https://chemkg.github.io/chemrof/inchi_string\",\n      \"n\": 4311\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002436\",\n      \"n\": 4019\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/NCIT_C25425\",\n      \"n\": 2936\n    }\n  ],\n  \"row_count\": 22\n}",
+      "result_chars": 2073,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?term ?label WHERE {\\n  VALUES ?term { <http://purl.obolibrary.org/obo/NCIT_C41184> <http://purl.obolibrary.org/obo/NCIT_C13344> <http://purl.obolibrary.org/obo/NCIT_C25425> <http://purl.obolibrary.org/obo/MAXO_0001495> <http://purl.obolibrary.org/obo/MI_2025> <http://purl.obolibrary.org/obo/RO_0002436> }\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?term rdfs:label ?label }\\n}\"}",
+      "duration_s": 0.24,
+      "ok": true,
+      "error": null,
+      "row_count": 6,
+      "result": "{\n  \"vars\": [\n    \"term\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MAXO_0001495\",\n      \"label\": \"parenteral administration\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MI_2025\",\n      \"label\": \"molecular weight\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/NCIT_C13344\",\n      \"label\": \"Topical\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/NCIT_C25425\",\n      \"label\": \"Approval\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/NCIT_C41184\",\n      \"label\": \"Indication\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/RO_0002436\",\n      \"label\": \"molecularly interacts with\"\n    }\n  ],\n  \"row_count\": 6\n}",
+      "result_chars": 711,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX chemrof: <https://chemkg.github.io/chemrof/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX schema: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nPREFIX mi: <http://purl.obolibrary.org/obo/MI_2025>\\nSELECT ?chemName ?ik (SAMPLE(?mw) AS ?molWeight) (COUNT(DISTINCT ?loc) AS ?locCount) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?c a <https://w3id.org/biolink/vocab/ChemicalEntity> .\\n    FILTER(CONTAINS(STR(?c),'/inchikey/'))\\n    BIND(REPLACE(STR(?c),'.*/inchikey/','') AS ?ik)\\n    ?c rdfs:label ?chemName .\\n    ?stmt <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> ?c ;\\n          <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> schema:FOUNDIN_CfL ;\\n          <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> ?loc .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> {\\n    ?p chemrof:inchi_key_string ?ik .\\n    OPTIONAL { ?p <http://purl.obolibrary.org/obo/MI_2025> ?mw }\\n  }\\n}\\nGROUP BY ?chemName ?ik\\nORDER BY DESC(?locCount) ASC(?chemName) ASC(?ik)\\nLIMIT 20\"}",
+      "duration_s": 1.086,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"chemName\",\n    \"ik\",\n    \"molWeight\",\n    \"locCount\"\n  ],\n  \"rows\": [\n    {\n      \"chemName\": \"Toluene\",\n      \"ik\": \"YXFVVABEGXRONW-UHFFFAOYSA-N\",\n      \"molWeight\": 92.14,\n      \"locCount\": 5059\n    },\n    {\n      \"chemName\": \"Ammonia\",\n      \"ik\": \"QGZKDVFQNNGYKY-UHFFFAOYSA-N\",\n      \"molWeight\": 17.03,\n      \"locCount\": 4763\n    },\n    {\n      \"chemName\": \"Naphthalene\",\n      \"ik\": \"UFWIBTONFRDIAS-UHFFFAOYSA-N\",\n      \"molWeight\": 128.17,\n      \"locCount\": 4256\n    },\n    {\n      \"chemName\": \"Trichloroethylene\",\n      \"ik\": \"XSTXAVWGXDQKEL-UHFFFAOYSA-N\",\n      \"molWeight\": 131.39,\n      \"locCount\": 3987\n    },\n    {\n      \"chemName\": \"Tetrachloroethylene\",\n      \"ik\": \"CYTYCFOTNPOANT-UHFFFAOYSA-N\",\n      \"molWeight\": 165.83,\n      \"locCount\": 3935\n    },\n    {\n      \"chemName\": \"Ethylene Glycol\",\n      \"ik\": \"LYCAIKOWRPUZTN-UHFFFAOYSA-N\",\n      \"molWeight\": 62.07,\n      \"locCount\": 3904\n    },\n    {\n      \"chemName\": \"Phenol\",\n      \"ik\": \"ISWSIDIOOBJBQZ-UHFFFAOYSA-N\",\n      \"molWeight\": 94.11,\n      \"locCount\": 3796\n    },\n    {\n      \"chemName\": \"Formaldehyde\",\n      \"ik\": \"WSFSSNUMVMOOMR-UHFFFAOYSA-N\",\n      \"molWeight\": 30.03,\n      \"locCount\": 3774\n    },\n    {\n      \"chemName\": \"Vinyl Chloride\",\n      \"ik\": \"BZHJMEDXRYGGRV-UHFFFAOYSA-N\",\n      \"molWeight\": 62.5,\n      \"locCount\": 3682\n    },\n    {\n      \"chemName\": \"Chloroform\",\n      \"ik\": \"HEDRZPFGACZZDS-UHFFFAOYSA-N\",\n      \"molWeight\": 119.38,\n      \"locCount\": 3651\n    },\n    {\n      \"chemName\": \"Benzo[a]pyrene\",\n      \"ik\": \"FMMWHPNWAFZXNH-UHFFFAOYSA-N\",\n      \"molWeight\": 252.32,\n      \"locCount\": 3626\n    },\n    {\n      \"chemName\": \"Acetaldehyde\",\n      \"ik\": \"IKHGUXGNUITLKF-UHFFFAOYSA-N\",\n      \"molWeight\": 44.05,\n      \"locCount\": 3581\n    },\n    {\n      \"chemName\": \"1,1,1-Trichloroethane\",\n      \"ik\": \"UOCLXMDMGBRAIB-UHFFFAOYSA-N\",\n      \"molWeight\": 133.41,\n      \"locCount\": 3529\n    },\n    {\n      \"chemName\": \"Hydrogen Cyanide\",\n      \"ik\": \"LELOWRISYMNNSU-UHFFFAOYSA-N\",\n      \"molWeight\": 27.03,\n      \"locCount\": 3501\n    },\n    {\n      \"chemName\": \"Phenanthrene\",\n      \"ik\": \"YNPNZTXNASCQKK-UHFFFAOYSA-N\",\n      \"molWeight\": 178.23,\n      \"locCount\": 3489\n    },\n    {\n      \"chemName\": \"Dibenz[a,h]anthracene\",\n      \"ik\": \"LHRCREOYAASXPZ-UHFFFAOYSA-N\",\n      \"molWeight\": 278.35,\n      \"locCount\": 3459\n    },\n    {\n      \"chemName\": \"Lithium\",\n      \"ik\": \"WHXSMMKQMYFTQS-UHFFFAOYSA-N\",\n      \"molWeight\": 6.94,\n      \"locCount\": 3447\n    },\n    {\n      \"chemName\": \"Selenium\",\n      \"ik\": \"BUGBHKTXTAQXES-UHFFFAOYSA-N\",\n      \"molWeight\": 78.96,\n      \"locCount\": 3435\n    },\n    {\n      \"chemName\": \"Pyrene\",\n      \"ik\": \"BBEAQIROQSPTKN-UHFFFAOYSA-N\",\n      \"molWeight\": 202.26,\n      \"locCount\": 3431\n    },\n    {\n      \"chemName\": \"Dibutyl Phthalate\",\n      \"ik\": \"DOIRQSBPFJWKBE-UHFFFAOYSA-N\",\n      \"molWeight\": 278.35,\n      \"locCount\": 3370\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2912,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "588 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 3,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 4,
+    "queries_run": 3,
+    "queries_ok": 3,
+    "queries_errored": 0,
+    "queries_introspective": 1,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 2.353,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

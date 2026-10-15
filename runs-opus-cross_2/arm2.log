@@ -1,0 +1,58 @@
+condition: mcp-okn-all-tools__kg-not-named   model=opus effort=high
+  12 questions x3, serial, -> runs-opus-cross_2
+
+    ok   run 1/3   f1=1.00 queries=3 wall=59s
+    ok   run 2/3   f1=1.00 queries=5 wall=52s
+    ok   run 3/3   f1=1.00 queries=5 wall=51s
+  ok   biobricks-aopwiki_cross            3/3 exact tools=4 queries=3 wall=54s (server 7s)
+    ok   run 1/3   f1=1.00 queries=6 wall=67s
+    ok   run 2/3   f1=1.00 queries=7 wall=94s
+    ok   run 3/3   f1=1.00 queries=8 wall=78s
+  ok   biomarkerkg_cross                  3/3 exact tools=5 queries=6 wall=80s (server 19s)
+    ok   run 1/3   f1=1.00 queries=8 wall=89s
+    FAIL run 2/3   f1=0.00 queries=3 wall=42s
+    ok   run 3/3   f1=1.00 queries=6 wall=79s
+  ~    digcfdekg_cross                    2/3 exact tools=5 queries=8 wall=70s (server 18s)  [FLAKY]
+       0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=9 wall=76s
+    ok   run 2/3   f1=1.00 queries=8 wall=62s
+    ok   run 3/3   f1=1.00 queries=8 wall=62s
+  ok   gene-expression-atlas-okn_cross    3/3 exact tools=5 queries=9 wall=67s (server 14s)
+    ~    run 1/3   f1=0.10 queries=17 wall=144s
+    FAIL run 2/3   f1=0.00 queries=14 wall=172s
+    ~    run 3/3   f1=0.10 queries=12 wall=186s
+  FAIL ncipidkg_cross                     0/3 exact tools=5 queries=17 wall=168s (server 54s)
+       0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0
+    ~    run 1/3   f1=0.06 queries=4 wall=89s
+    ~    run 2/3   f1=0.06 queries=7 wall=99s
+    ok   run 3/3   f1=1.00 queries=1 wall=36s
+  ~    nde_cross                          1/3 exact tools=6 queries=4 wall=75s (server 6s)  [FLAKY]
+       0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=4 wall=52s
+    ok   run 2/3   f1=1.00 queries=3 wall=37s
+    ok   run 3/3   f1=1.00 queries=2 wall=63s
+  ok   oard-kg_cross                      3/3 exact tools=5 queries=4 wall=51s (server 13s)
+    ok   run 1/3   f1=1.00 queries=4 wall=43s
+    ok   run 2/3   f1=1.00 queries=9 wall=119s
+    ok   run 3/3   f1=1.00 queries=3 wall=56s
+  ok   pankgraph_cross                    3/3 exact tools=6 queries=4 wall=73s (server 31s)
+    ok   run 1/3   f1=1.00 queries=12 wall=220s
+    ok   run 2/3   f1=1.00 queries=12 wall=236s
+    ok   run 3/3   f1=1.00 queries=7 wall=128s
+  ok   prokn_cross                        3/3 exact tools=6 queries=12 wall=195s (server 90s)
+    ok   run 1/3   f1=1.00 queries=4 wall=52s
+    ok   run 2/3   f1=1.00 queries=4 wall=43s
+    ok   run 3/3   f1=1.00 queries=4 wall=39s
+  ok   rdkg_cross                         3/3 exact tools=5 queries=4 wall=45s (server 5s)
+    ok   run 1/3   f1=1.00 queries=2 wall=29s
+    ok   run 2/3   f1=1.00 queries=2 wall=29s
+    ok   run 3/3   f1=1.00 queries=3 wall=31s
+  ok   spoke-genelab_cross                3/3 exact tools=5 queries=2 wall=30s (server 2s)
+    ok   run 1/3   f1=1.00 queries=4 wall=47s
+    ok   run 2/3   f1=1.00 queries=6 wall=49s
+    ok   run 3/3   f1=1.00 queries=4 wall=47s
+  ok   spoke-okn_cross                    3/3 exact tools=5 queries=4 wall=48s (server 3s)
+
+  always exact 9/12   mean rate 83%   mean F1 0.84   ever exact 11/12   flaky 2
+  wrote runs-opus-cross_2/conditions/mcp-okn-all-tools__kg-not-named.json
+  (2858.3s total)

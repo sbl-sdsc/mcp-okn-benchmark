@@ -1,0 +1,532 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } LIMIT 200\"}",
+      "duration_s": 0.727,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 500: Tried to allocate 220 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } LIMIT 200\"\n}",
+      "result_chars": 179,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 500: Tried to allocate 220 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } LIMIT 200"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?g WHERE { GRAPH ?g { } } LIMIT 200\"}",
+      "duration_s": 0.104,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"g\"\n  ],\n  \"rows\": [\n    {}\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 69,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?s ?p ?o } } GROUP BY ?p LIMIT 100\"}",
+      "duration_s": 24.298,
+      "ok": true,
+      "error": null,
+      "row_count": 28,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/okn/wobd/adj_p_value\",\n      \"c\": 9116569\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/array_design\",\n      \"c\": 10693\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/contrast_id\",\n      \"c\": 14850\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/direction\",\n      \"c\": 9116569\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/effect_size\",\n      \"c\": 287615\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/enrichment_source\",\n      \"c\": 287615\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/experimental_factors\",\n      \"c\": 4664\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/log2fc\",\n      \"c\": 8828954\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/organism\",\n      \"c\": 4628\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/p_value\",\n      \"c\": 287615\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/project_title\",\n      \"c\": 4664\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/pubmed_id\",\n      \"c\": 2815\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/secondary_accessions\",\n      \"c\": 3064\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/source\",\n      \"c\": 4668\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/submitter_name\",\n      \"c\": 4664\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/technology\",\n      \"c\": 14850\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"c\": 9985778\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/description\",\n      \"c\": 4663\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/has_attribute\",\n      \"c\": 20916\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/has_output\",\n      \"c\": 14850\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/id\",\n      \"c\": 832742\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/in_taxon\",\n      \"c\": 4085\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/name\",\n      \"c\": 37509\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/object\",\n      \"c\": 9116569\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/predicate\",\n      \"c\": 9116568\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/studies\",\n      \"c\": 3020\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/subject\",\n      \"c\": 9116569\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/symbol\",\n      \"c\": 376071\n    }\n  ],\n  \"row_count\": 28\n}",
+      "result_chars": 2395,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/pankgraph> { ?s ?p ?o } } GROUP BY ?p LIMIT 100\"}",
+      "duration_s": 22.692,
+      "ok": true,
+      "error": null,
+      "row_count": 100,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"c\": 1554576\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/title\",\n      \"c\": 957\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"c\": 1438419\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n      \"c\": 1438419\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"c\": 1438419\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"c\": 1627343\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n      \"c\": 78054\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"c\": 42699\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\",\n      \"c\": 115592\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/AAB_pos__OCR_GeneActivityScore_mean\",\n      \"c\": 123808\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/AAB_pos__OCR_GeneActivityScore_median\",\n      \"c\": 118934\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Adjusted_P_value\",\n      \"c\": 1917\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/All__expression_25_quantile\",\n      \"c\": 60148\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/All__expression_75_quantile\",\n      \"c\": 60284\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/All__expression_max\",\n      \"c\": 60284\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/All__expression_mean\",\n      \"c\": 60284\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/All__expression_median\",\n      \"c\": 60281\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/All__expression_min\",\n      \"c\": 48357\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/author\",\n      \"c\": 936394\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/biogrid_id_interactor_a\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/biogrid_id_interactor_b\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/biogrid_interaction_id\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/chr\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/CodingVariantEvidence\",\n      \"c\": 24\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/ConfidenceLevel\",\n      \"c\": 176\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/consortium\",\n      \"c\": 957\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/credible_set\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/credibleset\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_source_url\",\n      \"c\": 176\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_version\",\n      \"c\": 626003\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/directly_related_term\",\n      \"c\": 1876\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/effect_allele\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/end_loc\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Entrez_ID_A\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Entrez_ID_B\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/EpigenomeEvidence\",\n      \"c\": 114\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/experimental_system_type\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/experimental_system\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/GC_percentage\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gencode_annotation\",\n      \"c\": 67239\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gene_name\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/id_version\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/lbf\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Log2FoldChange\",\n      \"c\": 1956\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/ModelSystemEvidence\",\n      \"c\": 32\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/modification\",\n      \"c\": 7080\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/n_snp\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/nominal_p\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/non_diabetic__OCR_GeneActivityScore_mean\",\n      \"c\": 124678\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/non_diabetic__OCR_GeneActivityScore_median\",\n      \"c\": 118159\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/NonDiabetic__expression_25_quantile\",\n      \"c\": 60117\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/NonDiabetic__expression_75_quantile\",\n      \"c\": 60284\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/NonDiabetic__expression_max\",\n      \"c\": 60284\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/NonDiabetic__expression_mean\",\n      \"c\": 60284\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/NonDiabetic__expression_median\",\n      \"c\": 60280\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/NonDiabetic__expression_min\",\n      \"c\": 49120\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/OCR_GeneActivityScore_mean\",\n      \"c\": 125016\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/OCR_GeneActivityScore_median\",\n      \"c\": 118186\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_b\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/organism_id_interactor_a\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/organism_id_interactor_b\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/other_allele\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/P_value\",\n      \"c\": 1594\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/pip\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/pmcid\",\n      \"c\": 837\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/pubdate\",\n      \"c\": 957\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/publication_source\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/pubmedid\",\n      \"c\": 957\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/purity\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/QtlEvidence\",\n      \"c\": 56\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/qualifications\",\n      \"c\": 594255\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/ResearchMethod\",\n      \"c\": 176\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/score\",\n      \"c\": 306976\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/SE_of_Log2FoldChange\",\n      \"c\": 1956\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/slope\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/start_loc\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/strand\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/throughput\",\n      \"c\": 944145\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/tissue_id\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/tissue_name\",\n      \"c\": 23256\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type_1_diabetes__OCR_GeneActivityScore_mean\",\n      \"c\": 121364\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type_1_diabetes__OCR_GeneActivityScore_median\",\n      \"c\": 116788\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type_2_diabetes__OCR_GeneActivityScore_mean\",\n      \"c\": 123931\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type_2_diabetes__OCR_GeneActivityScore_median\",\n      \"c\": 117841\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type\",\n      \"c\": 78687\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Type1Diabetic__expression_25_quantile\",\n      \"c\": 60020\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Type1Diabetic__expression_75_quantile\",\n      \"c\": 60280\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Type1Diabetic__expression_max\",\n      \"c\": 60283\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Type1Diabetic__expression_mean\",\n      \"c\": 60283\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Type1Diabetic__expression_median\",\n      \"c\": 60233\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/Type1Diabetic__expression_min\",\n      \"c\": 55781\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/UpOrDownRegulation\",\n      \"c\": 1956\n    },\n    {\n      \"p\": \"https://schema.org/abstract\",\n      \"c\": 938\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"c\": 20715\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/associated_with\",\n      \"c\": 126091\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"c\": 60297\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"c\": 262622\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/gene_associated_with_condition\",\n      \"c\": 176\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"c\": 944145\n    }\n  ],\n  \"row_count\": 100\n}",
+      "result_chars": 10863,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nSELECT ?s ?type ?gene ?fc ?p ?dir WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?s pk:UpOrDownRegulation ?dir .\\n    OPTIONAL { ?s a ?type }\\n    OPTIONAL { ?s pk:Log2FoldChange ?fc }\\n    OPTIONAL { ?s pk:Adjusted_P_value ?p }\\n    OPTIONAL { ?s pk:gene_name ?gene }\\n  }\\n} LIMIT 10\"}",
+      "duration_s": 4.442,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"type\",\n    \"gene\",\n    \"fc\",\n    \"p\",\n    \"dir\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374621\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 3.4325,\n      \"p\": 0.0277,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374622\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 3.3442,\n      \"p\": 0.0277,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374623\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 3.197,\n      \"p\": 0.0069,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374624\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.7101,\n      \"p\": 0.0447,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374625\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.6709,\n      \"p\": 0.0478,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374626\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.5059,\n      \"p\": 0.0277,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374627\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.3294,\n      \"p\": 0.0277,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374628\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.2498,\n      \"p\": 0.0487,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374629\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.2347,\n      \"p\": 0.0477,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374630\",\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"fc\": 2.2318,\n      \"p\": 0.0332,\n      \"dir\": \"Upregulated in T1D\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 2415,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT ?s ?subj ?pred ?obj ?dir ?fc ?p WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?s pk:UpOrDownRegulation ?dir ;\\n       rdf:subject ?subj ; rdf:predicate ?pred ; rdf:object ?obj .\\n    OPTIONAL { ?s pk:Log2FoldChange ?fc }\\n    OPTIONAL { ?s pk:Adjusted_P_value ?p }\\n  }\\n} LIMIT 5\"}",
+      "duration_s": 0.804,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"subj\",\n    \"pred\",\n    \"obj\",\n    \"dir\",\n    \"fc\",\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374621\",\n      \"subj\": \"http://identifiers.org/ensembl/ENSG00000273217\",\n      \"pred\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"dir\": \"Upregulated in T1D\",\n      \"fc\": 3.4325,\n      \"p\": 0.0277\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374622\",\n      \"subj\": \"http://identifiers.org/ensembl/ENSG00000144642\",\n      \"pred\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"dir\": \"Upregulated in T1D\",\n      \"fc\": 3.3442,\n      \"p\": 0.0277\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374623\",\n      \"subj\": \"http://identifiers.org/ensembl/ENSG00000183117\",\n      \"pred\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"dir\": \"Upregulated in T1D\",\n      \"fc\": 3.197,\n      \"p\": 0.0069\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374624\",\n      \"subj\": \"http://identifiers.org/ensembl/ENSG00000144619\",\n      \"pred\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"dir\": \"Upregulated in T1D\",\n      \"fc\": 2.7101,\n      \"p\": 0.0447\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/374625\",\n      \"subj\": \"http://identifiers.org/ensembl/ENSG00000213886\",\n      \"pred\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"dir\": \"Upregulated in T1D\",\n      \"fc\": 2.6709,\n      \"p\": 0.0478\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 1840,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nSELECT DISTINCT ?obj (COUNT(*) as ?c) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?s pk:UpOrDownRegulation ?dir ;\\n       <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> ?obj .\\n  }\\n} GROUP BY ?obj\"}",
+      "duration_s": 0.535,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"obj\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0000169\",\n      \"c\": 969\n    },\n    {\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0000171\",\n      \"c\": 34\n    },\n    {\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0000173\",\n      \"c\": 657\n    },\n    {\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"c\": 210\n    },\n    {\n      \"obj\": \"http://purl.obolibrary.org/obo/CL_0002079\",\n      \"c\": 86\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 500,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nSELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s wobd:secondary_accessions \\\"E-MTAB-5477\\\" .\\n  }\\n} LIMIT 10\"}",
+      "duration_s": 0.133,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 953,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?term ?label WHERE {\\n  VALUES ?term { <http://purl.obolibrary.org/obo/CL_0000169> <http://purl.obolibrary.org/obo/CL_0000171> <http://purl.obolibrary.org/obo/CL_0000173> <http://purl.obolibrary.org/obo/CL_0002064> <http://purl.obolibrary.org/obo/CL_0002079> }\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> { ?term <http://www.w3.org/2000/01/rdf-schema#label> ?label }\\n}\"}",
+      "duration_s": 0.403,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"term\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/CL_0000169\",\n      \"label\": \"Beta Cell\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/CL_0000171\",\n      \"label\": \"Alpha Cell\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/CL_0000173\",\n      \"label\": \"Delta Cell\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/CL_0002064\",\n      \"label\": \"Acinar Cell\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/CL_0002079\",\n      \"label\": \"Ductal Cell\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 578,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nSELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s ?p ?o . FILTER(CONTAINS(STR(?o), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"}",
+      "duration_s": 60.966,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX wobd: <http://purl.org/okn/wobd/>\\nSELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s ?p ?o . FILTER(CONTAINS(STR(?o), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"\n}",
+      "result_chars": 307,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX wobd: <http://purl.org/okn/wobd/>\\nSELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s ?p ?o . FILTER(CONTAINS(STR(?o), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nSELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s wobd:source ?o . FILTER(CONTAINS(STR(?o), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"}",
+      "duration_s": 0.192,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 953,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?s ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s bl:id ?o . FILTER(CONTAINS(STR(?o), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"}",
+      "duration_s": 1.685,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s ?p ?o . FILTER(CONTAINS(STR(?s), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"}",
+      "duration_s": 61.169,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nSELECT ?s WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s ?p ?o . FILTER(CONTAINS(STR(?s), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"\n}",
+      "result_chars": 259,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nSELECT ?s WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s ?p ?o . FILTER(CONTAINS(STR(?s), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nSELECT ?s ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s wobd:contrast_id ?o . FILTER(CONTAINS(STR(?o), \\\"MTAB-5477\\\"))\\n  }\\n} LIMIT 20\"}",
+      "duration_s": 0.223,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?type WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s rdf:type ?type\\n  }\\n} LIMIT 50\"}",
+      "duration_s": 3.901,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\n  \"vars\": [\n    \"type\"\n  ],\n  \"rows\": [\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Assay\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Association\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Attribute\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/BiologicalSex\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Cell\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Disease\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Gene\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/GeneExpressionMixin\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/LifeStage\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/OntologyClass\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/OrganismTaxon\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Pathway\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/ProteinDomain\"\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Study\"\n    }\n  ],\n  \"row_count\": 16\n}",
+      "result_chars": 1220,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?s rdf:type bl:Study ; ?p ?o .\\n  }\\n} LIMIT 30\"}",
+      "duration_s": 2.869,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://purl.org/okn/wobd/experimental_factors\",\n      \"o\": \"genotype\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://purl.org/okn/wobd/organism\",\n      \"o\": \"Arabidopsis thaliana\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://purl.org/okn/wobd/project_title\",\n      \"o\": \"Transcription profiling wild type and Zat10 overexpressing Arabidopsis plants\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://purl.org/okn/wobd/pubmed_id\",\n      \"o\": \"18156220\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://purl.org/okn/wobd/source\",\n      \"o\": \"GEA\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://purl.org/okn/wobd/submitter_name\",\n      \"o\": \"Kate Howell\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Study\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"https://w3id.org/biolink/vocab/description\",\n      \"o\": \"The effect of overexpression of Zat10 in Arabidopsis leaf tissue\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"https://w3id.org/biolink/vocab/has_attribute\",\n      \"o\": \"http://purl.obolibrary.org/obo/PO_0007068\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"https://w3id.org/biolink/vocab/has_output\",\n      \"o\": \"http://purl.org/okn/wobd/assay/E-ATMX-20-g1_g2\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"https://w3id.org/biolink/vocab/in_taxon\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_3702\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-20\",\n      \"p\": \"https://w3id.org/biolink/vocab/name\",\n      \"o\": \"E-ATMX-20\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://purl.org/okn/wobd/experimental_factors\",\n      \"o\": \"ecotype\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://purl.org/okn/wobd/organism\",\n      \"o\": \"Arabidopsis thaliana\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://purl.org/okn/wobd/project_title\",\n      \"o\": \"Transcription profiling of Arabidopsis KZ10/Mrk-0 hybrids and their parents grown at 16C in long day conditions\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://purl.org/okn/wobd/pubmed_id\",\n      \"o\": \"17803357\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://purl.org/okn/wobd/source\",\n      \"o\": \"GEA\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://purl.org/okn/wobd/submitter_name\",\n      \"o\": \"Kirsten Bomblies\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Study\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"https://w3id.org/biolink/vocab/description\",\n      \"o\": \"KZ10/Mrk-0 F1 hybrids and their parents were grown at 23 degreeC long days for 12 days then shifted to 16 degreeC and harvested after 2 days. Whole rosettes were harvested, and each sample is a pool of ten plants.\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"https://w3id.org/biolink/vocab/has_attribute\",\n      \"o\": \"http://purl.obolibrary.org/obo/PO_0007068\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"https://w3id.org/biolink/vocab/has_output\",\n      \"o\": \"http://purl.org/okn/wobd/assay/E-ATMX-25-g1_g2\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"https://w3id.org/biolink/vocab/has_output\",\n      \"o\": \"http://purl.org/okn/wobd/assay/E-ATMX-25-g3_g2\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"https://w3id.org/biolink/vocab/in_taxon\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_3702\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-25\",\n      \"p\": \"https://w3id.org/biolink/vocab/name\",\n      \"o\": \"E-ATMX-25\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-26\",\n      \"p\": \"http://purl.org/okn/wobd/experimental_factors\",\n      \"o\": \"genotype\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-26\",\n      \"p\": \"http://purl.org/okn/wobd/organism\",\n      \"o\": \"Arabidopsis thaliana\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-26\",\n      \"p\": \"http://purl.org/okn/wobd/project_title\",\n      \"o\": \"Transcription profiling of Arabidopsis Umkirch-1/Umkirch-3 hybrid plants compared to siblings carrying a microRNA targeting the Umkirch-3 allele of At5g41750\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-26\",\n      \"p\": \"http://purl.org/okn/wobd/pubmed_id\",\n      \"o\": \"17803357\"\n    },\n    {\n      \"s\": \"http://purl.org/okn/wobd/study/E-ATMX-26\",\n      \"p\": \"http://purl.org/okn/wobd/source\",\n      \"o\": \"GEA\"\n    }\n  ],\n  \"row_count\": 30\n}",
+      "result_chars": 5313,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    <http://purl.org/okn/wobd/study/E-MTAB-5477> ?p ?o .\\n  }\\n}\"}",
+      "duration_s": 0.143,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/okn/wobd/experimental_factors\",\n      \"o\": \"fraction\"\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/organism\",\n      \"o\": \"Homo sapiens\"\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/project_title\",\n      \"o\": \"RNA-Seq of purified P-bodies from HEK293 cells\"\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/pubmed_id\",\n      \"o\": \"28965817\"\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/secondary_accessions\",\n      \"o\": \"ERP021415\"\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/source\",\n      \"o\": \"GEA\"\n    },\n    {\n      \"p\": \"http://purl.org/okn/wobd/submitter_name\",\n      \"o\": \"Hubstenberger Arnaud\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Study\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/description\",\n      \"o\": \"To identify RNAs accumulating in P-bodies (cytoslic RNP granules), P-bodies were purified from HEK293 cell extracts using a Flow Activated Particle Sorting (FAPS) method. Sorted P-bodies were compared to the pre-sorted fraction to identify RNA enriched in P-bodies.\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/has_attribute\",\n      \"o\": \"http://purl.obolibrary.org/obo/UBERON_0000922\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/has_output\",\n      \"o\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/in_taxon\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9606\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/name\",\n      \"o\": \"E-MTAB-5477\"\n    }\n  ],\n  \"row_count\": 13\n}",
+      "result_chars": 1686,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?stmt ?subj ?pred ?obj ?fc ?padj WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?stmt bl:subject <http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1> ;\\n          bl:predicate ?pred ; bl:object ?obj ;\\n          wobd:log2fc ?fc ; wobd:adj_p_value ?padj .\\n    BIND(<http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1> AS ?subj)\\n  }\\n} LIMIT 10\"}",
+      "duration_s": 0.964,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"stmt\",\n    \"subj\",\n    \"pred\",\n    \"obj\",\n    \"fc\",\n    \"padj\"\n  ],\n  \"rows\": [\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/00061f82887e\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/152926\",\n      \"fc\": 1.9,\n      \"padj\": 5.83009e-23\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/0007b442b13d\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/26007\",\n      \"fc\": -2.6,\n      \"padj\": 9.1727e-15\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/000c8aaa61c4\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/55188\",\n      \"fc\": 2.1,\n      \"padj\": 1.11344e-14\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/000dff5396f2\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/51303\",\n      \"fc\": -1.5,\n      \"padj\": 0.000167837\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/00138834ff29\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/105369347\",\n      \"fc\": -3.1,\n      \"padj\": 0.00048496\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/00144a61a459\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/9136\",\n      \"fc\": -3.1,\n      \"padj\": 1.33399e-10\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/0017d504e893\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/203228\",\n      \"fc\": 1.5,\n      \"padj\": 3.48073e-12\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/001cf034b142\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/84791\",\n      \"fc\": -1.3,\n      \"padj\": 0.00649025\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/002146911523\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/10827\",\n      \"fc\": 2.1,\n      \"padj\": 2.50965e-22\n    },\n    {\n      \"stmt\": \"http://purl.org/okn/wobd/Association/0022348527ad\",\n      \"subj\": \"http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1\",\n      \"pred\": \"https://w3id.org/biolink/vocab/affects_expression_of\",\n      \"obj\": \"https://www.ncbi.nlm.nih.gov/gene/11243\",\n      \"fc\": -2.5,\n      \"padj\": 1.16823e-21\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 3280,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    <https://www.ncbi.nlm.nih.gov/gene/152926> ?p ?o .\\n  }\\n}\"}",
+      "duration_s": 0.398,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Gene\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/id\",\n      \"o\": \"ENSG00000163644\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/symbol\",\n      \"o\": \"PPM1K\"\n    }\n  ],\n  \"row_count\": 3\n}",
+      "result_chars": 368,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nSELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    <http://identifiers.org/ensembl/ENSG00000273217> ?p ?o .\\n  }\\n}\"}",
+      "duration_s": 0.333,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"Ensembl\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Gene\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n      \"o\": \"novel protein\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\",\n      \"o\": \"https://www.ensembl.org/id/ENSG00000273217\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/chr\",\n      \"o\": \"5\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_version\",\n      \"o\": \"GRCh38.p14\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/end_loc\",\n      \"o\": 131796983\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/GC_percentage\",\n      \"o\": 37.9\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gencode_annotation\",\n      \"o\": \"GENCODE basic\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/id_version\",\n      \"o\": 1\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/start_loc\",\n      \"o\": 131425891\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/strand\",\n      \"o\": \"-1.0\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type\",\n      \"o\": \"protein_coding\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000169\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000171\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0002064\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0002079\"\n    }\n  ],\n  \"row_count\": 17\n}",
+      "result_chars": 1946,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": false, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?symbol ?geneIri ?fc ?padj ?dir WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?stmt bl:subject <http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1> ;\\n          bl:predicate ?pred ; bl:object ?geneIri ;\\n          wobd:log2fc ?fc ; wobd:adj_p_value ?padj .\\n    FILTER(?padj <= 0.05)\\n    ?geneIri bl:id ?ensid ; bl:symbol ?symbol .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene bl:id ?ensid .\\n    ?rel rdf:subject ?pgene ; rdf:object <http://purl.obolibrary.org/obo/CL_0000169> ;\\n         pk:UpOrDownRegulation ?dir .\\n  }\\n}\\nORDER BY DESC(?fc) ASC(?symbol) ASC(?geneIri)\\nLIMIT 10\"}",
+      "duration_s": 2.54,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"symbol\",\n    \"geneIri\",\n    \"fc\",\n    \"padj\",\n    \"dir\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 988,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT (COUNT(*) as ?c) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?stmt bl:subject <http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1> ;\\n          bl:predicate ?pred ; bl:object ?geneIri ;\\n          wobd:log2fc ?fc ; wobd:adj_p_value ?padj .\\n    FILTER(?padj <= 0.05)\\n  }\\n}\"}",
+      "duration_s": 1.458,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"c\": 10402\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 91,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT ?ensid WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene bl:id ?ensid .\\n    ?rel rdf:subject ?pgene ; rdf:object <http://purl.obolibrary.org/obo/CL_0000169> ;\\n         pk:UpOrDownRegulation ?dir .\\n  }\\n} LIMIT 10\"}",
+      "duration_s": 0.503,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"ensid\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 939,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT ?pgene ?ensid WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene bl:id ?ensid .\\n  }\\n} LIMIT 5\"}",
+      "duration_s": 0.141,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"pgene\",\n    \"ensid\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 952,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT ?pgene ?dir WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?rel rdf:subject ?pgene ; rdf:object <http://purl.obolibrary.org/obo/CL_0000169> ;\\n         pk:UpOrDownRegulation ?dir .\\n  }\\n} LIMIT 5\"}",
+      "duration_s": 0.463,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"pgene\",\n    \"dir\"\n  ],\n  \"rows\": [\n    {\n      \"pgene\": \"http://identifiers.org/ensembl/ENSG00000050165\",\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"pgene\": \"http://identifiers.org/ensembl/ENSG00000240065\",\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"pgene\": \"http://identifiers.org/ensembl/ENSG00000128683\",\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"pgene\": \"http://identifiers.org/ensembl/ENSG00000204642\",\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"pgene\": \"http://identifiers.org/ensembl/ENSG00000277586\",\n      \"dir\": \"Upregulated in T1D\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 636,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?pgene ?ensid WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene bl:id ?ensid .\\n  }\\n} LIMIT 5\"}",
+      "duration_s": 0.278,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"pgene\",\n    \"ensid\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 952,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT ?pgene ?ensid WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene rdf:type bl:Gene ; bl:id ?ensid .\\n  }\\n} LIMIT 5\"}",
+      "duration_s": 0.169,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"pgene\",\n    \"ensid\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 952,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT (COUNT(*) as ?c) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene bl:id ?ensid .\\n  }\\n}\"}",
+      "duration_s": 0.362,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"c\": 0\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 87,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?ensid WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    <http://identifiers.org/ensembl/ENSG00000273217> bl:id ?ensid .\\n  }\\n}\"}",
+      "duration_s": 0.313,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"ensid\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 939,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    <http://identifiers.org/ensembl/ENSG00000273217> ?p ?o .\\n    FILTER(STRENDS(STR(?p),'vocab/id'))\\n  }\\n}\"}",
+      "duration_s": 0.335,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    <http://identifiers.org/ensembl/ENSG00000273217> ?p ?o .\\n  }\\n}\"}",
+      "duration_s": 0.33,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"Ensembl\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Gene\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n      \"o\": \"novel protein\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\",\n      \"o\": \"https://www.ensembl.org/id/ENSG00000273217\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/chr\",\n      \"o\": \"5\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_version\",\n      \"o\": \"GRCh38.p14\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/end_loc\",\n      \"o\": 131796983\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/GC_percentage\",\n      \"o\": 37.9\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gencode_annotation\",\n      \"o\": \"GENCODE basic\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/id_version\",\n      \"o\": 1\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/start_loc\",\n      \"o\": 131425891\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/strand\",\n      \"o\": \"-1.0\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type\",\n      \"o\": \"protein_coding\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000169\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000171\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0002064\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0002079\"\n    }\n  ],\n  \"row_count\": 17\n}",
+      "result_chars": 1946,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?s a <https://w3id.org/biolink/vocab/Gene> ; ?p ?o .\\n  }\\n} LIMIT 50\"}",
+      "duration_s": 3.072,
+      "ok": true,
+      "error": null,
+      "row_count": 18,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#comment\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/chr\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_version\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/end_loc\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/GC_percentage\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gencode_annotation\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/id_version\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/start_loc\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/strand\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/gene_associated_with_condition\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\"\n    }\n  ],\n  \"row_count\": 18\n}",
+      "result_chars": 1463,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    <http://identifiers.org/ensembl/ENSG00000050165> ?p ?o .\\n  }\\n}\"}",
+      "duration_s": 0.14,
+      "ok": true,
+      "error": null,
+      "row_count": 94,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"Ensembl\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Gene\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n      \"o\": \"dickkopf WNT signaling pathway inhibitor 3 [Source:HGNC Symbol;Acc:HGNC:2893]\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"DKK3\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\",\n      \"o\": \"https://www.ensembl.org/id/ENSG00000050165\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/chr\",\n      \"o\": \"11\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_version\",\n      \"o\": \"GRCh38.p14\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/end_loc\",\n      \"o\": 12009769\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/GC_percentage\",\n      \"o\": 48.21\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gencode_annotation\",\n      \"o\": \"GENCODE basic\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/id_version\",\n      \"o\": 19\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/start_loc\",\n      \"o\": 11956207\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/strand\",\n      \"o\": \"-1.0\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type\",\n      \"o\": \"protein_coding\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000169\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005515\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005576\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005615\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0007275\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0009653\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0016055\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0017015\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0030178\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0030325\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0032348\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0039706\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0045892\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0048019\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0090090\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_1902613\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_2000065\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000002587\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000005022\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000010295\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000054690\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000066279\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000066933\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000078674\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000079387\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000082701\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000090863\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000099331\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000100234\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000102910\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000103202\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000103241\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000104969\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000108433\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000114745\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000116127\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000116459\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000116830\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000116871\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000119231\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000122912\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000128564\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000128626\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000128641\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000128833\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000130702\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000131459\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000131873\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000135414\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000135776\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000136213\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000139269\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000141577\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000144381\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000149273\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000154734\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000154764\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000160072\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000160957\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000162236\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000163710\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000167110\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000167306\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000167863\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000168884\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000169100\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000176410\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000176658\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000178605\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000183971\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000196313\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000196562\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000197535\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000198732\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000198911\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000215915\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000221983\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000241837\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000292334\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000292358\"\n    }\n  ],\n  \"row_count\": 94\n}",
+      "result_chars": 12276,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": false, \"query\": \"PREFIX wobd: <http://purl.org/okn/wobd/>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX pk: <https://purl.org/okn/frink/kg/pankgraph/schema/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?symbol ?geneIri ?fc ?padj ?dir WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?stmt bl:subject <http://purl.org/okn/wobd/assay/E-MTAB-5477-g2_g1> ;\\n          bl:predicate ?pred ; bl:object ?geneIri ;\\n          wobd:log2fc ?fc ; wobd:adj_p_value ?padj .\\n    FILTER(?padj <= 0.05)\\n    ?geneIri bl:symbol ?symbol .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> {\\n    ?pgene rdfs:label ?symbol .\\n    ?rel rdf:subject ?pgene ; rdf:object <http://purl.obolibrary.org/obo/CL_0000169> ;\\n         pk:UpOrDownRegulation ?dir .\\n  }\\n}\\nORDER BY DESC(?fc) ASC(?symbol) ASC(?geneIri)\\nLIMIT 10\"}",
+      "duration_s": 0.91,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"symbol\",\n    \"geneIri\",\n    \"fc\",\n    \"padj\",\n    \"dir\"\n  ],\n  \"rows\": [\n    {\n      \"symbol\": \"INHBA\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/3624\",\n      \"fc\": 4.9,\n      \"padj\": 4.19287e-14,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"symbol\": \"JADE1\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/79960\",\n      \"fc\": 3.4,\n      \"padj\": 3.31651e-57,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"symbol\": \"ZNF608\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/57507\",\n      \"fc\": 3.4,\n      \"padj\": 8.22151e-65,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"symbol\": \"HIVEP1\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/3096\",\n      \"fc\": 3.3,\n      \"padj\": 5.98667e-32,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"symbol\": \"PNN\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/5411\",\n      \"fc\": 3.3,\n      \"padj\": 7.64673e-24,\n      \"dir\": \"Downregulated in T1D\"\n    },\n    {\n      \"symbol\": \"RNF6\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/6049\",\n      \"fc\": 3.3,\n      \"padj\": 5.42567e-27,\n      \"dir\": \"Downregulated in T1D\"\n    },\n    {\n      \"symbol\": \"CTTNBP2NL\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/55917\",\n      \"fc\": 3.2,\n      \"padj\": 1.89717e-40,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"symbol\": \"MAML2\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/84441\",\n      \"fc\": 3.2,\n      \"padj\": 3.26593e-37,\n      \"dir\": \"Downregulated in T1D\"\n    },\n    {\n      \"symbol\": \"ONECUT2\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/9480\",\n      \"fc\": 3.1,\n      \"padj\": 7.83287e-30,\n      \"dir\": \"Upregulated in T1D\"\n    },\n    {\n      \"symbol\": \"ZC3H12C\",\n      \"geneIri\": \"https://www.ncbi.nlm.nih.gov/gene/85463\",\n      \"fc\": 3.1,\n      \"padj\": 9.09257e-47,\n      \"dir\": \"Upregulated in T1D\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1883,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "887 chars of CSV",
+      "duration_s": 0.0,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 34,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 35,
+    "queries_run": 34,
+    "queries_ok": 34,
+    "queries_errored": 0,
+    "queries_introspective": 5,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 11
+    },
+    "upstream_soft_errors": {
+      "sparql_query": 3
+    },
+    "server_time_s": 197.995,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

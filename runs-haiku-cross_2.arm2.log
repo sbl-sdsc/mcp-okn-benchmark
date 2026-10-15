@@ -1,0 +1,64 @@
+condition: mcp-okn-all-tools__kg-not-named   model=haiku
+  12 questions x3, serial, -> runs-haiku-cross_2
+  resume: attempts already recorded under --out will be reused
+
+    ~    run 1/3   f1=0.90 queries=9 wall=151s
+    ok   run 2/3   f1=1.00 queries=9 wall=89s
+    ok   run 3/3   f1=1.00 queries=15 wall=181s
+  ~    biobricks-aopwiki_cross            2/3 exact tools=5 queries=9 wall=140s (server 37s)  [FLAKY]
+       0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=30 wall=264s
+    ok   run 2/3   f1=1.00 queries=9 wall=178s
+    ok   run 3/3   f1=1.00 queries=16 wall=221s
+  ok   biomarkerkg_cross                  3/3 exact tools=5 queries=30 wall=221s (server 68s)
+    ok   run 1/3   f1=1.00 queries=10 wall=166s
+    ok   run 2/3   f1=1.00 queries=18 wall=268s
+    FAIL run 3/3   f1=0.00 queries=12 wall=98s
+  ~    digcfdekg_cross                    2/3 exact tools=4 queries=10 wall=178s (server 79s)  [FLAKY]
+       0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=19 wall=197s
+    ok   run 2/3   f1=1.00 queries=26 wall=212s
+    FAIL run 3/3   f1=0.00 queries=44 wall=275s
+  ~    gene-expression-atlas-okn_cross    1/3 exact tools=5 queries=19 wall=228s (server 41s)  [FLAKY]
+       0/5 columns align; no counterpart for symbol, atlasGene, log2fc, adjPValue, isletDirection; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=59 wall=900s  [agent timed out after 900.0s]
+    ok   run 2/3   f1=1.00 queries=14 wall=124s
+    FAIL run 3/3   f1=0.00 queries=28 wall=254s
+  ~    ncipidkg_cross                     1/3 exact tools=4 queries=59 wall=426s (server 190s)  [FLAKY]  [agent timed out after 900.0s]
+    FAIL run 1/3   f1=0.00 queries=17 wall=383s
+    ok   run 2/3   f1=1.00 queries=3 wall=63s
+    FAIL run 3/3   f1=0.00 queries=7 wall=900s  [agent timed out after 900.0s]
+  ~    nde_cross                          1/3 exact tools=5 queries=17 wall=449s (server 30s)  [FLAKY]
+       0/4 columns align; no counterpart for diseaseName, disease, datasetCount, treatingCompoundCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=1 wall=42s
+    ok   run 2/3   f1=1.00 queries=1 wall=63s
+    ok   run 3/3   f1=1.00 queries=1 wall=31s
+  ok   oard-kg_cross                      3/3 exact tools=6 queries=1 wall=45s (server 7s)
+    ok   run 1/3   f1=1.00 queries=8 wall=94s
+    ok   run 2/3   f1=1.00 queries=11 wall=113s
+    FAIL run 3/3   f1=0.00 queries=14 wall=176s
+  ~    pankgraph_cross                    2/3 exact tools=5 queries=8 wall=128s (server 35s)  [FLAKY]
+       2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2
+    FAIL run 1/3   f1=0.00 queries=48 wall=507s
+    FAIL run 2/3   f1=0.00 queries=36 wall=484s
+    FAIL run 3/3   f1=0.00 queries=29 wall=543s
+  FAIL prokn_cross                        0/3 exact tools=4 queries=48 wall=512s (server 272s)
+       0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0
+    ~    run 1/3   f1=0.40 queries=5 wall=93s
+    ~    run 2/3   f1=0.40 queries=3 wall=105s
+    ~    run 3/3   f1=0.40 queries=3 wall=52s
+  FAIL rdkg_cross                         0/3 exact tools=4 queries=5 wall=83s (server 16s)
+       0/4 columns align; no counterpart for phenotypeName, phenotype, totalSampleSize, logOddsRatio; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=6 wall=109s
+    ok   run 2/3   f1=1.00 queries=7 wall=78s
+    ok   run 3/3   f1=1.00 queries=5 wall=131s
+  ok   spoke-genelab_cross                3/3 exact tools=5 queries=6 wall=106s (server 24s)
+    ~    run 1/3   f1=0.70 queries=6 wall=122s
+    FAIL run 2/3   f1=0.00 queries=11 wall=246s
+    ok   run 3/3   f1=1.00 queries=10 wall=250s
+  ~    spoke-okn_cross                    1/3 exact tools=5 queries=6 wall=206s (server 80s)  [FLAKY]
+       0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0
+
+  always exact 3/12   mean rate 53%   mean F1 0.61   ever exact 10/12   flaky 7
+  wrote runs-haiku-cross_2/conditions/mcp-okn-all-tools__kg-not-named.json
+  (8163.6s total)

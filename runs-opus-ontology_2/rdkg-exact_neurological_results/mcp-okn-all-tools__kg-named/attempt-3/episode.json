@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 602.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Method (for the record):**\n- **Phenotype anchor:** `HP_0000707` \"Abnormality of the nervous system\" — the HPO term for neurological involvement, used as given (no substitution with MONDO nervous-system disease categories or sibling/related phenotype terms).\n- **Causal genes only:** `rdkg` `biolink:SequenceVariant --causes_condition--> Disease` + `--has_gene--> Gene` (ClinVar-backed variant→disease→gene). `gene_associated_with_condition`, `genetic_association` and `contributes_to` (risk factors) were deliberately excluded.\n- **Expression evidence:** `gene-expression-atlas-okn` `GeneExpressionMixin` with `wobd:log2fc` and `wobd:adj_p_value`, restricted to studies with `in_taxon = NCBITaxon_9606` (human); filter `|log2FC| ≥ 2` and `adj p < 1e-10`. Contrast = distinct GXA assay/contrast node.\n- **Gene join:** rdkg `http://identifiers.org/ncbigene/{id}` rewritten to GXA's `https://www.ncbi.nlm.nih.gov/gene/{id}` form (the IRI form GXA hangs its log2fc statements off).\n- Ranked by contrast count desc, ties broken by gene symbol; the tie-break is decisive at rank 15 (GATM, HNF4A and OTOF all have 26 contrasts).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

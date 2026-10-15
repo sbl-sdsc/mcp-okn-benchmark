@@ -1,0 +1,165 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"rdkg\"}",
+      "duration_s": 0.222,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"shortname\": \"rdkg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n          \"Anatomical Entity\",\n          \"An anatomical structure or body part.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/BiologicalProcess\",\n          \"Biological Process\",\n          \"A biological process.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalEntity\",\n          \"Chemical Entity\",\n          \"A chemical substance or entity.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalExposure\",\n          \"Chemical Exposure\",\n          \"An exposure to a chemical, represented as a risk or contributing factor for disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Drug\",\n          \"Drug\",\n          \"A drug or pharmaceutical agent used to treat disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ExposureEvent\",\n          \"Exposure Event\",\n          \"An exposure event associated with disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"Gene\",\n          \"A gene associated with disease, identified by its NCBI Gene identifier.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"Phenotypic Feature\",\n          \"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"Sequence Variant\",\n          \"A genomic sequence variant.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          \"Treatment\",\n          \"A treatment or therapeutic intervention.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 11\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#comment\",\n          \"comment\",\n          \"A descriptive comment or definition for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2002/07/owl#versionInfo\",\n          \"versionInfo\",\n          \"Version information for the knowledge graph.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2004/02/skos/core#prefLabel\",\n          \"prefLabel\",\n          \"The preferred human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/associated_with\",\n          \"Associated With\",\n          \"A general association between a disease and a related entity such as a treatment.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/category\",\n          \"category\",\n          \"The Biolink category assigned to an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/causes_condition\",\n          \"Causes Condition\",\n          \"Relates a variant to the disease it causes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contraindicated_for\",\n          \"Contraindicated For\",\n          \"Indicates a drug or treatment that is contraindicated for a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contributes_to\",\n          \"Contributes To\",\n          \"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ChemicalExposure|https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/disease_has_location\",\n          \"Disease Has Location\",\n          \"Relates a disease to the anatomical structure or biological process where it manifests.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity|https://w3id.org/biolink/vocab/BiologicalProcess\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/gene_associated_with_condition\",\n          \"Gene Associated With Condition\",\n          \"Relates a gene to a disease condition.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/genetic_association\",\n          \"Genetic Association\",\n          \"A genetic association between a disease and a gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_gene\",\n          \"Has Gene\",\n          \"Relates a variant to its gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\n          \"Has Mode Of Inheritance\",\n          \"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_onset\",\n          \"Has Onset\",\n          \"Relates a disease to its age or type of onset.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_phenotype\",\n          \"Has Phenotype\",\n          \"Relates a disease to its associated phenotypes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/id\",\n          \"id\",\n          \"The compact identifier (CURIE) of an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/prevented_by\",\n          \"Prevented By\",\n          \"Relates a disease to a treatment that prevents it.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/related_to\",\n          \"Related To\",\n          \"A general association between entities.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subclass_of\",\n          \"Subclass Of\",\n          \"Indicates a hierarchical relationship between diseases.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/treats\",\n          \"Treats\",\n          \"Relates a drug to the disease it treats.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ]\n      ],\n      \"count\": 21\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  },\n  \"next_step\": \"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), call probe_namespaces('rdkg', <predicate>) to see which identifier scheme actually populates it (e.g. MONDO vs DOID vs NCIT) and how many of each. Pick the richest namespace — do NOT infer the ontology from the predicate or KG name, and do not give up if your first guess has no hierarchy in ubergraph. If the id you need isn't on an obvious predicate, call find_crosswalks('rdkg'): ontology ids are often attached via rdfs:seeAlso / owl:sameAs / skos:exactMatch rather than a domain predicate.\"\n}",
+      "result_chars": 9728,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "probe_namespaces",
+      "args": "{\"predicate\": \"https://w3id.org/biolink/vocab/has_phenotype\", \"shortname\": \"rdkg\"}",
+      "duration_s": 0.23,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"shortname\": \"rdkg\",\n  \"predicate\": \"https://w3id.org/biolink/vocab/has_phenotype\",\n  \"namespaces\": [\n    {\n      \"namespace\": \"HP\",\n      \"count\": 328752\n    },\n    {\n      \"namespace\": \"MONDO\",\n      \"count\": 111553\n    },\n    {\n      \"namespace\": \"https://rdaccelerate.org/resource/\",\n      \"count\": 39804\n    }\n  ],\n  \"total\": 480109,\n  \"sampled\": null,\n  \"note\": \"Objects span 3 identifier namespaces (HP, MONDO, https://rdaccelerate.org/resource/). Entities are SPLIT across them, so joining on just one — or on only the direct ontology links — UNDERCOUNTS and looks like a complete answer. To capture them all, UNION the per-namespace joins, or bridge non-ontology ids to MONDO via ubergraph (oboInOwl:hasDbXref / skos:exactMatch).\"\n}",
+      "result_chars": 745,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "probe_namespaces",
+      "args": "{\"predicate\": \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\", \"shortname\": \"rdkg\"}",
+      "duration_s": 0.45,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"shortname\": \"rdkg\",\n  \"predicate\": \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\n  \"namespaces\": [\n    {\n      \"namespace\": \"HP\",\n      \"count\": 5216\n    }\n  ],\n  \"total\": 5216,\n  \"sampled\": null,\n  \"note\": null\n}",
+      "result_chars": 230,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX hp: <http://purl.obolibrary.org/obo/HP_>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX obo: <http://purl.obolibrary.org/obo/>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(\\n      (REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\")) OR\\n      (REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\"))\\n    )\\n  }\\n}\\nLIMIT 20\"}",
+      "duration_s": 0.09,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Token \\\"OR\\\": mismatched input 'OR' expecting ')'\\nQuery:\\nPREFIX hp: <http://purl.obolibrary.org/obo/HP_>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX obo: <http://purl.obolibrary.org/obo/>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(\\n      (REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\")) OR\\n      (REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\"))\\n    )\\n  }\\n}\\nLIMIT 20\"\n}",
+      "result_chars": 573,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Token \\\"OR\\\": mismatched input 'OR' expecting ')'\\nQuery:\\nPREFIX hp: <http://purl.obolibrary.org/obo/HP_>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX obo: <http://purl.obolibrary.org/obo/>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(\\n      (REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\")) OR\\n      (REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\"))\\n    )\\n  }\\n}\\nLIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX hp: <http://purl.obolibrary.org/obo/HP_>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX obo: <http://purl.obolibrary.org/obo/>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(\\n      REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\") || REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\")\\n    )\\n  }\\n}\\nLIMIT 20\"}",
+      "duration_s": 60.806,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX hp: <http://purl.obolibrary.org/obo/HP_>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX obo: <http://purl.obolibrary.org/obo/>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(\\n      REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\") || REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\")\\n    )\\n  }\\n}\\nLIMIT 20\"\n}",
+      "result_chars": 528,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX hp: <http://purl.obolibrary.org/obo/HP_>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX obo: <http://purl.obolibrary.org/obo/>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(\\n      REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\") || REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\")\\n    )\\n  }\\n}\\nLIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 5\"}",
+      "duration_s": 61.125,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 5\"\n}",
+      "result_chars": 355,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?iri ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?iri rdfs:label ?label .\\n    FILTER(REGEX(?label, \\\"mitochondrial inheritance\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 5"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?inheritance ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?disease a bl:Disease .\\n    ?disease bl:has_mode_of_inheritance ?inheritance .\\n    ?inheritance rdfs:label ?label .\\n    FILTER(REGEX(?label, \\\"mitochondrial\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 10\"}",
+      "duration_s": 0.36,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"inheritance\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"inheritance\": \"http://purl.obolibrary.org/obo/HP_0001427\",\n      \"label\": \"Mitochondrial inheritance\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 206,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?phenotype ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?disease a bl:Disease .\\n    ?disease bl:has_phenotype ?phenotype .\\n    ?phenotype rdfs:label ?label .\\n    FILTER(REGEX(?label, \\\"sensorineural hearing impairment\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 5\"}",
+      "duration_s": 0.943,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"phenotype\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"phenotype\": \"http://purl.obolibrary.org/obo/HP_0000399\",\n      \"label\": \"Prelingual sensorineural hearing impairment\"\n    },\n    {\n      \"phenotype\": \"http://purl.obolibrary.org/obo/HP_0000407\",\n      \"label\": \"Sensorineural hearing impairment\"\n    },\n    {\n      \"phenotype\": \"http://purl.obolibrary.org/obo/HP_0000408\",\n      \"label\": \"Progressive sensorineural hearing impairment\"\n    },\n    {\n      \"phenotype\": \"http://purl.obolibrary.org/obo/HP_0001757\",\n      \"label\": \"High-frequency sensorineural hearing impairment\"\n    },\n    {\n      \"phenotype\": \"http://purl.obolibrary.org/obo/HP_0008504\",\n      \"label\": \"Moderate sensorineural hearing impairment\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 764,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": false, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?disease ?label (COUNT(DISTINCT ?phenotype) AS ?phenotype_count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?disease a bl:Disease .\\n    ?disease rdfs:label ?label .\\n    ?disease bl:has_mode_of_inheritance <http://purl.obolibrary.org/obo/HP_0001427> .\\n    ?disease bl:has_phenotype ?phenotype .\\n    # Check if disease has the sensorineural hearing impairment phenotype\\n    FILTER EXISTS {\\n      ?disease bl:has_phenotype <http://purl.obolibrary.org/obo/HP_0000407> .\\n    }\\n  }\\n}\\nGROUP BY ?disease ?label\\nORDER BY DESC(?phenotype_count) ?label ?disease\\nLIMIT 10\"}",
+      "duration_s": 0.862,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\",\n    \"phenotype_count\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0100133\",\n      \"label\": \"mitochondrial complex I deficiency\",\n      \"phenotype_count\": 254\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0015448\",\n      \"label\": \"mitochondrial complex III deficiency\",\n      \"phenotype_count\": 203\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0009068\",\n      \"label\": \"cytochrome-c oxidase deficiency disease\",\n      \"phenotype_count\": 201\n    },\n    {\n      \"disease\": \"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\",\n      \"label\": \"retinitis pigmentosa\",\n      \"phenotype_count\": 176\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0015470\",\n      \"label\": \"familial isolated dilated cardiomyopathy\",\n      \"phenotype_count\": 123\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0009723\",\n      \"label\": \"Leigh syndrome\",\n      \"phenotype_count\": 117\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0010789\",\n      \"label\": \"MELAS syndrome\",\n      \"phenotype_count\": 103\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0012791\",\n      \"label\": \"mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria\",\n      \"phenotype_count\": 59\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0016814\",\n      \"label\": \"maternally-inherited Leigh syndrome\",\n      \"phenotype_count\": 57\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0010773\",\n      \"label\": \"mitochondrial myopathy with diabetes\",\n      \"phenotype_count\": 51\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1744,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "921 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "probe_namespaces",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "probe_namespaces": 2,
+      "sparql_query": 6,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "probe_namespaces",
+      "probe_namespaces",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 10,
+    "queries_run": 6,
+    "queries_ok": 6,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 3
+    },
+    "server_time_s": 125.089,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

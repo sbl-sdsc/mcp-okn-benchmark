@@ -1,0 +1,111 @@
+{
+  "calls": [
+    {
+      "name": "describe_kg",
+      "args": "{\"shortname\": \"nde\"}",
+      "duration_s": 0.414,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "---\ntemplate: overrides/kg.html\nshortname: nde\ntitle: NIAID Data Ecosystem KG\ndescription: The nde (NIAID Data Ecosystem) knowledge graph is a dataset-discovery index for finding biomedical research datasets — including gene-expression / transcriptomics data (RNA-seq, microarray, single-cell / single-nucleus), other -omics, clinical, epidemiological, imaging, and flow-cytometry data — searchable by disease or condition, organism, and source repository. It mirrors dataset metadata from NCBI GEO, ArrayExpress, and 70+ repositories; coverage is deepest for infectious and immune-mediated disease (its NIAID mission) but, because it indexes general-purpose repositories such as GEO, it also covers datasets for many non-infectious diseases and conditions (e.g. cancer, diabetes, kidney disease). Use it to find and triage candidate datasets for a specific disease — for example when assembling studies for a pooled or meta-analysis of differential gene expression. It stores dataset-level metadata and links to the primary repository; it does NOT store per-sample data or computed differential-expression values (log2 fold changes / p-values).\nstats: https://registry.okn.us/kg-stats/nde\nhomepage: https://data.niaid.nih.gov/\nfunding: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2535091\nsparql: https://apps.okn.us/nde/sparql\ntpf: https://apps.okn.us/ldf/nde\nfrink-options:\n  lakefs-repo: nde\n  documentation-path: nde\n  kgf:\n    semantics:\n      prefixes:\n        schema: \"http://schema.org/\"\n        wobd-okn: \"https://okn.wobd.org/\"\n        ror: \"https://ror.org/\"\n        uniprot-taxonomy: \"https://www.uniprot.org/taxonomy/\"\n      roles:\n        label:\n          - \"http://schema.org/name\"\n          - \"http://schema.org/alternateName\"\n      authoritative_namespaces:\n        - wobd-okn\ncontacts:\n- email: asu@scripps.edu\n  github: \"andrewsu\"\n  label: \"Andrew Su\"\n- email: plwhetzel@gmail.com\n  github: \"twhetzel\"\n  label: \"Trish Whetzel\"\n---\n\nThe nde (NIAID Data Ecosystem) knowledge graph is a **dataset-discovery index**: use it to find and triage biomedical research datasets — including **gene-expression / transcriptomics** studies (RNA-seq, microarray, single-cell and single-nucleus), other **-omics**, clinical, epidemiological, pathogen–host interaction, flow-cytometry, and imaging data — as candidates for downstream reanalysis such as a **pooled or meta-analysis of differential gene expression**. Datasets are searchable by **disease or condition** (`healthCondition`), **organism** (`species`), **source repository** (`includedInDataCatalog`), infectious agent, authors, funding, and publications. The graph aggregates metadata mirrored from **NCBI GEO, ArrayExpress, and over 70 repositories**; while its coverage is deepest for **infectious and immune-mediated disease** (its NIAID mission), it indexes general-purpose repositories, so it also contains many datasets for **non-infectious diseases and conditions** (for example cancer, diabetes, and kidney disease). Note that nde holds **dataset-level metadata and links to the primary repository only** — it does not store per-sample records or computed expression values, so specific per-group sample counts must be retrieved from the source repository.\n\nThe NIAID Data Ecosystem (NDE) Knowledge Graph provides structured metadata for biomedical research resources, with deep coverage of infectious and immune-mediated disease (IID). Developed by the National Institute of Allergy and Infectious Diseases in collaboration with Scripps Research, this knowledge graph powers the NIAID Data Ecosystem Discovery Portal (https://data.niaid.nih.gov), which aggregates millions of datasets from over 70 sources including NIAID-funded repositories, globally-relevant IID repositories, and general-purpose archives such as NCBI GEO.\n\nThe knowledge graph organizes metadata using Schema.org vocabulary, enabling unified search across diverse biomedical data types including -omics data (gene expression, transcriptomics, and other high-throughput assays), clinical studies, epidemiological data, pathogen-host interactions, flow cytometry, and imaging datasets. It connects datasets to their authors, funding sources, research projects, publications, and key disease and pathogen terms, facilitating discovery of resources related to COVID-19, HIV, malaria, tuberculosis, and — through its mirrored general repositories — many other diseases and conditions. By harmonizing heterogeneous metadata formats and providing both user-friendly search interfaces and programmatic API access, the NDE knowledge graph accelerates biomedical research and maximizes the impact of publicly-funded scientific data.\n",
+      "result_chars": 4672,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "describe_kg",
+      "args": "{\"shortname\": \"oard-kg\"}",
+      "duration_s": 0.24,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "---\ntemplate: overrides/kg.html\nshortname: oard-kg\ntitle: Open Annotations for Rare Diseases (OARD) Knowledge Graph\ndescription: Clinical associations between rare diseases and phenotypes derived from electronic health records\n#stats: https://registry.okn.us/kg-stats/oard-kg\nhomepage: https://github.com/WengLab-InformaticsResearch/oard-react\nfunding: Subaward of https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2535091\nsparql: https://apps.okn.us/oard-kg/sparql\ntpf: https://apps.okn.us/ldf/oard-kg\nfrink-options:\n  lakefs-repo: oard-kg\n  documentation-path: oard-kg\n  kgf:\n    semantics:\n      prefixes:\n        cohd: \"https://rare.cohd.io/\"\n      roles:\n        label:\n          - \"http://www.w3.org/2000/01/rdf-schema#label\"\n      authoritative_namespaces:\n        - cohd\ncontacts:\n- email: ct2865@cumc.columbia.edu  \n  github: CaseyTa\n  label: Casey Ta\n- email: cw2384@cumc.columbia.edu  \n  github: ChunhuaWeng\n  label: Chunhua Weng\nlicense: \"https://creativecommons.org/licenses/by/4.0/\"\n---\n[OARD-KG](https://github.com/WengLab-InformaticsResearch/oard-react) is an RDF triplestore which provides a SPARQL query endpoint for clinical associations between rare diseases and phenotypes derived from electronic health records.\n",
+      "result_chars": 1235,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"oard-kg\"}",
+      "duration_s": 0.009,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"status\": \"verified\",\n  \"verified_on\": \"2026-09-02\",\n  \"joins\": [\n    {\n      \"id\": \"A4-mondo\",\n      \"left_kg\": \"nde\",\n      \"left_predicate\": \"http://schema.org/healthCondition\",\n      \"left_role\": \"object\",\n      \"right_kg\": \"oard-kg\",\n      \"right_predicate\": \"https://w3id.org/biolink/vocab/object\",\n      \"right_role\": \"object\",\n      \"shared_key\": \"MONDO\",\n      \"key_namespace\": \"http://purl.obolibrary.org/obo/MONDO_\",\n      \"bridge_kg\": null,\n      \"verified_count\": 889,\n      \"example_question\": \"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\n      \"example_questions\": [\n        \"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\n        \"Which MONDO diseases with an NIAID dataset in NDE carry the richest OARD EHR phenotype profiles, ranked by number of associated phenotypes?\"\n      ],\n      \"skeleton_query\": \"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\n      \"skeleton_verified\": true,\n      \"methodology_note\": \"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 713, now 889).\",\n      \"domain\": \"Disease & phenotype\"\n    }\n  ]\n}",
+      "result_chars": 1674,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?term ?label WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?term rdfs:label ?label .\\n    FILTER(CONTAINS(LCASE(?label), \\\"autoimmune disease\\\"))\\n  }\\n} LIMIT 20\"}",
+      "duration_s": 2.549,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"term\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/HP_0011437\",\n      \"label\": \"Maternal autoimmune disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0000213\",\n      \"label\": \"autoimmune disease, multisystem, infantile-onset\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0000587\",\n      \"label\": \"autoimmune disease of ear, nose and throat\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0000593\",\n      \"label\": \"obsolete autoimmune disease of skin and connective tissue\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0005450\",\n      \"label\": \"obsolete autoimmune disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0006704\",\n      \"label\": \"CNS demyelinating autoimmune disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0007179\",\n      \"label\": \"autoimmune disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0011684\",\n      \"label\": \"vitiligo-associated multiple autoimmune disease susceptibility 1\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0011919\",\n      \"label\": \"autoimmune disease, susceptibility to, 1\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0012027\",\n      \"label\": \"autoimmune disease, susceptibility to, 2\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0012028\",\n      \"label\": \"autoimmune disease, susceptibility to, 3\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0012263\",\n      \"label\": \"autoimmune disease, susceptibility to, 4\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0013245\",\n      \"label\": \"syndromic multisystem autoimmune disease due to ITCH deficiency\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0013303\",\n      \"label\": \"autoimmune disease, susceptibility to, 6\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0014414\",\n      \"label\": \"STAT3-related early-onset multisystem autoimmune disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0014861\",\n      \"label\": \"autoimmune disease, multisystem, infantile-onset, 2\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0015657\",\n      \"label\": \"obsolete inflammatory and autoimmune disease with epilepsy\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0015939\",\n      \"label\": \"obsolete systemic autoimmune disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0017647\",\n      \"label\": \"obsolete postinfectious autoimmune disease with chorea\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0017841\",\n      \"label\": \"obsolete autoimmune disease with skin involvement\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2821,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX schema: <http://schema.org/>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT ?mondo ?label (COUNT(DISTINCT ?ds) AS ?nDatasets) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?mondo rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0007179> .\\n    OPTIONAL { ?mondo rdfs:label ?label }\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?ds schema:healthCondition ?mondo .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n    { ?x biolink:object ?mondo } UNION { ?xs biolink:subject ?mondo }\\n  }\\n}\\nGROUP BY ?mondo ?label\\nORDER BY DESC(?nDatasets) ?mondo\\nLIMIT 20\"}",
+      "duration_s": 1.363,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"mondo\",\n    \"label\",\n    \"nDatasets\"\n  ],\n  \"rows\": [\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0007915\",\n      \"label\": \"systemic lupus erythematosus\",\n      \"nDatasets\": 594\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0005100\",\n      \"label\": \"systemic sclerosis\",\n      \"nDatasets\": 167\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0010030\",\n      \"label\": \"Sjogren syndrome\",\n      \"nDatasets\": 61\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0019340\",\n      \"label\": \"scleroderma\",\n      \"nDatasets\": 61\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0005364\",\n      \"label\": \"Graves disease\",\n      \"nDatasets\": 46\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0016264\",\n      \"label\": \"autoimmune hepatitis\",\n      \"nDatasets\": 20\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0019562\",\n      \"label\": \"localized scleroderma\",\n      \"nDatasets\": 20\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0017979\",\n      \"label\": \"autoimmune lymphoproliferative syndrome\",\n      \"nDatasets\": 19\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0009688\",\n      \"label\": \"myasthenia gravis\",\n      \"nDatasets\": 16\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0011431\",\n      \"label\": \"MASS syndrome\",\n      \"nDatasets\": 15\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0019787\",\n      \"label\": \"autoimmune enteropathy\",\n      \"nDatasets\": 15\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0017278\",\n      \"label\": \"autoimmune polyendocrinopathy\",\n      \"nDatasets\": 14\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0005282\",\n      \"label\": \"cutaneous lupus erythematosus\",\n      \"nDatasets\": 12\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0008558\",\n      \"label\": \"autoimmune thrombocytopenic purpura\",\n      \"nDatasets\": 12\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0019558\",\n      \"label\": \"discoid lupus erythematosus\",\n      \"nDatasets\": 11\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0016218\",\n      \"label\": \"Guillain-Barre syndrome\",\n      \"nDatasets\": 9\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0020640\",\n      \"label\": \"autoimmune encephalitis\",\n      \"nDatasets\": 9\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0006614\",\n      \"label\": \"subcorneal pustular dermatosis\",\n      \"nDatasets\": 7\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0009411\",\n      \"label\": \"autoimmune polyendocrine syndrome type 1\",\n      \"nDatasets\": 5\n    },\n    {\n      \"mondo\": \"http://purl.obolibrary.org/obo/MONDO_0017287\",\n      \"label\": \"immunoglobulin G4-related sclerosing disease\",\n      \"nDatasets\": 5\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2932,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "1119 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "describe_kg",
+      "get_join_strategy",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "describe_kg": 2,
+      "get_join_strategy": 1,
+      "sparql_query": 2,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "describe_kg",
+      "describe_kg",
+      "get_join_strategy",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 6,
+    "queries_run": 2,
+    "queries_ok": 2,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 4.576,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

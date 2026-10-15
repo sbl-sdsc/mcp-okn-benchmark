@@ -1,0 +1,576 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?gene ?geneSymbol ?cardiomyopathy ?diseaseName\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene a ?geneType .\\n    ?gene rdfs:label ?geneSymbol .\\n    ?gene ?association ?cardiomyopathy .\\n    ?cardiomyopathy rdfs:label ?diseaseName .\\n    FILTER (REGEX(STR(?cardiomyopathy), \\\"MONDO|DOID|HP\\\", \\\"i\\\") || ?geneType = <http://purl.obolibrary.org/obo/SO_0001217>)\\n    FILTER (REGEX(?diseaseName, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 100\\n\"}",
+      "duration_s": 16.958,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneSymbol\",\n    \"cardiomyopathy\",\n    \"diseaseName\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 997,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?predicate (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?s ?predicate ?o .\\n  }\\n}\\nGROUP BY ?predicate\\nORDER BY DESC(?count)\\nLIMIT 30\\n\"}",
+      "duration_s": 22.127,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"vars\": [\n    \"predicate\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"count\": 4761110\n    },\n    {\n      \"predicate\": \"http://purl.org/dc/terms/source\",\n      \"count\": 4749751\n    },\n    {\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"count\": 4307034\n    },\n    {\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n      \"count\": 4307034\n    },\n    {\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"count\": 4307034\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/value\",\n      \"count\": 3608526\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/year\",\n      \"count\": 3536771\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/PREVALENCEIN_SpL\",\n      \"count\": 2999117\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/metrics\",\n      \"count\": 577614\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"count\": 563803\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/media\",\n      \"count\": 562495\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/unit\",\n      \"count\": 547660\n    },\n    {\n      \"predicate\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"count\": 454071\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/isolation_country\",\n      \"count\": 321442\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/level\",\n      \"count\": 321442\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/ISOLATEDIN_OiL\",\n      \"count\": 321442\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/strain\",\n      \"count\": 320856\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/genome_size\",\n      \"count\": 320406\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/host_name\",\n      \"count\": 297421\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/PREVALENCE_DpL\",\n      \"count\": 275085\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/collection_date\",\n      \"count\": 266296\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/genbank_accessions\",\n      \"count\": 259042\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/total_population\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"http://www.opengis.net/ont/geosparql#asWKT\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/location_name\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/data_value_unit\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/short_question_text\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/data_value_type\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/state_abbr\",\n      \"count\": 246285\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/state_desc\",\n      \"count\": 246285\n    }\n  ],\n  \"row_count\": 30\n}",
+      "result_chars": 3484,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?label (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?entity rdfs:label ?label .\\n    FILTER (REGEX(?label, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\nGROUP BY ?label\\n\"}",
+      "duration_s": 8.463,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\n  \"vars\": [\n    \"label\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"label\": \"alcoholic cardiomyopathy\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"cardiomyopathy\",\n      \"count\": 1\n    }\n  ],\n  \"row_count\": 2\n}",
+      "result_chars": 214,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?subject ?predicate ?object\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?triple rdf:object ?disease .\\n    ?triple rdf:predicate ?predicate .\\n    ?triple rdf:subject ?subject .\\n  }\\n}\\n\"}",
+      "duration_s": 0.308,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"subject\",\n    \"predicate\",\n    \"object\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 972,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?s ?p ?o\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?s ?p ?disease .\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 0.5,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824718\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824731\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824760\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824967\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825005\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825100\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825252\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825385\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825422\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825757\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825768\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825807\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825975\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5826151\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5826222\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5826845\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5826926\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5827043\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5827075\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5827083\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 3120,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?gene ?geneLabel ?predicate\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?triple rdf:object ?disease .\\n    ?triple rdf:subject ?gene .\\n    ?triple rdf:predicate ?predicate .\\n    ?gene rdfs:label ?geneLabel .\\n  }\\n}\\n\"}",
+      "duration_s": 0.346,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"predicate\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 972,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?triple ?subject ?subjectLabel ?predicate ?object ?objectLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?triple rdf:object ?disease .\\n    ?triple rdf:subject ?subject .\\n    ?triple rdf:predicate ?predicate .\\n    OPTIONAL { ?subject rdfs:label ?subjectLabel }\\n    OPTIONAL { ?disease rdfs:label ?objectLabel }\\n  }\\n}\\nLIMIT 10\\n\"}",
+      "duration_s": 0.73,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"triple\",\n    \"subject\",\n    \"subjectLabel\",\n    \"predicate\",\n    \"object\",\n    \"objectLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 1025,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?property ?value\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    <https://purl.org/okn/frink/kg/spoke-okn/relationship/5824718> ?property ?value .\\n  }\\n}\\n\"}",
+      "duration_s": 0.146,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"property\",\n    \"value\"\n  ],\n  \"rows\": [\n    {\n      \"property\": \"http://purl.org/dc/terms/source\",\n      \"value\": \"IHME\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"https://purl.org/okn/frink/kg/spoke-okn/location/GT\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n      \"value\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/PREVALENCE_DpL\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"value\": \"http://purl.obolibrary.org/obo/DOID_0050700\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"value\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/lower\",\n      \"value\": 0.00291938\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/metric_name\",\n      \"value\": \"Percent\"\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/upper\",\n      \"value\": 0.00669809\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/value\",\n      \"value\": \"0.004510625444320332\"\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/year\",\n      \"value\": \"2019\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1364,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?predicate (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?s ?predicate ?disease .\\n    ?disease rdfs:label ?diseaseLabel .\\n    FILTER (REGEX(?diseaseLabel, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\nGROUP BY ?predicate\\n\"}",
+      "duration_s": 0.603,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"predicate\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"count\": 400\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 187,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?subject ?subjectLabel (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?triple rdf:object ?disease .\\n    ?triple rdf:subject ?subject .\\n    OPTIONAL { ?subject rdfs:label ?subjectLabel }\\n  }\\n}\\nGROUP BY ?subject ?subjectLabel\\nLIMIT 50\\n\"}",
+      "duration_s": 0.464,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"subject\",\n    \"subjectLabel\",\n    \"count\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 974,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?gene ?label\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene a <http://purl.obolibrary.org/obo/SO_0001217> .\\n    ?gene rdfs:label ?label .\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 0.184,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"label\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 951,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?type (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?entity rdf:type ?type .\\n  }\\n}\\nGROUP BY ?type\\nORDER BY DESC(?count)\\nLIMIT 50\\n\"}",
+      "duration_s": 3.913,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"type\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"count\": 4307034\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/OrganismTaxon\",\n      \"count\": 321442\n    },\n    {\n      \"type\": \"https://schema.org/AdministrativeArea\",\n      \"count\": 113882\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Gene\",\n      \"count\": 16346\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/SDoH\",\n      \"count\": 1426\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/ChemicalEntity\",\n      \"count\": 798\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Disease\",\n      \"count\": 180\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/EnvironmentalFeature\",\n      \"count\": 2\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 841,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?geneLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdf:type biolink:Disease .\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?triple rdf:object ?disease .\\n    ?triple rdf:subject ?gene .\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n  }\\n}\\n\"}",
+      "duration_s": 0.43,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"geneLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 943,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?predicate (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?disease rdf:type biolink:Disease .\\n    ?gene ?predicate ?disease .\\n  }\\n}\\nGROUP BY ?predicate\\nORDER BY DESC(?count)\\n\"}",
+      "duration_s": 0.749,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"vars\": [\n    \"predicate\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/MARKER_NEG_GmnD\",\n      \"count\": 8203\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/MARKER_POS_GmpD\",\n      \"count\": 6050\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/EXPRESSEDIN_GeiD\",\n      \"count\": 3544\n    }\n  ],\n  \"row_count\": 3\n}",
+      "result_chars": 437,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT DISTINCT ?gene ?geneLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdf:type biolink:Disease .\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?gene rdf:type biolink:Gene .\\n    ?gene ?predicate ?disease .\\n    ?gene rdfs:label ?geneLabel .\\n    FILTER (?predicate = spoke:MARKER_NEG_GmnD || ?predicate = spoke:MARKER_POS_GmpD || ?predicate = spoke:EXPRESSEDIN_GeiD)\\n  }\\n}\\n\"}",
+      "duration_s": 1.001,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 955,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?disease ?label\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdf:type biolink:Disease .\\n    ?disease rdfs:label ?label .\\n    FILTER (REGEX(?label, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\n\"}",
+      "duration_s": 0.399,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0050700\",\n      \"label\": \"cardiomyopathy\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_12935\",\n      \"label\": \"alcoholic cardiomyopathy\"\n    }\n  ],\n  \"row_count\": 2\n}",
+      "result_chars": 306,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT DISTINCT ?gene ?geneLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n    ?gene ?predicate <http://purl.obolibrary.org/obo/DOID_0050700> .\\n    FILTER (?predicate = spoke:MARKER_NEG_GmnD || ?predicate = spoke:MARKER_POS_GmpD || ?predicate = spoke:EXPRESSEDIN_GeiD)\\n  }\\n}\\n\"}",
+      "duration_s": 0.333,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 955,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?gene ?predicate\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?gene ?predicate <http://purl.obolibrary.org/obo/DOID_0050700> .\\n  }\\n}\\n\"}",
+      "duration_s": 0.218,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"predicate\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 955,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?gene ?geneLabel ?predicate\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label \\\"cardiomyopathy\\\" .\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n    ?gene ?predicate ?disease .\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 0.56,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"predicate\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 972,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT DISTINCT ?gene ?geneLabel ?disease ?diseaseLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n    ?disease rdf:type biolink:Disease .\\n    ?disease rdfs:label ?diseaseLabel .\\n    ?gene spoke:MARKER_NEG_GmnD ?disease .\\n  }\\n}\\nLIMIT 5\\n\"}",
+      "duration_s": 0.392,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"disease\",\n    \"diseaseLabel\"\n  ],\n  \"rows\": [\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/100\",\n      \"geneLabel\": \"ADA\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1324\",\n      \"diseaseLabel\": \"lung cancer\"\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/100\",\n      \"geneLabel\": \"ADA\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\"\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/100\",\n      \"geneLabel\": \"ADA\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\"\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10001\",\n      \"geneLabel\": \"MED6\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\"\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10007\",\n      \"geneLabel\": \"GNPDA1\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 1078,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT DISTINCT ?gene ?geneLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n    ?gene spoke:MARKER_NEG_GmnD <http://purl.obolibrary.org/obo/DOID_0050700> .\\n  }\\n}\\n\"}",
+      "duration_s": 0.198,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 955,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT DISTINCT ?gene ?geneLabel ?predicate\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n    {\\n      ?gene spoke:MARKER_POS_GmpD <http://purl.obolibrary.org/obo/DOID_0050700> .\\n      BIND(spoke:MARKER_POS_GmpD as ?predicate)\\n    } UNION {\\n      ?gene spoke:EXPRESSEDIN_GeiD <http://purl.obolibrary.org/obo/DOID_0050700> .\\n      BIND(spoke:EXPRESSEDIN_GeiD as ?predicate)\\n    }\\n  }\\n}\\n\"}",
+      "duration_s": 0.338,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"predicate\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 972,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?subject ?predicate\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?subject ?predicate <http://purl.obolibrary.org/obo/DOID_0050700> .\\n  }\\n}\\nLIMIT 10\\n\"}",
+      "duration_s": 0.164,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"subject\",\n    \"predicate\"\n  ],\n  \"rows\": [\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824718\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824731\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824760\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5824967\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825005\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825100\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825252\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825385\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825422\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    },\n    {\n      \"subject\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5825757\",\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1745,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?type (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?entity a ?type .\\n  }\\n}\\nGROUP BY ?type\\nORDER BY DESC(?count)\\nLIMIT 30\\n\"}",
+      "duration_s": 4.611,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\n  \"vars\": [\n    \"type\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"count\": 29999697\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneInGeneSetAssociation\",\n      \"count\": 11921972\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSetFactorAssociation\",\n      \"count\": 9091589\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneFactorAssociation\",\n      \"count\": 6701331\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation\",\n      \"count\": 1298850\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSetTraitAssociation\",\n      \"count\": 948396\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneSet\",\n      \"count\": 224648\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\",\n      \"count\": 54778\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/Factor\",\n      \"count\": 44680\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/TraitFactorAssociation\",\n      \"count\": 37559\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/Trait\",\n      \"count\": 5913\n    },\n    {\n      \"type\": \"http://www.w3.org/2002/07/owl#Class\",\n      \"count\": 10\n    },\n    {\n      \"type\": \"http://www.w3.org/2002/07/owl#ObjectProperty\",\n      \"count\": 7\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/ScoreType\",\n      \"count\": 6\n    },\n    {\n      \"type\": \"http://www.w3.org/2002/07/owl#DatatypeProperty\",\n      \"count\": 3\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GenerationMethod\",\n      \"count\": 3\n    }\n  ],\n  \"row_count\": 16\n}",
+      "result_chars": 1826,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?trait ?label\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?trait a <https://purl.org/okn/frink/kg/digcfdekg/schema/Trait> .\\n    ?trait rdfs:label ?label .\\n    FILTER (REGEX(?label, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\n\"}",
+      "duration_s": 0.33,
+      "ok": true,
+      "error": null,
+      "row_count": 33,
+      "result": "{\n  \"vars\": [\n    \"trait\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"trait\": \"http://purl.obolibrary.org/obo/MONDO_0005491\",\n      \"label\": \"Chagas cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.ebi.ac.uk/efo/EFO_0009094\",\n      \"label\": \"idiopathic dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.ebi.ac.uk/efo/EFO_0009881\",\n      \"label\": \"Nonischemic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"label\": \"Familial isolated dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"label\": \"Rare cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217569\",\n      \"label\": \"Rare hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217572\",\n      \"label\": \"Glycogen storage disease with hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217581\",\n      \"label\": \"Lysosomal disease with hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217587\",\n      \"label\": \"Mitochondrial disease with hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217591\",\n      \"label\": \"Fatty acid oxidation and ketogenesis disorder with hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217595\",\n      \"label\": \"Syndrome associated with hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"label\": \"Dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"label\": \"Familial dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217610\",\n      \"label\": \"Neuromuscular disease with dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217613\",\n      \"label\": \"Mitochondrial disease with dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217619\",\n      \"label\": \"Syndrome associated with dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217632\",\n      \"label\": \"Restrictive cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217635\",\n      \"label\": \"Familial restrictive cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217638\",\n      \"label\": \"Lysosomal disease with restrictive cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217656\",\n      \"label\": \"Inherited isolated arrhythmogenic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217678\",\n      \"label\": \"Unclassified cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217720\",\n      \"label\": \"Non-familial restrictive cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_247\",\n      \"label\": \"Inherited arrhythmogenic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_293888\",\n      \"label\": \"Inherited isolated arrhythmogenic cardiomyopathy; dominant-left variant\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_293910\",\n      \"label\": \"Inherited isolated arrhythmogenic cardiomyopathy; dominant-right variant\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_371176\",\n      \"label\": \"Congenital disorder of glycosylation with dilated cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_75249\",\n      \"label\": \"Familial isolated restrictive cardiomyopathy\"\n    },\n    {\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_99739\",\n      \"label\": \"Rare familial disorder with hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"https://purl.org/okn/frink/kg/digcfdekg/node/trait/32891d5aaa3f1496d4ec\",\n      \"label\": \"Dilated cardiomyopathy; strict definition\"\n    },\n    {\n      \"trait\": \"https://purl.org/okn/frink/kg/digcfdekg/node/trait/3f77de7430265db9ca6e\",\n      \"label\": \"hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"https://purl.org/okn/frink/kg/digcfdekg/node/trait/65f74fcf68472faf94f5\",\n      \"label\": \"Dilated cardiomyopathy; broad definition\"\n    },\n    {\n      \"trait\": \"https://purl.org/okn/frink/kg/digcfdekg/node/trait/9a307a32423e5be14613\",\n      \"label\": \"Hypertrophic cardiomyopathy\"\n    },\n    {\n      \"trait\": \"https://purl.org/okn/frink/kg/digcfdekg/node/trait/d901e44d9e16a805c4e9\",\n      \"label\": \"dilated cardiomyopathy\"\n    }\n  ],\n  \"row_count\": 33\n}",
+      "result_chars": 4603,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?disease ?label\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label ?label .\\n    FILTER (REGEX(?label, \\\"^cardiomyopathy$\\\", \\\"i\\\"))\\n  }\\n}\\n\"}",
+      "duration_s": 2.127,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0050700\",\n      \"label\": \"cardiomyopathy\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 189,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?gene ?geneLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?gene a <https://purl.org/okn/frink/kg/digcfdekg/schema/Gene> .\\n    ?gene rdfs:label ?geneLabel .\\n    ?assoc a <https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation> .\\n    ?assoc <https://purl.org/okn/frink/kg/digcfdekg/schema/gene> ?gene .\\n    ?assoc <https://purl.org/okn/frink/kg/digcfdekg/schema/trait> ?trait .\\n    ?trait rdfs:label ?traitLabel .\\n    FILTER (REGEX(?traitLabel, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\nLIMIT 50\\n\"}",
+      "duration_s": 0.42,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 955,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?property ?value\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?assoc a <https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation> .\\n    ?assoc ?property ?value .\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 3.213,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"property\",\n    \"value\"\n  ],\n  \"rows\": [\n    {\n      \"property\": \"http://purl.org/dc/terms/source\",\n      \"value\": \"PIGEAN\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_13705\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_16196\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_17351\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_24898\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_28716\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_36005\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_36023\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/CHEBI_36700\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0007608\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0007610\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0007623\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0009314\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0009409\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0009410\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0010226\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0030728\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0031427\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0031960\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://purl.obolibrary.org/obo/GO_0036270\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2897,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?assoc ?property ?value\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?assoc a <https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation> .\\n    ?assoc ?property ?value .\\n  }\\n}\\nLIMIT 1\\n\"}",
+      "duration_s": 3.204,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"assoc\",\n    \"property\",\n    \"value\"\n  ],\n  \"rows\": [\n    {\n      \"assoc\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"property\": \"http://purl.org/dc/terms/source\",\n      \"value\": \"PIGEAN\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 290,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?property ?value\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    <https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae> ?property ?value .\\n  }\\n}\\n\"}",
+      "duration_s": 0.136,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"property\",\n    \"value\"\n  ],\n  \"rows\": [\n    {\n      \"property\": \"http://purl.org/dc/terms/source\",\n      \"value\": \"PIGEAN\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"value\": \"http://www.orpha.net/ORDO/Orphanet_522522\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n      \"value\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"value\": \"http://www.ncbi.nlm.nih.gov/gene/6515\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"value\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"\n    },\n    {\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"value\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation\"\n    },\n    {\n      \"property\": \"http://www.w3.org/ns/prov#wasGeneratedBy\",\n      \"value\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEAN\"\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",\n      \"value\": \"Gene_to_Trait\"\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",\n      \"value\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\"\n    },\n    {\n      \"property\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",\n      \"value\": 2.01\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1487,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?disease ?label\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label ?label .\\n    FILTER (REGEX(?label, \\\"familial.*dilated cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\n\"}",
+      "duration_s": 2.338,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 954,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?label (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdf:type biolink:Disease .\\n    ?disease rdfs:label ?label .\\n  }\\n}\\nGROUP BY ?label\\nORDER BY DESC(?count)\\nLIMIT 50\\n\"}",
+      "duration_s": 0.198,
+      "ok": true,
+      "error": null,
+      "row_count": 50,
+      "result": "{\n  \"vars\": [\n    \"label\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"label\": \"orofacial cleft\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"myopia\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"narcissistic personality disorder\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"nasopharynx carcinoma\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"nervous system disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"neural tube defect\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"non-Hodgkin lymphoma\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"nutrition disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"nutritional deficiency disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"obesity\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"onchocerciasis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"oral cavity cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"myocarditis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"osteoarthritis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"otitis media\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"ovarian cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"pancreatic cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"pancreatitis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"paratyphoid fever\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"Parkinson's disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"peptic ulcer disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"peripheral artery disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"pertussis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"lung cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"interstitial nephritis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"iron deficiency anemia\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"kidney cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"Klinefelter syndrome\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"larynx cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"leishmaniasis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"leprosy\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"leukemia\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"liver cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"liver disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"pneumoconiosis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"lymphoid leukemia\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"major depressive disorder\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"malaria\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"male infertility\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"measles\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"meningitis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"migraine\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"motor neuron disease\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"multiple myeloma\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"multiple sclerosis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"urinary bladder cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"syphilis\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"testicular cancer\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"tetanus\",\n      \"count\": 1\n    },\n    {\n      \"label\": \"thalassemia\",\n      \"count\": 1\n    }\n  ],\n  \"row_count\": 50\n}",
+      "result_chars": 3297,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT DISTINCT ?gene ?geneLabel ?disease ?diseaseLabel (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?gene rdf:type biolink:Gene .\\n    ?gene rdfs:label ?geneLabel .\\n    ?disease rdf:type biolink:Disease .\\n    ?disease rdfs:label ?diseaseLabel .\\n    ?gene ?predicate ?disease .\\n  }\\n}\\nGROUP BY ?gene ?geneLabel ?disease ?diseaseLabel\\nORDER BY DESC(?count)\\nLIMIT 20\\n\"}",
+      "duration_s": 1.031,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"disease\",\n    \"diseaseLabel\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/163404\",\n      \"geneLabel\": \"PLPPR5\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10841\",\n      \"geneLabel\": \"FTCD\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1014\",\n      \"geneLabel\": \"CDH16\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10143\",\n      \"geneLabel\": \"CLEC3A\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1612\",\n      \"diseaseLabel\": \"breast cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/112399\",\n      \"geneLabel\": \"EGLN3\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/22986\",\n      \"geneLabel\": \"SORCS3\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1412\",\n      \"geneLabel\": \"CRYBA2\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1793\",\n      \"diseaseLabel\": \"pancreatic cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/164656\",\n      \"geneLabel\": \"TMPRSS6\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/200010\",\n      \"geneLabel\": \"SLC5A9\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10170\",\n      \"geneLabel\": \"DHRS9\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1793\",\n      \"diseaseLabel\": \"pancreatic cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1645\",\n      \"geneLabel\": \"AKR1C1\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/112817\",\n      \"geneLabel\": \"HOGA1\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/126\",\n      \"geneLabel\": \"ADH1C\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/143941\",\n      \"geneLabel\": \"TTC36\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/127\",\n      \"geneLabel\": \"ADH4\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/200931\",\n      \"geneLabel\": \"SLC51A\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10747\",\n      \"geneLabel\": \"MASP2\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3571\",\n      \"diseaseLabel\": \"liver cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/10739\",\n      \"geneLabel\": \"RFPL2\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10283\",\n      \"diseaseLabel\": \"prostate cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/163175\",\n      \"geneLabel\": \"LGI4\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/201305\",\n      \"geneLabel\": \"SPNS3\",\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_263\",\n      \"diseaseLabel\": \"kidney cancer\",\n      \"count\": 2\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 4413,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT DISTINCT ?gene ?geneLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?cardiomyopathy rdfs:label \\\"cardiomyopathy\\\" .\\n    ?gene rdfs:label ?geneLabel .\\n    ?gene ?predicate ?cardiomyopathy .\\n  }\\n}\\n\"}",
+      "duration_s": 0.499,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 955,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT DISTINCT ?gene ?geneLabel ?trait ?traitLabel ?weight\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?assoc rdf:type <https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation> .\\n    ?assoc rdf:subject ?gene .\\n    ?assoc rdf:object ?trait .\\n    ?assoc <https://purl.org/okn/frink/kg/digcfdekg/schema/weight> ?weight .\\n    ?gene rdfs:label ?geneLabel .\\n    ?trait rdfs:label ?traitLabel .\\n    FILTER (REGEX(?traitLabel, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\nORDER BY DESC(?weight) ?geneLabel ?traitLabel\\nLIMIT 100\\n\"}",
+      "duration_s": 3.733,
+      "ok": true,
+      "error": null,
+      "row_count": 100,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"trait\",\n    \"traitLabel\",\n    \"weight\"\n  ],\n  \"rows\": [\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 12.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 12.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 12.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4607\",\n      \"geneLabel\": \"MYBPC3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 12.1\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 12.0\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 12.0\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6262\",\n      \"geneLabel\": \"RYR2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4607\",\n      \"geneLabel\": \"MYBPC3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/7139\",\n      \"geneLabel\": \"TNNT2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4607\",\n      \"geneLabel\": \"MYBPC3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.6\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/8048\",\n      \"geneLabel\": \"CSRP3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/11155\",\n      \"geneLabel\": \"LDB3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4607\",\n      \"geneLabel\": \"MYBPC3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.4\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/7273\",\n      \"geneLabel\": \"TTN\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.4\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/8048\",\n      \"geneLabel\": \"CSRP3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/8048\",\n      \"geneLabel\": \"CSRP3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"geneLabel\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"geneLabel\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"geneLabel\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217610\",\n      \"traitLabel\": \"Neuromuscular disease with dilated cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_99739\",\n      \"traitLabel\": \"Rare familial disorder with hypertrophic cardiomyopathy\",\n      \"weight\": 11.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"geneLabel\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/3845\",\n      \"geneLabel\": \"KRAS\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217595\",\n      \"traitLabel\": \"Syndrome associated with hypertrophic cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/11155\",\n      \"geneLabel\": \"LDB3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/442721\",\n      \"geneLabel\": \"LMOD2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/e070090b6cefaa6e645e\",\n      \"geneLabel\": \"MT-CO1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217613\",\n      \"traitLabel\": \"Mitochondrial disease with dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/6610f463172a8f6f5c41\",\n      \"geneLabel\": \"MT-ND3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/6610f463172a8f6f5c41\",\n      \"geneLabel\": \"MT-ND3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/7273\",\n      \"geneLabel\": \"TTN\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/7273\",\n      \"geneLabel\": \"TTN\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/3845\",\n      \"geneLabel\": \"KRAS\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.1\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/3cb3b730ac020b1f1fdc\",\n      \"geneLabel\": \"MT-ND5\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.1\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/3cb3b730ac020b1f1fdc\",\n      \"geneLabel\": \"MT-ND5\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_99739\",\n      \"traitLabel\": \"Rare familial disorder with hypertrophic cardiomyopathy\",\n      \"weight\": 11.1\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217569\",\n      \"traitLabel\": \"Rare hypertrophic cardiomyopathy\",\n      \"weight\": 11.1\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/8557\",\n      \"geneLabel\": \"TCAP\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.1\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/8557\",\n      \"geneLabel\": \"TCAP\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.1\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/3cb3b730ac020b1f1fdc\",\n      \"geneLabel\": \"MT-ND5\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 11.0\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/3cb3b730ac020b1f1fdc\",\n      \"geneLabel\": \"MT-ND5\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 11.0\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217613\",\n      \"traitLabel\": \"Mitochondrial disease with dilated cardiomyopathy\",\n      \"weight\": 11.0\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/ae28ae457b83bbf4ab9e\",\n      \"geneLabel\": \"MT-ND6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217587\",\n      \"traitLabel\": \"Mitochondrial disease with hypertrophic cardiomyopathy\",\n      \"weight\": 11.0\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/11155\",\n      \"geneLabel\": \"LDB3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 10.9\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/8f785ca687f1b9de6d49\",\n      \"geneLabel\": \"MT-ND1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217613\",\n      \"traitLabel\": \"Mitochondrial disease with dilated cardiomyopathy\",\n      \"weight\": 10.9\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/6610f463172a8f6f5c41\",\n      \"geneLabel\": \"MT-ND3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 10.9\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/3cb3b730ac020b1f1fdc\",\n      \"geneLabel\": \"MT-ND5\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217569\",\n      \"traitLabel\": \"Rare hypertrophic cardiomyopathy\",\n      \"weight\": 10.9\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/8bd373f3fd3829d2e483\",\n      \"geneLabel\": \"MT-TL1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217613\",\n      \"traitLabel\": \"Mitochondrial disease with dilated cardiomyopathy\",\n      \"weight\": 10.9\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/23345\",\n      \"geneLabel\": \"SYNE1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 10.9\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/70\",\n      \"geneLabel\": \"ACTC1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/8048\",\n      \"geneLabel\": \"CSRP3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/11155\",\n      \"geneLabel\": \"LDB3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/6da1b0cf2f8fb026640b\",\n      \"geneLabel\": \"MT-ND4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/3cb3b730ac020b1f1fdc\",\n      \"geneLabel\": \"MT-ND5\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217587\",\n      \"traitLabel\": \"Mitochondrial disease with hypertrophic cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/5894\",\n      \"geneLabel\": \"RAF1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217595\",\n      \"traitLabel\": \"Syndrome associated with hypertrophic cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6442\",\n      \"geneLabel\": \"SGCA\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217610\",\n      \"traitLabel\": \"Neuromuscular disease with dilated cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/7139\",\n      \"geneLabel\": \"TNNT2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 10.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/70\",\n      \"geneLabel\": \"ACTC1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 10.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/3845\",\n      \"geneLabel\": \"KRAS\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_99739\",\n      \"traitLabel\": \"Rare familial disorder with hypertrophic cardiomyopathy\",\n      \"weight\": 10.7\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/e070090b6cefaa6e645e\",\n      \"geneLabel\": \"MT-CO1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 10.7\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/8f785ca687f1b9de6d49\",\n      \"geneLabel\": \"MT-ND1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 10.7\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/8f785ca687f1b9de6d49\",\n      \"geneLabel\": \"MT-ND1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_99739\",\n      \"traitLabel\": \"Rare familial disorder with hypertrophic cardiomyopathy\",\n      \"weight\": 10.7\n    },\n    {\n      \"gene\": \"https://purl.org/okn/frink/kg/digcfdekg/node/gene/6da1b0cf2f8fb026640b\",\n      \"geneLabel\": \"MT-ND4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n...",
+      "result_chars": 24843,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nSELECT ?gene ?geneLabel ?trait ?traitLabel ?weight\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?assoc rdf:type <https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation> .\\n    ?assoc rdf:subject ?gene .\\n    ?assoc rdf:object ?trait .\\n    ?assoc <https://purl.org/okn/frink/kg/digcfdekg/schema/weight> ?weight .\\n    ?gene rdfs:label ?geneLabel .\\n    ?trait rdfs:label ?traitLabel .\\n    FILTER (REGEX(?traitLabel, \\\"cardiomyopathy\\\", \\\"i\\\"))\\n  }\\n}\\nORDER BY DESC(?weight) ?geneLabel ?traitLabel\\nLIMIT 10\\n\"}",
+      "duration_s": 0.579,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"geneLabel\",\n    \"trait\",\n    \"traitLabel\",\n    \"weight\"\n  ],\n  \"rows\": [\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 12.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 12.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 12.3\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4607\",\n      \"geneLabel\": \"MYBPC3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 12.1\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217604\",\n      \"traitLabel\": \"Dilated cardiomyopathy\",\n      \"weight\": 12.0\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_217607\",\n      \"traitLabel\": \"Familial dilated cardiomyopathy\",\n      \"weight\": 12.0\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6262\",\n      \"geneLabel\": \"RYR2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"geneLabel\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4607\",\n      \"geneLabel\": \"MYBPC3\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_154\",\n      \"traitLabel\": \"Familial isolated dilated cardiomyopathy\",\n      \"weight\": 11.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4624\",\n      \"geneLabel\": \"MYH6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_167848\",\n      \"traitLabel\": \"Rare cardiomyopathy\",\n      \"weight\": 11.7\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 2402,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "424 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 36,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 37,
+    "queries_run": 36,
+    "queries_ok": 36,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 16
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 81.944,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

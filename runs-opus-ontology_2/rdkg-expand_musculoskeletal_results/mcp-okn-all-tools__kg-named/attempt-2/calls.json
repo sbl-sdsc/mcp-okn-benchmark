@@ -1,0 +1,232 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"rdkg\", \"kg_b\": \"biomarkerkg\"}",
+      "duration_s": 0.006,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"status\": \"verified\",\n  \"verified_on\": \"2026-09-02\",\n  \"joins\": [\n    {\n      \"id\": \"A16-doid-mondo-biomarkerkg-rdkg\",\n      \"left_kg\": \"biomarkerkg\",\n      \"left_predicate\": \"obo:OBCI_1000008 / obo:OBCI_1000002 (MONDO IRI)\",\n      \"left_role\": \"object\",\n      \"right_kg\": \"rdkg\",\n      \"right_predicate\": \"node-iri (rdkg diseases ARE obo/MONDO_ IRIs)\",\n      \"right_role\": \"object\",\n      \"shared_key\": \"MONDO\",\n      \"key_namespace\": \"biomarkerkg obo:OBCI_1000008 / obo:OBCI_1000002 -> http://purl.obolibrary.org/obo/MONDO_{id} (891 distinct MONDO diseases)\",\n      \"bridge_kg\": null,\n      \"verified_count\": 754,\n      \"verified_count_note\": \"754 shared diseases, re-keyed onto MONDO and re-verified live 2026-07-12. SUPERSEDES the previous DOID-keyed count of 595, which no longer reproduces (the old skeleton returns a near-zero remnant). biomarkerkg MIGRATED ITS DISEASE AXIS FROM DOID TO MONDO (observed 2026-07-12). Its disease-biomarker assertions - obo:OBCI_1000008 'indicates_risk_of_developing' and obo:OBCI_1000002 'diagnostic_for' - now carry MONDO objects: 891 distinct MONDO diseases across 179,972 assessments, versus only 28 DOID diseases (20,160 assessments) left as a vestige. 726 obo/DOID_ IRIs still exist in the graph but carry ONLY an rdfs:label and are referenced by nothing - orphan label stubs. The previous recipe joined DOID in OBJECT position (?s ?p ?doid), so it saw only that 28-term remnant and collapsed. Join MONDO directly instead. Do NOT 'fix' this by pointing the join at the 726 DOID node IRIs: they are label-only and reach no biomarker, so that would inflate the count with entities that answer no question. PROSE CORRECTED 2026-09-02: this entry's example questions still described biomarkerkg as DOID-keyed (and in some cases claimed a DOID->MONDO bridge this recipe no longer uses). The recipe itself was re-keyed onto MONDO on 2026-07-12; only the human-readable text lagged, and it is published in the crosswalk inventory.\",\n      \"example_question\": \"Rare-disease gene/drug associations (rdkg) for a biomarkerkg disease, joined directly on MONDO.\",\n      \"example_questions\": [\n        \"Rare-disease gene/drug associations (rdkg) for a biomarkerkg disease, joined directly on MONDO.\",\n        \"Do BiomarkerKG's biomarker genes for a disease (MONDO) match the disease genes RDKG records for the same MONDO disease, cross-validating markers against rare-disease gene panels?\"\n      ],\n      \"skeleton_query\": \"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?bp ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?mondo ?q ?o . }\\n}\",\n      \"skeleton_verified\": true,\n      \"domain\": \"Disease & phenotype\"\n    },\n    {\n      \"id\": \"C21-entrez-biomarkerkg-rdkg\",\n      \"left_kg\": \"biomarkerkg\",\n      \"left_predicate\": \"the assessed entity of a biomarker (obo:OBCI_1000009 above-normal / OBCI_1000015 below-normal / OBCI_1000016 presence-of / OBCI_1000017 absence-of), when that entity is a PubChem gene IRI https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID{entrez}\",\n      \"left_role\": \"object\",\n      \"right_kg\": \"rdkg\",\n      \"right_predicate\": \"node-iri (http://identifiers.org/ncbigene/{entrez})\",\n      \"right_role\": \"subject\",\n      \"shared_key\": \"Entrez\",\n      \"key_namespace\": \"biomarkerkg <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID{entrez}> <-> rdkg <http://identifiers.org/ncbigene/{entrez}>\",\n      \"bridge_kg\": null,\n      \"verified_count\": 167,\n      \"verified_count_note\": \"167 of BiomarkerKG's 201 PubChem-gene analytes (83.1%) are RDKG genes. Verified 2026-09-01.\",\n      \"example_question\": \"Which rare-disease genes in RDKG are also used as clinical biomarkers, and for which (usually different) common diseases?\",\n      \"example_questions\": [\n        \"Which rare-disease genes in RDKG are also used as clinical biomarkers, and for which (usually different) common diseases?\",\n        \"How many BiomarkerKG gene analytes appear in RDKG?\"\n      ],\n      \"skeleton_query\": \"SELECT (COUNT(DISTINCT ?ez) AS ?n) WHERE {\\n  { SELECT DISTINCT ?ez WHERE {\\n      GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n        VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000009>\\n                     <http://purl.obolibrary.org/obo/OBCI_1000015>\\n                     <http://purl.obolibrary.org/obo/OBCI_1000016>\\n                     <http://purl.obolibrary.org/obo/OBCI_1000017> }\\n        ?s ?bp ?g . FILTER(STRSTARTS(STR(?g),'https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID')) }\\n      BIND(REPLACE(STR(?g),'^.*/gene/GID','') AS ?ez) } }\\n  BIND(IRI(CONCAT('http://identifiers.org/ncbigene/',?ez)) AS ?gg)\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?gg ?pp ?oo }\\n}\",\n      \"skeleton_verified\": true,\n      \"verified_on\": \"2026-09-01\",\n      \"domain\": \"Genes\"\n    }\n  ]\n}",
+      "result_chars": 4894,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"rdkg\"}",
+      "duration_s": 0.115,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"shortname\": \"rdkg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n          \"Anatomical Entity\",\n          \"An anatomical structure or body part.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/BiologicalProcess\",\n          \"Biological Process\",\n          \"A biological process.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalEntity\",\n          \"Chemical Entity\",\n          \"A chemical substance or entity.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ChemicalExposure\",\n          \"Chemical Exposure\",\n          \"An exposure to a chemical, represented as a risk or contributing factor for disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Drug\",\n          \"Drug\",\n          \"A drug or pharmaceutical agent used to treat disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ExposureEvent\",\n          \"Exposure Event\",\n          \"An exposure event associated with disease.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"Gene\",\n          \"A gene associated with disease, identified by its NCBI Gene identifier.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"Phenotypic Feature\",\n          \"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"Sequence Variant\",\n          \"A genomic sequence variant.\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          \"Treatment\",\n          \"A treatment or therapeutic intervention.\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 11\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#comment\",\n          \"comment\",\n          \"A descriptive comment or definition for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2002/07/owl#versionInfo\",\n          \"versionInfo\",\n          \"Version information for the knowledge graph.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"http://www.w3.org/2004/02/skos/core#prefLabel\",\n          \"prefLabel\",\n          \"The preferred human-readable label for an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/associated_with\",\n          \"Associated With\",\n          \"A general association between a disease and a related entity such as a treatment.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/category\",\n          \"category\",\n          \"The Biolink category assigned to an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/causes_condition\",\n          \"Causes Condition\",\n          \"Relates a variant to the disease it causes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contraindicated_for\",\n          \"Contraindicated For\",\n          \"Indicates a drug or treatment that is contraindicated for a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/contributes_to\",\n          \"Contributes To\",\n          \"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ChemicalExposure|https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/disease_has_location\",\n          \"Disease Has Location\",\n          \"Relates a disease to the anatomical structure or biological process where it manifests.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity|https://w3id.org/biolink/vocab/BiologicalProcess\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/gene_associated_with_condition\",\n          \"Gene Associated With Condition\",\n          \"Relates a gene to a disease condition.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/genetic_association\",\n          \"Genetic Association\",\n          \"A genetic association between a disease and a gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_gene\",\n          \"Has Gene\",\n          \"Relates a variant to its gene.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/SequenceVariant\",\n          \"https://w3id.org/biolink/vocab/Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\n          \"Has Mode Of Inheritance\",\n          \"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_onset\",\n          \"Has Onset\",\n          \"Relates a disease to its age or type of onset.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_phenotype\",\n          \"Has Phenotype\",\n          \"Relates a disease to its associated phenotypes.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/id\",\n          \"id\",\n          \"The compact identifier (CURIE) of an entity.\",\n          \"Predicate\",\n          \"\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/prevented_by\",\n          \"Prevented By\",\n          \"Relates a disease to a treatment that prevents it.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Treatment\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/related_to\",\n          \"Related To\",\n          \"A general association between entities.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subclass_of\",\n          \"Subclass Of\",\n          \"Indicates a hierarchical relationship between diseases.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/treats\",\n          \"Treats\",\n          \"Relates a drug to the disease it treats.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Drug|https://w3id.org/biolink/vocab/Treatment\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          false\n        ]\n      ],\n      \"count\": 21\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  },\n  \"next_step\": \"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), call probe_namespaces('rdkg', <predicate>) to see which identifier scheme actually populates it (e.g. MONDO vs DOID vs NCIT) and how many of each. Pick the richest namespace — do NOT infer the ontology from the predicate or KG name, and do not give up if your first guess has no hierarchy in ubergraph. If the id you need isn't on an obvious predicate, call find_crosswalks('rdkg'): ontology ids are often attached via rdfs:seeAlso / owl:sameAs / skos:exactMatch rather than a domain predicate.\"\n}",
+      "result_chars": 9728,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?disease ?name (COUNT(DISTINCT ?pheno) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?disease rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0005271> .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n    VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000002> }\\n    ?bm ?bp ?disease .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?disease bl:has_phenotype ?pheno .\\n    OPTIONAL { ?disease rdfs:label ?name }\\n  }\\n}\\nGROUP BY ?disease ?name\\nORDER BY DESC(?n) ?disease\\nLIMIT 15\"}",
+      "duration_s": 1.063,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"name\",\n    \"n\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 948,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?d ?p WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?d bl:has_phenotype ?p . }\\n} LIMIT 5\"}",
+      "duration_s": 0.361,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"d\",\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"p\": \"http://purl.obolibrary.org/obo/MONDO_0007764\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"p\": \"http://purl.obolibrary.org/obo/MONDO_0008149\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"p\": \"http://purl.obolibrary.org/obo/MONDO_0008521\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"p\": \"http://purl.obolibrary.org/obo/MONDO_0011202\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"p\": \"http://purl.obolibrary.org/obo/MONDO_0011274\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 705,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?bp ?d WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n    VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000002> }\\n    ?s ?bp ?d . FILTER(STRSTARTS(STR(?d),'http://purl.obolibrary.org/obo/MONDO_'))\\n  }\\n} LIMIT 5\"}",
+      "duration_s": 0.433,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"bp\",\n    \"d\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://biomarkerkb.org/biomarker/AN4577-4\",\n      \"bp\": \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0011996\"\n    },\n    {\n      \"s\": \"https://biomarkerkb.org/biomarker/AN4579-1\",\n      \"bp\": \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    },\n    {\n      \"s\": \"https://biomarkerkb.org/biomarker/AN4597-2\",\n      \"bp\": \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    },\n    {\n      \"s\": \"https://biomarkerkb.org/biomarker/AN4624-1\",\n      \"bp\": \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    },\n    {\n      \"s\": \"https://biomarkerkb.org/biomarker/AN4630-1\",\n      \"bp\": \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0850161\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 1015,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?dis ?lab ?pref (COUNT(*) AS ?c) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?p bl:has_phenotype ?dis .\\n    OPTIONAL { ?dis rdfs:label ?lab }\\n    OPTIONAL { ?dis <http://www.w3.org/2004/02/skos/core#prefLabel> ?pref }\\n  }\\n} GROUP BY ?dis ?lab ?pref LIMIT 5\"}",
+      "duration_s": 2.668,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"dis\",\n    \"lab\",\n    \"pref\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"lab\": \"Abnormality of body height\",\n      \"pref\": \"Abnormality of body height\",\n      \"c\": 13\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/HP_0000003\",\n      \"lab\": \"Multicystic kidney dysplasia\",\n      \"pref\": \"Multicystic kidney dysplasia\",\n      \"c\": 93\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/HP_0000006\",\n      \"lab\": \"Autosomal dominant inheritance\",\n      \"pref\": \"Autosomal dominant inheritance\",\n      \"c\": 4584\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/HP_0000007\",\n      \"lab\": \"Autosomal recessive inheritance\",\n      \"pref\": \"Autosomal recessive inheritance\",\n      \"c\": 5263\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/HP_0000008\",\n      \"lab\": \"Abnormal morphology of female internal genitalia\",\n      \"pref\": \"Abnormal morphology of female internal genitalia\",\n      \"c\": 29\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 1025,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?s ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?s bl:has_phenotype ?o . FILTER(STRSTARTS(STR(?s),'http://purl.obolibrary.org/obo/MONDO_')) }\\n} LIMIT 3\"}",
+      "duration_s": 1.148,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/MONDO_0000050\",\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0000006\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/MONDO_0000050\",\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0000007\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/MONDO_0000050\",\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0000010\"\n    }\n  ],\n  \"row_count\": 3\n}",
+      "result_chars": 451,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?s ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?s bl:has_phenotype ?o . FILTER(STRSTARTS(STR(?o),'http://purl.obolibrary.org/obo/MONDO_')) }\\n} LIMIT 3\"}",
+      "duration_s": 1.122,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0007764\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0008149\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/HP_0000002\",\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0008521\"\n    }\n  ],\n  \"row_count\": 3\n}",
+      "result_chars": 451,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT (COUNT(DISTINCT ?d) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?d rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0005271> . }\\n}\"}",
+      "duration_s": 0.64,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"n\": 47\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 88,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT (COUNT(DISTINCT ?d) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n    VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000002> }\\n    ?s ?bp ?d . FILTER(STRSTARTS(STR(?d),'http://purl.obolibrary.org/obo/MONDO_'))\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?d bl:has_phenotype ?ph . FILTER(STRSTARTS(STR(?ph),'http://purl.obolibrary.org/obo/HP_')) }\\n}\"}",
+      "duration_s": 0.51,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"n\": 307\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 89,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?lab WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?d rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0005271> . OPTIONAL{?d rdfs:label ?lab} }\\n} LIMIT 50\"}",
+      "duration_s": 1.1,
+      "ok": true,
+      "error": null,
+      "row_count": 47,
+      "result": "{\n  \"vars\": [\n    \"d\",\n    \"lab\"\n  ],\n  \"rows\": [\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0000771\",\n      \"lab\": \"allergic respiratory disease\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0000775\",\n      \"lab\": \"drug allergy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0000777\",\n      \"lab\": \"gastrointestinal allergy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0000807\",\n      \"lab\": \"latex allergy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0001224\",\n      \"lab\": \"Angelucci syndrome\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0001255\",\n      \"lab\": \"ventilation pneumonitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0001290\",\n      \"lab\": \"allergic cutaneous vasculitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0001313\",\n      \"lab\": \"acute allergic serous otitis media\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0001540\",\n      \"lab\": \"bagassosis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0001971\",\n      \"lab\": \"farmer's lung disease\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0002138\",\n      \"lab\": \"allergic contact dermatitis of eyelid\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0002266\",\n      \"lab\": \"malt worker's lung\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0004549\",\n      \"lab\": \"cork-handlers' disease\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0004584\",\n      \"lab\": \"maple bark strippers' lung\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0004784\",\n      \"lab\": \"allergic asthma\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0004980\",\n      \"lab\": \"atopic eczema\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005202\",\n      \"lab\": \"atopic IgE-mediated allergic disorder\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005271\",\n      \"lab\": \"allergic disease\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005324\",\n      \"lab\": \"seasonal allergic rhinitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005551\",\n      \"lab\": \"eye allergy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005642\",\n      \"lab\": \"atopic conjunctivitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005668\",\n      \"lab\": \"bird fancier's lung\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005865\",\n      \"lab\": \"mushroom workers' lung\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005959\",\n      \"lab\": \"sick building syndrome\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0006004\",\n      \"lab\": \"vasomotor rhinitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0006525\",\n      \"lab\": \"allergic contact dermatitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0006526\",\n      \"lab\": \"allergic urticaria\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0006596\",\n      \"lab\": \"photoallergic dermatitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0006616\",\n      \"lab\": \"toxicodendron dermatitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0007776\",\n      \"lab\": \"hypersensitivity pneumonitis, familial\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0008669\",\n      \"lab\": \"vulvovaginitis, allergic seminal\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0011786\",\n      \"lab\": \"allergic rhinitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0015243\",\n      \"lab\": \"allergic bronchopulmonary aspergillosis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0017363\",\n      \"lab\": \"idiopathic chronic eosinophilic pneumonia\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0017853\",\n      \"lab\": \"hypersensitivity pneumonitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0019013\",\n      \"lab\": \"non-histaminic angioedema\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0020535\",\n      \"lab\": \"house allergic alveolitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0021202\",\n      \"lab\": \"allergic otitis media\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0022323\",\n      \"lab\": \"2-hydroxyethyl methacrylate sensitization\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0024332\",\n      \"lab\": \"perennial allergic rhinitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0025556\",\n      \"lab\": \"isocyanate induced asthma\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0100001\",\n      \"lab\": \"alpha-gal syndrome\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0100002\",\n      \"lab\": \"food protein-induced allergic proctocolitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0600005\",\n      \"lab\": \"venom allergy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0700226\",\n      \"lab\": \"food allergy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0975895\",\n      \"lab\": \"non-fibrotic hypersensitivity pneumonitis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0975896\",\n      \"lab\": \"fibrotic hypersensitivity pneumonitis\"\n    }\n  ],\n  \"row_count\": 47\n}",
+      "result_chars": 5360,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?lab WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?d rdfs:label ?lab . FILTER(CONTAINS(LCASE(STR(?lab)),'musculoskeletal system disease')) FILTER(STRSTARTS(STR(?d),'http://purl.obolibrary.org/obo/MONDO_')) }\\n} LIMIT 20\"}",
+      "duration_s": 61.072,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?lab WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?d rdfs:label ?lab . FILTER(CONTAINS(LCASE(STR(?lab)),'musculoskeletal system disease')) FILTER(STRSTARTS(STR(?d),'http://purl.obolibrary.org/obo/MONDO_')) }\\n} LIMIT 20\"\n}",
+      "result_chars": 398,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?lab WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?d rdfs:label ?lab . FILTER(CONTAINS(LCASE(STR(?lab)),'musculoskeletal system disease')) FILTER(STRSTARTS(STR(?d),'http://purl.obolibrary.org/obo/MONDO_')) }\\n} LIMIT 20"
+    },
+    {
+      "name": "expand_ontology_term",
+      "args": "{\"direction\": \"ancestors\", \"limit\": 100, \"term\": \"MONDO:0005178\"}",
+      "duration_s": 2.144,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"vars\": [\n    \"term\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0000001\",\n      \"label\": \"disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0002081\",\n      \"label\": \"musculoskeletal system disorder\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0002614\",\n      \"label\": \"bone inflammation disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0005172\",\n      \"label\": \"skeletal system disorder\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0005178\",\n      \"label\": \"osteoarthritis\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0005381\",\n      \"label\": \"bone disorder\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0005578\",\n      \"label\": \"arthritic joint disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0006816\",\n      \"label\": \"arthropathy\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0021166\",\n      \"label\": \"inflammatory disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/MONDO_0700096\",\n      \"label\": \"human disease\"\n    },\n    {\n      \"term\": \"http://purl.obolibrary.org/obo/OGMS_0000031\"\n    },\n    {\n      \"term\": \"http://www.w3.org/2002/07/owl#Thing\"\n    },\n    {\n      \"term\": \"bn59405729\"\n    },\n    {\n      \"term\": \"bn59509698\"\n    },\n    {\n      \"term\": \"bn59533722\"\n    },\n    {\n      \"term\": \"bn60303566\"\n    },\n    {\n      \"term\": \"bn60477226\"\n    },\n    {\n      \"term\": \"bn60957578\"\n    },\n    {\n      \"term\": \"bn61110930\"\n    },\n    {\n      \"term\": \"bn61391316\"\n    },\n    {\n      \"term\": \"bn61444604\"\n    },\n    {\n      \"term\": \"bn61444680\"\n    },\n    {\n      \"term\": \"bn61448238\"\n    },\n    {\n      \"term\": \"bn61451492\"\n    },\n    {\n      \"term\": \"bn61451493\"\n    },\n    {\n      \"term\": \"bn61473347\"\n    },\n    {\n      \"term\": \"bn61740467\"\n    },\n    {\n      \"term\": \"bn61740468\"\n    },\n    {\n      \"term\": \"bn61793013\"\n    },\n    {\n      \"term\": \"bn63520162\"\n    },\n    {\n      \"term\": \"bn63587794\"\n    },\n    {\n      \"term\": \"bn65872389\"\n    }\n  ],\n  \"row_count\": 32\n}",
+      "result_chars": 2127,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?disease ?name (COUNT(DISTINCT ?pheno) AS ?phenotype_count) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> {\\n    ?disease rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0002081> .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n    VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000002> }\\n    ?bm ?bp ?disease .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?disease bl:has_phenotype ?pheno .\\n    FILTER(STRSTARTS(STR(?pheno),'http://purl.obolibrary.org/obo/HP_'))\\n    OPTIONAL { ?disease rdfs:label ?name }\\n  }\\n}\\nGROUP BY ?disease ?name\\nORDER BY DESC(?phenotype_count) ?disease\\nLIMIT 15\"}",
+      "duration_s": 2.555,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"name\",\n    \"phenotype_count\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0001586\",\n      \"name\": \"mucopolysaccharidosis type 1\",\n      \"phenotype_count\": 124\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0010674\",\n      \"name\": \"mucopolysaccharidosis type 2\",\n      \"phenotype_count\": 116\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0009290\",\n      \"name\": \"glycogen storage disease II\",\n      \"phenotype_count\": 98\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0015776\",\n      \"name\": \"rhizomelic chondrodysplasia punctata\",\n      \"phenotype_count\": 95\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0020603\",\n      \"name\": \"X-linked chondrodysplasia punctata 2\",\n      \"phenotype_count\": 81\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0008830\",\n      \"name\": \"aspartylglucosaminuria\",\n      \"phenotype_count\": 80\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0009282\",\n      \"name\": \"multiple acyl-CoA dehydrogenase deficiency\",\n      \"phenotype_count\": 78\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0010130\",\n      \"name\": \"dihydropyrimidine dehydrogenase deficiency\",\n      \"phenotype_count\": 77\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0008409\",\n      \"name\": \"congenital myopathy 7A, myosin storage, autosomal dominant\",\n      \"phenotype_count\": 67\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0008723\",\n      \"name\": \"very long chain acyl-CoA dehydrogenase deficiency\",\n      \"phenotype_count\": 67\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0019127\",\n      \"name\": \"polymyositis\",\n      \"phenotype_count\": 61\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0019438\",\n      \"name\": \"AL amyloidosis\",\n      \"phenotype_count\": 61\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0009891\",\n      \"name\": \"acquired polycythemia vera\",\n      \"phenotype_count\": 51\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0010088\",\n      \"name\": \"mucosulfatidosis\",\n      \"phenotype_count\": 50\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/MONDO_0008054\",\n      \"name\": \"juvenile dermatomyositis\",\n      \"phenotype_count\": 45\n    }\n  ],\n  \"row_count\": 15\n}",
+      "result_chars": 2425,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "1240 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "expand_ontology_term",
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "get_schema": 1,
+      "sparql_query": 11,
+      "expand_ontology_term": 1,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "expand_ontology_term",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 15,
+    "queries_run": 11,
+    "queries_ok": 11,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 1
+    },
+    "server_time_s": 74.938,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

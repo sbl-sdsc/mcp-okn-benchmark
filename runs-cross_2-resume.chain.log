@@ -1,0 +1,160 @@
+=== [2026-09-03 18:46:44] STEP 1 haiku ablated START ===
+warning: `VIRTUAL_ENV=/Users/peter/GitRepositories/mcp-okn-benchmark/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Processing request of type ListToolsRequest
+condition: mcp-okn-all-tools__kg-named__no-20-tools-a5907a   model=haiku
+  12 questions x3, serial, -> runs-haiku-cross_2
+  withheld: create_chat_transcript, create_reproducibility_record, describe_kg, find_context_sources, find_crosswalks, get_join_strategy, get_kg_version, get_query_log, get_schema, get_server_info, get_skipped_queries, list_crosswalks, list_kgs, point_to_s2, probe_namespaces, reset_query_log, sparql_to_mermaid, spatial_bridge, taxon_overlap, visualize_schema
+  leak guard: on (graph names the agent has not used are cut)
+  resume: attempts already recorded under --out will be reused
+
+    ok   run 1/3   f1=1.00 queries=28 wall=442s  [resumed]
+    ~    run 2/3   f1=0.90 queries=25 wall=362s  [resumed]
+    ok   run 3/3   f1=1.00 queries=44 wall=818s  [resumed]
+  ~    biobricks-aopwiki_cross            2/3 exact tools=2 queries=28 wall=541s (server 361s)  [3/3 resumed]  [FLAKY]
+       0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=60 wall=522s  [resumed]
+    FAIL run 2/3   f1=0.00 queries=30 wall=348s  [resumed]
+    ~    run 3/3   f1=0.10 queries=59 wall=506s  [resumed]
+  ~    biomarkerkg_cross                  1/3 exact tools=2 queries=60 wall=458s (server 191s)  [3/3 resumed]  [FLAKY]
+       0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=40 wall=647s  [resumed]
+    FAIL run 2/3   f1=0.00 queries=9 wall=182s  [resumed]
+    ~    run 3/3   f1=0.40 queries=49 wall=367s  [resumed]
+  FAIL digcfdekg_cross                    0/3 exact tools=2 queries=40 wall=398s (server 245s)  [3/3 resumed]
+       0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=38 wall=518s  [resumed]
+    ok   run 2/3   f1=1.00 queries=50 wall=310s  [resumed]
+    FAIL run 3/3   f1=0.00 queries=43 wall=737s  [resumed]
+  ~    gene-expression-atlas-okn_cross    1/3 exact tools=2 queries=38 wall=522s (server 318s)  [3/3 resumed]  [FLAKY]
+    ~    run 1/3   f1=0.13 queries=26 wall=633s  [resumed]
+    FAIL run 2/3   f1=0.00 queries=19 wall=251s  [resumed]
+    FAIL run 3/3   f1=0.00 queries=42 wall=703s  [resumed]
+  FAIL ncipidkg_cross                     0/3 exact tools=3 queries=26 wall=529s (server 304s)  [3/3 resumed]
+       0/3 columns align; no counterpart for symbol, protein, variantCount; rows still differ on the remaining 0
+    ~    run 1/3   f1=0.88 queries=10 wall=72s  [resumed]
+    ok   run 2/3   f1=1.00 queries=16 wall=200s  [resumed]
+    ok   run 3/3   f1=1.00 queries=10 wall=65s  [resumed]
+  ~    nde_cross                          2/3 exact tools=2 queries=10 wall=112s (server 50s)  [3/3 resumed]  [FLAKY]
+       3/4 columns align; no counterpart for diseaseName; rows match on the remaining 3
+    ok   run 1/3   f1=1.00 queries=23 wall=427s  [resumed]
+    ~    run 2/3   f1=0.50 queries=16 wall=230s
+    ok   run 3/3   f1=1.00 queries=28 wall=379s
+  ~    oard-kg_cross                      2/3 exact tools=2 queries=23 wall=346s (server 225s)  [1/3 resumed]  [FLAKY]
+       0/4 columns align; no counterpart for diseaseName, disease, biomarkerCount, phenotypeCount; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=4 wall=59s
+    FAIL run 2/3   f1=0.00 queries=8 wall=68s
+    ok   run 3/3   f1=1.00 queries=11 wall=71s
+  ~    pankgraph_cross                    1/3 exact tools=2 queries=4 wall=66s (server 12s)  [FLAKY]
+       0/3 columns align; no counterpart for processName, process, proteinCount; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=24 wall=412s
+    ~    run 2/3   f1=0.40 queries=22 wall=286s
+    ~    run 3/3   f1=0.40 queries=21 wall=398s
+  FAIL prokn_cross                        0/3 exact tools=2 queries=24 wall=366s (server 246s)
+       0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0
+    ~    run 1/3   f1=0.40 queries=20 wall=256s
+    ~    run 2/3   f1=0.58 queries=18 wall=249s
+    ok   run 3/3   f1=1.00 queries=16 wall=144s
+  ~    rdkg_cross                         1/3 exact tools=2 queries=20 wall=216s (server 84s)  [FLAKY]
+       0/4 columns align; no counterpart for phenotypeName, phenotype, totalSampleSize, logOddsRatio; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=18 wall=117s
+    ~    run 2/3   f1=0.20 queries=33 wall=416s
+    ok   run 3/3   f1=1.00 queries=12 wall=81s
+  ~    spoke-genelab_cross                2/3 exact tools=2 queries=18 wall=205s (server 53s)  [FLAKY]
+       0/3 columns align; no counterpart for structure, spaceflightAssayCount, otherAssayCount; rows still differ on the remaining 0
+    ~    run 1/3   f1=0.20 queries=22 wall=328s
+    ok   run 2/3   f1=1.00 queries=11 wall=393s
+    FAIL run 3/3   f1=0.00 queries=36 wall=245s
+  ~    spoke-okn_cross                    1/3 exact tools=2 queries=22 wall=322s (server 193s)  [FLAKY]
+       0/3 columns align; no counterpart for geneSymbol, traitName; values differ in weight; rows still differ on the remaining 0
+
+  always exact 0/12   mean rate 36%   mean F1 0.50   ever exact 9/12   flaky 9
+  wrote runs-haiku-cross_2/conditions/mcp-okn-all-tools__kg-named__no-20-tools-a5907a.json
+  (4134.8s total)
+=== [2026-09-03 19:55:40] STEP 1 haiku ablated END rc=0 ===
+=== [2026-09-03 19:55:40] STEP 2 sonnet ablated rerun START ===
+warning: `VIRTUAL_ENV=/Users/peter/GitRepositories/mcp-okn-benchmark/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Processing request of type ListToolsRequest
+condition: mcp-okn-all-tools__kg-named__no-20-tools-a5907a   model=sonnet effort=medium
+  12 questions x3, serial, -> runs-sonnet-cross_2
+  withheld: create_chat_transcript, create_reproducibility_record, describe_kg, find_context_sources, find_crosswalks, get_join_strategy, get_kg_version, get_query_log, get_schema, get_server_info, get_skipped_queries, list_crosswalks, list_kgs, point_to_s2, probe_namespaces, reset_query_log, sparql_to_mermaid, spatial_bridge, taxon_overlap, visualize_schema
+  leak guard: on (graph names the agent has not used are cut)
+  resume: attempts already recorded under --out will be reused
+
+    ok   run 1/3   f1=1.00 queries=12 wall=100s  [resumed]
+    ~    run 2/3   f1=0.90 queries=10 wall=333s  [resumed]
+    ok   run 3/3   f1=1.00 queries=15 wall=121s  [resumed]
+  ~    biobricks-aopwiki_cross            2/3 exact tools=3 queries=12 wall=185s (server 125s)  [3/3 resumed]  [FLAKY]
+       0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=26 wall=290s  [resumed]
+    ok   run 2/3   f1=1.00 queries=60 wall=577s  [resumed]
+    ok   run 3/3   f1=1.00 queries=30 wall=292s  [resumed]
+  ~    biomarkerkg_cross                  2/3 exact tools=2 queries=26 wall=386s (server 188s)  [3/3 resumed]  [FLAKY]
+       0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=25 wall=255s  [resumed]
+    ok   run 2/3   f1=1.00 queries=32 wall=249s  [resumed]
+    FAIL run 3/3   f1=0.00 queries=8 wall=100s  [resumed]
+  ~    digcfdekg_cross                    2/3 exact tools=2 queries=25 wall=201s (server 114s)  [3/3 resumed]  [FLAKY]
+       0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=34 wall=353s  [resumed]
+    ok   run 2/3   f1=1.00 queries=29 wall=307s  [resumed]
+    ok   run 3/3   f1=1.00 queries=25 wall=342s  [resumed]
+  ok   gene-expression-atlas-okn_cross    3/3 exact tools=2 queries=34 wall=334s (server 206s)  [3/3 resumed]
+    ok   run 1/3   f1=1.00 queries=21 wall=166s  [resumed]
+    ok   run 2/3   f1=1.00 queries=21 wall=225s  [resumed]
+    ok   run 3/3   f1=1.00 queries=25 wall=169s  [resumed]
+  ok   ncipidkg_cross                     3/3 exact tools=2 queries=21 wall=187s (server 72s)  [3/3 resumed]
+    ok   run 1/3   f1=1.00 queries=9 wall=180s
+    ok   run 2/3   f1=1.00 queries=15 wall=394s  [resumed]
+    ok   run 3/3   f1=1.00 queries=14 wall=101s  [resumed]
+  ok   nde_cross                          3/3 exact tools=2 queries=9 wall=225s (server 137s)  [2/3 resumed]
+    ok   run 1/3   f1=1.00 queries=11 wall=133s  [resumed]
+    ok   run 2/3   f1=1.00 queries=10 wall=94s  [resumed]
+    ok   run 3/3   f1=1.00 queries=38 wall=564s  [resumed]
+  ok   oard-kg_cross                      3/3 exact tools=2 queries=11 wall=264s (server 169s)  [3/3 resumed]
+    ok   run 1/3   f1=1.00 queries=10 wall=92s  [resumed]
+    ok   run 2/3   f1=1.00 queries=18 wall=240s  [resumed]
+    ok   run 3/3   f1=1.00 queries=16 wall=226s  [resumed]
+  ok   pankgraph_cross                    3/3 exact tools=2 queries=10 wall=186s (server 117s)  [3/3 resumed]
+    FAIL run 1/3   f1=0.00 queries=61 wall=900s  [resumed]  [agent timed out after 900.0s]
+    FAIL run 2/3   f1=0.00 queries=30 wall=261s  [resumed]
+    FAIL run 3/3   f1=0.00 queries=58 wall=681s  [resumed]
+  FAIL prokn_cross                        0/3 exact tools=1 queries=61 wall=614s (server 388s)  [3/3 resumed]  [agent timed out after 900.0s]
+       3/4 columns align; no counterpart for chemicalName; rows match on the remaining 3
+    ok   run 1/3   f1=1.00 queries=11 wall=132s  [resumed]
+    ok   run 2/3   f1=1.00 queries=11 wall=110s  [resumed]
+    ok   run 3/3   f1=1.00 queries=28 wall=416s  [resumed]
+  ok   rdkg_cross                         3/3 exact tools=2 queries=11 wall=219s (server 116s)  [3/3 resumed]
+    ok   run 1/3   f1=1.00 queries=12 wall=200s  [resumed]
+    ok   run 2/3   f1=1.00 queries=16 wall=126s  [resumed]
+    ok   run 3/3   f1=1.00 queries=17 wall=317s  [resumed]
+  ok   spoke-genelab_cross                3/3 exact tools=2 queries=12 wall=214s (server 152s)  [3/3 resumed]
+    ok   run 1/3   f1=1.00 queries=11 wall=103s  [resumed]
+    ok   run 2/3   f1=1.00 queries=13 wall=223s  [resumed]
+    ok   run 3/3   f1=1.00 queries=13 wall=119s  [resumed]
+  ok   spoke-okn_cross                    3/3 exact tools=2 queries=11 wall=149s (server 88s)  [3/3 resumed]
+
+  always exact 8/12   mean rate 83%   mean F1 0.86   ever exact 11/12   flaky 3
+  wrote runs-sonnet-cross_2/conditions/mcp-okn-all-tools__kg-named__no-20-tools-a5907a.json
+  (180.0s total)
+=== [2026-09-03 19:58:40] STEP 2 sonnet ablated rerun END rc=0 ===
+=== [2026-09-03 19:58:40] STEP 3a opus ncipidkg equipped START ===
+'mcp-okn-all-tools__kg-named' already holds a run with different settings:
+  excluded: [] -> ['biobricks-aopwiki_cross', 'biomarkerkg_cross', 'digcfdekg_cross', 'gene-expression-atlas-okn_cross', 'nde_cross', 'oard-kg_cross', 'pankgraph_cross', 'prokn_cross', 'rdkg_cross', 'spoke-genelab_cross', 'spoke-okn_cross']
+
+Use --label NAME to keep them apart, or --force to replace.
+=== [2026-09-03 19:58:41] STEP 3a opus ncipidkg equipped END rc=1 ===
+=== [2026-09-03 19:58:41] STEP 3b opus ncipidkg kg-not-named START ===
+'mcp-okn-all-tools__kg-not-named' already holds a run with different settings:
+  excluded: [] -> ['biobricks-aopwiki_cross', 'biomarkerkg_cross', 'digcfdekg_cross', 'gene-expression-atlas-okn_cross', 'nde_cross', 'oard-kg_cross', 'pankgraph_cross', 'prokn_cross', 'rdkg_cross', 'spoke-genelab_cross', 'spoke-okn_cross']
+
+Use --label NAME to keep them apart, or --force to replace.
+=== [2026-09-03 19:58:41] STEP 3b opus ncipidkg kg-not-named END rc=1 ===
+=== [2026-09-03 19:58:41] STEP 3c opus ncipidkg ablated START ===
+warning: `VIRTUAL_ENV=/Users/peter/GitRepositories/mcp-okn-benchmark/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Processing request of type ListToolsRequest
+'mcp-okn-all-tools__kg-named__no-20-tools-a5907a' already holds a run with different settings:
+  excluded: [] -> ['biobricks-aopwiki_cross', 'biomarkerkg_cross', 'digcfdekg_cross', 'gene-expression-atlas-okn_cross', 'nde_cross', 'oard-kg_cross', 'pankgraph_cross', 'prokn_cross', 'rdkg_cross', 'spoke-genelab_cross', 'spoke-okn_cross']
+
+Use --label NAME to keep them apart, or --force to replace.
+=== [2026-09-03 19:58:42] STEP 3c opus ncipidkg ablated END rc=1 ===
+=== [2026-09-03 19:58:42] CHAIN COMPLETE ===

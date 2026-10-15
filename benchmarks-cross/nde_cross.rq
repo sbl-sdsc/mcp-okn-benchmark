@@ -1,0 +1,44 @@
+#+ summary: List all diseases that are both the recorded health condition of at least one
+#+          catalogued research dataset and treated by at least one compound. Match the two sides
+#+          on the disease term ITSELF: the dataset catalogue records health conditions under
+#+          several disease vocabularies, and a dataset counts only where it records the disease
+#+          under the same term the treatment side uses. Do not bridge to an equivalent term in
+#+          another vocabulary, and do not expand to subtypes — an equivalent or narrower term is
+#+          a different disease for this question. Return disease name, disease IRI, the number of
+#+          distinct datasets, and the number of distinct treating compounds, ordered by
+#+          descending dataset count, then descending compound count, then alphabetically by
+#+          disease name to break ties.
+#+ tags:
+#+   - nde
+#+   - spoke-okn
+
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bl:     <https://w3id.org/biolink/vocab/>
+PREFIX schema: <http://schema.org/>
+PREFIX so:     <https://purl.org/okn/frink/kg/spoke-okn/schema/>
+
+SELECT ?diseaseName ?disease (COUNT(DISTINCT ?dataset) AS ?datasetCount)
+                             (COUNT(DISTINCT ?compound) AS ?treatingCompoundCount)
+WHERE {
+  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {
+    ?disease a bl:Disease ;
+             rdfs:label ?diseaseName .
+    FILTER(STRSTARTS(STR(?disease), "http://purl.obolibrary.org/obo/DOID_"))
+
+    ?statement rdf:object    ?disease ;
+               rdf:predicate so:TREATS_CtD ;
+               rdf:subject   ?compound .
+  }
+
+  # Same term on both sides, deliberately. nde's schema:healthCondition carries MONDO (3,364
+  # terms), NCIT (703), DOID (288) and HP (258); spoke-okn's biolink:Disease is 100% DOID (180),
+  # so the DOID filter above is a guard, not a restriction. Crosswalking nde's MONDO/NCIT
+  # conditions onto their DOID equivalents is a defensible reading of a looser prompt and turns
+  # 8 rows into 55 — the summary now closes that reading rather than the key rejecting it.
+  GRAPH <https://purl.org/okn/frink/kg/nde> {
+    ?dataset schema:healthCondition ?disease .
+  }
+}
+GROUP BY ?disease ?diseaseName
+ORDER BY DESC(?datasetCount) DESC(?treatingCompoundCount) ASC(?diseaseName)

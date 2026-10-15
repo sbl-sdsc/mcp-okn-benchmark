@@ -1,0 +1,182 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX schema: <http://schema.org/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?healthCondition ?label (COUNT(DISTINCT ?dataset) AS ?datasetCount)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?dataset a schema:Dataset ;\\n      schema:healthCondition ?healthCondition .\\n    OPTIONAL { ?healthCondition rdfs:label ?label }\\n  }\\n}\\nGROUP BY ?healthCondition ?label\\nLIMIT 20\\n\"}",
+      "duration_s": 0.348,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"healthCondition\",\n    \"label\",\n    \"datasetCount\"\n  ],\n  \"rows\": [\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0040001\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0040084\",\n      \"datasetCount\": 11\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050025\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050120\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050424\",\n      \"datasetCount\": 645\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050428\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050480\",\n      \"datasetCount\": 2\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050523\",\n      \"datasetCount\": 38\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050553\",\n      \"datasetCount\": 4\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050563\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050686\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050741\",\n      \"datasetCount\": 13\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050748\",\n      \"datasetCount\": 19\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050757\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050770\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050787\",\n      \"datasetCount\": 8\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050801\",\n      \"datasetCount\": 4\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050811\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050920\",\n      \"datasetCount\": 1\n    },\n    {\n      \"healthCondition\": \"http://purl.obolibrary.org/obo/DOID_0050957\",\n      \"datasetCount\": 20\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2296,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?disease ?label ?compound\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?compound ?treatsRelation ?disease .\\n    OPTIONAL { ?disease rdfs:label ?label }\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 1.579,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\",\n    \"compound\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/1650834\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/1834661\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/1940692\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/2213563\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/2258475\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/455195\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/462925\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/463982\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/466838\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/467097\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/467339\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/468676\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/469559\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/470009\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/470075\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/473393\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/474530\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/478132\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/478166\"\n    },\n    {\n      \"disease\": 1,\n      \"compound\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/478572\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2362,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?s ?p ?o\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?s ?p ?o .\\n  }\\n}\\nLIMIT 30\\n\"}",
+      "duration_s": 0.853,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/1650834\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/1834661\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/1940692\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/2213563\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/2258475\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/455195\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/462925\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/463982\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/466838\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/467097\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/467339\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/468676\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/469559\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/470009\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/470075\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/473393\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/474530\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/478132\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/478166\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/478572\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/479991\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/481553\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/68631\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/68706\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/68855\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/68863\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/69021\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/69103\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/69275\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\",\n      \"o\": 1\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/137393719\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/cooccur\",\n      \"o\": 2\n    }\n  ],\n  \"row_count\": 30\n}",
+      "result_chars": 5093,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?type (COUNT(?s) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?s a ?type .\\n  }\\n}\\nGROUP BY ?type\\nLIMIT 50\\n\"}",
+      "duration_s": 3.778,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"type\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"type\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      \"count\": 4307034\n    },\n    {\n      \"type\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/SDoH\",\n      \"count\": 1426\n    },\n    {\n      \"type\": \"https://schema.org/AdministrativeArea\",\n      \"count\": 113882\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/ChemicalEntity\",\n      \"count\": 798\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Disease\",\n      \"count\": 180\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/EnvironmentalFeature\",\n      \"count\": 2\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Gene\",\n      \"count\": 16346\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/OrganismTaxon\",\n      \"count\": 321442\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 841,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\n\\nSELECT ?disease ?diseaseLabel ?compound ?compoundLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease a biolink:Disease ;\\n      rdfs:label ?diseaseLabel .\\n    ?compound a biolink:ChemicalEntity ;\\n      rdfs:label ?compoundLabel ;\\n      biolink:treats ?disease .\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 0.363,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"diseaseLabel\",\n    \"compound\",\n    \"compoundLabel\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 998,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT DISTINCT ?predicate (COUNT(*) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?compound a biolink:ChemicalEntity ;\\n      ?predicate ?object .\\n    ?object a biolink:Disease .\\n  }\\n}\\nGROUP BY ?predicate\\n\"}",
+      "duration_s": 0.507,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\n  \"vars\": [\n    \"predicate\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/CONTRAINDICATES_CcD\",\n      \"count\": 51\n    },\n    {\n      \"predicate\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD\",\n      \"count\": 163\n    }\n  ],\n  \"row_count\": 2\n}",
+      "result_chars": 314,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX sp: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\n\\nSELECT ?disease ?diseaseLabel\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?compound a biolink:ChemicalEntity ;\\n      sp:TREATS_CtD ?disease .\\n    ?disease a biolink:Disease ;\\n      rdfs:label ?diseaseLabel .\\n  }\\n}\\nLIMIT 20\\n\"}",
+      "duration_s": 0.327,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"diseaseLabel\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0050589\",\n      \"diseaseLabel\": \"inflammatory bowel disease\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0050830\",\n      \"diseaseLabel\": \"peripheral artery disease\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0060060\",\n      \"diseaseLabel\": \"non-Hodgkin lymphoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0060060\",\n      \"diseaseLabel\": \"non-Hodgkin lymphoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0060060\",\n      \"diseaseLabel\": \"non-Hodgkin lymphoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"diseaseLabel\": \"colorectal carcinoma\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10241\",\n      \"diseaseLabel\": \"thalassemia\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10283\",\n      \"diseaseLabel\": \"prostate cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10283\",\n      \"diseaseLabel\": \"prostate cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10283\",\n      \"diseaseLabel\": \"prostate cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10283\",\n      \"diseaseLabel\": \"prostate cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10534\",\n      \"diseaseLabel\": \"stomach cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10534\",\n      \"diseaseLabel\": \"stomach cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_10652\",\n      \"diseaseLabel\": \"Alzheimer's disease\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2481,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"\\nPREFIX schema: <http://schema.org/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX sp: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\n\\nSELECT ?disease ?diseaseLabel ?datasetCount ?compoundCount\\nWHERE {\\n  # Get disease from NDE (health conditions of datasets)\\n  {\\n    SELECT ?disease ?diseaseLabel (COUNT(DISTINCT ?dataset) AS ?datasetCount)\\n    WHERE {\\n      GRAPH <https://purl.org/okn/frink/kg/nde> {\\n        ?dataset a schema:Dataset ;\\n          schema:healthCondition ?disease .\\n        OPTIONAL { ?disease rdfs:label ?diseaseLabel }\\n      }\\n    }\\n    GROUP BY ?disease ?diseaseLabel\\n  }\\n  \\n  # Get disease from SPOKE-OKN (treated by compounds)\\n  {\\n    SELECT ?disease (COUNT(DISTINCT ?compound) AS ?compoundCount)\\n    WHERE {\\n      GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n        ?compound a biolink:ChemicalEntity ;\\n          sp:TREATS_CtD ?disease .\\n        ?disease a biolink:Disease .\\n      }\\n    }\\n    GROUP BY ?disease\\n  }\\n}\\nORDER BY DESC(?datasetCount) DESC(?compoundCount) ASC(?diseaseLabel)\\n\"}",
+      "duration_s": 0.598,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"diseaseLabel\",\n    \"datasetCount\",\n    \"compoundCount\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4159\",\n      \"datasetCount\": 129,\n      \"compoundCount\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1612\",\n      \"datasetCount\": 79,\n      \"compoundCount\": 8\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_6543\",\n      \"datasetCount\": 7,\n      \"compoundCount\": 4\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1319\",\n      \"datasetCount\": 6,\n      \"compoundCount\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3312\",\n      \"datasetCount\": 2,\n      \"compoundCount\": 4\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_11054\",\n      \"datasetCount\": 1,\n      \"compoundCount\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4362\",\n      \"datasetCount\": 1,\n      \"compoundCount\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_5419\",\n      \"datasetCount\": 1,\n      \"compoundCount\": 2\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 1124,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?disease ?label\\nWHERE {\\n  VALUES ?disease {\\n    <http://purl.obolibrary.org/obo/DOID_4159>\\n    <http://purl.obolibrary.org/obo/DOID_1612>\\n    <http://purl.obolibrary.org/obo/DOID_6543>\\n    <http://purl.obolibrary.org/obo/DOID_1319>\\n    <http://purl.obolibrary.org/obo/DOID_3312>\\n    <http://purl.obolibrary.org/obo/DOID_11054>\\n    <http://purl.obolibrary.org/obo/DOID_4362>\\n    <http://purl.obolibrary.org/obo/DOID_5419>\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?disease rdfs:label ?label\\n  }\\n}\\n\"}",
+      "duration_s": 0.168,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 954,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\n\\nSELECT ?disease ?label\\nWHERE {\\n  VALUES ?disease {\\n    <http://purl.obolibrary.org/obo/DOID_4159>\\n    <http://purl.obolibrary.org/obo/DOID_1612>\\n    <http://purl.obolibrary.org/obo/DOID_6543>\\n    <http://purl.obolibrary.org/obo/DOID_1319>\\n    <http://purl.obolibrary.org/obo/DOID_3312>\\n    <http://purl.obolibrary.org/obo/DOID_11054>\\n    <http://purl.obolibrary.org/obo/DOID_4362>\\n    <http://purl.obolibrary.org/obo/DOID_5419>\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?disease rdfs:label ?label\\n  }\\n}\\n\"}",
+      "duration_s": 0.167,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_11054\",\n      \"label\": \"urinary bladder cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1319\",\n      \"label\": \"brain cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1612\",\n      \"label\": \"breast cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3312\",\n      \"label\": \"bipolar disorder\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4159\",\n      \"label\": \"skin cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4362\",\n      \"label\": \"cervical cancer\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_5419\",\n      \"label\": \"schizophrenia\"\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_6543\",\n      \"label\": \"acne\"\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 923,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "532 chars of CSV",
+      "duration_s": 0.003,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 10,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 11,
+    "queries_run": 10,
+    "queries_ok": 10,
+    "queries_errored": 0,
+    "queries_introspective": 2,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 2
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 8.691,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

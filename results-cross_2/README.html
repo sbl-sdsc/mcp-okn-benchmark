@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cross-graph study — what the tooling is worth</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>The cross-graph study — what the tooling is worth</h1>
+<p>Three models — Opus 5, Sonnet 5, Haiku 4.5 — over twelve cross-graph joins in three tool conditions, three attempts each: <strong>324 episodes</strong>. Written up in <a href="SUMMARY.html"><code>SUMMARY.md</code></a> and as self-contained HTML in <a href="SUMMARY.html"><code>SUMMARY.html</code></a>.</p>
+<p>This is the only one of the three studies with an <strong>ablation axis</strong> — the full toolkit with the graph named, the full toolkit with the graph withheld, and twenty of the twenty-three tools withheld at the proxy — which is what lets it price the tooling rather than only measure the models. Read it against <a href="../results-single_2/README.html"><code>results-single_2/</code></a>, the floor, which says what each model can do when nothing is in the way.</p>
+<table><thead><tr>
+<th>What</th>
+<th>Where</th>
+</tr></thead><tbody>
+<tr><td>the three-arm runs, 108 episodes each</td><td><a href="../runs-opus-cross_2/README.html"><code>runs-opus-cross_2/</code></a>, <a href="../runs-sonnet-cross_2/README.html"><code>runs-sonnet-cross_2/</code></a>, <a href="../runs-haiku-cross_2/README.html"><code>runs-haiku-cross_2/</code></a></td></tr>
+<tr><td>the corpus</td><td><a href="../benchmarks-cross/README.html"><code>benchmarks-cross/</code></a></td></tr>
+<tr><td>the F1 grid, for telling a near miss from a collapse</td><td><a href="f1-by-model.svg"><code>f1-by-model.svg</code></a></td></tr>
+<tr><td>the single-graph floor, same build and settings</td><td><a href="../results-single_2/README.html"><code>results-single_2/</code></a></td></tr>
+<tr><td>unprompted ontology expansion, same build</td><td><a href="../results-ontology_2/README.html"><code>results-ontology_2/</code></a></td></tr>
+</tbody></table>
+<h2>The short version</h2>
+<p><strong>Removing twenty of the twenty-three tools barely moves accuracy and multiplies endpoint time by up to 37×.</strong></p>
+<ul>
+<li><strong>Opus is at ceiling equipped</strong> — 12/12 records always exact, mean F1 1.0000, zero flaky. The discovery and join-planning layer buys it no accuracy at all on this corpus.</li>
+<li><strong>Sonnet is flat under ablation</strong> (8 → 8 records) and <strong>Haiku collapses</strong> (4 → 0 always exact, though 9 of 12 exact at least once).</li>
+<li><strong>The cost is paid at the endpoint.</strong> Median server time per episode rises 11× for Opus, 37× for Sonnet, 7× for Haiku. To reach half its equipped score the ablated agent needs <strong>12–38× the server-time budget but only 1.1–3.1× the token budget</strong> — a study that priced only tokens would conclude the tools were worth nothing.</li>
+<li><strong>The leak guard fired 328 times</strong> in the ablated arm — 24 for Opus, 98 for Sonnet, 206 for Haiku. The weakest model spent by far the most effort trying to recover what had been taken away.</li>
+</ul>
+<h2>Two records that were wrong about themselves</h2>
+<p>The ablation arm diagnosed a corpus defect. Under the old prompts, <code>ncipidkg_cross</code> scored <strong>0/3 equipped, 0/3 with the KG unnamed, and 3/3 ablated</strong>: the arm that could not see the server's metadata was the only one that got it right. The cause was a crosswalk recipe phrasing a recall optimisation as an instruction — <em>"TWO LEGS, both required"</em>, one leg being <code>owl:sameAs</code>, which in ncipidkg is an alias table rather than an entity mapping.</p>
+<p>Fixing the server was necessary but not sufficient. The agent's answer turned out to be the benchmark's own key with <code>owl:sameAs?</code> added, row for row — the two disagreed about whether a variant recorded under a secondary accession counts, and the prompt never said. Both <code>ncipidkg_cross</code> and <code>nde_cross</code> were tightened in the corpus, and both now pass in every arm that is not simply hard. The tightened prose cost the ablated arm nothing: Opus scores 11 records at F1 0.9722 under both the old and the new wording.</p>
+<p><strong>Every episode in this study ran against the final corpus.</strong> Sonnet and Haiku ran after the edits; Opus's affected records were re-run under <code>--resume</code>, which refuses to reuse an episode whose recorded <code>prompt.txt</code> no longer matches.</p>
+<h2>Caveats</h2>
+<ul>
+<li><strong>The §4 attribution is an Opus result.</strong> It rests on Opus's ablated arm being frozen across builds. Sonnet's moved on six of twelve records; Haiku's is flaky on nine. Not a general property.</li>
+<li><strong>n is small and Haiku is noisy.</strong> Flaky counts are 8, 7 and 9 of 12 across Haiku's arms, so most of its comparisons sit inside run-to-run variance.</li>
+<li><strong>Four of 324 episodes hit the 900s deadline</strong>, so server-time and cost totals are lower bounds in three of the nine cells.</li>
+<li><strong>The ablation is coarse</strong> — twenty tools at once measures the layer, not any single tool.</li>
+</ul>
+<h2>Rebuilding</h2>
+<pre><code>uv run python results-cross_2/build_stats.py       # every number in SUMMARY.md, recomputed
+uv run python results-cross_2/build_comparison.py  # the seven figures
+uv run python results-cross_2/build_budget.py      # the tables in §9
+uv run python results-cross_2/build_html.py        # SUMMARY.html
+./results-cross_2/build_png.sh                     # PNG copies
+uv run python build_readme_html.py                 # this README and every other</code></pre>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 63.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: an empty result (header row only).\n\n**What I checked**\n- Join recipe (`nde` ↔ `oard-kg`): shared key MONDO, `schema:healthCondition` (NDE) ↔ `biolink:subject`/`biolink:object` (OARD).\n- \"cardiovascular disease\" resolves in NDE to `http://purl.obolibrary.org/obo/MONDO_0004995` (\"cardiovascular disorder\"); the other name matches were HP/NCIT findings, not the disease term.\n- NDE side: 447 distinct datasets for MONDO_0004995.\n- OARD side: MONDO_0004995 appears in **zero** triples — no `DiseaseToPhenotypicFeatureAssociation`, no label, nothing (verified the IRI form is correct by sampling other MONDO terms that do join).\n\nPer your instruction not to expand to subtypes/descendants, the intersection is empty, so the CSV contains only the header `condition_name,condition_iri,dataset_count`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

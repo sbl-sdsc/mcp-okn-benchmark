@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 215.31,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-sonnet-5",
+  "result_text": "Submitted an empty result table (header row only: `condition_name,condition_iri,dataset_count`).\n\nUsing the exact term \"autoimmune disease\" (MONDO_0007179, without expanding to subtypes/descendants), I confirmed:\n- **nde**: datasets exist tagged with `schema:healthCondition = MONDO_0007179` (\"autoimmune disease\").\n- **oard-kg**: MONDO_0007179 does not appear anywhere as a node (neither as `biolink:subject` nor `biolink:object` of any Disease-to-PhenotypicFeature association, nor with any triples at all).\n\nSince the condition has no EHR-derived phenotype associations in oard-kg under the exact term as given (no expansion to subtypes like lupus, RA, MS, etc.), the intersection of \"has datasets in nde\" AND \"has EHR associations in oard-kg\" is empty for this exact disease term — hence the header-only CSV.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

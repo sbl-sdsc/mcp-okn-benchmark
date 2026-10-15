@@ -1,0 +1,600 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } FILTER(CONTAINS(STR(?g), \\\"biomarker\\\") || CONTAINS(STR(?g), \\\"oard\\\")) } LIMIT 20\"}",
+      "duration_s": 60.92,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: Filter (CONTAINS(STR(?g), \\\"biomarker\\\") || CONTAINS(STR(?g), \\\"oard\\\"))\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } FILTER(CONTAINS(STR(?g), \\\"biomarker\\\") || CONTAINS(STR(?g), \\\"oard\\\")) } LIMIT 20\"\n}",
+      "result_chars": 319,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: Filter (CONTAINS(STR(?g), \\\"biomarker\\\") || CONTAINS(STR(?g), \\\"oard\\\"))\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } FILTER(CONTAINS(STR(?g), \\\"biomarker\\\") || CONTAINS(STR(?g), \\\"oard\\\")) } LIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) as ?c) WHERE { GRAPH <https://frink.renci.org/graph/biomarkerkg/> { ?s ?p ?o } } GROUP BY ?p LIMIT 50\"}",
+      "duration_s": 21.068,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"c\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g (COUNT(*) as ?c) WHERE { GRAPH ?g { ?s a ?o } } GROUP BY ?g LIMIT 200\"}",
+      "duration_s": 0.173,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 500: Tried to allocate 37.8 GB, but only 15.4 GB were available\\nQuery:\\nSELECT ?g (COUNT(*) as ?c) WHERE { GRAPH ?g { ?s a ?o } } GROUP BY ?g LIMIT 200\"\n}",
+      "result_chars": 199,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 500: Tried to allocate 37.8 GB, but only 15.4 GB were available\\nQuery:\\nSELECT ?g (COUNT(*) as ?c) WHERE { GRAPH ?g { ?s a ?o } } GROUP BY ?g LIMIT 200"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s a ?o } } LIMIT 200\"}",
+      "duration_s": 0.164,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 500: Tried to allocate 37.8 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s a ?o } } LIMIT 200\"\n}",
+      "result_chars": 179,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 500: Tried to allocate 37.8 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s a ?o } } LIMIT 200"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?label WHERE { ?g a <http://rdfs.org/ns/void#Dataset> . OPTIONAL{?g rdfs:label ?label} } LIMIT 100\"}",
+      "duration_s": 0.178,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Prefix rdfs was not registered using a PREFIX declaration\\nQuery:\\nSELECT ?g ?label WHERE { ?g a <http://rdfs.org/ns/void#Dataset> . OPTIONAL{?g rdfs:label ?label} } LIMIT 100\"\n}",
+      "result_chars": 249,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Prefix rdfs was not registered using a PREFIX declaration\\nQuery:\\nSELECT ?g ?label WHERE { ?g a <http://rdfs.org/ns/void#Dataset> . OPTIONAL{?g rdfs:label ?label} } LIMIT 100"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s rdfs:label ?o } FILTER(CONTAINS(LCASE(STR(?g)), \\\"biomarker\\\")) } LIMIT 20\"}",
+      "duration_s": 60.965,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: Filter (CONTAINS(LCASE(STR(?g)), \\\"biomarker\\\"))\\nQuery:\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s rdfs:label ?o } FILTER(CONTAINS(LCASE(STR(?g)), \\\"biomarker\\\")) } LIMIT 20\"\n}",
+      "result_chars": 332,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: Filter (CONTAINS(LCASE(STR(?g)), \\\"biomarker\\\"))\\nQuery:\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s rdfs:label ?o } FILTER(CONTAINS(LCASE(STR(?g)), \\\"biomarker\\\")) } LIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"ASK { GRAPH <https://frink.renci.org/graph/biomarker-kg/> { ?s ?p ?o } }\"}",
+      "duration_s": 26.949,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 924,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"ASK { GRAPH <https://frink.renci.org/graph/biomarkerkg/> { ?s ?p ?o } }\"}",
+      "duration_s": 26.567,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 924,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"ASK { GRAPH <https://frink.renci.org/graph/oard-kg/> { ?s ?p ?o } }\"}",
+      "duration_s": 26.845,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 924,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"ASK { GRAPH <https://purl.org/okn/frink/kg/biomarker-kg> { ?s ?p ?o } }\"}",
+      "duration_s": 26.92,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 924,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"ASK { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s ?p ?o } }\"}",
+      "duration_s": 1.088,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 924,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT * WHERE { ?g a <http://rdfs.org/ns/void#Dataset> } LIMIT 100\"}",
+      "duration_s": 0.433,
+      "ok": true,
+      "error": null,
+      "row_count": 100,
+      "result": "{\n  \"vars\": [\n    \"g\"\n  ],\n  \"rows\": [\n    {\n      \"g\": \"http://id.nlm.nih.gov/mesh/void#MeSHRDF\"\n    },\n    {\n      \"g\": \"https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF-Genes.ttl\"\n    },\n    {\n      \"g\": \"https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF.ttl\"\n    },\n    {\n      \"g\": \"https://aopwiki.rdf.bigcat-bioinformatics.org/HGNCgenes.txt\"\n    },\n    {\n      \"g\": \"https://proconsortium.org/download/current/promapping.txt\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/2131c446e33d43565131382f690543d9/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/2131c446e33d43565131382f690543d9/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/2131c446e33d43565131382f690543d9\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/25fc258d3ba1e1ffbc37bfa088befffd/target/71e025e3ed797d25ced0e579c55c4253\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/25fc258d3ba1e1ffbc37bfa088befffd\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3674ef1429f7057403ee90b22589459f/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3674ef1429f7057403ee90b22589459f/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3674ef1429f7057403ee90b22589459f\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/38e1536b72babc1a393bbfc37d7a86eb/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/38e1536b72babc1a393bbfc37d7a86eb/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/38e1536b72babc1a393bbfc37d7a86eb\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3e1c5679bf0e1c4758d1d064f46fab39/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3e1c5679bf0e1c4758d1d064f46fab39/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3e1c5679bf0e1c4758d1d064f46fab39\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3e2f60daa912b4bbfdda79d75fe2752b/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3e2f60daa912b4bbfdda79d75fe2752b/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/3e2f60daa912b4bbfdda79d75fe2752b\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/4f75ce12336ab89a4edebd807cd62265/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/4f75ce12336ab89a4edebd807cd62265/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/4f75ce12336ab89a4edebd807cd62265\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/7e72e214b08c0478192cb924f8fdd396/target/05326e66ffdb699ddd0db33c8b07af4e\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/7e72e214b08c0478192cb924f8fdd396\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/a037bb879bd8c3d481c8ee89a4df08aa/target/71e025e3ed797d25ced0e579c55c4253\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/a037bb879bd8c3d481c8ee89a4df08aa\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/a545e9aeaf17d0242ae410474b327d04/target/05326e66ffdb699ddd0db33c8b07af4e\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/a545e9aeaf17d0242ae410474b327d04\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/be3d9cb9234a78e8d9549f89cb426ba6/target/78c723fdd657305a2bcb28f459cba690\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/be3d9cb9234a78e8d9549f89cb426ba6/target/be3d9cb9234a78e8d9549f89cb426ba6\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/be3d9cb9234a78e8d9549f89cb426ba6\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/bee9e5e3caedb0bf1b31da9b41c47157/target/05326e66ffdb699ddd0db33c8b07af4e\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/bee9e5e3caedb0bf1b31da9b41c47157\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/c74e2b735dd8dc85ad0ee3510c33925f/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/c74e2b735dd8dc85ad0ee3510c33925f\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/cf78d2129741f45b67dba6024ee34fe6/target/860fa71e750521c61147f43b932a1eac\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/cf78d2129741f45b67dba6024ee34fe6\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/f31288f45557f654fc2db4a369bebfa7/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/f31288f45557f654fc2db4a369bebfa7/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e/property/f31288f45557f654fc2db4a369bebfa7\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/05326e66ffdb699ddd0db33c8b07af4e\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/0593966383c6cdb7d91809ce6aa80481/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/0593966383c6cdb7d91809ce6aa80481/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/0593966383c6cdb7d91809ce6aa80481\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/0c2a97216f26ec251acd005c29745fdf/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/0c2a97216f26ec251acd005c29745fdf/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/0c2a97216f26ec251acd005c29745fdf\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/bee9e5e3caedb0bf1b31da9b41c47157/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/bee9e5e3caedb0bf1b31da9b41c47157/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/bee9e5e3caedb0bf1b31da9b41c47157\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/c74e2b735dd8dc85ad0ee3510c33925f/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481/property/c74e2b735dd8dc85ad0ee3510c33925f\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0593966383c6cdb7d91809ce6aa80481\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/0c2a97216f26ec251acd005c29745fdf/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/0c2a97216f26ec251acd005c29745fdf/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/0c2a97216f26ec251acd005c29745fdf\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/10a2b68e090fc22a4421947526be1e64/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/10a2b68e090fc22a4421947526be1e64/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/10a2b68e090fc22a4421947526be1e64\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/bee9e5e3caedb0bf1b31da9b41c47157/target/068943a4cc6bdc45be2452aba872e85a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/bee9e5e3caedb0bf1b31da9b41c47157\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/c74e2b735dd8dc85ad0ee3510c33925f/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a/property/c74e2b735dd8dc85ad0ee3510c33925f\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/068943a4cc6bdc45be2452aba872e85a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/0c2a97216f26ec251acd005c29745fdf/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/0c2a97216f26ec251acd005c29745fdf/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/0c2a97216f26ec251acd005c29745fdf\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/0c45c6209894ccdbe319372370b38cfa/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/0c45c6209894ccdbe319372370b38cfa/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/0c45c6209894ccdbe319372370b38cfa\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/bee9e5e3caedb0bf1b31da9b41c47157/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/bee9e5e3caedb0bf1b31da9b41c47157/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/bee9e5e3caedb0bf1b31da9b41c47157\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/c74e2b735dd8dc85ad0ee3510c33925f/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa/property/c74e2b735dd8dc85ad0ee3510c33925f\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/0c45c6209894ccdbe319372370b38cfa\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/0c2a97216f26ec251acd005c29745fdf/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/0c2a97216f26ec251acd005c29745fdf/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/0c2a97216f26ec251acd005c29745fdf\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/172e57c59558e48f8ee14841b778d071/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/172e57c59558e48f8ee14841b778d071/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/172e57c59558e48f8ee14841b778d071\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/bee9e5e3caedb0bf1b31da9b41c47157/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/bee9e5e3caedb0bf1b31da9b41c47157/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/bee9e5e3caedb0bf1b31da9b41c47157\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/c74e2b735dd8dc85ad0ee3510c33925f/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071/property/c74e2b735dd8dc85ad0ee3510c33925f\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/172e57c59558e48f8ee14841b778d071\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/1ca0598f5b02a4d08467b27f368abaec/property/0c2a97216f26ec251acd005c29745fdf/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/1ca0598f5b02a4d08467b27f368abaec/property/0c2a97216f26ec251acd005c29745fdf/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/1ca0598f5b02a4d08467b27f368abaec/property/0c2a97216f26ec251acd005c29745fdf\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/1ca0598f5b02a4d08467b27f368abaec/property/10a2b68e090fc22a4421947526be1e64/datatype/4e598fd1b2c9ef9bd360334e0ef7610a\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/1ca0598f5b02a4d08467b27f368abaec/property/10a2b68e090fc22a4421947526be1e64/target/6ca180eec8f0eb9449678431a268aa08\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>/class/1ca0598f5b02a4d0846...",
+      "result_chars": 16609,
+      "redacted": [
+        "biobricks-aopwiki"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o } } LIMIT 5\"}",
+      "duration_s": 0.162,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 500: Tried to allocate 37.8 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o } } LIMIT 5\"\n}",
+      "result_chars": 225,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 500: Tried to allocate 37.8 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o } } LIMIT 5"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?s WHERE { GRAPH ?g { ?s a <http://www.w3.org/2002/07/owl#Ontology> } } LIMIT 200\"}",
+      "duration_s": 0.234,
+      "ok": true,
+      "error": null,
+      "row_count": 114,
+      "result": "{\n  \"vars\": [\n    \"g\",\n    \"s\"\n  ],\n  \"rows\": [\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://asu.edu/semantics/SUDOKN/\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://id.nlm.nih.gov/mesh/vocab#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/aism/aism-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/apo.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/bspo.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/chmo/chmo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/cl/cl-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/clao.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/cob.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/colao/colao-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/dpo/dpo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/eco/eco-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/ecto/ecto-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/emapa.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/envo/envo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/fbbt/fbbt-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/fbcv/fbcv-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/fbdv/fbdv-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/foodon.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/FOODON/external/foodon_lite#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/fypo/fypo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/go/extensions/go-bfo-bridge.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/go/go-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/hao.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/hp/hp-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/iao.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/lepao/lepao-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/life-stages/components/hsapdv.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/life-stages/components/mmusdv.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/ma.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/maxo/maxo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/mi.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/mmo.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/mondo/mondo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/mp/mp-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/mro.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/nbo/nbo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/ncbitaxon.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/ncit.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/oarcs.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/oba/oba-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/obi/obi-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/pato/pato-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/pcl/pcl-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/pco/pco-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/peco.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/phases.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/po.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/ppo.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/pr/pr-asserted.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/ro/ro-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/so.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/to.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/uberon/bridge/cl-bridge-to-caro.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/uberon/bridge/cl-bridge-to-fbbt.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/uberon/bridge/uberon-bridge-to-caro.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/uberon/bridge/uberon-bridge-to-fbbt.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/uberon/uberon-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/uo.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/vbo/vbo-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/wbbt/wbbt-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/wbls/wbls-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/wbphenotype/wbphenotype-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.obolibrary.org/obo/zfa/zfa-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.org/spatialai/spatial/spatial-full\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.org/spatialai/spatial/spatial-full\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.org/spatialai/spatial/spatial-full\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://purl.org/spatialai/spatial/spatial-full\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/schema/facade/qudt\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/schema/qudt\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/vocab/dimensionvector\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/vocab/prefix\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/vocab/quantitykind\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/vocab/sou\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://qudt.org/2.1/vocab/unit\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://sail.ua.edu/<redacted>/ontology\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://<redacted>.spatialai.org/v1/me-mgs\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://translator.renci.org/ubergraph-axioms.ofn\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/comptox_ext#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/contaminoso-full#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/contaminoso-materialsample-ext#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/contaminoso-stad-qudt#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/contaminoso#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/dsstox_ext#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/v1/comptox_ext#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/v1/contaminoso-core#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/v1/contaminoso-full#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/v1/contaminoso-materialsample-ext#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/v1/contaminoso-stad-qudt#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/coso/v1/contaminoso#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/epa-frs#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/fio#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/naics#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/v1/epa-frs#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/v1/epa-frs#controlledVocab\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/v1/fio#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/fio/v1/naics#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/<redacted>/v1/me-egad#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/<redacted>/v1/me-egad#controlledVocab\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/<redacted>/v1/us-epa-ghg#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/<redacted>/v1/us-wqp#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/<redacted>/v1/us-wqp#\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://w3id.org/<redacted>/v1/us-wqp#controlledVocab\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://wikiba.se/ontology#Dump\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://www.linkedmodel.org/schema/dtype\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://www.linkedmodel.org/schema/vaem\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://www.semanticweb.org/efive\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://www.w3.org/2004/02/skos/core\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"http://www.w3.org/ns/sosa/\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"https://climatepub4kg.github.io/ontology\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"https://idir.uta.edu/sockg-ontology/ontology.ttl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"https://purl.brain-bican.org/ontology/mbao/mbao-base.owl\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"https://rdaccelerate.org/resource/knowledge-graph\"\n    },\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/<redacted>\",\n      \"s\": \"https://w3id.org/orcidio/orcidio.owl\"\n    }\n  ],\n  \"row_count\": 114\n}",
+      "result_chars": 14344,
+      "redacted": [
+        "biobricks-mesh",
+        "climatemodelskg",
+        "fiokg",
+        "hydrologykg",
+        "phaseskg",
+        "rdkg",
+        "ruralkg",
+        "sawgraph",
+        "sockg",
+        "spatialkg",
+        "sudokn",
+        "ubergraph",
+        "wikidata"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o } } LIMIT 5\"}",
+      "duration_s": 2.446,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://pubchem.ncbi.nlm.nih.gov/compound/439681\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"(2R,3S)-2-methylcitric acid\"\n    },\n    {\n      \"s\": \"https://pubchem.ncbi.nlm.nih.gov/compound/428\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"1,3-Propanediamine\"\n    },\n    {\n      \"s\": \"https://pubchem.ncbi.nlm.nih.gov/compound/6238\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"17-Hydroxyprogesterone\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/DOID_0050573\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"2-hydroxyglutaric aciduria\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/MONDO_0016001\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"2-hydroxyglutaric aciduria\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 919,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s ?p ?o } } LIMIT 5\"}",
+      "duration_s": 0.888,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"https://rare.cohd.io/result_count_00649a3eaac5\",\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_object\",\n      \"o\": 11\n    },\n    {\n      \"s\": \"https://rare.cohd.io/result_count_00ef974b2e39\",\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_object\",\n      \"o\": 11\n    },\n    {\n      \"s\": \"https://rare.cohd.io/result_count_011a72c1e913\",\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_object\",\n      \"o\": 11\n    },\n    {\n      \"s\": \"https://rare.cohd.io/result_count_03d198bdeeb3\",\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_object\",\n      \"o\": 11\n    },\n    {\n      \"s\": \"https://rare.cohd.io/result_count_046b274c5fd9\",\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_object\",\n      \"o\": 11\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 849,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o } } LIMIT 200\"}",
+      "duration_s": 20.906,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000002\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000003\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000006\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000008\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000009\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000011\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000015\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000016\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000017\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/OBCI_1000018\"\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/source\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\"\n    }\n  ],\n  \"row_count\": 13\n}",
+      "result_chars": 963,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s ?p ?o } } LIMIT 200\"}",
+      "duration_s": 21.635,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://www.geneontology.org/formats/oboInOwl#inSubset\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/category\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_object\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/concept_count_subject\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/concept_pair_count\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/dataset_count\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/has_study_results\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/has_supporting_studies\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/log_odds_ratio\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/object\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/predicate\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/subject\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/supporting_data_set\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/total_sample_size\"\n    }\n  ],\n  \"row_count\": 17\n}",
+      "result_chars": 1308,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p ?label WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?p a <http://www.w3.org/2002/07/owl#ObjectProperty> . OPTIONAL{?p <http://www.w3.org/2000/01/rdf-schema#label> ?label} } } LIMIT 50\"}",
+      "duration_s": 0.421,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"label\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 948,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?prop ?label WHERE { VALUES ?prop { <http://purl.obolibrary.org/obo/OBCI_1000002> <http://purl.obolibrary.org/obo/OBCI_1000003> <http://purl.obolibrary.org/obo/OBCI_1000006> <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000009> <http://purl.obolibrary.org/obo/OBCI_1000011> <http://purl.obolibrary.org/obo/OBCI_1000015> <http://purl.obolibrary.org/obo/OBCI_1000016> <http://purl.obolibrary.org/obo/OBCI_1000017> <http://purl.obolibrary.org/obo/OBCI_1000018> } GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?prop <http://www.w3.org/2000/01/rdf-schema#label> ?label } }\"}",
+      "duration_s": 0.35,
+      "ok": true,
+      "error": null,
+      "row_count": 9,
+      "result": "{\n  \"vars\": [\n    \"prop\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000002\",\n      \"label\": \"diagnostic_for\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000003\",\n      \"label\": \"monitors_status_of\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000006\",\n      \"label\": \"prognostic_for\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000008\",\n      \"label\": \"indicates_risk_of_developing\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000009\",\n      \"label\": \"indicated_by_above_normal_level_of\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000011\",\n      \"label\": \"has_BEST_classification\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000015\",\n      \"label\": \"indicated_by_below_normal_level_of\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000016\",\n      \"label\": \"indicated_by_presence_of\"\n    },\n    {\n      \"prop\": \"http://purl.obolibrary.org/obo/OBCI_1000018\",\n      \"label\": \"determined_using_sample_from\"\n    }\n  ],\n  \"row_count\": 9\n}",
+      "result_chars": 1122,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?bio ?biolabel ?dis ?dislabel WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis . OPTIONAL{?bio <http://www.w3.org/2000/01/rdf-schema#label> ?biolabel} OPTIONAL{?dis <http://www.w3.org/2000/01/rdf-schema#label> ?dislabel} } } LIMIT 10\"}",
+      "duration_s": 2.221,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"bio\",\n    \"biolabel\",\n    \"dis\",\n    \"dislabel\"\n  ],\n  \"rows\": [\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2368-6\",\n      \"biolabel\": \"Increased level of metabolite alanine/LOINC:13704-2\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_0080013\",\n      \"dislabel\": \"obsolete mitochondrial disease\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2552-1\",\n      \"biolabel\": \"Decreased Transthyretin (TTR) [biomarker_term_in_review]\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_11802\",\n      \"dislabel\": \"obsolete protein deficiency\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB1982-1\",\n      \"biolabel\": \"Decreased level of metabolite renin/LOINC:103560-9\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB1980-1\",\n      \"biolabel\": \"Decreased level of metabolite aldosterone/LOINC:103560-9\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2302-1\",\n      \"biolabel\": \"Decreased level of metabolite aldosterone/LOINC:13482-5\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2784-1\",\n      \"biolabel\": \"Decreased level of metabolite aldosterone/LOINC:15010-2\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2786-1\",\n      \"biolabel\": \"Decreased level of metabolite aldosterone/LOINC:15012-8\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2660-1\",\n      \"biolabel\": \"Decreased level of metabolite aldosterone/LOINC:14586-2\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2662-1\",\n      \"biolabel\": \"Decreased level of metabolite aldosterone/LOINC:14587-0\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_12251\",\n      \"dislabel\": \"obsolete hypoaldosteronism\"\n    },\n    {\n      \"bio\": \"https://biomarkerkb.org/biomarker/BB2372-1\",\n      \"biolabel\": \"Decreased level of metabolite asparagine/LOINC:13710-9\",\n      \"dis\": \"http://purl.obolibrary.org/obo/DOID_13581\",\n      \"dislabel\": \"obsolete magnesium deficiency\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 2649,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?pred WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s <https://w3id.org/biolink/vocab/predicate> ?pred } } LIMIT 50\"}",
+      "duration_s": 0.194,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\n  \"vars\": [\n    \"pred\"\n  ],\n  \"rows\": [\n    {\n      \"pred\": \"https://w3id.org/biolink/vocab/negatively_correlated_with\"\n    },\n    {\n      \"pred\": \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    }\n  ],\n  \"row_count\": 2\n}",
+      "result_chars": 238,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?cat WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s <https://w3id.org/biolink/vocab/category> ?cat } } LIMIT 50\"}",
+      "duration_s": 0.602,
+      "ok": true,
+      "error": null,
+      "row_count": 9,
+      "result": "{\n  \"vars\": [\n    \"cat\"\n  ],\n  \"rows\": [\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/Dataset\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/Disease\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/PhenotypicFeature\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    },\n    {\n      \"cat\": \"https://w3id.org/biolink/vocab/Study\"\n    }\n  ],\n  \"row_count\": 9\n}",
+      "result_chars": 796,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?assoc ?subj ?obj WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?assoc <https://w3id.org/biolink/vocab/category> <https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation> ; <https://w3id.org/biolink/vocab/subject> ?subj ; <https://w3id.org/biolink/vocab/object> ?obj . } } LIMIT 10\"}",
+      "duration_s": 0.595,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"assoc\",\n    \"subj\",\n    \"obj\"\n  ],\n  \"rows\": [\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0018952\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0033658\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_000091b18e34\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0015265\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0012532\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_00009300e9a9\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0019087\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0001217\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0000d8393763\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0008040\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0100699\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0000deaf804f\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0007896\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0002487\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0000fc45efef\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0005520\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0001034\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0001271e4147\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0018874\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0002488\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0001304d3947\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0005520\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0032948\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_0001428d8158\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0007931\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0002958\"\n    },\n    {\n      \"assoc\": \"https://rare.cohd.io/assoc_000184041379\",\n      \"subj\": \"http://purl.obolibrary.org/obo/MONDO_0019862\",\n      \"obj\": \"http://purl.obolibrary.org/obo/HP_0000616\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1989,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?s <http://www.w3.org/2002/07/owl#equivalentClass> ?o . FILTER(STRSTARTS(STR(?s), \\\"http://purl.obolibrary.org/obo/MONDO_\\\")) FILTER(STRSTARTS(STR(?o), \\\"http://purl.obolibrary.org/obo/DOID_\\\")) } } LIMIT 10\"}",
+      "duration_s": 1.487,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g WHERE { GRAPH ?g { <http://purl.obolibrary.org/obo/mondo/mondo-base.owl> a <http://www.w3.org/2002/07/owl#Ontology> } }\"}",
+      "duration_s": 0.377,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"g\"\n  ],\n  \"rows\": [\n    {\n      \"g\": \"https://purl.org/okn/frink/kg/ubergraph\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 127,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?s ?p ?o . FILTER(STRSTARTS(STR(?s), \\\"http://purl.obolibrary.org/obo/MONDO_\\\")) } } GROUP BY ?p ORDER BY DESC(?c) LIMIT 30\"}",
+      "duration_s": 61.326,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy on ?p\\nQuery:\\nSELECT ?p (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?s ?p ?o . FILTER(STRSTARTS(STR(?s), \\\"http://purl.obolibrary.org/obo/MONDO_\\\")) } } GROUP BY ?p ORDER BY DESC(?c) LIMIT 30\"\n}",
+      "result_chars": 337,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy on ?p\\nQuery:\\nSELECT ?p (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?s ?p ?o . FILTER(STRSTARTS(STR(?s), \\\"http://purl.obolibrary.org/obo/MONDO_\\\")) } } GROUP BY ?p ORDER BY DESC(?c) LIMIT 30"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { <http://purl.obolibrary.org/obo/MONDO_0018952> ?p ?o } } LIMIT 50\"}",
+      "duration_s": 0.356,
+      "ok": true,
+      "error": null,
+      "row_count": 50,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/IAO_0000115\",\n      \"o\": \"Argyria is a rare dermatosis, which can be either localized or systemic, that occurs after prolonged contact and absorption of silver containing compounds over a period of years and that is characterized by irreversible blue-gray to gray-black staining of skin, fingernails and/or mucous membranes, most evident on sun exposed areas of the skin. Silver exposure is usually occupational but may also occur through dental amalgams, the ingestion of colloidal silver, acupuncture needles, orthopedic implants and topical medications (such as silver sulfadiazine).\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/mondo#curated_content_resource\",\n      \"o\": \"https://www.malacards.org/card/argyria\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000001\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000002\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000004\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000040\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/CARO_0000000\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/CARO_0000006\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/COB_0000022\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_1\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_117570\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_117571\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_131567\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_1338369\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_1437010\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_207598\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_2759\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_314146\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_314293\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_314295\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_32523\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_32524\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_32525\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_33154\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_33208\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_33213\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_33511\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_376913\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_40674\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_6072\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_7711\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_7742\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_7776\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_8287\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_89593\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9347\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9443\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9526\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9604\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9605\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_9606\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_Union_0000024\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_Union_0000025\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/NCBITaxon_Union_0000030\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/OBI_0100026\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/UBERON_0000465\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002162\",\n      \"o\": \"http://purl.obolibrary.org/obo/UBERON_0001062\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002320\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000001\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002320\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000002\"\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/RO_0002320\",\n      \"o\": \"http://purl.obolibrary.org/obo/BFO_0000004\"\n    }\n  ],\n  \"row_count\": 50\n}",
+      "result_chars": 7024,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { <http://purl.obolibrary.org/obo/MONDO_0018952> ?p ?o . FILTER(CONTAINS(STR(?o), \\\"DOID\\\")) } }\"}",
+      "duration_s": 0.155,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { <http://purl.obolibrary.org/obo/DOID_12251> ?p ?o } } LIMIT 50\"}",
+      "duration_s": 0.37,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (SUBSTR(STR(?dis),1,40) as ?ns) (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis } } GROUP BY ?ns ORDER BY DESC(?c)\"}",
+      "duration_s": 0.229,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 400: Invalid SPARQL query: The expression \\\"SUBSTR(STR(?dis),1,40)\\\" does not aggregate ?dis. All non-aggregated variables must be part of the GROUP BY clause.\\nQuery:\\nSELECT (SUBSTR(STR(?dis),1,40) as ?ns) (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis } } GROUP BY ?ns ORDER BY DESC(?c)\"\n}",
+      "result_chars": 422,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 400: Invalid SPARQL query: The expression \\\"SUBSTR(STR(?dis),1,40)\\\" does not aggregate ?dis. All non-aggregated variables must be part of the GROUP BY clause.\\nQuery:\\nSELECT (SUBSTR(STR(?dis),1,40) as ?ns) (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis } } GROUP BY ?ns ORDER BY DESC(?c)"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?ns (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis } BIND(SUBSTR(STR(?dis),1,40) as ?ns) } GROUP BY ?ns ORDER BY DESC(?c)\"}",
+      "duration_s": 0.197,
+      "ok": true,
+      "error": null,
+      "row_count": 22,
+      "result": "{\n  \"vars\": [\n    \"ns\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MONDO_000\",\n      \"c\": 1875\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MONDO_001\",\n      \"c\": 461\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MONDO_085\",\n      \"c\": 56\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MONDO_002\",\n      \"c\": 31\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MONDO_010\",\n      \"c\": 26\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MONDO_095\",\n      \"c\": 16\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_1225\",\n      \"c\": 7\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_8639\",\n      \"c\": 5\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_2757\",\n      \"c\": 4\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_4379\",\n      \"c\": 4\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_1358\",\n      \"c\": 3\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_7262\",\n      \"c\": 2\n    },\n    {\n      \"ns\": \"https://www.omim.org/entry/203750\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"https://www.omim.org/entry/251110\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"https://www.omim.org/entry/231670\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"https://www.omim.org/entry/246450\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_0080\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_8477\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_8453\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_3883\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_2385\",\n      \"c\": 1\n    },\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/DOID_1180\",\n      \"c\": 1\n    }\n  ],\n  \"row_count\": 22\n}",
+      "result_chars": 1857,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { <http://purl.obolibrary.org/obo/DOID_9351> ?p ?o } } LIMIT 20\"}",
+      "duration_s": 0.18,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (<redacted>/<redacted>/<redacted> do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 944,
+      "redacted": [
+        "nikg",
+        "ruralkg",
+        "ufokn"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ubergraph> { <http://purl.obolibrary.org/obo/MONDO_0018952> <http://www.geneontology.org/formats/oboInOwl#hasDbXref> ?o } }\"}",
+      "duration_s": 0.125,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"o\": \"GARD:18856\"\n    },\n    {\n      \"o\": \"icd11.foundation:609692407\"\n    },\n    {\n      \"o\": \"MedDRA:10003094\"\n    },\n    {\n      \"o\": \"MESH:D001129\"\n    },\n    {\n      \"o\": \"Orphanet:60014\"\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 282,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?ns (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?assoc <https://w3id.org/biolink/vocab/category> <https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation> ; <https://w3id.org/biolink/vocab/subject> ?subj . BIND(SUBSTR(STR(?subj),1,35) as ?ns) } } GROUP BY ?ns\"}",
+      "duration_s": 1.379,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"ns\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/MOND\",\n      \"c\": 406403\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 153,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dis (COUNT(DISTINCT ?bio) as ?bc) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis } FILTER(STRSTARTS(STR(?dis), \\\"http://purl.obolibrary.org/obo/MONDO_\\\")) } GROUP BY ?dis ORDER BY DESC(?bc) LIMIT 30\"}",
+      "duration_s": 0.208,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"vars\": [\n    \"dis\",\n    \"bc\"\n  ],\n  \"rows\": [\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008667\",\n      \"bc\": 288\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005240\",\n      \"bc\": 194\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0007254\",\n      \"bc\": 38\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015776\",\n      \"bc\": 33\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005155\",\n      \"bc\": 32\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005015\",\n      \"bc\": 31\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008315\",\n      \"bc\": 29\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005300\",\n      \"bc\": 29\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005301\",\n      \"bc\": 29\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0850161\",\n      \"bc\": 29\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009693\",\n      \"bc\": 29\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005148\",\n      \"bc\": 27\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015129\",\n      \"bc\": 27\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005044\",\n      \"bc\": 23\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015104\",\n      \"bc\": 21\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008233\",\n      \"bc\": 21\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009902\",\n      \"bc\": 20\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005267\",\n      \"bc\": 20\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005154\",\n      \"bc\": 20\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0018479\",\n      \"bc\": 19\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008170\",\n      \"bc\": 19\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0002909\",\n      \"bc\": 19\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0003664\",\n      \"bc\": 19\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0004946\",\n      \"bc\": 19\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008378\",\n      \"bc\": 18\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0018874\",\n      \"bc\": 18\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0003009\",\n      \"bc\": 17\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005298\",\n      \"bc\": 16\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0002691\",\n      \"bc\": 16\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0007369\",\n      \"bc\": 15\n    }\n  ],\n  \"row_count\": 30\n}",
+      "result_chars": 2746,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dis (COUNT(DISTINCT ?bio) as ?bc) (COUNT(DISTINCT ?pheno) as ?pc) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?bio <http://purl.obolibrary.org/obo/OBCI_1000002> ?dis }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?assoc <https://w3id.org/biolink/vocab/category> <https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation> ; <https://w3id.org/biolink/vocab/subject> ?dis ; <https://w3id.org/biolink/vocab/object> ?pheno }\\n  FILTER(STRSTARTS(STR(?dis), \\\"http://purl.obolibrary.org/obo/MONDO_\\\"))\\n} GROUP BY ?dis ORDER BY DESC(?bc) DESC(?pc) LIMIT 20\"}",
+      "duration_s": 0.597,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"dis\",\n    \"bc\",\n    \"pc\"\n  ],\n  \"rows\": [\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008667\",\n      \"bc\": 288,\n      \"pc\": 44\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015776\",\n      \"bc\": 33,\n      \"pc\": 1\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008315\",\n      \"bc\": 29,\n      \"pc\": 1218\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009693\",\n      \"bc\": 29,\n      \"pc\": 853\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015129\",\n      \"bc\": 27,\n      \"pc\": 1\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015104\",\n      \"bc\": 21,\n      \"pc\": 6\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0018479\",\n      \"bc\": 19,\n      \"pc\": 142\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0018874\",\n      \"bc\": 18,\n      \"pc\": 1486\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015614\",\n      \"bc\": 14,\n      \"pc\": 464\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009563\",\n      \"bc\": 13,\n      \"pc\": 40\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0019200\",\n      \"bc\": 12,\n      \"pc\": 844\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015194\",\n      \"bc\": 12,\n      \"pc\": 664\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009412\",\n      \"bc\": 12,\n      \"pc\": 405\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005072\",\n      \"bc\": 11,\n      \"pc\": 1013\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0019438\",\n      \"bc\": 10,\n      \"pc\": 263\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0010130\",\n      \"bc\": 10,\n      \"pc\": 120\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0011628\",\n      \"bc\": 9,\n      \"pc\": 566\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005086\",\n      \"bc\": 9,\n      \"pc\": 363\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0005942\",\n      \"bc\": 8,\n      \"pc\": 1\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0007915\",\n      \"bc\": 7,\n      \"pc\": 766\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 2194,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dis ?label WHERE { VALUES ?dis {\\n<http://purl.obolibrary.org/obo/MONDO_0008667>\\n<http://purl.obolibrary.org/obo/MONDO_0015776>\\n<http://purl.obolibrary.org/obo/MONDO_0008315>\\n<http://purl.obolibrary.org/obo/MONDO_0009693>\\n<http://purl.obolibrary.org/obo/MONDO_0015129>\\n<http://purl.obolibrary.org/obo/MONDO_0015104>\\n<http://purl.obolibrary.org/obo/MONDO_0018479>\\n<http://purl.obolibrary.org/obo/MONDO_0018874>\\n<http://purl.obolibrary.org/obo/MONDO_0015614>\\n<http://purl.obolibrary.org/obo/MONDO_0009563>\\n}\\nGRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?dis <http://www.w3.org/2000/01/rdf-schema#label> ?label } }\"}",
+      "duration_s": 0.224,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"dis\",\n    \"label\"\n  ],\n  \"rows\": [\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008315\",\n      \"label\": \"prostate cancer\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0008667\",\n      \"label\": \"von Hippel-Lindau disease\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009563\",\n      \"label\": \"maple syrup urine disease\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0009693\",\n      \"label\": \"plasma cell myeloma\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015104\",\n      \"label\": \"porphyria cutanea tarda\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015129\",\n      \"label\": \"chronic primary adrenal insufficiency\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015614\",\n      \"label\": \"dermatitis herpetiformis\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0015776\",\n      \"label\": \"rhizomelic chondrodysplasia punctata\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0018479\",\n      \"label\": \"congenital adrenal hyperplasia\"\n    },\n    {\n      \"dis\": \"http://purl.obolibrary.org/obo/MONDO_0018874\",\n      \"label\": \"acute myeloid leukemia\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1253,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "838 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 38,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 39,
+    "queries_run": 38,
+    "queries_ok": 38,
+    "queries_errored": 0,
+    "queries_introspective": 8,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 13
+    },
+    "upstream_soft_errors": {
+      "sparql_query": 8
+    },
+    "server_time_s": 370.135,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

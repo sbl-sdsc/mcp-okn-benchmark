@@ -1,0 +1,243 @@
+{
+  "calls": [
+    {
+      "name": "describe_kg",
+      "args": "{\"long_description\": true, \"shortname\": \"gene-expression-atlas-okn\"}",
+      "duration_s": 0.459,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "Selected studies from the Gene Expression Atlas (https://www.ebi.ac.uk/gxa/home).\n\nThe Gene Expression Atlas Open Knowledge Network (gene-expression-atlas-okn) is a semantic knowledge graph containing selected studies from the EMBL-EBI Gene Expression Atlas, a curated database of gene expression experiments. This knowledge graph integrates 243 studies encompassing 797 assays that profile expression patterns across 152,879 genes. The data captures differential gene expression measurements with statistical metrics (log2 fold changes, adjusted p-values) linked to diverse biological contexts including anatomical entities, cell types, diseases, developmental life stages, and biological sex categories. These 243 studies are a curated *subset* of the EMBL-EBI Expression Atlas, not a comprehensive census of gene-expression experiments; the graph is therefore best used to retrieve computed differential-expression results for the studies it contains, rather than to enumerate every dataset that exists for a given disease.\n\nBuilt using Biolink Model ontology standards, the knowledge graph connects genes to biological processes, molecular pathways, and protein domains through expression associations. Each study includes comprehensive metadata such as experimental factors, technology platforms, PubMed references, and contrast comparisons between test and reference groups. This structured representation enables systematic exploration of how gene expression varies across tissues, diseases, developmental stages, and experimental conditions, supporting integrative genomics research and the comparison of pre-computed differential-expression results across the studies included in this atlas. For discovering the broader landscape of datasets available for a disease across repositories such as NCBI GEO — for example to assemble studies for a new pooled or meta-analysis — use a dataset-discovery index such as the NIAID Data Ecosystem (nde) graph; this graph then provides the computed differential-expression values (genes, log2 fold changes, adjusted p-values) for the subset of studies it curates.",
+      "result_chars": 2110,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"compact\": false, \"shortname\": \"gene-expression-atlas-okn\"}",
+      "duration_s": 0.108,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"shortname\": \"gene-expression-atlas-okn\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n          \"AnatomicalEntity\",\n          \"An anatomical entity from ontology (e.g. UBERON) describing anatomical structures examined in assays\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Assay\",\n          \"Assay\",\n          \"A unique assay instance representing differential gene expression measurements from Gene Expression Atlas\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Association\",\n          \"Association\",\n          \"A general association between entities in the knowledge graph\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Attribute\",\n          \"Attribute\",\n          \"An attribute or characteristic of an entity\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/BiologicalSex\",\n          \"BiologicalSex\",\n          \"The biological sex of study subjects\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Cell\",\n          \"Cell\",\n          \"A cell type from Cell Ontology (CL) examined in assays or studies\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A disease studied in experiments\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Gene\",\n          \"Gene\",\n          \"A gene with unique identifier (NCBI Gene ID or Ensembl ID)\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/GeneExpressionMixin\",\n          \"GeneExpressionMixin\",\n          \"An association representing differential gene expression between an assay and a gene with quantitative properties\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/LifeStage\",\n          \"LifeStage\",\n          \"The life stage or developmental stage of study subjects\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/OntologyClass\",\n          \"Ontology Class\",\n          \"\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/OrganismTaxon\",\n          \"Organism Taxon\",\n          \"\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Pathway\",\n          \"Pathway\",\n          \"A biological pathway\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\",\n          \"PopulationOfIndividualOrganisms\",\n          \"A population or group of organisms\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/ProteinDomain\",\n          \"ProteinDomain\",\n          \"A protein domain\",\n          \"Class\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Study\",\n          \"Study\",\n          \"A study from Gene Expression Atlas containing multiple assays\",\n          \"Class\"\n        ]\n      ],\n      \"count\": 16\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/has_attribute\",\n          \"has_attribute\",\n          \"Links a study to its population attribute\",\n          \"Predicate\",\n          \"Study\",\n          \"PopulationOfIndividualOrganisms\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_output\",\n          \"has_output\",\n          \"Links a study to its assay outputs\",\n          \"Predicate\",\n          \"Study\",\n          \"Assay\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/in_taxon\",\n          \"in_taxon\",\n          \"Links a study to its taxonomic organism\",\n          \"Predicate\",\n          \"Study\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/object\",\n          \"object\",\n          \"Links GeneExpressionMixin to its object gene\",\n          \"Predicate\",\n          \"GeneExpressionMixin\",\n          \"Gene\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/predicate\",\n          \"predicate\",\n          \"Defines the relationship type in an association (typically affects_expression_of)\",\n          \"Predicate\",\n          \"GeneExpressionMixin\",\n          \"\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/studies\",\n          \"studies\",\n          \"Links a study to disease studied\",\n          \"Predicate\",\n          \"Study\",\n          \"Disease\",\n          false\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subject\",\n          \"subject\",\n          \"Links GeneExpressionMixin to its subject assay\",\n          \"Predicate\",\n          \"GeneExpressionMixin\",\n          \"Assay\",\n          false\n        ]\n      ],\n      \"count\": 7\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [\n        [\n          \"http://purl.org/okn/wobd/array_design\",\n          \"array_design\",\n          \"Array design identifier for the assay (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/contrast_id\",\n          \"contrast_id\",\n          \"Unique identifier for the contrast in an association (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/direction\",\n          \"Direction\",\n          \"The direction of differential expression (e.g., up- or down-regulated).\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/effect_size\",\n          \"effect_size\",\n          \"Effect size measure for the association (float)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/enrichment_source\",\n          \"Enrichment Source\",\n          \"The source ontology or database used for functional enrichment analysis.\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/experimental_factors\",\n          \"experimental_factors\",\n          \"Experimental factors applied in the study (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/organism\",\n          \"Organism\",\n          \"The organism in which gene expression was measured.\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/p_value\",\n          \"p_value\",\n          \"Unadjusted p-value for statistical significance (float)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/project_title\",\n          \"project_title\",\n          \"Title of the study/project (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/pubmed_id\",\n          \"pubmed_id\",\n          \"PubMed identifier for associated publication (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/secondary_accessions\",\n          \"secondary_accessions\",\n          \"Alternative accession identifiers for the study (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/source\",\n          \"source\",\n          \"Data source (Gene Expression Atlas) (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/submitter_name\",\n          \"submitter_name\",\n          \"Name of study submitter (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"http://purl.org/okn/wobd/technology\",\n          \"technology\",\n          \"Platform or technology used for the assay (string)\",\n          \"NodeProperty\",\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/description\",\n          \"description\",\n          \"Textual description of an entity (string)\",\n          \"NodeProperty\",\n          \"Assay\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/id\",\n          \"id\",\n          \"Unique identifier for an entity (string)\",\n          \"NodeProperty\",\n          \"ProteinDomain\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/name\",\n          \"name\",\n          \"Human-readable name for an entity (string)\",\n          \"NodeProperty\",\n          \"ProteinDomain\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/symbol\",\n          \"symbol\",\n          \"Gene symbol (string)\",\n          \"NodeProperty\",\n          \"Gene\"\n        ]\n      ],\n      \"count\": 18\n    }\n  },\n  \"next_step\": \"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), call probe_namespaces('gene-expression-atlas-okn', <predicate>) to see which identifier scheme actually populates it (e.g. MONDO vs DOID vs NCIT) and how many of each. Pick the richest namespace — do NOT infer the ontology from the predicate or KG name, and do not give up if your first guess has no hierarchy in ubergraph. If the id you need isn't on an obvious predicate, call find_crosswalks('gene-expression-atlas-okn'): ontology ids are often attached via rdfs:seeAlso / owl:sameAs / skos:exactMatch rather than a domain predicate.\"\n}",
+      "result_chars": 9581,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue ;\\n                okn:direction ?direction .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (UPPER(?direction) = \\\"UP\\\")\\n    FILTER (?pValue <= 0.05)\\n  }\\n  ORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?pValue\\n}\\nLIMIT 10\", \"scope\": \"https://purl.org/okn/frink/kg/gene-expression-atlas-okn\"}",
+      "duration_s": 0.54,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Token \\\"UPPER\\\": extraneous input 'UPPER' expecting {'(', '+', '!', '-', 'true', 'false', GROUP_CONCAT, NOT, STR, LANG, LANGMATCHES, DATATYPE, BOUND, IRI, URI, BNODE, RAND, ABS, CEIL, FLOOR, ROUND, CONCAT, STRLEN, UCASE, LCASE, ENCODE_FOR_URI, CONTAINS, STRSTARTS, STRENDS, STRBEFORE, STRAFTER, YEAR, MONTH, DAY, HOURS, MINUTES, SECONDS, TIMEZONE, TZ, NOW, UUID, STRUUID, SHA1, SHA256, SHA384, SHA512, MD5, COALESCE, IF, STRLANG, STRDT, SAMETERM, ISIRI, ISURI, ISBLANK, ISLITERAL, ISNUMERIC, REGEX, SUBSTR, REPLACE, EXISTS, COUNT, SUM, MIN, MAX, AVG, STDEV, SAMPLE, IRI_REF, PNAME_NS, PNAME_LN, VAR1, VAR2, PREFIX_LANGTAG, INTEGER, DECIMAL, DOUBLE, INTEGER_POSITIVE, DECIMAL_POSITIVE, DOUBLE_POSITIVE, INTEGER_NEGATIVE, DECIMAL_NEGATIVE, DOUBLE_NEGATIVE, STRING_LITERAL1, STRING_LITERAL2, STRING_LITERAL_LONG1, STRING_LITERAL_LONG2}\\nQuery:\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue ;\\n                okn:direction ?direction .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (UPPER(?direction) = \\\"UP\\\")\\n    FILTER (?pValue <= 0.05)\\n  }\\n  ORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?pValue\\n}\\nLIMIT 10\"\n}",
+      "result_chars": 1702,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue ;\\n                okn:direction ?direction .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (?direction = \\\"up\\\" || ?direction = \\\"UP\\\")\\n    FILTER (?pValue <= 0.05)\\n  }\\n  ORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?pValue\\n}\\nLIMIT 10\", \"scope\": \"https://purl.org/okn/frink/kg/gene-expression-atlas-okn\"}",
+      "duration_s": 0.097,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Token \\\"ORDER BY\\\": missing '}' at 'ORDER BY'\\nQuery:\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue ;\\n                okn:direction ?direction .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (?direction = \\\"up\\\" || ?direction = \\\"UP\\\")\\n    FILTER (?pValue <= 0.05)\\n  }\\n  ORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?pValue\\n}\\nLIMIT 10\"\n}",
+      "result_chars": 931,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue ;\\n                okn:direction ?direction .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (?direction = \\\"up\\\" || ?direction = \\\"UP\\\")\\n    FILTER (?pValue <= 0.05)\\n  }\\n}\\nORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?pValue\\nLIMIT 10\", \"scope\": \"https://purl.org/okn/frink/kg/gene-expression-atlas-okn\"}",
+      "duration_s": 3.019,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"geneSymbol\",\n    \"geneIRI\",\n    \"logFC\",\n    \"pValue\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 972,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?study ?title\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    OPTIONAL { ?study okn:project_title ?title }\\n    FILTER (CONTAINS(STR(?study), \\\"54456\\\") || CONTAINS(STR(?title), \\\"54456\\\"))\\n  }\\n}\\nLIMIT 10\"}",
+      "duration_s": 1.105,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"study\",\n    \"title\"\n  ],\n  \"rows\": [\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"title\": \"Transcriptome analysis of psoriasis in a large case-control sample:  RNA-seq provides insights into disease mechanisms\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 289,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT DISTINCT ?direction\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study ;\\n           okn:secondary_accessions ?acc .\\n    FILTER (CONTAINS(?acc, \\\"E-GEOD-54456\\\") || CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                okn:direction ?direction .\\n  }\\n}\\nLIMIT 20\"}",
+      "duration_s": 0.68,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\n  \"vars\": [\n    \"direction\"\n  ],\n  \"rows\": [\n    {\n      \"direction\": \"down\"\n    },\n    {\n      \"direction\": \"up\"\n    }\n  ],\n  \"row_count\": 2\n}",
+      "result_chars": 145,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study ;\\n           okn:secondary_accessions ?acc .\\n    FILTER (CONTAINS(?acc, \\\"E-GEOD-54456\\\") || CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue ;\\n                okn:direction \\\"up\\\" .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (?pValue <= 0.05)\\n  }\\n}\\nORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?pValue\\nLIMIT 10\"}",
+      "duration_s": 1.755,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"geneSymbol\",\n    \"geneIRI\",\n    \"logFC\",\n    \"pValue\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 972,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?study ?property ?value\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study rdf:type bl:Study ;\\n           okn:secondary_accessions ?acc .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study ?property ?value .\\n  }\\n}\\nLIMIT 20\"}",
+      "duration_s": 0.632,
+      "ok": true,
+      "error": null,
+      "row_count": 14,
+      "result": "{\n  \"vars\": [\n    \"study\",\n    \"property\",\n    \"value\"\n  ],\n  \"rows\": [\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/experimental_factors\",\n      \"value\": \"disease, phenotype\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/organism\",\n      \"value\": \"Homo sapiens\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/project_title\",\n      \"value\": \"Transcriptome analysis of psoriasis in a large case-control sample:  RNA-seq provides insights into disease mechanisms\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/pubmed_id\",\n      \"value\": \"24441097\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/secondary_accessions\",\n      \"value\": \"GSE54456, SRP035988\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/source\",\n      \"value\": \"GEA\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://purl.org/okn/wobd/submitter_name\",\n      \"value\": \"James Elder\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"value\": \"https://w3id.org/biolink/vocab/Study\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"https://w3id.org/biolink/vocab/description\",\n      \"value\": \"To increase our understanding of psoriasis, we utilized RNA-seq to assay the transcriptomes of lesional psoriatic and normal skin. We sequenced polyadenylated RNA-derived cDNAs from 92 psoriatic and 82 normal punch biopsies, generating an average of ~38 million single-end 80-bp reads per sample. Comparison of 42 samples* examined by both RNA-seq and microarray [GSE13355] revealed marked differences in sensitivity, with transcripts identified only by RNA-seq having much lower expression than those also identified by microarray. RNA-seq identified many more differentially expressed transcripts enriched in immune system processes.  Weighted gene co-expression network analysis (WGCNA) revealed multiple modules of coordinately expressed epidermal differentiation genes, overlapping significantly with genes regulated by the long non-coding RNA TINCR, its target gene, staufen-1 (STAU1), the p63 target gene ZNF750, and its target KLF4. Other coordinately expressed modules were enriched for lymphoid and/or myeloid signature transcripts and genes induced by IL-17 in keratinocytes. Dermally-expressed genes were significantly down-regulated in psoriatic biopsies, most likely due to expansion of the epidermal compartment. These results demonstrate the power of WGCNA to elucidate gene regulatory circuits in psoriasis, and emphasize the influence of tissue architecture in both differential expression and co-expression analysis. *The list of 42 samples examined by both RNA-seq and microarray is provided in the 'MAoverlappedsamples.txt'. 92 psoriatic and 82 normal skin samples\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"https://w3id.org/biolink/vocab/has_output\",\n      \"value\": \"http://purl.org/okn/wobd/assay/E-GEOD-54456-g2_g1\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"https://w3id.org/biolink/vocab/in_taxon\",\n      \"value\": \"http://purl.obolibrary.org/obo/NCBITaxon_9606\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"https://w3id.org/biolink/vocab/name\",\n      \"value\": \"E-GEOD-54456\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"https://w3id.org/biolink/vocab/studies\",\n      \"value\": \"http://purl.obolibrary.org/obo/PATO_0000461\"\n    },\n    {\n      \"study\": \"http://purl.org/okn/wobd/study/E-GEOD-54456\",\n      \"property\": \"https://w3id.org/biolink/vocab/studies\",\n      \"value\": \"http://www.ebi.ac.uk/efo/EFO_0000676\"\n    }\n  ],\n  \"row_count\": 14\n}",
+      "result_chars": 4245,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?assay ?gene ?symbol ?direction ?logFC ?pValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:direction ?direction ;\\n                okn:effect_size ?logFC ;\\n                okn:p_value ?pValue .\\n    \\n    ?gene bl:symbol ?symbol .\\n  }\\n}\\nLIMIT 5\"}",
+      "duration_s": 1.067,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"assay\",\n    \"gene\",\n    \"symbol\",\n    \"direction\",\n    \"logFC\",\n    \"pValue\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 995,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?subject ?predicate ?object\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?subject ?predicate ?object .\\n    FILTER (CONTAINS(STR(?subject), \\\"E-GEOD-54456-g2_g1\\\"))\\n  }\\n}\\nLIMIT 10\"}",
+      "duration_s": 60.917,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?subject ?predicate ?object\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?subject ?predicate ?object .\\n    FILTER (CONTAINS(STR(?subject), \\\"E-GEOD-54456-g2_g1\\\"))\\n  }\\n}\\nLIMIT 10\"\n}",
+      "result_chars": 474,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?subject ?predicate ?object\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?subject ?predicate ?object .\\n    FILTER (CONTAINS(STR(?subject), \\\"E-GEOD-54456-g2_g1\\\"))\\n  }\\n}\\nLIMIT 10"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?type (COUNT(?instance) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?instance rdf:type ?type .\\n  }\\n}\\nGROUP BY ?type\\nORDER BY DESC(?count)\"}",
+      "duration_s": 0.1,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Prefix rdf was not registered using a PREFIX declaration\\nQuery:\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?type (COUNT(?instance) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?instance rdf:type ?type .\\n  }\\n}\\nGROUP BY ?type\\nORDER BY DESC(?count)\"\n}",
+      "result_chars": 427,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 400: Invalid SPARQL query: Prefix rdf was not registered using a PREFIX declaration\\nQuery:\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\n\\nSELECT ?type (COUNT(?instance) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?instance rdf:type ?type .\\n  }\\n}\\nGROUP BY ?type\\nORDER BY DESC(?count)"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?type (COUNT(?instance) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?instance rdf:type ?type .\\n  }\\n}\\nGROUP BY ?type\\nORDER BY DESC(?count)\\nLIMIT 20\"}",
+      "duration_s": 3.933,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\n  \"vars\": [\n    \"type\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/GeneExpressionMixin\",\n      \"count\": 8828953\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Gene\",\n      \"count\": 832742\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Association\",\n      \"count\": 287615\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Assay\",\n      \"count\": 14850\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/OntologyClass\",\n      \"count\": 5089\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Pathway\",\n      \"count\": 4862\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Study\",\n      \"count\": 4668\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/ProteinDomain\",\n      \"count\": 3367\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n      \"count\": 1088\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Cell\",\n      \"count\": 932\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Disease\",\n      \"count\": 869\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/LifeStage\",\n      \"count\": 690\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\",\n      \"count\": 22\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/BiologicalSex\",\n      \"count\": 20\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/OrganismTaxon\",\n      \"count\": 8\n    },\n    {\n      \"type\": \"https://w3id.org/biolink/vocab/Attribute\",\n      \"count\": 3\n    }\n  ],\n  \"row_count\": 16\n}",
+      "result_chars": 1564,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?predicate (COUNT(?object) as ?count)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?expression rdf:type bl:GeneExpressionMixin ;\\n                ?predicate ?object .\\n  }\\n}\\nGROUP BY ?predicate\\nORDER BY DESC(?count)\\nLIMIT 20\"}",
+      "duration_s": 13.486,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\n  \"vars\": [\n    \"predicate\",\n    \"count\"\n  ],\n  \"rows\": [\n    {\n      \"predicate\": \"http://purl.org/okn/wobd/adj_p_value\",\n      \"count\": 8828954\n    },\n    {\n      \"predicate\": \"http://purl.org/okn/wobd/direction\",\n      \"count\": 8828954\n    },\n    {\n      \"predicate\": \"http://purl.org/okn/wobd/log2fc\",\n      \"count\": 8828954\n    },\n    {\n      \"predicate\": \"https://w3id.org/biolink/vocab/object\",\n      \"count\": 8828954\n    },\n    {\n      \"predicate\": \"https://w3id.org/biolink/vocab/subject\",\n      \"count\": 8828954\n    },\n    {\n      \"predicate\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"count\": 8828953\n    },\n    {\n      \"predicate\": \"https://w3id.org/biolink/vocab/predicate\",\n      \"count\": 8828953\n    }\n  ],\n  \"row_count\": 7\n}",
+      "result_chars": 758,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX okn: <http://purl.org/okn/wobd/>\\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n\\nSELECT ?geneSymbol (STR(?gene) AS ?geneIRI) ?logFC ?adjPValue\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?study a bl:Study .\\n    FILTER (CONTAINS(STR(?study), \\\"E-GEOD-54456\\\"))\\n    \\n    ?study bl:has_output ?assay .\\n    \\n    ?expression a bl:GeneExpressionMixin ;\\n                bl:subject ?assay ;\\n                bl:object ?gene ;\\n                okn:log2fc ?logFC ;\\n                okn:adj_p_value ?adjPValue ;\\n                okn:direction \\\"up\\\" .\\n    \\n    ?gene bl:symbol ?geneSymbol .\\n    \\n    FILTER (?adjPValue <= 0.05)\\n  }\\n}\\nORDER BY DESC(?logFC) ?geneSymbol (STR(?gene)) ?adjPValue\\nLIMIT 10\"}",
+      "duration_s": 5.649,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"geneSymbol\",\n    \"geneIRI\",\n    \"logFC\",\n    \"adjPValue\"\n  ],\n  \"rows\": [\n    {\n      \"geneSymbol\": \"IL36A\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/27179\",\n      \"logFC\": 10.7,\n      \"adjPValue\": 0.0\n    },\n    {\n      \"geneSymbol\": \"DEFB4A\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/1673\",\n      \"logFC\": 10.2,\n      \"adjPValue\": 8.52931e-255\n    },\n    {\n      \"geneSymbol\": \"SPRR2C\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/6702\",\n      \"logFC\": 9.4,\n      \"adjPValue\": 0.0\n    },\n    {\n      \"geneSymbol\": \"IL19\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/29949\",\n      \"logFC\": 9.3,\n      \"adjPValue\": 4.21523e-185\n    },\n    {\n      \"geneSymbol\": \"PI3\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/5266\",\n      \"logFC\": 8.9,\n      \"adjPValue\": 0.0\n    },\n    {\n      \"geneSymbol\": \"AC130360.2\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/3332\",\n      \"logFC\": 8.6,\n      \"adjPValue\": 2.07047e-168\n    },\n    {\n      \"geneSymbol\": \"HSPD1P3\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/3332\",\n      \"logFC\": 8.6,\n      \"adjPValue\": 2.07047e-168\n    },\n    {\n      \"geneSymbol\": \"CLEC3A\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/10143\",\n      \"logFC\": 8.5,\n      \"adjPValue\": 1.57593e-98\n    },\n    {\n      \"geneSymbol\": \"DEFB4B\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/100289462\",\n      \"logFC\": 8.3,\n      \"adjPValue\": 4.88314e-96\n    },\n    {\n      \"geneSymbol\": \"VNN3\",\n      \"geneIRI\": \"https://www.ncbi.nlm.nih.gov/gene/55350\",\n      \"logFC\": 8.3,\n      \"adjPValue\": 0.0\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1626,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "654 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "describe_kg",
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "describe_kg": 1,
+      "get_schema": 1,
+      "sparql_query": 13,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "describe_kg",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 16,
+    "queries_run": 13,
+    "queries_ok": 13,
+    "queries_errored": 0,
+    "queries_introspective": 2,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 2
+    },
+    "server_time_s": 93.548,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

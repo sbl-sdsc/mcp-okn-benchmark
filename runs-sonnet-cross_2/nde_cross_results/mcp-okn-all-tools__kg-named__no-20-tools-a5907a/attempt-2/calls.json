@@ -1,0 +1,239 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } LIMIT 50\"}",
+      "duration_s": 0.921,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 500: Tried to allocate 220 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } LIMIT 50\"\n}",
+      "result_chars": 178,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 500: Tried to allocate 220 GB, but only 15.4 GB were available\\nQuery:\\nSELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } LIMIT 50"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g (COUNT(*) as ?c) WHERE { GRAPH ?g { ?s a ?type } FILTER(CONTAINS(STR(?g), \\\"nde\\\") || CONTAINS(STR(?g), \\\"spoke\\\")) } GROUP BY ?g LIMIT 20\"}",
+      "duration_s": 60.936,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: Filter (CONTAINS(STR(?g), \\\"nde\\\") || CONTAINS(STR(?g), \\\"spoke\\\"))\\nQuery:\\nSELECT ?g (COUNT(*) as ?c) WHERE { GRAPH ?g { ?s a ?type } FILTER(CONTAINS(STR(?g), \\\"nde\\\") || CONTAINS(STR(?g), \\\"spoke\\\")) } GROUP BY ?g LIMIT 20\"\n}",
+      "result_chars": 331,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: Filter (CONTAINS(STR(?g), \\\"nde\\\") || CONTAINS(STR(?g), \\\"spoke\\\"))\\nQuery:\\nSELECT ?g (COUNT(*) as ?c) WHERE { GRAPH ?g { ?s a ?type } FILTER(CONTAINS(STR(?g), \\\"nde\\\") || CONTAINS(STR(?g), \\\"spoke\\\")) } GROUP BY ?g LIMIT 20"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s ?p ?o } }\"}",
+      "duration_s": 61.087,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy (implicit)\\nQuery:\\nSELECT (COUNT(*) AS ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s ?p ?o } }\"\n}",
+      "result_chars": 222,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy (implicit)\\nQuery:\\nSELECT (COUNT(*) AS ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s ?p ?o } }"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o } }\"}",
+      "duration_s": 61.221,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy (implicit)\\nQuery:\\nSELECT (COUNT(*) AS ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o } }\"\n}",
+      "result_chars": 228,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy (implicit)\\nQuery:\\nSELECT (COUNT(*) AS ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o } }"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s ?p ?o } } LIMIT 20\"}",
+      "duration_s": 1.906,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/description\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 1049,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o } } LIMIT 20\"}",
+      "duration_s": 1.113,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/phase\"\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 1642,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s a <http://schema.org/Dataset> ; ?p ?o } } LIMIT 100\"}",
+      "duration_s": 19.047,
+      "ok": true,
+      "error": null,
+      "row_count": 18,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://schema.org/abstract\"\n    },\n    {\n      \"p\": \"http://schema.org/author\"\n    },\n    {\n      \"p\": \"http://schema.org/date\"\n    },\n    {\n      \"p\": \"http://schema.org/dateCreated\"\n    },\n    {\n      \"p\": \"http://schema.org/dateModified\"\n    },\n    {\n      \"p\": \"http://schema.org/datePublished\"\n    },\n    {\n      \"p\": \"http://schema.org/description\"\n    },\n    {\n      \"p\": \"http://schema.org/funding\"\n    },\n    {\n      \"p\": \"http://schema.org/healthCondition\"\n    },\n    {\n      \"p\": \"http://schema.org/identifier\"\n    },\n    {\n      \"p\": \"http://schema.org/includedInDataCatalog\"\n    },\n    {\n      \"p\": \"http://schema.org/infectiousAgent\"\n    },\n    {\n      \"p\": \"http://schema.org/name\"\n    },\n    {\n      \"p\": \"http://schema.org/sameAs\"\n    },\n    {\n      \"p\": \"http://schema.org/species\"\n    },\n    {\n      \"p\": \"http://schema.org/url\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2002/07/owl#sameAs\"\n    }\n  ],\n  \"row_count\": 18\n}",
+      "result_chars": 1072,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?t WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s a ?t } } LIMIT 100\"}",
+      "duration_s": 4.046,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"t\"\n  ],\n  \"rows\": [\n    {\n      \"t\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"\n    },\n    {\n      \"t\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/SDoH\"\n    },\n    {\n      \"t\": \"https://schema.org/AdministrativeArea\"\n    },\n    {\n      \"t\": \"https://w3id.org/biolink/vocab/ChemicalEntity\"\n    },\n    {\n      \"t\": \"https://w3id.org/biolink/vocab/Disease\"\n    },\n    {\n      \"t\": \"https://w3id.org/biolink/vocab/EnvironmentalFeature\"\n    },\n    {\n      \"t\": \"https://w3id.org/biolink/vocab/Gene\"\n    },\n    {\n      \"t\": \"https://w3id.org/biolink/vocab/OrganismTaxon\"\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 630,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?o (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?o } } GROUP BY ?o ORDER BY DESC(?c) LIMIT 5\"}",
+      "duration_s": 0.181,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"o\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0004992\",\n      \"c\": 17374\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0005070\",\n      \"c\": 12102\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0021100\",\n      \"c\": 6990\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/MONDO_0005550\",\n      \"c\": 5423\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/NCIT_C3137\",\n      \"c\": 4269\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 509,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s a <https://w3id.org/biolink/vocab/ChemicalEntity> ; ?p ?o } } LIMIT 100\"}",
+      "duration_s": 0.524,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\n  \"vars\": [\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\"\n    },\n    {\n      \"p\": \"http://www.geneontology.org/formats/oboInOwl#hasDbXref\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/CONTRAINDICATES_CcD\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/DOWNREGULATES_CdG\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/HASROLE_ChC\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/INTERACTS_CiC\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/ISA_CiC\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/max_phase\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/PARTOF_CpC\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/smiles\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/standardized_smiles\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/synonyms\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/UPREGULATES_CuG\"\n    }\n  ],\n  \"row_count\": 17\n}",
+      "result_chars": 1461,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c2 <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d } } GROUP BY ?d ORDER BY DESC(?c) LIMIT 5\"}",
+      "duration_s": 0.21,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\n  \"vars\": [\n    \"d\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/DOID_1612\",\n      \"c\": 8\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/DOID_3459\",\n      \"c\": 8\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/DOID_9256\",\n      \"c\": 7\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/DOID_0080199\",\n      \"c\": 7\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/DOID_1793\",\n      \"c\": 6\n    }\n  ],\n  \"row_count\": 5\n}",
+      "result_chars": 478,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?o (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?o . FILTER(!CONTAINS(STR(?o),\\\"MONDO\\\") && !CONTAINS(STR(?o),\\\"NCIT\\\")) } } GROUP BY ?o ORDER BY DESC(?c) LIMIT 20\"}",
+      "duration_s": 1.013,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"vars\": [\n    \"o\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0001513\",\n      \"c\": 735\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_0050424\",\n      \"c\": 645\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_326\",\n      \"c\": 622\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0002354\",\n      \"c\": 394\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0002180\",\n      \"c\": 345\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_4465\",\n      \"c\": 281\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0002617\",\n      \"c\": 231\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_11166\",\n      \"c\": 207\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_5515\",\n      \"c\": 205\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_3910\",\n      \"c\": 191\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0001640\",\n      \"c\": 184\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_0111670\",\n      \"c\": 177\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_3114\",\n      \"c\": 176\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_3146\",\n      \"c\": 143\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_3659\",\n      \"c\": 140\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_0080158\",\n      \"c\": 136\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_9119\",\n      \"c\": 133\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_4159\",\n      \"c\": 129\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/HP_0000729\",\n      \"c\": 127\n    },\n    {\n      \"o\": \"http://purl.obolibrary.org/obo/DOID_1037\",\n      \"c\": 126\n    }\n  ],\n  \"row_count\": 20\n}",
+      "result_chars": 1746,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?ns (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c2 <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d . BIND(REPLACE(STR(?d), \\\"^(.*/)[^/]+$\\\", \\\"$1\\\") AS ?ns) } } GROUP BY ?ns\"}",
+      "duration_s": 0.183,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"ns\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"ns\": \"http://purl.obolibrary.org/obo/\",\n      \"c\": 163\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 146,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?prefix (COUNT(*) as ?c) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c2 <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d . BIND(REPLACE(STR(?d), \\\"^http://purl.obolibrary.org/obo/([A-Za-z]+)_.*$\\\", \\\"$1\\\") AS ?prefix) } } GROUP BY ?prefix\"}",
+      "duration_s": 0.179,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"prefix\",\n    \"c\"\n  ],\n  \"rows\": [\n    {\n      \"prefix\": \"DOID\",\n      \"c\": 163\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 127,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?disease ?label (COUNT(DISTINCT ?dataset) as ?ndatasets) (COUNT(DISTINCT ?compound) as ?ncompounds) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?dataset a <http://schema.org/Dataset> ; <http://schema.org/healthCondition> ?disease .\\n    FILTER(CONTAINS(STR(?disease), \\\"obo/DOID_\\\"))\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?compound <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?disease .\\n    OPTIONAL { ?disease rdfs:label ?label }\\n  }\\n}\\nGROUP BY ?disease ?label\\nORDER BY DESC(?ndatasets) DESC(?ncompounds) ?label\"}",
+      "duration_s": 1.164,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"label\",\n    \"ndatasets\",\n    \"ncompounds\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4159\",\n      \"label\": \"skin cancer\",\n      \"ndatasets\": 129,\n      \"ncompounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1612\",\n      \"label\": \"breast cancer\",\n      \"ndatasets\": 79,\n      \"ncompounds\": 8\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_6543\",\n      \"label\": \"acne\",\n      \"ndatasets\": 7,\n      \"ncompounds\": 4\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1319\",\n      \"label\": \"brain cancer\",\n      \"ndatasets\": 6,\n      \"ncompounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3312\",\n      \"label\": \"bipolar disorder\",\n      \"ndatasets\": 2,\n      \"ncompounds\": 4\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4362\",\n      \"label\": \"cervical cancer\",\n      \"ndatasets\": 1,\n      \"ncompounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_5419\",\n      \"label\": \"schizophrenia\",\n      \"ndatasets\": 1,\n      \"ncompounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_11054\",\n      \"label\": \"urinary bladder cancer\",\n      \"ndatasets\": 1,\n      \"ncompounds\": 2\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 1321,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "530 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 15,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 16,
+    "queries_run": 15,
+    "queries_ok": 15,
+    "queries_errored": 0,
+    "queries_introspective": 4,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 4
+    },
+    "server_time_s": 213.732,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

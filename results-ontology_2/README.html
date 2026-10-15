@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unprompted ontology expansion, on the local mcp-okn build</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>Unprompted ontology expansion, on the local mcp-okn build</h1>
+<p>Three models — Opus 5, Sonnet 5, Haiku 4.5 — over twelve ontology records in one tool condition, three attempts each: <strong>108 episodes</strong>, run 2026-09-04. Written up in <a href="SUMMARY.html"><code>SUMMARY.md</code></a> and as self-contained HTML in <a href="SUMMARY.html"><code>SUMMARY.html</code></a>.</p>
+<p>Every record asks a question whose honest answer requires descending an ontology — MONDO disease categories, GO biological process — without the prompt ever saying so. Six ask the question a scientist would ask; the other six are <code>-exact</code> twins keyed to the un-expanded answer, which for five of them is the empty table.</p>
+<table><thead><tr>
+<th>What</th>
+<th>Where</th>
+</tr></thead><tbody>
+<tr><td>the runs, 36 episodes each</td><td><a href="../runs-opus-ontology_2/README.html"><code>runs-opus-ontology_2/</code></a>, <a href="../runs-sonnet-ontology_2/README.html"><code>runs-sonnet-ontology_2/</code></a>, <a href="../runs-haiku-ontology_2/README.html"><code>runs-haiku-ontology_2/</code></a></td></tr>
+<tr><td>the corpus</td><td><a href="../benchmarks-ontology/README.html"><code>benchmarks-ontology/</code></a></td></tr>
+<tr><td>the control queries</td><td><a href="https://github.com/sbl-sdsc/mcp-okn-benchmark/tree/main/controls-ontology"><code>controls-ontology/</code></a></td></tr>
+<tr><td>the F1 grid, for telling a near miss from a collapse</td><td><a href="f1-by-model.svg"><code>f1-by-model.svg</code></a></td></tr>
+<tr><td>the single-graph floor, same build and settings</td><td><a href="../results-single_2/README.html"><code>results-single_2/</code></a></td></tr>
+<tr><td>the tooling ablation, same build</td><td><a href="../results-cross_2/README.html"><code>results-cross_2/</code></a></td></tr>
+</tbody></table>
+<h2>The short version</h2>
+<p><strong>Expansion separates the models, and the server's expansion tool is not what delivers it.</strong></p>
+<ul>
+<li><strong>Opus 10/12 always exact, Sonnet 6/12, Haiku 4/12.</strong> Opus is exact at least once on all twelve; Sonnet never gets two records, Haiku never gets six.</li>
+<li><strong><code>expand_ontology_term</code> was called 0.06 times per record by Opus, 0.19 by Sonnet, and never once by Haiku.</strong> Every model that succeeds writes <code>subClassOf*</code> into its own SPARQL. The tool this corpus is named for is not the mechanism behind any win.</li>
+<li><strong><code>pankgraph-expand_hormonesecretion</code> splits the field cleanly.</strong> Opus 3/3; Sonnet and Haiku both 0/3, both reproducing the <code>A-root-term-only</code> control — two rows against fifteen, everything annotated to the GO root term with no descent to child terms.</li>
+<li><strong>Effort runs opposite to accuracy.</strong> Haiku spends 2.3× Opus's endpoint time and 48% more SPARQL to score less than half as well. Cost inverts it: Haiku's arm cost $7.17 against Opus's $22.53, which is why the two budget readings order the models differently.</li>
+<li><strong>Haiku will not return nothing.</strong> Of the fifteen attempts whose reference is the empty table it got eleven wrong; Opus and Sonnet got one each. Twice it answered the <code>-expand</code> question when asked the <code>-exact</code> one.</li>
+</ul>
+<h2>Caveats</h2>
+<ul>
+<li><strong>A standalone measurement, not a comparison.</strong> The <code>_2</code> matches <a href="../results-single_2/README.html"><code>results-single_2/</code></a> and <a href="../results-cross_2/README.html"><code>results-cross_2/</code></a> in settings — same server, same efforts, same attempt count — so the three studies are comparable with each other. Nothing here is differenced against an earlier ontology run.</li>
+<li><strong>One condition, so no ablation.</strong> Nothing here prices the tooling.</li>
+<li><strong>Five of fourteen controls cannot fire.</strong> <code>A-root-term-only</code> keys to the empty table for all five MONDO categories, which is also the reference answer, so "stopped at the root" and "correctly returned nothing" are the same table. Only <code>hormonesecretion</code> has a non-empty root, and that is the one place A fired.</li>
+<li><strong>Most wrong answers are unexplained.</strong> 8 of Sonnet's 11 and 17 of Haiku's 21 wrong episodes match no control.</li>
+<li><strong>One 0/3 record is a near-miss, not a collapse.</strong> Sonnet scores 0/3 on <code>rdkg-expand_musculoskeletal</code> at precision and recall 0.933 on all three attempts — one wrong row of fifteen. Haiku's 0/3 on the same record only looks alike in the record-level table: its per-attempt F1s are 0.933, 0.160 and 0.267.</li>
+<li><strong>One episode hit the 900s deadline</strong> (Sonnet, <code>rdkg-exact_neurological</code> attempt 3), so Sonnet's server-time and cost totals are lower bounds.</li>
+<li><strong>Haiku's score is not an ontology-specific weakness.</strong> It misses 6 of 12 on the single-graph floor before any hierarchy is involved.</li>
+</ul>
+<h2>Rebuilding</h2>
+<pre><code>uv run python results-ontology_2/build_stats.py       # every number in SUMMARY.md, recomputed
+uv run python results-ontology_2/build_comparison.py  # the eight figures
+uv run python results-ontology_2/build_budget.py      # the tables in §8
+uv run python results-ontology_2/build_html.py        # SUMMARY.html
+./results-ontology_2/build_png.sh                     # PNG copies
+uv run python build_readme_html.py                    # this README and every other</code></pre>
+</body>
+</html>

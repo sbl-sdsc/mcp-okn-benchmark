@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 70.51,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-haiku-4-5",
+  "result_text": "Done! I found **8 diseases** that satisfy both criteria:\n\n1. **Recorded as health conditions** in catalogued research datasets (from NDE)\n2. **Treated by at least one compound** (from SPOKE-OKN)\n\nThe results have been matched on **exact disease IRIs** (no bridging to equivalent terms or expanding to subtypes), and all matches are on **DOID terms** because:\n- NDE's `healthCondition` predicate includes multiple disease vocabularies (MONDO: 207K, NCIT: 32K, DOID: 5.4K, HP: 5K)\n- SPOKE-OKN's `TREATS_CtD` predicate only contains DOID terms (163 records)\n- The intersection is limited to DOID terms present in both graphs\n\nThe results are ordered by descending dataset count, then descending compound count, then alphabetically by disease name as requested.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-model figures — the single-graph floor</title>
+<style>
+:root { --ink:#0b0b0b; --muted:#52514e; --rule:#e1e0d9; --surface:#fcfcfb; }
+* { box-sizing: border-box; }
+body { margin:0 auto; padding:40px 24px 80px; max-width:1080px; background:#fff;
+  color:var(--ink); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 1rem; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 .75rem; padding-top:.5rem; }
+h3 { font-size:1.1rem; margin:2rem 0 .5rem; }
+p { margin:0 0 1rem; }
+hr { border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+a { color:#1c5cab; }
+code { font:0.9em ui-monospace,Menlo,monospace; background:#f4f3ef;
+  padding:.1em .35em; border-radius:3px; }
+pre { background:#f7f6f2; border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; margin:0 0 1.25rem; }
+pre code { background:none; padding:0; font-size:.82rem; line-height:1.5;
+  white-space:pre; }
+figure { margin:1.5rem 0 2rem; }
+figure svg { display:block; border:1px solid var(--rule); border-radius:4px;
+  background:var(--surface); }
+figcaption { color:var(--muted); font-size:.875rem; line-height:1.55; margin-top:.7rem; }
+figcaption p { margin:0 0 .55rem; }
+figcaption p:last-child { margin-bottom:0; }
+blockquote { margin:0 0 1.25rem; padding:.1rem 0 .1rem 1rem;
+  border-left:3px solid var(--rule); color:var(--muted); }
+blockquote p:last-child { margin-bottom:0; }
+table { border-collapse:collapse; margin:0 0 1.5rem; font-size:.9rem;
+  font-variant-numeric:tabular-nums; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:.45rem .8rem; text-align:left;
+  white-space:nowrap; }
+th { font-weight:600; border-bottom:1.5px solid #c3c2b7; }
+ul { margin:0 0 1rem; padding-left:1.3rem; }
+li { margin:0 0 .4rem; }
+@media print { body { max-width:none; padding:0; } figure { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<h1>Cross-model figures — the single-graph floor</h1>
+<p>Seven figures putting all three models on one pair of axes, plus the scripts that build them. The study is written up in <a href="SUMMARY.html"><code>SUMMARY.md</code></a>, which reads them in order; the per-question detail behind them is in <a href="QUESTIONS.html"><code>QUESTIONS.md</code></a>. Both also exist as self-contained HTML — <a href="SUMMARY.html"><code>SUMMARY.html</code></a> and <a href="QUESTIONS.html"><code>QUESTIONS.html</code></a>, with the figures embedded and nothing to resolve — rebuilt by <code>uv run python results-single_2/build_html.py</code>.</p>
+<p>This is the <strong>floor</strong> the other two studies are read against: twelve questions, one per knowledge graph, no join and no hierarchy. The corpus is <a href="../benchmarks-single/README.html"><code>benchmarks-single/</code></a>; the server is mcp-okn from a local checkout over stdio, probing at 23 tools and 17,413 characters of instructions.</p>
+<p><strong>The three arms are not build-identical.</strong> Sonnet and Haiku ran on <code>3ee9662</code> (2026-09-02); Opus on <code>c9e73ea</code> (2026-09-04), two commits later. §1 of <a href="SUMMARY.html"><code>SUMMARY.md</code></a> shows the difference is invisible in this corpus — Opus was run on both builds, ten of twelve records scored identically, and the two that moved cancelled — but a small between-arm difference cannot be attributed.</p>
+<table><thead><tr>
+<th>Figure</th>
+<th>Shows</th>
+</tr></thead><tbody>
+<tr><td><a href="outcome-by-model.svg"><code>outcome-by-model.svg</code></a></td><td>what each attempt produced — right rows and order, right rows in the wrong order, wrong rows, or nothing</td></tr>
+<tr><td><a href="f1-by-model.svg"><code>f1-by-model.svg</code></a></td><td>how nearly right each attempt was — five F1 bands, so a near miss reads as a near miss rather than as a failure</td></tr>
+<tr><td><a href="server-time-by-model.svg"><code>server-time-by-model.svg</code></a></td><td>seconds each attempt spent inside the server under test</td></tr>
+<tr><td><a href="queries-by-model.svg"><code>queries-by-model.svg</code></a></td><td>how many queries each attempt ran</td></tr>
+<tr><td><a href="cost-by-model.svg"><code>cost-by-model.svg</code></a></td><td>what each attempt cost, in US dollars</td></tr>
+<tr><td><a href="budget-by-server-time.svg"><code>budget-by-server-time.svg</code></a></td><td>how many answers each model could still afford at a given endpoint budget</td></tr>
+<tr><td><a href="budget-by-cost.svg"><code>budget-by-cost.svg</code></a></td><td>the same, with tokens as the scarce resource</td></tr>
+</tbody></table>
+<p>Each figure has a PNG copy beside it at 2× for venues that will not take SVG. The SVGs are the source; the PNGs are derived and rebuilt by <code>./results-single_2/build_png.sh</code>.</p>
+<h2>How to read the grids</h2>
+<p>The first four share one layout, so any two can be compared square for square. The two budget figures are a different idiom.</p>
+<p><strong>Rows</strong> are the three models, one band each, labeled with the reasoning effort it ran at underneath its name. This corpus has a single condition — the full toolkit with the graph named — so each model contributes one row rather than several.</p>
+<p><strong>Columns</strong> are the twelve questions, three squares each: one per attempt, left to right.</p>
+<p><strong>Shading</strong> on the three quantitative figures is logarithmic and <em>diverging about the median attempt</em>: blue is below typical, red above. The neutral midpoint is the median of the whole figure and the legend states its value. This encodes deviation rather than raw magnitude, which is what makes an outlier visible; the ramp's two ends still carry their absolute values.</p>
+<p><strong>No attempt in this study was killed at the 900s agent deadline, and none was blocked</strong> — so nothing in these figures is a harness artefact.</p>
+<h2>What the figures show</h2>
+<p><code>outcome-by-model.svg</code> carries the headline: Opus 35 of 36 attempts right rows <em>and</em> right order, Sonnet 29, Haiku 25. Sonnet is the only model with <em>right rows, wrong order</em> squares, and it has one. The two hardest columns are <code>rdkg</code> and <code>prokn</code> at 4/9 and 5/9; four columns are 9/9.</p>
+<p><code>f1-by-model.svg</code> grades the wrong attempts rather than scoring them. It shows that on this corpus a miss is often a nearly-right answer — 7 of 18 wrong attempts clear F1 0.90 — which is emphatically not true of the cross-graph corpus, where 5 of 75 do.</p>
+<p><code>server-time-by-model.svg</code> and <code>queries-by-model.svg</code> read together: Haiku's median episode spends about twice Opus's server time and runs the most queries, for six always-exact records against eleven. Those extra queries are recovery attempts rather than progress.</p>
+<p><code>cost-by-model.svg</code> and the two budget figures answer the deployment question rather than the capability one. Total cost is $20.56 for 108 episodes, and the ranking is not stable across budgets: below $0.25 an episode it inverts, with Haiku answering 16 at a 10-cent cap where Opus answers 1.</p>
+<h2>Caveats carried by this folder</h2>
+<ul>
+<li><strong>Timings are stdio against a local checkout</strong>, so they measure this setup rather than a deployment. No accuracy claim rests on them.</li>
+<li><strong>A rotted answer key was repaired first.</strong> <code>ncipidkg_single</code> had rotted to 0 rows against upstream namespace drift and was repointed at <code>https://www.ndexbio.org/vocab/ncipid/</code>, returning 87 rows. <code>ncipidkg</code> is the column to read most carefully, because its key is newer than the corpus around it. <code>benchmarks-cross/ncipidkg_cross.rq</code> carried the same dead prefix and has been repointed too.</li>
+<li><strong>n is small.</strong> 12 records, 3 attempts. The wide ranking — 11 / 9 / 6 records always exact — is safe; a one-record difference is one or two episodes.</li>
+</ul>
+<h2>Rebuilding</h2>
+<pre><code>uv run python results-single_2/build_comparison.py    # the six SVGs
+uv run python results-single_2/build_budget.py        # the budget tables in SUMMARY.md §8
+uv run python results-single_2/build_html.py          # SUMMARY.html, QUESTIONS.html
+./results-single_2/build_png.sh                       # 2x PNG copies</code></pre>
+<p><code>build_comparison.py</code> and <code>build_budget.py</code> read <code>runs-{opus,sonnet,haiku}-single_2/</code> directly and will refuse to run against an incomplete matrix, so a partial run cannot silently produce a figure that looks whole. The markdown is the source for the HTML; edit it and rebuild rather than editing the HTML.</p>
+</body>
+</html>

@@ -1,0 +1,68 @@
+#+ summary: Among proteins that take part — on either side — in a curated protein-to-protein
+#+          signaling relationship annotated with the biological process protein ubiquitination,
+#+          return the 10 carrying the most distinct annotated natural sequence variants on record
+#+          elsewhere. Identify each protein by the accession it carries in the signaling graph, and
+#+          count only the variants recorded against THAT accession: the signaling graph records
+#+          many participants under a secondary or TrEMBL accession, and the same protein's
+#+          canonical entry may carry variants under a different one. Do not follow an accession
+#+          alias to attribute another entry's variants to the participant — an alias is a route
+#+          between graphs, not the protein. Return protein symbol, protein IRI, and variant count,
+#+          ordered by descending variant count, then alphabetically by protein symbol, then by
+#+          protein IRI to break ties.
+#+ tags:
+#+   - ncipidkg
+#+   - prokn
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX okn:  <https://www.ndexbio.org/vocab/ncipid/>
+PREFIX bl:   <https://biolink.github.io/biolink-model/>
+
+SELECT ?symbol ?protein (COUNT(DISTINCT ?variant) AS ?variantCount)
+WHERE {
+  # GO_0016567 = protein ubiquitination. Anchor on the process type first: it pins the
+  # signaling graph to ~800 statements before anything else is touched.
+  #
+  # BOTH endpoints count. Taking only one side is a different question with a different
+  # answer, and "the protein that gets ubiquitinated" is not a distinction the prose can
+  # make reliably -- so the benchmark asks for participants on either side.
+  GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {
+    ?statement okn:processType obo:GO_0016567 .
+    { ?statement rdf:subject ?protein }
+    UNION
+    { ?statement rdf:object  ?protein }
+    ?protein rdfs:label ?symbol .
+
+    # The participant IRI IS the UniProt entity -- 462 of the 467 participants are already
+    # purl.uniprot.org IRIs. Do NOT hop through owl:sameAs to reach UniProt: in this graph
+    # owl:sameAs maps a canonical accession to its SECONDARY / obsolete accessions
+    # (P04637 TP53 -> Q15086, Q15087, Q15088, ...), so that hop lands on merged-away entries
+    # and silently answers a different question. The prefix FILTER drops the 5 participants
+    # that are not UniProt entities and evaluates locally.
+    #
+    # WHICH READING THIS IS, and why the summary now says so. Of the 462 participants, 73
+    # carry prokn variants under their OWN accession and 392 do once owl:sameAs aliases are
+    # followed. Both are coherent questions; this key asks the first. The server's own
+    # ncipidkg guidance calls the choice "a modelling CHOICE, not a correctness rule" and
+    # tells the caller to say which reading they took -- so leaving it to a comment in here
+    # made the record unanswerable from the prompt. Opus, following that guidance, returned
+    # exactly this key's rows with `?protein owl:sameAs? ?key` added and scored 0/3 twice
+    # (runs-opus-cross_2, runs-opus-cross_3). The summary was tightened 2026-09-03; the key
+    # itself is unchanged, so every recorded ground truth still reproduces.
+    FILTER(STRSTARTS(STR(?protein), "http://purl.uniprot.org/uniprot/"))
+  }
+
+  # No IRI rewrite: both graphs mint UniProt as purl.uniprot.org/uniprot/{acc}. The
+  # federation's catalogued recipe for this pair has been wrong in two different ways --
+  # until 2026-09-01 it prescribed an identifiers.org rewrite that returned 0 rows, and it
+  # was then widened into a "UNION both legs" instruction that pulls the owl:sameAs aliases
+  # in (see the note above). bl:has_sequence_variant resolves exclusively to
+  # up:Natural_Variant_Annotation, so no extra type guard is needed.
+  GRAPH <https://purl.org/okn/frink/kg/prokn> {
+    ?protein bl:has_sequence_variant ?variant .
+  }
+}
+GROUP BY ?symbol ?protein
+ORDER BY DESC(?variantCount) ASC(?symbol) ASC(?protein)
+LIMIT 10

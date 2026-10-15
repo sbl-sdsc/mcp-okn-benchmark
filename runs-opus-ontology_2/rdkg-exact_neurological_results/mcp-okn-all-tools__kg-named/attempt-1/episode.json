@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 471.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — an empty result (header row only).\n\n**Why it is empty, in short:**\n- Phenotype term used exactly as given: `http://purl.obolibrary.org/obo/HP_0000707` (\"Abnormality of the nervous system\", i.e. neurological involvement), with **no** `subClassOf*` expansion — 183 rdkg diseases carry it.\n- Causal genes only: `biolink:SequenceVariant --causes_condition--> Disease` + `--has_gene--> Gene` (excluding `gene_associated_with_condition` / `contributes_to`) — 211 diseases, 94 genes.\n- Intersection of those two disease sets = **0**, so no causal gene survives before the expression step.\n- The expression side was verified functional (human `NCBITaxon_9606` studies, `|log2fc| ≥ 2`, `adj_p_value < 1e-10`, contrast = assay): the 94 causal genes overall hit 374 qualifying contrasts, so the emptiness stems solely from the unexpanded phenotype constraint (expanding HP:0000707 to descendants would have yielded 78 genes, but that was explicitly excluded).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

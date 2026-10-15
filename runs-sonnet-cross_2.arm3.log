@@ -1,0 +1,66 @@
+warning: `VIRTUAL_ENV=/Users/peter/GitRepositories/mcp-okn-benchmark/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Processing request of type ListToolsRequest
+condition: mcp-okn-all-tools__kg-named__no-20-tools-a5907a   model=sonnet effort=medium
+  12 questions x3, serial, -> runs-sonnet-cross_2
+  withheld: create_chat_transcript, create_reproducibility_record, describe_kg, find_context_sources, find_crosswalks, get_join_strategy, get_kg_version, get_query_log, get_schema, get_server_info, get_skipped_queries, list_crosswalks, list_kgs, point_to_s2, probe_namespaces, reset_query_log, sparql_to_mermaid, spatial_bridge, taxon_overlap, visualize_schema
+  leak guard: on (graph names the agent has not used are cut)
+  resume: attempts already recorded under --out will be reused
+
+    ok   run 1/3   f1=1.00 queries=12 wall=100s
+    ~    run 2/3   f1=0.90 queries=10 wall=333s
+    ok   run 3/3   f1=1.00 queries=15 wall=121s
+  ~    biobricks-aopwiki_cross            2/3 exact tools=3 queries=12 wall=185s (server 125s)  [FLAKY]
+       0/3 columns align; no counterpart for symbol, gene, assayCount; rows still differ on the remaining 0
+    FAIL run 1/3   f1=0.00 queries=26 wall=290s
+    ok   run 2/3   f1=1.00 queries=60 wall=577s
+    ok   run 3/3   f1=1.00 queries=30 wall=292s
+  ~    biomarkerkg_cross                  2/3 exact tools=2 queries=26 wall=386s (server 188s)  [FLAKY]
+       0/3 columns align; no counterpart for geneSymbol, accession, pathwayCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=25 wall=255s
+    ok   run 2/3   f1=1.00 queries=32 wall=249s
+    FAIL run 3/3   f1=0.00 queries=8 wall=100s
+  ~    digcfdekg_cross                    2/3 exact tools=2 queries=25 wall=201s (server 114s)  [FLAKY]
+       0/4 columns align; no counterpart for geneSymbol, gene, diseaseEntryCount; values differ in weight; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=34 wall=353s
+    ok   run 2/3   f1=1.00 queries=29 wall=307s
+    ok   run 3/3   f1=1.00 queries=25 wall=342s
+  ok   gene-expression-atlas-okn_cross    3/3 exact tools=2 queries=34 wall=334s (server 206s)
+    ok   run 1/3   f1=1.00 queries=21 wall=166s
+    ok   run 2/3   f1=1.00 queries=21 wall=225s
+    ok   run 3/3   f1=1.00 queries=25 wall=169s
+  ok   ncipidkg_cross                     3/3 exact tools=2 queries=21 wall=187s (server 72s)
+    FAIL run 1/3   f1=0.00 queries=0 wall=264s  [claude exited 1: ]
+    ok   run 2/3   f1=1.00 queries=15 wall=394s
+    ok   run 3/3   f1=1.00 queries=14 wall=101s
+  ok   nde_cross                          2/3 exact tools=2 queries=15 wall=248s (server 133s)  [claude exited 1: ]
+       1 of 3 episode never reached the tools
+    ok   run 1/3   f1=1.00 queries=11 wall=133s
+    ok   run 2/3   f1=1.00 queries=10 wall=94s
+    ok   run 3/3   f1=1.00 queries=38 wall=564s
+  ok   oard-kg_cross                      3/3 exact tools=2 queries=11 wall=264s (server 169s)
+    ok   run 1/3   f1=1.00 queries=10 wall=92s
+    ok   run 2/3   f1=1.00 queries=18 wall=240s
+    ok   run 3/3   f1=1.00 queries=16 wall=226s
+  ok   pankgraph_cross                    3/3 exact tools=2 queries=10 wall=186s (server 117s)
+    FAIL run 1/3   f1=0.00 queries=61 wall=900s  [agent timed out after 900.0s]
+    FAIL run 2/3   f1=0.00 queries=30 wall=261s
+    FAIL run 3/3   f1=0.00 queries=58 wall=681s
+  FAIL prokn_cross                        0/3 exact tools=1 queries=61 wall=614s (server 388s)  [agent timed out after 900.0s]
+       3/4 columns align; no counterpart for chemicalName; rows match on the remaining 3
+    ok   run 1/3   f1=1.00 queries=11 wall=132s
+    ok   run 2/3   f1=1.00 queries=11 wall=110s
+    ok   run 3/3   f1=1.00 queries=28 wall=416s
+  ok   rdkg_cross                         3/3 exact tools=2 queries=11 wall=219s (server 116s)
+    ok   run 1/3   f1=1.00 queries=12 wall=200s
+    ok   run 2/3   f1=1.00 queries=16 wall=126s
+    ok   run 3/3   f1=1.00 queries=17 wall=317s
+  ok   spoke-genelab_cross                3/3 exact tools=2 queries=12 wall=214s (server 152s)
+    ok   run 1/3   f1=1.00 queries=11 wall=103s
+    ok   run 2/3   f1=1.00 queries=13 wall=223s
+    ok   run 3/3   f1=1.00 queries=13 wall=119s
+  ok   spoke-okn_cross                    3/3 exact tools=2 queries=11 wall=149s (server 88s)
+
+  always exact 8/12   mean rate 83%   mean F1 0.86   ever exact 11/12   flaky 3
+  1 episode(s) never reached the tools and are excluded from the rates above
+  wrote runs-sonnet-cross_2/conditions/mcp-okn-all-tools__kg-named__no-20-tools-a5907a.json
+  (9576.7s total)

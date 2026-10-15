@@ -1,0 +1,213 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 100\"}",
+      "duration_s": 61.193,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy on ?p\\nQuery:\\nSELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 100\"\n}",
+      "result_chars": 270,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out. Last operation: GroupBy on ?p\\nQuery:\\nSELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 100"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 100\"}",
+      "duration_s": 23.059,
+      "ok": true,
+      "error": null,
+      "row_count": 28,
+      "result": "{\n  \"columns\": [\n    \"p\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      9985778\n    ],\n    [\n      \"http://purl.org/okn/wobd/adj_p_value\",\n      9116569\n    ],\n    [\n      \"http://purl.org/okn/wobd/direction\",\n      9116569\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/object\",\n      9116569\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/subject\",\n      9116569\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/predicate\",\n      9116568\n    ],\n    [\n      \"http://purl.org/okn/wobd/log2fc\",\n      8828954\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/id\",\n      832742\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/symbol\",\n      376071\n    ],\n    [\n      \"http://purl.org/okn/wobd/p_value\",\n      287615\n    ],\n    [\n      \"http://purl.org/okn/wobd/enrichment_source\",\n      287615\n    ],\n    [\n      \"http://purl.org/okn/wobd/effect_size\",\n      287615\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/name\",\n      37509\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_attribute\",\n      20916\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_output\",\n      14850\n    ],\n    [\n      \"http://purl.org/okn/wobd/technology\",\n      14850\n    ],\n    [\n      \"http://purl.org/okn/wobd/contrast_id\",\n      14850\n    ],\n    [\n      \"http://purl.org/okn/wobd/array_design\",\n      10693\n    ],\n    [\n      \"http://purl.org/okn/wobd/source\",\n      4668\n    ],\n    [\n      \"http://purl.org/okn/wobd/submitter_name\",\n      4664\n    ],\n    [\n      \"http://purl.org/okn/wobd/project_title\",\n      4664\n    ],\n    [\n      \"http://purl.org/okn/wobd/experimental_factors\",\n      4664\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/description\",\n      4663\n    ],\n    [\n      \"http://purl.org/okn/wobd/organism\",\n      4628\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/in_taxon\",\n      4085\n    ],\n    [\n      \"http://purl.org/okn/wobd/secondary_accessions\",\n      3064\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/studies\",\n      3020\n    ],\n    [\n      \"http://purl.org/okn/wobd/pubmed_id\",\n      2815\n    ]\n  ],\n  \"count\": 28\n}",
+      "result_chars": 2114,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?s a ?t } } GROUP BY ?t ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 3.955,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\n  \"columns\": [\n    \"t\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"https://w3id.org/biolink/vocab/GeneExpressionMixin\",\n      8828953\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Gene\",\n      832742\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Association\",\n      287615\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Assay\",\n      14850\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/OntologyClass\",\n      5089\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Pathway\",\n      4862\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      4668\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/ProteinDomain\",\n      3367\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n      1088\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Cell\",\n      932\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Disease\",\n      869\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/LifeStage\",\n      690\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\",\n      22\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/BiologicalSex\",\n      20\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/OrganismTaxon\",\n      8\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Attribute\",\n      3\n    ]\n  ],\n  \"count\": 16\n}",
+      "result_chars": 1284,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?st ?ot (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?s <https://w3id.org/biolink/vocab/has_attribute> ?o . ?s a ?st . ?o a ?ot } } GROUP BY ?st ?ot ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 0.435,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\n  \"columns\": [\n    \"st\",\n    \"ot\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"https://w3id.org/biolink/vocab/Assay\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n      11097\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Assay\",\n      \"https://w3id.org/biolink/vocab/Cell\",\n      6112\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/LifeStage\",\n      2479\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Assay\",\n      \"https://w3id.org/biolink/vocab/Disease\",\n      2371\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/BiologicalSex\",\n      1800\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Assay\",\n      \"https://w3id.org/biolink/vocab/LifeStage\",\n      509\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n      141\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\",\n      89\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/Cell\",\n      75\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/Disease\",\n      68\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/Attribute\",\n      17\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Assay\",\n      \"https://w3id.org/biolink/vocab/BiologicalSex\",\n      5\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      \"https://w3id.org/biolink/vocab/OntologyClass\",\n      1\n    ]\n  ],\n  \"count\": 13\n}",
+      "result_chars": 1660,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s a ?t } } GROUP BY ?t ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 4.698,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"columns\": [\n    \"t\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",\n      50235722\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Gene\",\n      139719\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/OBI_0000070\",\n      13146\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/MethylationRegion\",\n      8003\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Study\",\n      212\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/Organism\",\n      46\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/Mission\",\n      42\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\",\n      42\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/MetaNode\",\n      9\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/Cell\",\n      7\n    ]\n  ],\n  \"count\": 10\n}",
+      "result_chars": 895,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o . FILTER(CONTAINS(STR(?p),\\\"A\\\")) } } LIMIT 200\"}",
+      "duration_s": 60.896,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nSELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o . FILTER(CONTAINS(STR(?p),\\\"A\\\")) } } LIMIT 200\"\n}",
+      "result_chars": 236,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 429 after 2 attempts: Operation timed out.\\nQuery:\\nSELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o . FILTER(CONTAINS(STR(?p),\\\"A\\\")) } } LIMIT 200"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?a a <http://purl.obolibrary.org/obo/OBI_0000070> . ?a ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 4.245,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"columns\": [\n    \"p\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/MEASURED_DIFFERENTIAL_EXPRESSION_ASmMG\",\n      50208066\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/factors_2\",\n      43104\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/factors_1\",\n      41352\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/MEASURED_DIFFERENTIAL_METHYLATION_ASmMR\",\n      27454\n    ],\n    [\n      \"http://www.w3.org/2000/01/rdf-schema#label\",\n      13146\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/technology\",\n      13146\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/measurement\",\n      13146\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/differential_analysis_method\",\n      13146\n    ],\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      13146\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_1\",\n      10058\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_2\",\n      10058\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_id_1\",\n      8346\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_id_2\",\n      8346\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_name_1\",\n      8346\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_name_2\",\n      8346\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\",\n      7214\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/factor_space_2\",\n      4601\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/factor_space_1\",\n      4191\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiCT\",\n      1240\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/MEASURED_DIFFERENTIAL_ABUNDANCE_ASmO\",\n      193\n    ]\n  ],\n  \"count\": 20\n}",
+      "result_chars": 2089,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?s ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?e a <https://w3id.org/biolink/vocab/AnatomicalEntity> . ?s ?p ?e } } LIMIT 20\"}",
+      "duration_s": 0.645,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\n  \"columns\": [\n    \"s\",\n    \"p\"\n  ],\n  \"data\": [\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-06fbdec6726bc8df2e5c2c0af69afcb8\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-10a189c26d7333a244b7887aabb1bfa1\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-18476ba09acbdb84e023a50a0c1c180d\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-1ca25c3d31a837a11f6a930d8d497dd0\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-1ceafb86c3b584736c521028fc257be0\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-1ea6020e04de4d9019b82c4ed9ec143b\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-288e6adbdac31967f151f9a03c687c01\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-29771b780ddd03f10241b211c1441782\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-2bc4433a10bd0d63e4b4a2426378a57d\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-36aecb84b8e39c55ce8bdbd4625ecd38\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-3d36d070c1c17ba407022cb9d55b077d\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-43815b90c1a31842ae9861b1ec46bcac\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-46bf2f458dd003f328af5b6f7f7566b2\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-49657d8f07a60fa9b77b69b6f814c7ba\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-498ae78038f274b2c6f49dbc8fe67af4\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-4a2a934deef7c71ca4fde2d9de10c9d6\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-4ccd428dda8df9c440e9f2704e79c96d\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-50ae256a4fe2bc242e01d9d3b3b0f1ca\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-59358ecbaa7c4aed2079929cb84957c3\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ],\n    [\n      \"https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-207-6691f0008695bf928d3a77f4428f3457\",\n      \"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\"\n    ]\n  ],\n  \"count\": 20\n}",
+      "result_chars": 3850,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?e ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?e a <https://w3id.org/biolink/vocab/AnatomicalEntity> . ?e ?p ?o } } LIMIT 30\"}",
+      "duration_s": 0.566,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"columns\": [\n    \"e\",\n    \"p\",\n    \"o\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000033\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000178\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000468\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000479\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000922\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000948\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000955\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000966\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000970\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001003\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001115\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001133\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001155\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001158\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001377\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001379\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001385\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001386\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001388\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001389\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001439\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001911\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002037\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002048\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002080\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002106\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002107\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002168\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002369\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002370\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ]\n  ],\n  \"count\": 30\n}",
+      "result_chars": 5509,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?e ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?e a <https://w3id.org/biolink/vocab/AnatomicalEntity> . ?e ?p ?o } } LIMIT 30\"}",
+      "duration_s": 0.85,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"columns\": [\n    \"e\",\n    \"p\",\n    \"o\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0000133\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0000133\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"blood serum\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0000214\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0000214\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/LifeStage\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0000214\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"cell culture\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0001202\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/BTO_0001202\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"saliva\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000000\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000000\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"somatic cell\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000023\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000023\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/Cell\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000023\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/LifeStage\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000023\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"oocyte\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000023\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"unfertilised egg\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000056\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000056\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/Cell\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000056\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"myoblast\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000056\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"primary myoblast\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/Cell\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"embryonic fibroblast\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"fibroblast\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"fibroblasts\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"immortalized embryonic fibroblast\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000057\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"primary embryonic fibroblasts\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000084\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/AnatomicalEntity\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000084\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/Cell\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000084\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"CD3 positive T cell\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000084\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"CD4 positive\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/CL_0000084\",\n      \"https://w3id.org/biolink/vocab/name\",\n      \"CD4 T cell\"\n    ]\n  ],\n  \"count\": 30\n}",
+      "result_chars": 4621,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?e (COUNT(DISTINCT ?a) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> {\\n    ?a a <http://purl.obolibrary.org/obo/OBI_0000070> ;\\n       <https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA> ?e .\\n  }\\n} GROUP BY ?e ORDER BY DESC(?n)\"}",
+      "duration_s": 0.376,
+      "ok": true,
+      "error": null,
+      "row_count": 42,
+      "result": "{\n  \"columns\": [\n    \"e\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000468\",\n      1242\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000178\",\n      1216\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0004538\",\n      548\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0006727\",\n      518\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002107\",\n      494\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001115\",\n      380\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002106\",\n      356\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001003\",\n      340\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002080\",\n      330\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002548\",\n      228\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001911\",\n      194\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001377\",\n      170\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000966\",\n      162\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0007023\",\n      118\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001389\",\n      94\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0004539\",\n      90\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000033\",\n      86\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002370\",\n      72\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002048\",\n      72\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002371\",\n      68\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000955\",\n      58\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001155\",\n      56\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002961\",\n      44\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001379\",\n      40\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002168\",\n      36\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001158\",\n      30\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002369\",\n      26\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0014890\",\n      22\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0004904\",\n      20\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000948\",\n      16\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002812\",\n      14\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000922\",\n      12\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001385\",\n      12\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_8000002\",\n      10\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001386\",\n      8\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001388\",\n      8\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000970\",\n      6\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000479\",\n      6\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002037\",\n      6\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0004548\",\n      2\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001133\",\n      2\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001439\",\n      2\n    ]\n  ],\n  \"count\": 42\n}",
+      "result_chars": 3312,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?e (COUNT(DISTINCT ?a) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?a a <https://w3id.org/biolink/vocab/Assay> ;\\n       <https://w3id.org/biolink/vocab/has_attribute> ?e .\\n    ?e a <https://w3id.org/biolink/vocab/AnatomicalEntity> .\\n    FILTER(STRSTARTS(STR(?e),\\\"http://purl.obolibrary.org/obo/UBERON_\\\"))\\n  }\\n} GROUP BY ?e ORDER BY DESC(?n) LIMIT 60\"}",
+      "duration_s": 0.545,
+      "ok": true,
+      "error": null,
+      "row_count": 60,
+      "result": "{\n  \"columns\": [\n    \"e\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000178\",\n      674\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000468\",\n      640\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002107\",\n      597\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002048\",\n      483\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002371\",\n      301\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000014\",\n      238\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000955\",\n      234\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002113\",\n      201\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001155\",\n      183\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000948\",\n      147\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000922\",\n      144\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001911\",\n      126\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002106\",\n      120\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001264\",\n      102\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000310\",\n      91\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002421\",\n      88\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001134\",\n      79\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000087\",\n      73\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000956\",\n      69\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002037\",\n      55\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002116\",\n      51\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002084\",\n      50\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000966\",\n      50\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000473\",\n      49\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000006\",\n      49\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000992\",\n      48\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002370\",\n      47\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002185\",\n      47\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002367\",\n      45\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001013\",\n      43\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002082\",\n      38\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000029\",\n      37\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002240\",\n      34\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002108\",\n      32\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0004802\",\n      31\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000002\",\n      27\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001052\",\n      26\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000033\",\n      26\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001621\",\n      25\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001870\",\n      24\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001902\",\n      23\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001723\",\n      23\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000358\",\n      23\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002046\",\n      23\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002435\",\n      22\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001347\",\n      22\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001043\",\n      21\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001388\",\n      21\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001156\",\n      21\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001159\",\n      20\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000995\",\n      20\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0007844\",\n      20\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001301\",\n      19\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002114\",\n      19\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002190\",\n      19\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002034\",\n      19\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0012168\",\n      18\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0005384\",\n      17\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001898\",\n      17\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001295\",\n      17\n    ]\n  ],\n  \"count\": 60\n}",
+      "result_chars": 4704,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"query\": \"SELECT ?e ?sn (COUNT(DISTINCT ?ga) AS ?gn) WHERE {\\n  {\\n    SELECT ?e (COUNT(DISTINCT ?a) AS ?sn) WHERE {\\n      GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> {\\n        ?a a <http://purl.obolibrary.org/obo/OBI_0000070> ;\\n           <https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA> ?e .\\n      }\\n    } GROUP BY ?e\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> {\\n    ?ga a <https://w3id.org/biolink/vocab/Assay> ;\\n        <https://w3id.org/biolink/vocab/has_attribute> ?e .\\n  }\\n} GROUP BY ?e ?sn ORDER BY DESC(?gn) ?e LIMIT 12\"}",
+      "duration_s": 0.599,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\n  \"columns\": [\n    \"e\",\n    \"sn\",\n    \"gn\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000178\",\n      1216,\n      674\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000468\",\n      1242,\n      640\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002107\",\n      494,\n      597\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002048\",\n      72,\n      483\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002371\",\n      68,\n      301\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000955\",\n      58,\n      234\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001155\",\n      56,\n      183\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000948\",\n      16,\n      147\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0000922\",\n      12,\n      144\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0001911\",\n      194,\n      126\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002106\",\n      356,\n      120\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/UBERON_0002037\",\n      6,\n      55\n    ]\n  ],\n  \"count\": 12\n}",
+      "result_chars": 1142,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "592 chars of CSV",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 13,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 14,
+    "queries_run": 13,
+    "queries_ok": 13,
+    "queries_errored": 0,
+    "queries_introspective": 7,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 2
+    },
+    "server_time_s": 162.064,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}
