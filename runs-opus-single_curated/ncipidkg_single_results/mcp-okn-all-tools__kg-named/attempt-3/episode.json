@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 45.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: it lists 87 source/target protein pairs annotated with protein SUMOylation, each with its evidence count.\n\n- **How I matched them:** I took relationship statements in ncipidkg whose process type is the GO term for protein SUMOylation (`http://purl.obolibrary.org/obo/GO_0016925`, 90 statements). I kept only those where both ends are typed as proteins and used each protein's label as its symbol. All 90 statements are protein-to-protein and all use \"directly regulates\" (`http://purl.obolibrary.org/obo/RO_0002578`).\n- **Duplicate pairs:** Three pairs have two statement records each: CDKN2A→MDM2, CDKN2A→TP53 and CDKN2A→TP63. In each case the two records carry the same evidence count, so each pair appears once with that count (2, 3 and 2), not added together. That takes 90 statements down to 87 rows.\n- **Top results:** The highest counts are PIAS1→MYC (21), SUMO1→NR3C1 (18), and MDM2→TP53, PIAS1→BRCA1 and UBE2I→SMAD4 (12 each).\n\nRows are ordered by evidence count (highest first), then source symbol, then target symbol. The table has no IRI columns because it only contains symbols and counts.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

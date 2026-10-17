@@ -1,0 +1,11 @@
+{
+  "id": "prokn_single",
+  "wall_s": 29.09,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 proteins to the CSV, ranked by how many distinct natural variants are linked to Alzheimer's disease.\n\n- **Disease:** Alzheimer's disease is the Disease Ontology term `http://purl.obolibrary.org/obo/DOID_10652`.\n- **Variant link:** prokn has no predicate that means exactly \"causes\". The closest is \"causally related to\" (`http://purl.obolibrary.org/obo/RO_0002410`), which links natural variants to diseases. I counted every variant with that link. The source (eMIND) also tags each link with a type: \"Risk to Disease\", \"Effect on Disease\", \"Disease Onset\", \"Disease Phenotype\" or \"Pathogenesis\". I didn't filter on these. If you only want \"Pathogenesis\" (4 links), the list would be much shorter.\n- **Protein link:** each variant is tied to its protein through \"has sequence variant\" (`https://biolink.github.io/biolink-model/has_sequence_variant`).\n- **Tie at 10th place:** four proteins have 4 variants. Ordering by IRI keeps P14735, P35670 and Q9NZC2 and drops `http://purl.uniprot.org/uniprot/Q9UQC2`.\n\n| Protein | Variant count |\n|---|---|\n| http://purl.uniprot.org/uniprot/P02649 | 32 |\n| http://purl.uniprot.org/uniprot/P05067 | 13 |\n| http://purl.uniprot.org/uniprot/P49768 | 11 |\n| http://purl.uniprot.org/uniprot/Q13492 | 9 |\n| http://purl.uniprot.org/uniprot/Q92673 | 8 |\n| http://purl.uniprot.org/uniprot/P17927 | 6 |\n| http://purl.uniprot.org/uniprot/Q8IZY2 | 5 |\n| http://purl.uniprot.org/uniprot/P14735 | 4 |\n| http://purl.uniprot.org/uniprot/P35670 | 4 |\n| http://purl.uniprot.org/uniprot/Q9NZC2 | 4 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

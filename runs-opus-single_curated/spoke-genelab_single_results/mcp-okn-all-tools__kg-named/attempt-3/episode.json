@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 35.23,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n**Which assay I used:** OSD-244 has four assays with spaceflight as group 1 and ground control as group 2. Only one, `OSD-244-57da8b7ca3c3b4af08d72a00029a2c70`, gives both groups the same other factors: ~30 day, Upon euthanasia and On Earth. The other three don't qualify:\n- `0a77…`: the flight group is \"On ISS\" and the control group is \"On Earth\".\n- `adb9…` and `fcfe…`: these mix a ~60 day carcass group with a ~30 day upon-euthanasia group.\n\n| gene_symbol | gene_iri | log2fc | adj_p_value |\n|---|---|---|---|\n| Trav7d-2 | http://www.ncbi.nlm.nih.gov/gene/100042410 | 20.5265 | 0.00798883 |\n| Sftpc | http://www.ncbi.nlm.nih.gov/gene/20389 | 9.37254 | 0.00630548 |\n| Cldn18 | http://www.ncbi.nlm.nih.gov/gene/56492 | 6.76904 | 0.0113795 |\n| Sftpb | http://www.ncbi.nlm.nih.gov/gene/20388 | 6.76578 | 0.0103936 |\n| Cxcl15 | http://www.ncbi.nlm.nih.gov/gene/20309 | 6.35094 | 0.0163216 |\n| Slc34a2 | http://www.ncbi.nlm.nih.gov/gene/20531 | 5.12845 | 0.00708907 |\n| Prss27 | http://www.ncbi.nlm.nih.gov/gene/213171 | 5.01079 | 0.00498665 |\n| Dbh | http://www.ncbi.nlm.nih.gov/gene/13166 | 4.99222 | 0.00961535 |\n| Ly6g6c | http://www.ncbi.nlm.nih.gov/gene/68468 | 4.33885 | 0.0114948 |\n| Lamp3 | http://www.ncbi.nlm.nih.gov/gene/239739 | 4.28941 | 0.0116189 |\n\nNone of the fold changes in the top 10 were tied, so the tie-break rules weren't needed. Trav7d-2's log2 fold change of about 20.5 is far above the rest. Values that large usually happen when a gene is barely detected in one group, so treat it with caution.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

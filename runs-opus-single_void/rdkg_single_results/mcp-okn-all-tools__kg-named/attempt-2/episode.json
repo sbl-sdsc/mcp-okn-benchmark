@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 51.62,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the 10 diseases. 16 diseases in rdkg have mitochondrial inheritance and list sensorineural hearing impairment (HP_0000407) as a phenotype.\n\n| Disease | Phenotype count |\n|---|---|\n| mitochondrial complex I deficiency | 254 |\n| mitochondrial complex III deficiency | 203 |\n| cytochrome-c oxidase deficiency disease | 201 |\n| retinitis pigmentosa | 176 |\n| familial isolated dilated cardiomyopathy | 123 |\n| Leigh syndrome | 117 |\n| MELAS syndrome | 103 |\n| mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria | 59 |\n| maternally-inherited Leigh syndrome | 57 |\n| mitochondrial myopathy with diabetes | 51 |\n\n- **Which hearing term:** I matched only that exact term, not narrower ones like \"progressive sensorineural hearing impairment\".\n- **What I counted:** phenotypes the disease points to through `has_phenotype`. The graph also has some links running the other way (phenotype to disease), and I didn't count those. Counting only links that point to a recognised phenotype term gave the same numbers.\n- **No ties:** none of the top 10 have the same count, so the name and IRI tie-breakers were never needed.\n- **Retinitis pigmentosa's IRI:** it is a grouped record (`https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4`), not a standard MONDO term like the other nine.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

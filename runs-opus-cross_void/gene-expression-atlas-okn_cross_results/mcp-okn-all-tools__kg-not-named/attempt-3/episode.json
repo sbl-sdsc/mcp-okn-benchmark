@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 58.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes. E-MTAB-5477 has one comparison in the expression atlas, P-bodies vs. the pre-sorted fraction. I kept that comparison's results with an adjusted p-value of 0.05 or lower. Then I kept only genes that the pancreas graph (`pankgraph`, from PanKbase) records as up- or down-regulated in type 1 diabetes in beta cells.\n\n| Symbol | Gene IRI | log2FC | Adjusted p | Direction in beta cells |\n|---|---|---|---|---|\n| INHBA | https://www.ncbi.nlm.nih.gov/gene/3624 | 4.9 | 4.19e-14 | Upregulated in T1D |\n| JADE1 | https://www.ncbi.nlm.nih.gov/gene/79960 | 3.4 | 3.32e-57 | Upregulated in T1D |\n| ZNF608 | https://www.ncbi.nlm.nih.gov/gene/57507 | 3.4 | 8.22e-65 | Upregulated in T1D |\n| HIVEP1 | https://www.ncbi.nlm.nih.gov/gene/3096 | 3.3 | 5.99e-32 | Upregulated in T1D |\n| PNN | https://www.ncbi.nlm.nih.gov/gene/5411 | 3.3 | 7.65e-24 | Downregulated in T1D |\n| RNF6 | https://www.ncbi.nlm.nih.gov/gene/6049 | 3.3 | 5.43e-27 | Downregulated in T1D |\n| CTTNBP2NL | https://www.ncbi.nlm.nih.gov/gene/55917 | 3.2 | 1.90e-40 | Upregulated in T1D |\n| MAML2 | https://www.ncbi.nlm.nih.gov/gene/84441 | 3.2 | 3.27e-37 | Downregulated in T1D |\n| ONECUT2 | https://www.ncbi.nlm.nih.gov/gene/9480 | 3.1 | 7.83e-30 | Upregulated in T1D |\n| ZC3H12C | https://www.ncbi.nlm.nih.gov/gene/85463 | 3.1 | 9.09e-47 | Upregulated in T1D |\n\nThe study's results point at NCBI Gene IRIs for these genes, while the pancreas graph uses Ensembl IRIs. I matched them on the Ensembl ID that the atlas stores on each gene. The gene IRIs above are the NCBI ones the study uses, as you asked.\n\nFold changes in the study have only one decimal place, so ties are common and the alphabetical tie-break settles most of the order. The cut at 10 falls inside a tie: ONECUT2 and ZC3H12C fill the last two spots at 3.1. The next genes start at 3.0 (ATXN1 and others), so none were tied with them.\n\nThe p-values in the table are rounded; the CSV has them in full.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

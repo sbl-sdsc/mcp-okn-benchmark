@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 133.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a 10-row CSV with these columns: gene_symbol, gene_iri, log2fc, adj_p_value and beta_cell_direction.\n\nI took the study's results with an adjusted p-value of 0.05 or less from gene-expression-atlas-okn. I kept the genes that pankgraph records as up- or down-regulated in type 1 diabetes in beta cells (CL_0000169). The two graphs use different gene IDs, so I linked them by Ensembl ID: each NCBI gene in the study's results carries one, and pankgraph uses the same IDs.\n\n- **Top gene:** INHBA has the highest log2 fold change, 4.9.\n- **Direction:** 7 of the 10 genes are upregulated in T1D in beta cells. PNN, RNF6 and MAML2 are downregulated.\n- **Ties:** fold changes are given to one decimal place, so several genes share the same value. The tie-breaks put ONECUT2 and ZC3H12C (both 3.1) at positions 9 and 10. The genes at 3.0, starting with ATXN1, fall outside the top 10.\n\nNone of the top 10 genes is recorded as both up- and down-regulated in beta cells, so there are no duplicate rows.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

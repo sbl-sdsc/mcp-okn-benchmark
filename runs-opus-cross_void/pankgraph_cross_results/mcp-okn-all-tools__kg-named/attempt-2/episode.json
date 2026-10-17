@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 54.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK and their protein counts.\n\n1. **GO terms for GCK:** I took them from pankgraph's functional-association links for GCK (`http://identifiers.org/ensembl/ENSG00000106633`).\n2. **Process names:** pankgraph doesn't label GO terms or say which branch they belong to. So I used prokn to keep only terms marked \"Biological Process\" and to get their names. That gave 22 processes.\n3. **Protein counts:** For each process, I counted the distinct proteins prokn records as \"actively involved in\" it. I left out annotations prokn marks as negated (GO \"NOT\" annotations), since prokn also stores those as ordinary links.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\nNone of the top 10 are tied. The next process down, carbohydrate derivative metabolic process, has 21 proteins.\n\nI read \"involved in\" as prokn's \"actively involved in\" link only. Counting proteins linked to a process by any GO relation instead raises two values: carbohydrate metabolic process goes to 174 and regulation of insulin secretion to 43. The top 10 and their order stay the same.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

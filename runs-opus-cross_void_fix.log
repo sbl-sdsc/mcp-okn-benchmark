@@ -1,0 +1,46 @@
+mcp-okn build: 831e984
+=== 2026-10-16 20:29:21 arm: --kg-hint tags
+condition: mcp-okn-all-tools__kg-named   model=claude-opus-5-5 effort=high
+  1 questions x3, serial, -> runs-opus-cross_void_fix
+  excluded: biobricks-aopwiki_cross, biomarkerkg_cross, digcfdekg_cross, gene-expression-atlas-okn_cross, ncipidkg_cross, nde_cross, oard-kg_cross, prokn_cross, rdkg_cross, spoke-genelab_cross, spoke-okn_cross
+
+    ok   run 1/3   f1=1.00 queries=4 wall=60s
+    ~    run 2/3   f1=0.80 queries=5 wall=47s
+    ok   run 3/3   f1=1.00 queries=4 wall=44s
+  ~    pankgraph_cross                    2/3 exact tools=4 queries=4 wall=51s (server 4s)  [FLAKY]
+       2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2
+
+  always exact 0/1   mean rate 67%   mean F1 0.93   ever exact 1/1   flaky 1
+  wrote runs-opus-cross_void_fix/conditions/mcp-okn-all-tools__kg-named.json
+  (152.0s total)
+=== 2026-10-16 20:31:54 arm: --kg-hint none
+condition: mcp-okn-all-tools__kg-not-named   model=claude-opus-5-5 effort=high
+  1 questions x3, serial, -> runs-opus-cross_void_fix
+  excluded: biobricks-aopwiki_cross, biomarkerkg_cross, digcfdekg_cross, gene-expression-atlas-okn_cross, ncipidkg_cross, nde_cross, oard-kg_cross, prokn_cross, rdkg_cross, spoke-genelab_cross, spoke-okn_cross
+
+    ok   run 1/3   f1=1.00 queries=5 wall=63s
+    ok   run 2/3   f1=1.00 queries=5 wall=72s
+    ok   run 3/3   f1=1.00 queries=7 wall=63s
+  ok   pankgraph_cross                    3/3 exact tools=4 queries=5 wall=66s (server 9s)
+
+  always exact 1/1   mean rate 100%   mean F1 1.00   ever exact 1/1   flaky 0
+  wrote runs-opus-cross_void_fix/conditions/mcp-okn-all-tools__kg-not-named.json
+  (198.5s total)
+=== 2026-10-16 20:35:12 arm: --kg-hint tags  --without-tool create_ch
+warning: `VIRTUAL_ENV=/Users/peter/GitRepositories/mcp-okn-benchmark/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Processing request of type ListToolsRequest
+condition: mcp-okn-all-tools__kg-named__no-20-tools-a5907a   model=claude-opus-5-5 effort=high
+  1 questions x3, serial, -> runs-opus-cross_void_fix
+  excluded: biobricks-aopwiki_cross, biomarkerkg_cross, digcfdekg_cross, gene-expression-atlas-okn_cross, ncipidkg_cross, nde_cross, oard-kg_cross, prokn_cross, rdkg_cross, spoke-genelab_cross, spoke-okn_cross
+  withheld: create_chat_transcript, create_reproducibility_record, describe_kg, find_context_sources, find_crosswalks, get_join_strategy, get_kg_version, get_query_log, get_schema, get_server_info, get_skipped_queries, list_crosswalks, list_kgs, point_to_s2, probe_namespaces, reset_query_log, sparql_to_mermaid, spatial_bridge, taxon_overlap, visualize_schema
+  leak guard: on (graph names the agent has not used are cut)
+
+    ~    run 1/3   f1=0.90 queries=15 wall=232s
+    ok   run 2/3   f1=1.00 queries=10 wall=185s
+    ok   run 3/3   f1=1.00 queries=22 wall=404s
+  ~    pankgraph_cross                    2/3 exact tools=2 queries=15 wall=274s (server 184s)  [FLAKY]
+       2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2
+
+  always exact 0/1   mean rate 67%   mean F1 0.97   ever exact 1/1   flaky 1
+  wrote runs-opus-cross_void_fix/conditions/mcp-okn-all-tools__kg-named__no-20-tools-a5907a.json
+  (821.6s total)

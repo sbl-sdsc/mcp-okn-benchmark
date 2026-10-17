@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 33.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: 87 source/target protein pairs, with columns `source_symbol,target_symbol,evidence_count`.\n\n- **Filter:** I kept statements whose process type is protein SUMOylation (`http://purl.obolibrary.org/obo/GO_0016925`) and where both ends are proteins. All 90 such statements are protein-to-protein, and all use the \"directly regulates\" relation (`http://purl.obolibrary.org/obo/RO_0002578`). I left out deSUMOylation (`GO_0016926`, 8 statements).\n- **Duplicates:** Three pairs appear in two statement records each: CDKN2A→TP53 (3), CDKN2A→MDM2 (2) and CDKN2A→TP63 (2). The two records for each pair have the same count, so each pair is listed once with that count, not added together. That takes the 90 statements down to 87 rows.\n- **Ordering:** Rows are sorted by evidence count from highest to lowest, then by source symbol, then by target symbol. The top pair is PIAS1→MYC with 21 records.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

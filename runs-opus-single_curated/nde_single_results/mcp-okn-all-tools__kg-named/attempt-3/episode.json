@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 26.21,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 20 conditions, ranked by how many distinct NDE dataset records are tagged with each as a studied health condition (`schema:healthCondition`).\n\n- **What \"cardiovascular disease\" covers here:** the MONDO term \"cardiovascular disorder\" (`http://purl.obolibrary.org/obo/MONDO_0004995`) plus every subclass below it at any depth, taken from ubergraph. Condition names are ubergraph's labels.\n- **Ranking:** cardiac arrest is first with 1,409 datasets, then atrial fibrillation (1,096) and heart disorder (967). The top-level term itself is ninth with 447. The 20th entry, situs inversus, has 101, and there are no ties at that cutoff.\n- **Unexpected entries:** Kaposi's sarcoma (123) appears because MONDO files it under cardiovascular disorders.\n- **Probably undercounted:** I joined only on MONDO identifiers. NDE also tags conditions with NCIT, DOID and HP identifiers, about 43,000 of its roughly 251,000 condition tags. Datasets tagged only with one of those codes were not counted, so some totals are likely low.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

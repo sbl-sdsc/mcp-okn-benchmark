@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 115.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the top 10 diseases. Complex I deficiency is first with 254 distinct phenotype terms, and mitochondrial myopathy with diabetes is tenth with 51. No two counts were equal, so the tie-break rules never came into play.\n\nOne choice changes the list. I counted a disease as having mitochondrial inheritance only if its dedicated \"mode of inheritance\" field says so (16 diseases also list sensorineural hearing impairment). Some diseases record mitochondrial inheritance only in their phenotype list instead. Counting those too would add Wolfram syndrome (73 phenotypes, IRI `https://rdaccelerate.org/resource/MONDO_GROUPED_11502_9101_18105`) and mitochondrial complex I deficiency, nuclear type 1 (68, `http://purl.obolibrary.org/obo/MONDO_0100224`). They would push the last two entries out of the top 10.\n\nTwo smaller points:\n- The phenotype count is every distinct term on a disease's phenotype list, so it includes non-symptom terms like mitochondrial inheritance itself where those are listed there.\n- \"Retinitis pigmentosa\" is a grouped record (`https://rdaccelerate.org/resource/...`), not a single MONDO term like the others.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

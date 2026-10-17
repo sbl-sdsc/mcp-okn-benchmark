@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "condition": "mcp-okn-all-tools__kg-named__no-20-tools-a5907a",
+    "corpus": {
+      "source": "benchmarks-cross",
+      "root": "/Users/peter/GitRepositories/mcp-okn-benchmark/benchmarks-cross",
+      "ref": null
+    },
+    "tier": null,
+    "excluded": [
+      {
+        "id": "biobricks-aopwiki_cross",
+        "reason": "excluded by --exclude biobricks-aopwiki_cross"
+      },
+      {
+        "id": "biomarkerkg_cross",
+        "reason": "excluded by --exclude biomarkerkg_cross"
+      },
+      {
+        "id": "digcfdekg_cross",
+        "reason": "excluded by --exclude digcfdekg_cross"
+      },
+      {
+        "id": "gene-expression-atlas-okn_cross",
+        "reason": "excluded by --exclude gene-expression-atlas-okn_cross"
+      },
+      {
+        "id": "ncipidkg_cross",
+        "reason": "excluded by --exclude ncipidkg_cross"
+      },
+      {
+        "id": "nde_cross",
+        "reason": "excluded by --exclude nde_cross"
+      },
+      {
+        "id": "oard-kg_cross",
+        "reason": "excluded by --exclude oard-kg_cross"
+      },
+      {
+        "id": "prokn_cross",
+        "reason": "excluded by --exclude prokn_cross"
+      },
+      {
+        "id": "rdkg_cross",
+        "reason": "excluded by --exclude rdkg_cross"
+      },
+      {
+        "id": "spoke-genelab_cross",
+        "reason": "excluded by --exclude spoke-genelab_cross"
+      },
+      {
+        "id": "spoke-okn_cross",
+        "reason": "excluded by --exclude spoke-okn_cross"
+      }
+    ],
+    "repeat": 3,
+    "level": "C",
+    "disabled_tools": [
+      "create_chat_transcript",
+      "create_reproducibility_record",
+      "describe_kg",
+      "find_context_sources",
+      "find_crosswalks",
+      "get_join_strategy",
+      "get_kg_version",
+      "get_query_log",
+      "get_schema",
+      "get_server_info",
+      "get_skipped_queries",
+      "list_crosswalks",
+      "list_kgs",
+      "point_to_s2",
+      "probe_namespaces",
+      "reset_query_log",
+      "sparql_to_mermaid",
+      "spatial_bridge",
+      "taxon_overlap",
+      "visualize_schema"
+    ],
+    "leak_guard": {
+      "active": true,
+      "exempt": []
+    },
+    "strict_upstream_errors": false,
+    "kg_hint": "tags",
+    "server": "mcp-okn",
+    "profile": {
+      "name": "mcp-okn",
+      "transport": "stdio",
+      "path": "/private/tmp/claude-501/-Users-peter-GitRepositories-mcp-okn/dfc277ef-5be2-4bf3-8bc4-5d75523b5bfd/scratchpad/mcp-okn.void.local.toml",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/Users/peter/GitRepositories/mcp-okn",
+        "mcp-okn"
+      ],
+      "cwd": null
+    },
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "model_resolved": "claude-opus-5-5",
+    "claude_version": "2.1.302 (Claude Code)",
+    "reference": {
+      "endpoint": "https://apps.okn.us/federation/sparql",
+      "engine": "QLever"
+    },
+    "scoring": {
+      "precision_digits": 6,
+      "numeric_rel_tol": 0.0005
+    },
+    "level_a_preamble": null,
+    "graphs_digest": "1d5b7c638b80",
+    "serial": true
+  },
+  "summary": {
+    "n": 1,
+    "runs_per_question": 3,
+    "exact": 0,
+    "ever_exact": 1,
+    "flaky": 1,
+    "blocked_episodes": 0,
+    "blocked_out": 0,
+    "exact_rate": 0.6667,
+    "ordered_exact": 0,
+    "mean_f1": 0.9667,
+    "submitted": 1,
+    "strict_exact": 0,
+    "right_rows_wrong_field": 1,
+    "queries_run": 15.7,
+    "queries_errored": 1.0,
+    "queries_introspective": 5.3,
+    "tool_calls": {
+      "sparql_query": 15.7,
+      "submit_csv": 1.0
+    },
+    "distinct_tools": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 1
+    },
+    "wall_s": 273.7,
+    "server_s": 183.8,
+    "agent_s": 90.0
+  },
+  "questions": [
+    {
+      "id": "pankgraph_cross",
+      "tier": "cross",
+      "tags": [
+        "pankgraph",
+        "prokn"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": "2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2",
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 2,
+      "exact_rate": 0.6667,
+      "flaky": true,
+      "f1": 0.9667,
+      "ordered_exact": false,
+      "mean_queries": 15.7,
+      "mean_tool_calls": {
+        "sparql_query": 15.7,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.8182,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        },
+        "normalized": {
+          "exact": false,
+          "ordered_exact": false,
+          "jaccard": 0.8182,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        },
+        "iri_normalized": true,
+        "reference_rows": 10,
+        "candidate_rows": 10,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": {
+          "reference_columns": 3,
+          "candidate_columns": 3,
+          "aligned": 2,
+          "unaligned": [
+            "proteinCount"
+          ],
+          "named_in_candidate": [],
+          "exact_on_aligned": true,
+          "summary": "2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2"
+        },
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "sparql_query": 15,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 16,
+        "queries_run": 15,
+        "queries_ok": 14,
+        "queries_errored": 1,
+        "queries_introspective": 2,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 137.492,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 273.72,
+        "server_s": 183.76,
+        "agent_s": 89.96,
+        "reference_s": 0.65
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": false,
+          "ordered_exact": false,
+          "f1": 0.9,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": "2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2",
+          "comparison": {
+            "strict": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.8182,
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9
+            },
+            "normalized": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.8182,
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9
+            },
+            "iri_normalized": true,
+            "reference_rows": 10,
+            "candidate_rows": 10,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": {
+              "reference_columns": 3,
+              "candidate_columns": 3,
+              "aligned": 2,
+              "unaligned": [
+                "proteinCount"
+              ],
+              "named_in_candidate": [],
+              "exact_on_aligned": true,
+              "summary": "2/3 columns align; no counterpart for proteinCount; rows match on the remaining 2"
+            },
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "sparql_query": 15,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 16,
+            "queries_run": 15,
+            "queries_ok": 14,
+            "queries_errored": 1,
+            "queries_introspective": 2,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 137.492,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 232.39,
+            "server_s": 137.492,
+            "agent_s": 94.9
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 10,
+            "candidate_rows": 10,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "sparql_query": 10,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 11,
+            "queries_run": 10,
+            "queries_ok": 9,
+            "queries_errored": 1,
+            "queries_introspective": 4,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 127.206,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 185.01,
+            "server_s": 127.206,
+            "agent_s": 57.8
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 10,
+            "candidate_rows": 10,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "sparql_query": 22,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 23,
+            "queries_run": 22,
+            "queries_ok": 21,
+            "queries_errored": 1,
+            "queries_introspective": 10,
+            "withheld_attempts": {},
+            "leaks_blocked": {
+              "sparql_query": 1
+            },
+            "upstream_soft_errors": {},
+            "server_time_s": 286.573,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 403.75,
+            "server_s": 286.573,
+            "agent_s": 117.18
+          }
+        }
+      ]
+    }
+  ]
+}

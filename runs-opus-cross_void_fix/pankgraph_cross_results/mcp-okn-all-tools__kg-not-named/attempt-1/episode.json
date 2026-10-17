@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 62.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 results as a CSV.\n\n| process_name | process_iri | protein_count |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Sources:** GCK's process annotations come from the pancreatic-islet graph (pankgraph). The protein counts come from a separate protein graph (ProKN).\n- **Counting:** a protein counts if ProKN records it as \"actively involved in\" the process. The 1,370 annotations ProKN marks as \"NOT involved\" are excluded. Without that step, glucose homeostasis would read 92 instead of 91.\n- **Telling processes apart:** pankgraph doesn't say which of GCK's 36 GO terms are processes, so I used ProKN's process labels. 22 of the terms are processes there; the rest are functions or cell locations.\n- **Possible gaps:** a process that ProKN doesn't label as one would be missing from the list. For example, GO_0141089 is annotated to GCK but isn't among those 22.\n- **Ties:** no counts were tied in the top 10, so the tie-break rules didn't change the order.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

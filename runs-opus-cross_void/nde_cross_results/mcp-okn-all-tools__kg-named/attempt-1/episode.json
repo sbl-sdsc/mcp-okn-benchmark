@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 28.25,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. It lists 8 diseases.\n\n| Disease | IRI | Datasets | Compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\nEach disease had to be the same term on both sides: a dataset's health condition in nde and a compound's \"treats\" link in spoke-okn. I didn't link equivalent terms across vocabularies or include subtypes. Every match uses the DOID vocabulary, and every catalogue entry that matched is typed as a dataset. Each dataset is counted once per disease, so the counts add up to 226 across the 8 rows.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

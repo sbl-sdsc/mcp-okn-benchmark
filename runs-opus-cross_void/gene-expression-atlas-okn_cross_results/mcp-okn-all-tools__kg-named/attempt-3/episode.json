@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 53.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted a 10-row CSV with the columns gene_symbol, gene_iri, log2fc, adj_p_value and beta_cell_t1d_direction.\n\n| Gene | log2 fold change | Direction in T1D beta cells |\n|---|---|---|\n| INHBA | 4.9 | Upregulated in T1D |\n| JADE1 | 3.4 | Upregulated in T1D |\n| ZNF608 | 3.4 | Upregulated in T1D |\n| HIVEP1 | 3.3 | Upregulated in T1D |\n| PNN | 3.3 | Downregulated in T1D |\n| RNF6 | 3.3 | Downregulated in T1D |\n| CTTNBP2NL | 3.2 | Upregulated in T1D |\n| MAML2 | 3.2 | Downregulated in T1D |\n| ONECUT2 | 3.1 | Upregulated in T1D |\n| ZC3H12C | 3.1 | Upregulated in T1D |\n\n- **The study:** E-MTAB-5477 has a single comparison in the gene expression atlas, P-bodies versus the pre-sorted fraction. All rows come from that comparison, filtered to adjusted p-value ≤ 0.05.\n- **Gene IRIs:** the study's results point at NCBI Gene IRIs (e.g. `https://www.ncbi.nlm.nih.gov/gene/3624` for INHBA), so those are the IRIs in the file.\n- **Matching genes across the two graphs:** pankgraph identifies genes by Ensembl IDs. I matched each atlas gene to pankgraph through the Ensembl accession stored on that gene.\n- **Direction of change:** I took it from pankgraph's PanKbase records of genes up- or down-regulated in type 1 diabetes in pancreatic beta cells.\n- **Ties:** several genes share the same fold change and are ordered alphabetically by symbol. ZC3H12C is the 10th row. The cut falls between two values (3.1 and 3.0), so no tie is split at the boundary.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
