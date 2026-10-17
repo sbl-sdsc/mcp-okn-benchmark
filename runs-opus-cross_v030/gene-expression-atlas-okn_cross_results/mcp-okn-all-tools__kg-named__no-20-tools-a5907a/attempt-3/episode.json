@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 58.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes.\n\n| gene_symbol | log2fc | adj_p_value | beta_cell_direction |\n|---|---|---|---|\n| INHBA | 4.9 | 4.19287e-14 | Upregulated in T1D |\n| JADE1 | 3.4 | 3.31651e-57 | Upregulated in T1D |\n| ZNF608 | 3.4 | 8.22151e-65 | Upregulated in T1D |\n| HIVEP1 | 3.3 | 5.98667e-32 | Upregulated in T1D |\n| PNN | 3.3 | 7.64673e-24 | Downregulated in T1D |\n| RNF6 | 3.3 | 5.42567e-27 | Downregulated in T1D |\n| CTTNBP2NL | 3.2 | 1.89717e-40 | Upregulated in T1D |\n| MAML2 | 3.2 | 3.26593e-37 | Downregulated in T1D |\n| ONECUT2 | 3.1 | 7.83287e-30 | Upregulated in T1D |\n| ZC3H12C | 3.1 | 9.09257e-47 | Upregulated in T1D |\n\nThe gene IRI column, left out above, has the full NCBI Gene IRIs (`https://www.ncbi.nlm.nih.gov/gene/<id>`) that the study's results point at.\n\n- **Study:** E-MTAB-5477 has one comparison, P-bodies against the pre-sorted fraction in HEK293 cells. I kept its results with an adjusted p-value of 0.05 or less.\n- **Matching the genes:** I linked the two graphs on Ensembl gene IDs. The study's gene records carry an Ensembl ID, and pankgraph identifies its genes by Ensembl ID too.\n- **Direction:** this is pankgraph's recorded direction for beta cells only (`CL_0000169`). I kept its exact wording, e.g. \"Upregulated in T1D\".\n- **Cutoff:** the 10th place is clean. Both genes at 3.1 are included, and the next value down is 3.0.\n- **Duplicates:** none of these 10 genes has more than one beta-cell record in pankgraph. Further down the full list, some genes might have both an up and a down record; I didn't check.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

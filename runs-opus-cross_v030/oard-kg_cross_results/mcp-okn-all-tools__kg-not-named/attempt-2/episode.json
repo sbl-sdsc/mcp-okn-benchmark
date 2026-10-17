@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 29.07,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 diseases.\n\n| disease_name | biomarker_count | phenotype_count |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nThe submitted file also has each disease's full IRI.\n\n- **Diagnostic biomarkers** come from BiomarkerKB, the curated biomarker graph. I counted each distinct biomarker with a \"diagnostic for\" link to the disease.\n- **Phenotypic features** come from the rare-disease graph built from electronic health records. I counted the distinct features in its disease-to-phenotype associations.\n\nDiseases were matched across the two graphs by their MONDO IDs. BiomarkerKB also has 35 \"diagnostic for\" links that use DOID or OMIM IDs instead, and these weren't matched. Disease names come from the rare-disease graph's labels.\n\nThere is no tie at the 10th place: the 11th disease has 12 biomarkers.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

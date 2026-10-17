@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 31.38,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted a CSV of the top 10 diseases (16 diseases qualified in total). Columns are disease_name, phenotype_count and disease_iri.\n\n| Disease | Phenotype count |\n|---|---|\n| mitochondrial complex I deficiency | 254 |\n| mitochondrial complex III deficiency | 203 |\n| cytochrome-c oxidase deficiency disease | 201 |\n| retinitis pigmentosa | 176 |\n| familial isolated dilated cardiomyopathy | 123 |\n| Leigh syndrome | 117 |\n| MELAS syndrome | 103 |\n| mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria | 59 |\n| maternally-inherited Leigh syndrome | 57 |\n| mitochondrial myopathy with diabetes | 51 |\n\n- **How I counted:** a disease qualified if it has mitochondrial inheritance as its mode of inheritance and sensorineural hearing impairment as a phenotype. The count is the distinct phenotypes linked from the disease, all of which are phenotype terms.\n- **Links pointing the other way:** the graph also has some phenotype-to-disease links in reverse, such as 32 for complex I deficiency. I left these out; counting them would change the numbers.\n- **No ties:** none of the top 10 counts are equal, so the name and IRI tie-breakers didn't affect the order.\n- **Grouped record:** \"retinitis pigmentosa\" has a non-standard IRI (`https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4`). It looks like a grouped record rather than a single disease.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

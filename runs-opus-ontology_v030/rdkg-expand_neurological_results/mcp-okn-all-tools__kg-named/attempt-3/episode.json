@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 63.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 15 genes. TRANK1 leads with 68 qualifying expression contrasts, followed by DYSF with 53 and LDLR with 49. Fifteenth place is a tie at 26 contrasts between GATM, HNF4A and OTOF; sorting by symbol puts GATM in and leaves the other two out.\n\nHow each column was built:\n\n- **Causal genes:** a gene counts only if one of its sequence variants is recorded in the rare disease graph as causing the disease. I left out genes that are only listed as associated with a disease or as contributing to it.\n- **Neurological features:** any recorded disease phenotype that falls under \"Abnormality of the nervous system\" (HP:0000707) in the Human Phenotype Ontology. 78 causal genes have at least one disease with such a feature, and 75 of those also show up in the expression data under your thresholds.\n- **Disease count:** only the diseases a gene causes that have at least one neurological feature, not every disease it causes. This is why SOS1 shows one feature across three diseases: all three share the same single feature.\n- **Expression contrasts:** the number of distinct contrasts in the expression atlas where the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. The last column is the largest absolute log2 fold change among those results. I matched genes by their human NCBI Gene ID, which is how the atlas stores human genes, so only human results are included.\n\nThe rare disease graph also stores some phenotype–disease links in the reverse direction. I used only the disease-to-phenotype links, so a few feature counts might be slightly higher if the reverse links were added.\n\nThe ranking reflects how well studied a gene is in expression experiments, not how neurological it is. Many of the top genes (LDLR, ITGB3, BRCA1, ADA) have only a few neurological features. Strongly neurological genes like SCN1A (185 features, 19 contrasts) and MECP2 (62 features, 1 contrast) fall outside the top 15.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

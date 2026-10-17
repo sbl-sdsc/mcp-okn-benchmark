@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 69.36,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins, led by IL6 (52 pathways), BCL2 (46) and TP53 (45).\n\n- **10th place is a three-way tie.** SREBF1, STAT3 and THBD each appear in 2 pathways. Under your alphabetical tie-break SREBF1 takes the last slot and the other two are left out.\n- **Which proteins count:** a protein qualified if a biomarker marked \"diagnostic for\" a disease points to it, through any of the high, low, present or absent level links. That gave 33 candidate proteins.\n- **How pathways were counted:** I matched proteins on their UniProt accession across the two graphs. I counted only pathways where the protein is the target of one of the pathway's own key events. Counting key events through the \"part of\" link instead gave the same numbers.\n- **Proteins with no count:** 13 of the 33 have no count. They are linked only to the cause-and-effect links between key events, not to a key event itself. None of them is in the top 10.\n\nGene symbols come from the HGNC symbols in the pathway graph.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

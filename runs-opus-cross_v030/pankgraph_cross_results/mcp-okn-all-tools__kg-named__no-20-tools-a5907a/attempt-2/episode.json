@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 241.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 processes. GCK is linked to 22 biological processes in total, and these are the ten with the most proteins.\n\nprocess_name,process_iri,protein_count\ncarbohydrate metabolic process,http://purl.obolibrary.org/obo/GO_0005975,173\nglucose homeostasis,http://purl.obolibrary.org/obo/GO_0042593,92\ncellular response to insulin stimulus,http://purl.obolibrary.org/obo/GO_0032869,86\nresponse to glucose,http://purl.obolibrary.org/obo/GO_0009749,46\npositive regulation of insulin secretion,http://purl.obolibrary.org/obo/GO_0032024,45\nglucose metabolic process,http://purl.obolibrary.org/obo/GO_0006006,44\nregulation of insulin secretion,http://purl.obolibrary.org/obo/GO_0050796,42\nglycolytic process,http://purl.obolibrary.org/obo/GO_0006096,41\nintracellular glucose homeostasis,http://purl.obolibrary.org/obo/GO_0001678,26\ncarbohydrate phosphorylation,http://purl.obolibrary.org/obo/GO_0046835,25\n\n- **Processes:** pankgraph lists GCK's Gene Ontology terms together, so I kept only the ones prokn classes as biological processes. Process names come from prokn.\n- **Counts:** each count is the number of distinct proteins prokn records as \"involved in\" that process. The weaker \"acts upstream of or within\" links are left out.\n- **\"NOT\" annotations:** I couldn't find any field in prokn that marks a protein as not involved in a process. I added a filter for a standard negation flag anyway, but it removed nothing, so the counts would be wrong if prokn stores those annotations some way I didn't find.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

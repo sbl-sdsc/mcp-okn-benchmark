@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 44.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top-10 table as CSV through `submit_csv`. Twenty proteins qualified in total. Three of them are tied at 2 pathways for 10th place: SREBF1, STAT3 and THBD. Breaking ties alphabetically keeps SREBF1 and drops the other two.\n\nI compared two graphs: BiomarkerKB and AOP-Wiki (adverse outcome pathways):\n- **Diagnostic proteins:** a protein counted if a BiomarkerKB biomarker is \"diagnostic for\" a disease and measures that protein (level above or below normal, presence, or absence). Biomarkers that only indicate risk, prognosis or ongoing status were left out.\n- **Matching:** proteins were matched by UniProt accession to the genes AOP-Wiki lists as key-event targets.\n- **Pathway count:** the number of distinct pathways containing at least one of those key events.\n- **Gene symbol:** taken from the AOP-Wiki gene (HGNC) record.\n\nNo columns hold full IRIs, so the IRI rule didn't come into play.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

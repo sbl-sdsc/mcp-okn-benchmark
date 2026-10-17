@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 27.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. TP53 (P04637) is far ahead with 1,363 distinct variants, then INSR with 82 and PIK3CA with 51. The 10th row is a tie: ATR and TGFBR1 both have 21 variants, and ATR takes the last place only because it comes first alphabetically.\n\nHow the list was built:\n- **Ubiquitination relationships:** I took statements in the signaling graph (ncipidkg) whose process type is protein ubiquitination (GO:0016567). I kept only those where both sides are typed as proteins, and counted each protein whether it appears as source or target.\n- **Variant counts:** I counted distinct natural sequence variants in prokn recorded against the participant's own UniProt accession. I didn't follow any aliases. Proteins that the signaling graph records under a secondary or TrEMBL accession get no credit for variants on their canonical entry, as you asked. That leaves only about 73 participants with any variants, so the ranking would change a lot if aliases were counted.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

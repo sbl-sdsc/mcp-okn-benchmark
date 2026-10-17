@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 104.33,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows: the Fabry disease features that also have a health-record co-occurrence result reporting both values, sorted by total sample size. Fatigue and Hypertension tie at 328, so they're ordered alphabetically.\n\nHow I matched things:\n- **Curated features:** phenotypes linked to Fabry disease (MONDO_0010526) with `has_phenotype` in rdkg.\n- **Health-record links:** oard-kg co-occurrence associations with Fabry disease as the subject and that phenotype as the object. The query also checked the reverse direction. The only associations with Fabry disease as the object have other diseases as their subject, and none matched a curated phenotype.\n- **Values:** both total sample size and log odds ratio come from the same log-odds result attached to each supporting study. 65 such results matched in total.\n\nTwo things to check:\n- **Infinite values:** Seizure (459) and Angiokeratoma corporis diffusum (427) have a log odds ratio stored as `INF` in the source. I left it as written rather than dropping those rows.\n- **Repeated phenotypes:** some phenotypes have more than one study result. None of the second results is big enough to make the top 10 (Fatigue's other result has a sample size of 67), so every phenotype appears once.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 46.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 20 conditions.\n\n| Condition | MONDO ID | Datasets |\n|---|---|---|\n| cardiac arrest | MONDO_0000745 | 1,409 |\n| atrial fibrillation | MONDO_0004981 | 1,096 |\n| heart disorder | MONDO_0005267 | 967 |\n| … | | |\n| situs inversus | MONDO_0010029 | 101 |\n\n- **How it was built:** I took \"cardiovascular disorder\" (MONDO_0004995) and everything below it in ubergraph's subclass hierarchy, at any depth. I then counted distinct NDE datasets tagged with each of those conditions as a studied health condition. Labels come from ubergraph. The parent term itself is in the list, at 447 datasets.\n- **Only MONDO tags are counted:** NDE also tags conditions with NCIT, DOID and HP codes, and those weren't mapped across or included. Counts may be somewhat low for conditions often tagged with those codes.\n- **All records are datasets:** every record tagged with one of these conditions is a dataset.\n- **Some unexpected entries:** the hierarchy puts some conditions under cardiovascular disease that you might not expect, such as Kaposi's sarcoma (123) and situs inversus (101). Just past the top 20 are migraine (95) and intracerebral hemorrhage (98).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

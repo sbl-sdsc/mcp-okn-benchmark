@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 38.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 10 proteins, ranked by how many distinct adverse outcome pathways they appear in.\n\n```\ngene_symbol,protein,pathway_count\nIL6,http://purl.uniprot.org/uniprot/P05231,52\nBCL2,http://purl.uniprot.org/uniprot/P10415,46\nTP53,http://purl.uniprot.org/uniprot/P04637,45\nCXCL8,http://purl.uniprot.org/uniprot/P10145,21\nNEFL,http://purl.uniprot.org/uniprot/P07196,7\nSLPI,http://purl.uniprot.org/uniprot/P03973,5\nIL1B,http://purl.uniprot.org/uniprot/P01584,4\nSIGLEC1,http://purl.uniprot.org/uniprot/Q9BZZ2,4\nCTSB,http://purl.uniprot.org/uniprot/P07858,3\nSREBF1,http://purl.uniprot.org/uniprot/P36956,2\n```\n\n- **Diagnostic:** a protein counts only if a biomarker record links it to a disease with the \"diagnostic for\" relation. Proteins only linked through risk, prognosis or status-monitoring relations are left out.\n- **Accession:** the column holds the full UniProt IRI because you asked for IRIs in full. The plain accession is the last part of the IRI (e.g. P05231).\n- **Ties at 2:** SREBF1, STAT3 and THBD each appear in 2 pathways. SREBF1 comes first alphabetically and takes the 10th slot, so STAT3 and THBD are left out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

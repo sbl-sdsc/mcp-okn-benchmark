@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 45.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 musculoskeletal diseases. It has columns for the disease name, its full IRI and the number of distinct phenotypic features.\n\n- **Selection:** I counted every disease under MONDO \"musculoskeletal system disorder\" (MONDO_0002081) and all its subtypes. A disease qualified if rdkg records phenotypic features for it and biomarkerkg has at least one biomarker that is diagnostic for it, prognostic for it, indicates risk of it or monitors it. 39 diseases met both conditions.\n- **Ranking:** Mucopolysaccharidosis type 1 (124 features) and type 2 (116) lead the list, with glycogen storage disease II third (98). Two ties were broken by IRI: positions 9–10 at 67 features, and positions 11–12 at 61.\n- **Category scope:** Because the category follows the MONDO hierarchy as written, it also pulls in blood and bone-marrow conditions. Acquired polycythemia vera (51) makes the top 15. Primary myelofibrosis (42), several leukemias and essential thrombocythemia are among the 39 but below the cut. If you only want bone, joint and muscle diseases, those should be filtered out by hand.\n- **Phenotype count:** rdkg stores phenotype links in both directions (disease to feature and feature to disease). Counting both directions gave the same numbers as counting one.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

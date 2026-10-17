@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 40.11,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 processes as a CSV with the columns process_name, process_iri and protein_count.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\nThe gene's annotations come from the pancreatic-islet graph (pankgraph), and the protein counts come from a separate protein graph (prokn). In pankgraph, GCK is linked to 22 biological processes; I used the GO ontology graph (ubergraph) to tell processes apart from functions and cell locations.\n\n- **\"Involved in\" only:** I counted proteins under prokn's \"actively involved in\" relation, which is how it stores GO's \"involved in\". I left out \"acts upstream of or within\" and the other weaker relations.\n- **NOT annotations:** prokn also stores its NOT records as ordinary links, so I removed any protein whose link to that process is marked as negated. That drops, for example, SLC30A8 from glucose homeostasis, which is why it shows 91 rather than 92.\n\nThere were no ties in the top 10, so the alphabetical tie-break wasn't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

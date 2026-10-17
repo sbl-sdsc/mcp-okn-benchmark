@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 35.09,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows: the chemicals found at the most distinct locations in spoke-okn that also match a ChEMBL compound in prokn on their InChIKey (a fixed-length code derived from the chemical's structure).\n\n- **Shared structure identifier:** the bare InChIKey string, taken from the end of spoke-okn's chemical IRI. It is a code, not an IRI, so there was nothing to expand.\n- **Molecular weight:** from prokn. Each of these chemicals matched exactly one prokn compound with a single molecular weight, so there were no conflicting values.\n- **Location count:** distinct locations linked to the chemical by spoke-okn's \"found in\" relationship. These counts don't account for nesting, so a county and a ZIP code inside it count as two locations.\n- **Order:** no two chemicals tie on location count, so the alphabetical and identifier tie-breaks never applied. Toluene is first with 5,059 locations and Chloroform tenth with 3,651.\n\nI used only the direct InChIKey match. A broader identifier-mapping route between the two graphs reaches about twice as many compounds (278 versus 143), but its matches aren't based on structure directly, so I left it out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 45.57,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 15 conditions. Each one is cardiovascular disease (MONDO_0004995) or a subtype of it, has at least one NDE dataset, and has disease-to-phenotype associations from EHR data in OARD.\n\n- **Top results:** cardiomyopathy has the most datasets (384), followed by dilated cardiomyopathy (215) and preeclampsia (144).\n- **Tie at the cutoff:** mucocutaneous lymph node syndrome (Kawasaki disease) and angiosarcoma both have 33 datasets. Kawasaki has the lower IRI, so it takes 15th place and angiosarcoma is left out.\n- **Unexpected entries:** Kaposi's sarcoma (123) and adrenal cortex carcinoma (37) are included because the disease ontology files them under cardiovascular disease. You may want to drop them if you only want conditions that are clearly cardiac or vascular.\n- **What was counted:** a condition qualified only if OARD lists it as the disease in a disease-to-phenotype association. Every record I checked for the top condition was a dataset, but I didn't check record types for the other 14.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

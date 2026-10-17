@@ -1,0 +1,178 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"oard-kg\"}",
+      "duration_s": 0.011,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"status\": \"verified\",\n  \"verified_on\": \"2026-10-14\",\n  \"joins\": [\n    {\n      \"id\": \"A4-mondo\",\n      \"left_kg\": \"nde\",\n      \"left_predicate\": \"http://schema.org/healthCondition\",\n      \"left_role\": \"object\",\n      \"right_kg\": \"oard-kg\",\n      \"right_predicate\": \"https://w3id.org/biolink/vocab/object\",\n      \"right_role\": \"object\",\n      \"shared_key\": \"MONDO\",\n      \"key_namespace\": \"http://purl.obolibrary.org/obo/MONDO_\",\n      \"bridge_kg\": null,\n      \"verified_count\": 889,\n      \"example_question\": \"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\n      \"example_questions\": [\n        \"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\n        \"Which MONDO diseases with an NIAID dataset in NDE carry the richest OARD EHR phenotype profiles, ranked by number of associated phenotypes?\"\n      ],\n      \"skeleton_query\": \"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\n      \"skeleton_verified\": true,\n      \"methodology_note\": \"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 713, now 889).\",\n      \"domain\": \"Disease & phenotype\"\n    }\n  ]\n}",
+      "result_chars": 1674,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?mondo (SAMPLE(?l) AS ?label) (COUNT(DISTINCT ?s) AS ?n) WHERE {\\n  VALUES ?mondo { <http://purl.obolibrary.org/obo/MONDO_0004995> }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . OPTIONAL { ?mondo <http://schema.org/name> ?l } }\\n  FILTER EXISTS { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } } }\\n} GROUP BY ?mondo\"}",
+      "duration_s": 1.789,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"mondo\",\n    \"label\",\n    \"n\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 947,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?side (COUNT(*) AS ?n) WHERE {\\n  VALUES ?mondo { <http://purl.obolibrary.org/obo/MONDO_0004995> }\\n  { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo } BIND(\\\"nde\\\" AS ?side) }\\n  UNION { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?x <https://w3id.org/biolink/vocab/object> ?mondo } BIND(\\\"oard-obj\\\" AS ?side) }\\n  UNION { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?x <https://w3id.org/biolink/vocab/subject> ?mondo } BIND(\\\"oard-subj\\\" AS ?side) }\\n} GROUP BY ?side\"}",
+      "duration_s": 0.729,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"side\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"side\": \"nde\",\n      \"n\": 447\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 122,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?e (COUNT(*) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?e ?p ?o . FILTER(CONTAINS(LCASE(STR(?o)),\\\"cardiovascular\\\")) }\\n} GROUP BY ?e LIMIT 50\"}",
+      "duration_s": 120.003,
+      "ok": false,
+      "error": "Timed out while waiting for response to ClientRequest. Waited 120.0 seconds.",
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"oard-kg\"}",
+      "duration_s": 0.025,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"shortname\": \"oard-kg\",\n  \"schema\": {\n    \"classes\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"instances\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"Concept Count Analysis Result\",\n          \"A result of a concept count analysis.\",\n          \"Class\",\n          2599159\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Dataset\",\n          \"Dataset\",\n          \"A collection of data items or records that can be used as evidence or supporting data in a study.\",\n          \"Class\",\n          3\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"Disease\",\n          \"A pathological condition or disorder that affects an organism and is associated with signs symptoms or abnormal biological processes.\",\n          \"Class\",\n          2297\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\n          \"Disease To Phenotypic Feature Association\",\n          \"An association between a disease and a phenotypic feature that may be observed in or characteristic of the disease.\",\n          \"Class\",\n          406403\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\",\n          \"Entity To Disease Association\",\n          \"An association between an entity and a disease.\",\n          \"Class\",\n          27424\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"Log Odds Analysis Result\",\n          \"A result of a log odds ratio analysis.\",\n          \"Class\",\n          2599159\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"Phenotypic Feature\",\n          \"A biological feature or observable characteristic of an organism that can be measured or described as part of a phenotype.\",\n          \"Class\",\n          6496\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"Phenotypic Feature To Phenotypic Feature Association\",\n          \"An association between two phenotypic features.\",\n          \"Class\",\n          1886452\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/Study\",\n          \"Study\",\n          \"A planned investigation or analysis that produces study results and may use datasets or other evidence.\",\n          \"Class\",\n          2599159\n        ]\n      ],\n      \"count\": 9\n    },\n    \"predicates\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"source_class\",\n        \"target_class\",\n        \"has_edge_properties\",\n        \"pattern\",\n        \"triples\",\n        \"other_pairs\"\n      ],\n      \"data\": [\n        [\n          \"https://w3id.org/biolink/vocab/category\",\n          \"category\",\n          \"A Biolink category or class assigned to an entity, association, or result node.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"\",\n          false,\n          \"direct\",\n          10126552,\n          \"LogOddsAnalysisResult → ? (2,599,159); Study → ? (2,599,159); PhenotypicFeatureToPhenotypicFeatureAssociation → ? (1,886,452); +5 more\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/concept_count_object\",\n          \"concept count object\",\n          \"The number of instances in a dataset or cohort whose records contain the concept in the object slot of an association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#integer\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/concept_count_subject\",\n          \"concept count subject\",\n          \"The number of instances in a dataset or cohort whose records contain the concept in the subject slot of an association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#integer\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/concept_pair_count\",\n          \"concept pair count\",\n          \"The number of instances in a dataset or cohort whose records contain both the subject and object concept of an association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#integer\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/dataset_count\",\n          \"dataset count\",\n          \"The total number of instances in a dataset or cohort.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#integer\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/supporting_data_set\",\n          \"supporting data set\",\n          \"Connects a study result or analysis result to the dataset that supports it.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          \"https://w3id.org/biolink/vocab/Dataset\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"http://www.w3.org/2000/01/rdf-schema#label\",\n          \"label\",\n          \"A human-readable version of a resource name.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          \"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",\n          false,\n          \"direct\",\n          8796,\n          \"Disease → langString (2,297); Dataset → langString (3)\"\n        ],\n        [\n          \"http://www.geneontology.org/formats/oboInOwl#inSubset\",\n          \"in subset\",\n          \"An annotation property indicating that an ontology term belongs to a named subset (slim) of an ontology.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Disease\",\n          \"\",\n          false,\n          \"direct\",\n          2297,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n          \"has supporting studies\",\n          \"Connects an association to one or more studies that support or provide evidence for the association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"https://w3id.org/biolink/vocab/Study\",\n          false,\n          \"direct\",\n          2599159,\n          \"DiseaseToPhenotypicFeatureAssociation → Study (436,166); EntityToDiseaseAssociation → Study (29,592)\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/object\",\n          \"object\",\n          \"Connects an association to the object of the association, such as the phenotype in a disease-to-phenotype association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false,\n          \"direct\",\n          2320279,\n          \"DiseaseToPhenotypicFeatureAssociation → PhenotypicFeature (406,403); EntityToDiseaseAssociation → Disease (27,424)\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/predicate\",\n          \"predicate\",\n          \"The relationship type or edge label for an association, corresponding to rdf:predicate in RDF.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"\",\n          false,\n          \"direct\",\n          2320279,\n          \"DiseaseToPhenotypicFeatureAssociation → ? (406,403); EntityToDiseaseAssociation → ? (27,424)\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/subject\",\n          \"subject\",\n          \"Connects an association to the subject of the association, such as the disease in a disease-to-phenotype association.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",\n          \"https://w3id.org/biolink/vocab/PhenotypicFeature\",\n          false,\n          \"direct\",\n          2320279,\n          \"DiseaseToPhenotypicFeatureAssociation → Disease (406,403); EntityToDiseaseAssociation → Disease (27,424)\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/log_odds_ratio\",\n          \"log odds ratio\",\n          \"The natural logarithm of the odds ratio for an event or association in an exposed group versus a non-exposed group.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#double\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",\n          \"log odds ratio 95 ci\",\n          \"The 95 percent confidence interval within which the true log odds ratio for the sample population is expected to fall.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#double\",\n          false,\n          \"direct\",\n          5177770,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/total_sample_size\",\n          \"total sample size\",\n          \"The total sample size represented by an analysis result.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",\n          \"http://www.w3.org/2001/XMLSchema#integer\",\n          false,\n          \"direct\",\n          2599159,\n          \"\"\n        ],\n        [\n          \"https://w3id.org/biolink/vocab/has_study_results\",\n          \"has study results\",\n          \"Connects a study to instances of its study result.\",\n          \"Predicate\",\n          \"https://w3id.org/biolink/vocab/Study\",\n          \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",\n          false,\n          \"direct\",\n          5198318,\n          \"Study → LogOddsAnalysisResult (2,599,159)\"\n        ]\n      ],\n      \"count\": 16\n    },\n    \"edge_properties\": {},\n    \"node_properties\": {\n      \"columns\": [\n        \"uri\",\n        \"label\",\n        \"description\",\n        \"type\",\n        \"class\"\n      ],\n      \"data\": [],\n      \"count\": 0\n    }\n  },\n  \"next_step\": \"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), call probe_namespaces('oard-kg', <predicate>) to see which identifier scheme actually populates it (e.g. MONDO vs DOID vs NCIT) and how many of each. Pick the richest namespace — do NOT infer the ontology from the predicate or KG name, and do not give up if your first guess has no hierarchy in ubergraph. If the id you need isn't on an obvious predicate, call find_crosswalks('oard-kg'): ontology ids are often attached via rdfs:seeAlso / owl:sameAs / skos:exactMatch rather than a domain predicate.\"\n}",
+      "result_chars": 11175,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?l WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?d a <https://w3id.org/biolink/vocab/Disease> ; rdfs:label ?l . FILTER(CONTAINS(LCASE(STR(?l)),\\\"cardio\\\") || CONTAINS(LCASE(STR(?l)),\\\"heart\\\")) }\\n}\"}",
+      "duration_s": 0.543,
+      "ok": true,
+      "error": null,
+      "row_count": 23,
+      "result": "{\n  \"vars\": [\n    \"d\",\n    \"l\"\n  ],\n  \"rows\": [\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0004994\",\n      \"l\": \"cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005021\",\n      \"l\": \"dilated cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005045\",\n      \"l\": \"hypertrophic cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0005201\",\n      \"l\": \"restrictive cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0007240\",\n      \"l\": \"progressive familial heart block, type 1A\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0007269\",\n      \"l\": \"dilated cardiomyopathy 1A\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0009326\",\n      \"l\": \"congenital heart block\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0010771\",\n      \"l\": \"histiocytoid cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0015450\",\n      \"l\": \"triatrial heart\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0015470\",\n      \"l\": \"familial isolated dilated cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0016330\",\n      \"l\": \"non-familial hypertrophic cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0016333\",\n      \"l\": \"familial dilated cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0016338\",\n      \"l\": \"non-familial dilated cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0016340\",\n      \"l\": \"familial restrictive cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0016581\",\n      \"l\": \"conotruncal heart malformations\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0016587\",\n      \"l\": \"arrhythmogenic right ventricular cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0017152\",\n      \"l\": \"pulmonary arterial hypertension associated with congenital heart disease\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0017776\",\n      \"l\": \"nocardiosis\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0018920\",\n      \"l\": \"peripartum cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0019018\",\n      \"l\": \"Tako-tsubo cardiomyopathy\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0019512\",\n      \"l\": \"congenital heart malformation\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0020291\",\n      \"l\": \"hypoplastic right heart syndrome\"\n    },\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/MONDO_0021209\",\n      \"l\": \"heart neoplasm\"\n    }\n  ],\n  \"row_count\": 23\n}",
+      "result_chars": 2735,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?mondo (COUNT(*) AS ?n) WHERE {\\n  VALUES ?mondo { <http://purl.obolibrary.org/obo/DOID_1287> <http://purl.obolibrary.org/obo/MONDO_0004995> }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?x <https://w3id.org/biolink/vocab/subject> ?mondo } UNION { ?mondo ?p ?o } }\\n} GROUP BY ?mondo\"}",
+      "duration_s": 0.844,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"error\": \"SPARQL endpoint returned HTTP 500: Tried to allocate 225 GB, but only 30.5 GB were available\\nQuery:\\nSELECT ?mondo (COUNT(*) AS ?n) WHERE {\\n  VALUES ?mondo { <http://purl.obolibrary.org/obo/DOID_1287> <http://purl.obolibrary.org/obo/MONDO_0004995> }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?x <https://w3id.org/biolink/vocab/subject> ?mondo } UNION { ?mondo ?p ?o } }\\n} GROUP BY ?mondo\"\n}",
+      "result_chars": 478,
+      "redacted": [],
+      "soft_error": "SPARQL endpoint returned HTTP 500: Tried to allocate 225 GB, but only 30.5 GB were available\\nQuery:\\nSELECT ?mondo (COUNT(*) AS ?n) WHERE {\\n  VALUES ?mondo { <http://purl.obolibrary.org/obo/DOID_1287> <http://purl.obolibrary.org/obo/MONDO_0004995> }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?x <https://w3id.org/biolink/vocab/subject> ?mondo } UNION { ?mondo ?p ?o } }\\n} GROUP BY ?mondo"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { <http://purl.obolibrary.org/obo/DOID_1287> ?p ?o }\\n} LIMIT 5\"}",
+      "duration_s": 0.139,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 930,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?x WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?x ?p <http://purl.obolibrary.org/obo/DOID_1287> }\\n} LIMIT 5\"}",
+      "duration_s": 0.167,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"x\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 921,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?x ?p WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x ?p <http://purl.obolibrary.org/obo/MONDO_0004995> } UNION { <http://purl.obolibrary.org/obo/MONDO_0004995> ?p ?x } }\\n} LIMIT 5\"}",
+      "duration_s": 0.462,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"x\",\n    \"p\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 930,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "43 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "sparql_query": 8,
+      "get_schema": 1,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 11,
+    "queries_run": 8,
+    "queries_ok": 7,
+    "queries_errored": 1,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 1
+    },
+    "server_time_s": 124.713,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

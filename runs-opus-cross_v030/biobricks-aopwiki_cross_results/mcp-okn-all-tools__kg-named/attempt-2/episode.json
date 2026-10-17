@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 72.25,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes. VIM ranks first with 37 assays.\n\n- **Key event:** \"Epithelial Mesenchymal Transition\" is AOP-Wiki key event 1457, which names 29 human genes. 24 of them had at least one qualifying assay in spoke-genelab.\n- **Counting:** an assay counted if its first group is spaceflight, its second is ground control, and it reports the human gene itself with an adjusted p-value at or below 0.05. Orthologs in other species were not counted. I checked two of the genes (VIM and RHOB) and both are recorded as *Homo sapiens*.\n- **Gene IRI:** I used the NCBI Gene IRI that spoke-genelab uses (e.g. `http://www.ncbi.nlm.nih.gov/gene/7431`). AOP-Wiki identifies the same genes by HGNC IRI (e.g. `https://identifiers.org/hgnc/VIM`), so say if you wanted that form instead.\n- **Ties:** MET and RHOB both have 28 assays and are ordered alphabetically. The cutoff falls cleanly: SLC22A3 is 10th with 26, and the next gene (EPHB2) has 25.\n- **No extra filtering:** I applied only the conditions you asked for. The knowledge graph's own guidance also suggests dropping assays where the two groups differ in tissue or other factors such as genotype, sex or dose. I didn't apply that, so some counts may include assays where those differences, not spaceflight, explain the result.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

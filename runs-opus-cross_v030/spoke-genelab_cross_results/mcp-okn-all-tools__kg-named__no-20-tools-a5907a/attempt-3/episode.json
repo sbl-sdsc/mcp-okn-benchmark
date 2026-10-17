@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 118.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 structures that both sources record as a CSV file and submitted it. There were 27 shared structures in total; the list below is ranked by assay count in the separate expression collection.\n\n| structure_iri | repository_assay_count | collection_assay_count |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Organs and tissues only:** the spaceflight repository (spoke-genelab) links assays to organs and tissues with a different link than the one it uses for cell types. I used only the organ/tissue link, and every structure it returned is an UBERON term.\n- **Repository counts:** these include every assay recorded against the structure, flown or not.\n- **Collection counts:** in the separate expression collection (gene-expression-atlas-okn), I counted only records typed as assays, so studies with the same attribute are left out.\n- **Matching:** structures were matched between the two sources on the identical identifier, with no ID conversion.\n- **Ties:** none of the top 10 share a count, so the identifier tie-break wasn't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 36.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. IL6 and INHBA lead with 15 contrasts each. Every row carries the process IRI `http://purl.obolibrary.org/obo/GO_0046879` (hormone secretion).\n\nA few choices affect the numbers:\n- **Subtypes included:** only 5 pankgraph genes are annotated directly to hormone secretion. I also counted genes annotated to its 20 more specific subtypes (such as insulin secretion), which gives 71 genes. 28 of them pass your thresholds.\n- **Human only:** I counted only contrasts from Gene Expression Atlas studies whose organism is Homo sapiens.\n- **Gene matching:** I linked the two graphs by Ensembl accession, which also picks up genes the Atlas stores under NCBI gene IDs. That's where most of its fold-change data sits.\n- **Contrast count:** this is the number of distinct contrasts per gene with an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20.\n- **Cutoff:** TBX3 ends the list. It's one of four genes tied at 3 contrasts, which I ordered alphabetically. The next genes down have 2 contrasts each.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

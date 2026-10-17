@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 39.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: eight diseases qualify.\n\n```\ndisease_name,disease_iri,dataset_count,compound_count\nskin cancer,http://purl.obolibrary.org/obo/DOID_4159,129,2\nbreast cancer,http://purl.obolibrary.org/obo/DOID_1612,79,8\nacne,http://purl.obolibrary.org/obo/DOID_6543,7,4\nbrain cancer,http://purl.obolibrary.org/obo/DOID_1319,6,2\nbipolar disorder,http://purl.obolibrary.org/obo/DOID_3312,2,4\ncervical cancer,http://purl.obolibrary.org/obo/DOID_4362,1,2\nschizophrenia,http://purl.obolibrary.org/obo/DOID_5419,1,2\nurinary bladder cancer,http://purl.obolibrary.org/obo/DOID_11054,1,2\n```\n\n- **Sources:** compound treatments come from the `spoke-okn` graph's \"compound treats disease\" links. Datasets come from the `nde` research-dataset catalogue.\n- **Matching:** a dataset counts only if it records the same DOID disease ID the treatment side uses. Equivalent IDs from other vocabularies and subtypes are not counted, as you asked.\n- **Possible alternative:** the `rdkg` graph also has drug–disease treatment links, keyed on MONDO IDs. I used `spoke-okn` because its links are explicitly between compounds and diseases. Using `rdkg` would give a different, much larger list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

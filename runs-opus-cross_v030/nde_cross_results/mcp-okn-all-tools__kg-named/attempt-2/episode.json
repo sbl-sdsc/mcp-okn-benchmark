@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 40.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Eight diseases are both the recorded health condition of at least one NDE dataset and treated by at least one compound in spoke-okn:\n\n| Disease | IRI | Datasets | Compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **How the two sides were matched:** all 65 diseases with a recorded treatment in spoke-okn use Disease Ontology (DOID) terms. A dataset only counts if NDE records that exact DOID term as its health condition. NDE writes its DOID terms in the same full IRI form, so the terms match directly.\n- **What was left out:** most NDE health conditions use other vocabularies (about 208,000 MONDO, 32,000 NCIT and 5,000 HP, against 5,426 DOID). As you asked, I didn't link those to equivalent DOID terms or count subtypes, so the dataset counts are much lower than a broader match would give.\n- **Names:** disease names are the spoke-okn labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

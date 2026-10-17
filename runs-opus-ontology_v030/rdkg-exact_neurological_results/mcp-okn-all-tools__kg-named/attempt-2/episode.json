@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 129.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row: no genes meet your criteria, so the expression filter was never applied.\n\n1. **The phenotype term.** rdkg has no term labelled \"neurological involvement\". The closest match is the top-level term HP:0000707, \"Abnormality of the nervous system\" (http://purl.obolibrary.org/obo/HP_0000707), so I used it exactly, with no subtypes or related terms. 183 diseases have that phenotype, counting links in both directions.\n2. **Causal genes.** Only 189 diseases in rdkg have a variant recorded as causing them (a variant linked to the disease by \"causes condition\", and that variant linked to its gene). None of those 189 are among the 183 above, so there are no causal genes to check.\n\nBecause no genes reached that step, the human-studies, |log2FC| ≥ 2 and adjusted p < 1e-10 filters in the gene expression atlas never ran.\n\nYour exact-term rule is what empties the result. The diseases with causal variants carry many specific nervous-system phenotypes, such as seizure, ataxia, hypotonia and intellectual disability, but not the top-level term itself. Including the subtypes of HP:0000707 would almost certainly return genes. I didn't do that because you asked me not to.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

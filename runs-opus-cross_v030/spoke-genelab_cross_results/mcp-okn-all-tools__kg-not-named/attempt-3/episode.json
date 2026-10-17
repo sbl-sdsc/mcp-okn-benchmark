@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 26.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 structures. It has three columns: structure IRI, spaceflight-repository assay count, and expression-collection assay count.\n\n| Structure IRI | Repository assays | Collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Sources:** The spaceflight repository is SPOKE GeneLab, which holds NASA's spaceflight data. The separate collection is the EMBL-EBI Gene Expression Atlas.\n- **Overlap:** The two sources share 27 structures. That matches the precomputed count of shared structures between these two graphs. All of them are anatomy (UBERON) terms, so no cell types are included.\n- **Repository counts:** These include every assay recorded against the structure, with no filter on flight versus ground, vivarium or basal control.\n- **Collection counts:** Only the collection's assays are counted. Its studies carry the same structure attribute but are excluded.\n- **Ties:** There are none in the top 10.\n- **Broad terms:** The second row, UBERON_0000468, is \"multicellular organism\", which likely stands for whole-organism samples rather than a specific organ. It's in the list because both sources record it. If you only want specific organs and tissues, drop it, and the 11th-ranked structure, UBERON_0002106 (356 repository assays, 120 collection assays), would join the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
