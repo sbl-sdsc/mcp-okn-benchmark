@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 59.45,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. Variants were counted only under each protein's own accession in the signaling graph (NCI-PID); I didn't follow any aliases.\n\n| protein_symbol | protein_iri | variant_count |\n|---|---|---|\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 1363 |\n| INSR | http://purl.uniprot.org/uniprot/P06213 | 82 |\n| PIK3CA | http://purl.uniprot.org/uniprot/P42336 | 51 |\n| IL2RG | http://purl.uniprot.org/uniprot/P31785 | 36 |\n| TERT | http://purl.uniprot.org/uniprot/O14746 | 36 |\n| CD40LG | http://purl.uniprot.org/uniprot/P29965 | 35 |\n| MTOR | http://purl.uniprot.org/uniprot/P42345 | 31 |\n| WAS | http://purl.uniprot.org/uniprot/P42768 | 31 |\n| INS | http://purl.uniprot.org/uniprot/P01308 | 27 |\n| ATR | http://purl.uniprot.org/uniprot/Q13535 | 21 |\n\n- **Tie at the cutoff:** TGFBR1 (http://purl.uniprot.org/uniprot/P36897) also has 21 variants. It drops out only because the alphabetical tie-break puts ATR first.\n- **Scope:** 806 signaling relationships are tagged with protein ubiquitination. I kept only those where both sides are proteins. 73 of their participants have natural variants recorded in the protein graph (ProKN) under their own accession.\n- **What's excluded:** proteins recorded under a TrEMBL or secondary accession score nothing here, even if their canonical entry has many variants. That is what you asked for.\n- **Discarded first run:** it had a query bug and wrongly matched 420 proteins. I caught it because the graph's own notes give 73 participants with variants; the corrected query matches that.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

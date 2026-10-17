@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 31.98,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 processes. The highest is carbohydrate metabolic process with 173 proteins, then glucose homeostasis with 91 and cellular response to insulin stimulus with 86. There were no ties.\n\n- **GCK's processes:** In pankgraph, GCK has 37 Gene Ontology annotations. pankgraph doesn't say which are biological processes, so I took that from prokn's GO term records. That left 22 processes, and every one had at least one protein in prokn.\n- **What was counted:** For each process I counted distinct proteins in prokn linked by the \"involved in\" relation only. Links such as \"acts upstream of or within\" were left out.\n- **NOT annotations removed:** prokn also stores its \"NOT involved in\" annotations as ordinary links, so I removed them explicitly. Glucose homeostasis comes to 91, which matches the tool's checked figure. Without this step it would be 92, because SLC30A8 is recorded as not involved.\n- **Process names:** These come from prokn, because pankgraph doesn't store names for GO terms.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

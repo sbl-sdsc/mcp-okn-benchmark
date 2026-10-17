@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 26.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 chemicals: Toluene has the most locations (5,059), followed by Ammonia (4,763) and Naphthalene (4,256).\n\n- **Detected chemicals:** these come from spoke-okn, which records where a chemical was found by geographic area.\n- **Catalogue:** prokn's ChEMBL compound records, matched by structure using the InChIKey. That join links 143 spoke-okn chemicals.\n- **Molecular weight:** taken from the matched prokn record. Every matched chemical had exactly one record and one weight.\n- **Location count:** the number of distinct areas per chemical. These range from ZIP codes up to countries and aren't filtered by kind, so a chemical found in both a city and its county counts twice.\n\nI left out a wider route that goes through a third graph and reaches 278 spoke-okn chemicals. It matches through other ID types as well as structure, which is beyond what you described. It could add chemicals that rank in the top 10. For example, Benzene doesn't appear, probably because it doesn't match on InChIKey.\n\nThe structure ID is the bare InChIKey string, not a full IRI. The chemical names are spoke-okn's labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

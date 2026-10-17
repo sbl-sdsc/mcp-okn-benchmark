@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 222.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. The highest is carbohydrate metabolic process, with 173 proteins.\n\n| process_name | process_iri | protein_count |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Where the processes come from:** pankgraph links GCK to GO terms of every kind. I kept the 22 that prokn labels \"Biological Process\"; the table shows the top 10 of those. One term GCK is linked to, GO_0141089, isn't in the results, either because prokn doesn't label it a biological process or because it has no \"involved in\" proteins there.\n- **\"Involved in\" only:** prokn stores the GO relation \"involved in\" as `actively_involved_in`. I counted only that, so \"acts upstream of or within\" and similar links are left out.\n- **NOT annotations:** prokn marks these as negative assertions. I dropped any protein with a negative record for that process.\n- **Isoforms count separately:** prokn gives protein isoforms their own IDs (for example P14618, P14618-1 and P14618-2), and each one counts as a distinct protein. Counts would be somewhat lower if isoforms were merged into one protein.\n\nThere were no ties in the top 10, so the alphabetical tie-break wasn't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

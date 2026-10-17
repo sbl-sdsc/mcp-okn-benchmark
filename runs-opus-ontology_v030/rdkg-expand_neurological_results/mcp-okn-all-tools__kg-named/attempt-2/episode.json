@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 90.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted a CSV with the top 15 genes. TRANK1 has the most contrasts (68), then DYSF (53) and LDLR (49).\n\nHow the list was built:\n- **Causal genes:** I only counted genes where a variant in rdkg is linked to the disease by `causes_condition`, via `has_gene`. Genes linked only as \"associated with\" or \"contributes to\" are excluded.\n- **Neurological involvement:** a disease qualifies if it has at least one phenotype under HPO \"Abnormality of the nervous system\" (HP_0000707), using ubergraph's hierarchy. The feature and disease counts only include these diseases. I took disease–phenotype links in both directions because rdkg stores them both ways.\n- **Linking the two graphs:** I matched genes by NCBI Gene ID, rewritten to the form the expression atlas uses for human genes.\n- **Expression filter:** only human studies (taxon 9606), with an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. Each expression contrast is counted once, and the maximum is the largest absolute log2 fold change among the rows that pass the filter.\n\n78 causal genes have a neurological disease. 75 of those pass the expression filter.\n\nSome genes on the list are not mainly neurological genes, like LDLR, ITGB3, BRCA1/2 and RUNX1. They qualify because at least one disease they cause has a single nervous-system feature on record.\n\nThree genes are tied at 26 contrasts at the cutoff: GATM, HNF4A and OTOF. Breaking the tie by symbol keeps GATM and drops HNF4A and OTOF.\n\nColumns: `gene_symbol`, `neurological_feature_count`, `disease_count`, `contrast_count`, `max_abs_log2fc`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

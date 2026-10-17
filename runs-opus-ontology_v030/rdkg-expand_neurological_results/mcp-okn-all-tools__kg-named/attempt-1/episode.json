@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 189.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV with the top 15 genes. TRANK1 has the most contrasts (69), followed by DYSF (53) and LDLR (49). FBN1, JAK3 and RUNX1 tie at 27 for the last places, ordered by symbol. GATM, HNF4A and OTOF just miss the cut at 26.\n\nHow the table was built:\n\n- **Causal genes:** a gene counts only if a sequence variant in it is recorded as causing the disease in the rare-disease graph. \"Associated with\" and \"contributes to\" links were left out. 78 genes qualify.\n- **Neurological involvement:** a disease counts if it has at least one phenotype under \"Abnormality of the nervous system\" (HP:0000707) or any of its subtypes. The feature count is the number of distinct such phenotypes across all neurological diseases the gene causes. The disease count is the number of those diseases.\n- **Expression:** a contrast counts only if the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10 there. I used human gene identifiers only, so animal studies are excluded.\n\n**Choice to check:** the atlas stores a few human genes under a second Ensembl identifier, matched by symbol. I counted those contrasts too. This raised JAK3 from 25 to 27, which moved it into the top 15 and pushed GATM out. It also raised BRCA1 from 32 to 33 and TRANK1 from 68 to 69. If you only want the NCBI gene identifiers, GATM (26 contrasts) replaces JAK3.\n\n**Odd counts:** some rows rest on very few phenotypes, so treat them with care. ANO5, JAK3 and RUNX1 each have only one neurological feature on record. SCN1A has 185 features but only 19 contrasts, so it didn't make the cut.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

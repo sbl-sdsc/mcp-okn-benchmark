@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 36.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by protein count.\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Process list:** GCK's GO terms come from the pancreatic-islet graph (PanKgraph). That graph doesn't say which terms are processes, so I used the labels and categories from ProKN, the protein graph. That leaves 22 biological processes, and the table shows the top 10.\n- **Protein counts:** These come from ProKN and count only its \"actively involved in\" link, which is its version of \"involved in\". Weaker links like \"acts upstream of or within\" are left out.\n- **NOT annotations removed:** ProKN also stores \"NOT involved in\" annotations as ordinary links, so I removed those proteins. Glucose homeostasis comes to 91. That matches a ProKN note saying the figure is 92 if the NOT annotations aren't removed.\n- **Ties:** No ties fall inside the top 10, so the tie-break rules didn't change the order.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 38.06,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only 2 genes meet your thresholds, so the result has 2 rows instead of 15.\n\n| gene_symbol | go_term_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Process term:** In pankgraph, only 5 genes are annotated directly to \"hormone secretion\" (GO_0046879). I didn't include any sub-processes or related terms.\n- **Matching:** I linked pankgraph genes to the expression atlas by their Ensembl ID, then counted distinct contrasts where the absolute log2 fold change was at least 6 and the adjusted p-value was below 1e-20.\n- **Human only:** Every qualifying contrast came from a human study. Removing the organism filter gives the same result.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

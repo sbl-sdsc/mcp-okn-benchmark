@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 57.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top-10 table. IL6 leads with 52 distinct adverse outcome pathways, then BCL2 (46) and TP53 (45). The count falls off quickly after that: CXCL8 has 21 and SREBF1, in 10th place, has 2.\n\n**Tie at 2 pathways:** SREBF1, STAT3 and THBD all have a count of 2. Only SREBF1 made the list because the tiebreak is alphabetical by gene symbol.\n\n**How I matched the two graphs:**\n- **Diagnostic biomarkers:** I kept only proteins linked to a disease by biomarkerkg's \"diagnostic for\" relation. Risk, prognostic and monitoring relations were left out.\n- **Protein link:** biomarkerkg ties a biomarker to its protein in four ways (above normal, below normal, present or absent). I included all four. The suggested join recipe used only \"above normal\".\n- **Pathway link:** In AOP-Wiki, I followed each key event to its gene (HGNC symbol) and then to the UniProt accession. A pathway counted if it lists that event as a key event, a molecular initiating event or an adverse outcome. Also counting events that point back to a pathway didn't change any counts.\n- **Gene symbols:** Each symbol is the last part of AOP-Wiki's HGNC identifier.\n- **Accessions:** These are written as full biomarkerkg UniProt IRIs (`http://purl.uniprot.org/uniprot/...`).\n\nOnly 20 proteins met both conditions.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 50.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 15 genes as a CSV. IL6 and INHBA come first, each strongly differentially expressed in 15 human contrasts.\n\n| gene_symbol | contrasts | max abs log2FC |\n|---|---|---|\n| IL6 | 15 | 13.4 |\n| INHBA | 15 | 12.5 |\n| IL1RN | 9 | 8.0 |\n| EDN1 | 6 | 8.8 |\n| AQP1 | 5 | 8.4 |\n| HNF1B | 5 | 7.2 |\n| PTPRN | 5 | 7.9 |\n| ANXA1 | 4 | 6.9 |\n| NEUROD1 | 4 | 9.7 |\n| SLC16A10 | 4 | 9.9 |\n| VGF | 4 | 7.0 |\n| GAL | 3 | 7.3 |\n| GATA3 | 3 | 8.7 |\n| HNF1A | 3 | 7.3 |\n| TBX3 | 3 | 7.6 |\n\nEvery row's process IRI is http://purl.obolibrary.org/obo/GO_0046879 (hormone secretion).\n\n- **Subterms included:** Only 5 islet genes are annotated to hormone secretion itself. I also counted genes annotated to any of its subterms, such as more specific secretion processes. That gave 21 terms and 71 genes, but each row still reports the parent term's IRI as you asked. If you only want genes annotated to the parent term directly, the list will be much shorter.\n- **How I filtered:** I matched the islet genes to the expression data by their Ensembl IDs. I kept only studies on Homo sapiens with an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20. \"Contrasts\" counts distinct comparisons per gene.\n- **Cut-off:** 28 genes passed the filter. The next three (CPLX1, FFAR4, GHRL) had 2 contrasts each and fall outside the top 15.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 164.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I found 8 diseases that both have at least one research dataset recorded against them and are treated by at least one compound. The results table is saved as a CSV.\n\n| Disease | IRI | Datasets | Treating compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **How the match works:** In spoke-okn, the \"treats\" link covers 65 diseases, and all of them use Disease Ontology (DOID) terms. A dataset in nde counts only if its health condition is that exact DOID term. Datasets recorded under a matching term from another vocabulary, or under a narrower subtype, were left out, as you asked.\n- **Datasets:** Every matching record in nde is typed as a dataset, so nothing else was mixed into the counts.\n- **Names:** The disease names are the labels spoke-okn gives each term.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

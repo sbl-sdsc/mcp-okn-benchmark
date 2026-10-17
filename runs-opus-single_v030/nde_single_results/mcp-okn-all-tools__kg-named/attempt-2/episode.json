@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 25.67,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 20 conditions. Cardiac arrest is first with 1,409 dataset records, then atrial fibrillation (1,096) and heart disorder (967). Situs inversus is 20th with 101.\n\nTo get the list, I took cardiovascular disorder (`http://purl.obolibrary.org/obo/MONDO_0004995`) and every condition below it at any depth in ubergraph. I then counted the distinct nde dataset records tagged with each one as a studied health condition. Cardiovascular disorder itself is included and comes 9th with 447 records.\n\nOnly MONDO tags are counted. About 83% of nde's health-condition tags are MONDO; the rest are NCIT, DOID or HP terms. Records tagged only with one of those are left out, so some counts may be a little low.\n\nNo counts were tied in the top 20, so the tie-break rules didn't change the order. A few conditions come in through MONDO's hierarchy that you might not expect under cardiovascular disease, such as Kaposi's sarcoma (18th) and situs inversus (20th).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

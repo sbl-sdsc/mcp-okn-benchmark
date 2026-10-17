@@ -1,0 +1,161 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"oard-kg\"}",
+      "duration_s": 0.011,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\n  \"status\": \"verified\",\n  \"verified_on\": \"2026-10-14\",\n  \"joins\": [\n    {\n      \"id\": \"A4-mondo\",\n      \"left_kg\": \"nde\",\n      \"left_predicate\": \"http://schema.org/healthCondition\",\n      \"left_role\": \"object\",\n      \"right_kg\": \"oard-kg\",\n      \"right_predicate\": \"https://w3id.org/biolink/vocab/object\",\n      \"right_role\": \"object\",\n      \"shared_key\": \"MONDO\",\n      \"key_namespace\": \"http://purl.obolibrary.org/obo/MONDO_\",\n      \"bridge_kg\": null,\n      \"verified_count\": 889,\n      \"example_question\": \"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\n      \"example_questions\": [\n        \"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\n        \"Which MONDO diseases with an NIAID dataset in NDE carry the richest OARD EHR phenotype profiles, ranked by number of associated phenotypes?\"\n      ],\n      \"skeleton_query\": \"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\n      \"skeleton_verified\": true,\n      \"methodology_note\": \"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 713, now 889).\",\n      \"domain\": \"Disease & phenotype\"\n    }\n  ]\n}",
+      "result_chars": 1674,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?c ?label (COUNT(DISTINCT ?s) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?c . ?c <http://schema.org/name> ?label . FILTER(REGEX(STR(?label), \\\"^autoimmune disease$\\\", \\\"i\\\")) }\\n} GROUP BY ?c ?label\"}",
+      "duration_s": 2.37,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"c\",\n    \"label\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"c\": \"http://purl.obolibrary.org/obo/MONDO_0007179\",\n      \"label\": \"autoimmune disease\",\n      \"n\": 1055\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 208,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?mondo ?name (COUNT(DISTINCT ?s) AS ?datasets) WHERE {\\n  VALUES ?mondo { <http://purl.obolibrary.org/obo/MONDO_0007179> }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo ; a <http://schema.org/Dataset> . OPTIONAL { ?mondo <http://schema.org/name> ?name } }\\n  FILTER EXISTS { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } } }\\n} GROUP BY ?mondo ?name\"}",
+      "duration_s": 1.874,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"mondo\",\n    \"name\",\n    \"datasets\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 953,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> <http://purl.obolibrary.org/obo/MONDO_0007179> } UNION { ?xs <https://w3id.org/biolink/vocab/subject> <http://purl.obolibrary.org/obo/MONDO_0007179> } }\\n}\"}",
+      "duration_s": 0.152,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"n\": 0\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 87,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?t (COUNT(DISTINCT ?s) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> <http://purl.obolibrary.org/obo/MONDO_0007179> ; a ?t }\\n} GROUP BY ?t\"}",
+      "duration_s": 0.206,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"t\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"t\": \"http://schema.org/Dataset\",\n      \"n\": 1055\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 139,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?s ?p ?o . FILTER(CONTAINS(STR(?o), \\\"0007179\\\")) } UNION { ?s ?p ?o . FILTER(CONTAINS(STR(?s), \\\"0007179\\\")) } }\\n} LIMIT 20\"}",
+      "duration_s": 120.004,
+      "ok": false,
+      "error": "Timed out while waiting for response to ClientRequest. Waited 120.0 seconds.",
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { <http://purl.obolibrary.org/obo/MONDO_0007179> ?p ?o }\\n} LIMIT 20\"}",
+      "duration_s": 0.266,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 930,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s ?p <http://purl.obolibrary.org/obo/MONDO_0007179> }\\n} LIMIT 20\"}",
+      "duration_s": 0.184,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\"\n  ],\n  \"rows\": [],\n  \"row_count\": 0,\n  \"hint\": \"0 rows — do NOT assume the data is absent. If you joined on an ontology/identifier term, likely causes: (1) the predicate uses a different namespace than you assumed — run probe_namespaces(kg, predicate); (2) the id is reachable only via a crosswalk predicate like rdfs:seeAlso / owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM differs across graphs (subdomain e.g. www.omim.org vs omim.org, http vs https, trailing slash) so it silently matches nothing — rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a schema.org predicate and this KG stores the non-canonical https form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> is canonicalized to http, so name the predicate as a VARIABLE and match it scheme-free: ?s ?p ?o . FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry.\"\n}",
+      "result_chars": 930,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\"}",
+      "duration_s": 3.737,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"n\": 889\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 89,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "43 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "sparql_query": 8,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 10,
+    "queries_run": 8,
+    "queries_ok": 7,
+    "queries_errored": 1,
+    "queries_introspective": 1,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 128.805,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

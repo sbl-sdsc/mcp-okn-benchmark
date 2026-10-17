@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 77.84,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 chemicals detected at the most locations. Toluene is first with 5,059 locations, then ammonia (4,763) and naphthalene (4,256). Chloroform is tenth with 3,651. No two rows had the same location count, so the name and identifier tie-breaks never came into play.\n\n- **Shared structure identifier:** this is the InChIKey. spoke-okn names each detected chemical with a PubChem InChIKey IRI, and prokn's ChEMBL compound catalogue stores the same key as a plain text value. I joined the two graphs on that key.\n- **Identifier format:** I wrote the InChIKey as plain text, because that's the value both graphs share. The full spoke-okn IRI would be `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` followed by the key, if you'd rather have that.\n- **Name and weight sources:** chemical names come from spoke-okn's labels. Molecular weights come from prokn, from the predicate `http://purl.obolibrary.org/obo/MI_2025`. I'm treating that as molecular weight because its values fit (92.14 for toluene); the graph doesn't label it.\n- **What was counted:** location count is the number of distinct locations each chemical is recorded as found in.\n- **Left out:** 36 of the 798 detected chemicals don't use an InChIKey IRI, so they couldn't be matched and aren't ranked. Most use other ontology identifiers and one uses a ChEMBL identifier.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

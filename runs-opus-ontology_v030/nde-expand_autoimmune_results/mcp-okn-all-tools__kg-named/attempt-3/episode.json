@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 54.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the table of the top 15 autoimmune conditions. Each one has catalogued datasets in nde and disease-to-phenotype associations from health records in oard-kg. Systemic lupus erythematosus is far ahead with 594 datasets. Systemic sclerosis is next with 167, and the 15th, discoid lupus erythematosus, has 11.\n\n- **How \"autoimmune\" was defined:** I counted autoimmune disease (MONDO_0007179) and every condition under it in the MONDO disease hierarchy. A condition only qualified if both graphs used the same MONDO ID for it.\n- **What was counted:** the dataset count is the number of distinct nde datasets tagged with that exact condition. Datasets tagged only with a subtype don't count toward the parent.\n- **Ties:** three pairs had equal counts (61, 20 and 15), and I ordered each pair by IRI as you asked.\n- **Matching rule:** 32 conditions qualified in total. Matching a condition anywhere in oard-kg, not just as the disease in a phenotype association, gave the same top 20.\n- **Notable absences:** rheumatoid arthritis, type 1 diabetes and multiple sclerosis aren't in the result. I didn't check why. The likely reason is that MONDO doesn't place them under autoimmune disease, or that the two graphs don't share an ID for them. If you want them included, it's worth checking before you use the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 71.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top-10 table as a CSV. It's ordered by biomarker count, then phenotype count, then disease name.\n\n| Disease | IRI | Biomarkers | Phenotypes |\n|---|---|---|---|\n| von Hippel-Lindau disease | http://purl.obolibrary.org/obo/MONDO_0008667 | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | http://purl.obolibrary.org/obo/MONDO_0015776 | 33 | 1 |\n| prostate cancer | http://purl.obolibrary.org/obo/MONDO_0008315 | 29 | 1218 |\n| plasma cell myeloma | http://purl.obolibrary.org/obo/MONDO_0009693 | 29 | 853 |\n| chronic primary adrenal insufficiency | http://purl.obolibrary.org/obo/MONDO_0015129 | 27 | 1 |\n| porphyria cutanea tarda | http://purl.obolibrary.org/obo/MONDO_0015104 | 21 | 6 |\n| congenital adrenal hyperplasia | http://purl.obolibrary.org/obo/MONDO_0018479 | 19 | 142 |\n| acute myeloid leukemia | http://purl.obolibrary.org/obo/MONDO_0018874 | 18 | 1486 |\n| dermatitis herpetiformis | http://purl.obolibrary.org/obo/MONDO_0015614 | 14 | 464 |\n| maple syrup urine disease | http://purl.obolibrary.org/obo/MONDO_0009563 | 13 | 40 |\n\nThe biomarkers come from the BiomarkerKB graph's \"diagnostic for\" relationship. The phenotypes come from the rare-disease EHR graph's disease-to-phenotype associations. The two graphs were matched on MONDO disease IDs.\n\n- **Unmatched records:** I joined on MONDO only. In BiomarkerKB, 35 of the 2,500 \"diagnostic for\" records point to DOID or OMIM IDs instead, and I didn't convert them. A disease recorded only under those IDs would be missing.\n- **Biomarker type:** I counted any biomarker linked by \"diagnostic for\", without requiring it to be classed as a diagnostic biomarker. About two records are prognostic biomarkers that use this link.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

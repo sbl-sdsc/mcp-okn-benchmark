@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 290.17,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 structures that both sources record, ranked by how many separate-collection assays recorded them. There were no ties, so the IRI tie-break wasn't needed.\n\n| Structure IRI | Repository assays | Separate-collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Spaceflight repository (spoke-genelab):** I counted every distinct assay linked to the structure by its anatomy link. Assays weren't filtered by flight status, so ground, vivarium and basal controls are included. Cell-type links are a separate link type, so they weren't counted.\n- **Expression collection (gene-expression-atlas-okn):** I counted distinct records typed as assays that carry the structure as an attribute. Study-level attributes were excluded. I also kept only anatomy-ontology terms (UBERON), which drops cell types.\n\n27 structures appear in both sources; the file has the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

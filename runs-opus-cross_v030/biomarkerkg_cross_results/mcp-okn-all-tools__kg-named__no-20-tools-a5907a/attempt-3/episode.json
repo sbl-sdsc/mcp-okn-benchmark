@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 221.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 table. IL6 leads with 56 adverse outcome pathways, then TP53 (52), BCL2 (51) and CXCL8 (31). After a big drop come MMP9, NEFL and RELA (8 each), IL1B (7), and HP and SLPI (6 each).\n\nHow I built it:\n- **Diagnostic proteins:** I counted only biomarkers linked to a disease by the \"diagnostic_for\" relation, not \"indicates risk\", \"prognostic for\" or \"monitors status of\". I then took the proteins each biomarker is \"indicated by\": above-normal level, below-normal level, or presence.\n- **Joining the two graphs:** the AOP-Wiki graph has no direct protein link. Each key event points to a gene, and the gene lists matching UniProt accessions. I matched those accessions to the biomarker proteins, and the gene symbols come from those gene records.\n- **Pathway count:** this is the number of distinct pathways each key event is listed as \"part of\". 33 proteins matched in total.\n\nTwo things that could change the list:\n- **The pathway link:** the AOP-Wiki graph has a second way to link pathways to key events, from the pathway side. It gives lower counts for every top protein (IL6 52, TP53 45, BCL2 46, MMP9 0), so it seems to miss links; I used the \"part of\" counts.\n- **The tie at 6:** STAT3 also appears in 6 pathways. It falls just outside the top 10 because ties are broken alphabetically, after HP and SLPI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 131.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 diseases that have the most distinct diagnostic biomarkers. Every one of them also has EHR-derived associations to phenotypic features. Von Hippel-Lindau disease is far ahead with 288 biomarkers (44 phenotypes). Next is rhizomelic chondrodysplasia punctata with 33, then prostate cancer and plasma cell myeloma with 29 each. Prostate cancer comes first of those two because it has more phenotypes (1,218 vs 853).\n\nHow I counted:\n- **Biomarkers:** distinct biomarkers linked to a disease by biomarkerkg's `diagnostic_for` relation (`http://purl.obolibrary.org/obo/OBCI_1000002`).\n- **Phenotypes:** distinct phenotypic features linked to the disease in oard-kg's disease-to-phenotypic-feature associations. I counted both positive and negative correlations. Negative ones are rare (704 of about 406,000).\n- **Join:** both graphs use the same disease identifiers, so I matched them directly.\n- **Names:** disease names come from biomarkerkg's labels.\n\nTies are broken by phenotype count and then name, as you asked. No ties remained after the phenotype count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

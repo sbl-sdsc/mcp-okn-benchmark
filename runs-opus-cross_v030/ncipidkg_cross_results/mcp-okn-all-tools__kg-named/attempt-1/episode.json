@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 30.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 proteins as a CSV. TP53 is far ahead with 1,363 variants, and INSR is next with 82.\n\n**One tie at the cutoff:** ATR and TGFBR1 both have 21 variants. Your alphabetical tie-break gives 10th place to ATR, so TGFBR1 (`http://purl.uniprot.org/uniprot/P36897`) is not in the file.\n\nHow I built the list:\n- **Signalling relationships:** I took relationships in ncipidkg tagged with protein ubiquitination (GO:0016567) where both sides are proteins. Each protein counts once, whichever side it is on.\n- **Variant counts:** I counted the distinct natural variants prokn records against each protein's own ncipidkg accession. I did not follow any accession aliases, as you asked.\n- **Coverage:** Only 73 of these proteins have variants under their own accession. The graph's notes say 319 more have variants only under an alias, so they are left out by design.\n\n| Symbol | Protein IRI | Variants |\n|---|---|---|\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 1363 |\n| INSR | http://purl.uniprot.org/uniprot/P06213 | 82 |\n| PIK3CA | http://purl.uniprot.org/uniprot/P42336 | 51 |\n| IL2RG | http://purl.uniprot.org/uniprot/P31785 | 36 |\n| TERT | http://purl.uniprot.org/uniprot/O14746 | 36 |\n| CD40LG | http://purl.uniprot.org/uniprot/P29965 | 35 |\n| MTOR | http://purl.uniprot.org/uniprot/P42345 | 31 |\n| WAS | http://purl.uniprot.org/uniprot/P42768 | 31 |\n| INS | http://purl.uniprot.org/uniprot/P01308 | 27 |\n| ATR | http://purl.uniprot.org/uniprot/Q13535 | 21 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

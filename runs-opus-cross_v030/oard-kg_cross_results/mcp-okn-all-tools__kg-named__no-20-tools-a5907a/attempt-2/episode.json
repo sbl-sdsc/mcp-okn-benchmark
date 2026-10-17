@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 66.73,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 diseases.\n\n| Disease | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nHow I got there:\n- **Diagnostic biomarkers:** I counted distinct biomarkers linked to a disease by biomarkerkg's `diagnostic_for` relation (`OBCI_1000002`). I didn't also require the biomarker to be typed as a diagnostic biomarker.\n- **Phenotypic features:** I counted distinct phenotypic features linked to each disease in oard-kg. Positive and negative correlations are both included.\n- **Joining the two graphs:** I matched diseases on their MONDO IRIs, which both graphs use. A few diagnostic links in biomarkerkg point to diseases by DOID or OMIM IDs instead (12 DOID, 4 OMIM). Those can't match oard-kg, which only uses MONDO, so they were dropped.\n- **Names:** Disease names come from oard-kg's labels.\n\nProstate cancer and plasma cell myeloma tie at 29 biomarkers, so they're ordered by phenotype count. The 10th place is clear: maple syrup urine disease has 13 biomarkers, and the next diseases have 12.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

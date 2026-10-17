@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 69.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes.\n\n| gene_symbol | gene_iri | weight | disease_count |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Trait:** I used \"Retinitis pigmentosa\" (Orphanet_791) from the CFDE REVEAL graph, which links 594 genes to it with a weight. I left out a second, narrower trait, \"Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene.\"\n- **Rare-disease catalogue:** this is the Rare Disease Knowledge Graph. Genes were matched between the two graphs by their NCBI Gene number.\n- **Disease count:** I counted every distinct disease entry linked to the gene in either direction, through any relationship type, not just the \"genetic association\" link. A stricter definition could give lower counts.\n- **Ties:** three genes share the top weight of 13.1, and ABCA4 and CRX share 11.5. These are ordered alphabetically by symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

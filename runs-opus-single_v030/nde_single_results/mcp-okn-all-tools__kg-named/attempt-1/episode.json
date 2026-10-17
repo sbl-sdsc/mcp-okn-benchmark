@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 55.84,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 20 table. Only MONDO-coded tags were counted, so any datasets tagged with only DOID, NCIT or HP codes for heart and blood vessel conditions are missing and some counts may be low.\n\n- **Method:** I took cardiovascular disorder (MONDO_0004995) and every condition below it at any depth from ubergraph. Then I counted distinct NDE dataset records tagged with each one as a studied health condition (`schema:healthCondition`).\n- **Coding gap:** NDE's condition tags use MONDO for about 83% (207,838 of 250,611); the rest are NCIT, DOID or HP, and I didn't map those to MONDO.\n- **Names:** these are the ubergraph labels, so \"cardiovascular disease\" shows up as \"cardiovascular disorder\".\n- **Odd members:** the list includes Kaposi's sarcoma and situs inversus, which MONDO files under this branch.\n- **Ties:** the last row kept (situs inversus, 101) is clear of the next one (pulmonary arterial hypertension, 100), so the cutoff doesn't depend on tie-breaking.\n\nThe top three are cardiac arrest (1,409 datasets), atrial fibrillation (1,096) and heart disorder (967).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

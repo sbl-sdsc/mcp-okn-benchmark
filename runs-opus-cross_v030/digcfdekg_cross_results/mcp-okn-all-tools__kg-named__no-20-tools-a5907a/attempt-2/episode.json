@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 345.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n| gene_symbol | gene_iri | weight | n_diseases |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Trait:** retinitis pigmentosa is `http://www.orpha.net/ORDO/Orphanet_791` in digcfdekg. The weight is the score on each gene's link to that trait.\n- **Gene matching:** the two graphs write gene IRIs differently (`http://www.ncbi.nlm.nih.gov/gene/…` versus `http://identifiers.org/ncbigene/…`), so I rewrote the IRIs to match before joining. The table shows the digcfdekg form.\n- **Disease count:** this is the number of distinct entries rdkg types as a disease and links to the gene with `related_to`. It includes rdkg's own disease-group entries as well as standard MONDO diseases. I only followed links that start at the gene. For the one gene I checked (NR2E3), the reverse links were the same set.\n- **Filter:** genes with a high weight but no disease link in rdkg were dropped before ranking.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

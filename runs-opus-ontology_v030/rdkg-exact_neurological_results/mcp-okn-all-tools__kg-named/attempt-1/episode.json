@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 99.3,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row: no gene meets your criteria when the phenotype term is used exactly as given.\n\n- **Phenotype term:** rdkg has no phenotype labelled \"neurological involvement\". The closest exact match is HP:0000707, \"Abnormality of the nervous system\", so I used that. It is attached to 183 diseases.\n- **Causal genes:** rdkg records a causing variant for only 211 diseases, linked to its gene. None of those 211 is linked to HP:0000707, in either direction or through any predicate.\n- **Expression step:** because there are no causal genes, I never ran the expression filter (|log2FC| ≥ 2, adjusted p < 1e-10, human experiments) against gene-expression-atlas-okn.\n\nSome causal diseases do carry more specific neurological terms, such as \"Neurological speech impairment\" (7 diseases) and \"Peripheral axonal neuropathy\" (5). You asked me not to expand to subtypes, so I left those out. Including them would likely produce a non-empty list.\n\nHeader columns: gene_symbol, num_neurological_features, num_diseases, num_contrasts, max_abs_log2fc",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

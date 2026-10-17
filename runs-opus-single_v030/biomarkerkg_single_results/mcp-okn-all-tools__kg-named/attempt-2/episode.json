@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 40.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 40 biomarker-and-specimen pairs, covering 31 different biomarkers.\n\n1. **Disease and relationship:** I matched only biomarkers linked to cirrhosis of liver (`http://purl.obolibrary.org/obo/MONDO_0005155`) through the \"diagnostic for\" relationship. Biomarkers linked by risk, prognostic or status-monitoring relationships are left out.\n2. **Specimens:** I kept only sample sources that have a name in the graph.\n3. **Sort order:** The database's sort put \"Decreased [biomarker_term_in_review]\" before \"Decreased Albumin to Globulin Ratio\" under blood serum. I re-sorted by character code instead, so \"Decreased Albumin…\" comes first there. If you expected a different alphabetical convention, that is the one place the order would change.\n\nSome biomarker names are incomplete in the graph and still carry the \"[biomarker_term_in_review]\" tag. One is just \"Decreased [biomarker_term_in_review]\" (BB2728-3). I submitted the names exactly as stored.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

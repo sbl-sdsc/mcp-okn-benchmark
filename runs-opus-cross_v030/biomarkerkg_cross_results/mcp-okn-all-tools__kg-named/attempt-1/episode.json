@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 65.08,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. Two choices behind it could change the result.\n\n**Pathway counting:** I counted a pathway when it lists the protein's key event through `has_key_event` (also allowing molecular initiating events and adverse outcomes). AOP-Wiki also links key events to pathways the other way, through `dcterms:isPartOf`, and the two links don't always agree. Counting both would change the order and the 10th place:\n\n| Gene | Count submitted | Count with both links |\n|---|---|---|\n| IL6 | 52 | 56 |\n| TP53 | 45 | 52 |\n| BCL2 | 46 | 51 |\n| CXCL8 | 21 | 31 |\n| STAT3 | 2 | 6 |\n\nWith both links, STAT3 would rank 8th, and THBD and SREBF1 would drop out of the top 10.\n\n**10th place:** SREBF1, STAT3 and THBD all have 2 pathways, so SREBF1 gets the last place only because it comes first alphabetically.\n\n**Diagnostic proteins:** these are proteins measured by a biomarker linked to a disease with the \"diagnostic for\" relation, whether the biomarker reads above-normal or below-normal levels. Accessions are written as full UniProt IRIs, and gene symbols come from AOP-Wiki's HGNC records.\n\n| Gene | UniProt | Pathways |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

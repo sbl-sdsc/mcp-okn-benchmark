@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 51.56,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes for GCK, ranked by how many proteins prokn records as \"involved in\" each one.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process (GO_0005975) | 173 |\n| glucose homeostasis (GO_0042593) | 91 |\n| cellular response to insulin stimulus (GO_0032869) | 86 |\n| response to glucose (GO_0009749) | 46 |\n| positive regulation of insulin secretion (GO_0032024) | 45 |\n| glucose metabolic process (GO_0006006) | 44 |\n| regulation of insulin secretion (GO_0050796) | 42 |\n| glycolytic process (GO_0006096) | 41 |\n| intracellular glucose homeostasis (GO_0001678) | 26 |\n| carbohydrate phosphorylation (GO_0046835) | 25 |\n\nHow I got there:\n- **GCK's annotations:** pankgraph links GCK to its GO terms but has no names or categories for them. I used prokn to keep only the biological processes and to get their names. 22 of GCK's processes have at least one protein in prokn.\n- **\"Involved in\" only:** I counted only prokn's \"actively involved in\" relation, which is how prokn stores GO's \"involved in\". I left out \"acts upstream of or within\" and the other weaker links.\n- **NOT annotations removed:** prokn also stores \"NOT involved in\" annotations as ordinary positive links. I filtered those out using a separate marker prokn keeps on each negated annotation.\n- **Check:** The glucose homeostasis count of 91 matches the figure in the service's own notes. Those notes say the count would be 92 if the \"NOT involved\" protein SLC30A8 weren't excluded.\n\nThere were no ties within the top 10, so the alphabetical tie-break didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

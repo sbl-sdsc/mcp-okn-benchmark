@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 38.28,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with a header and 10 rows: INHBA, JADE1, ZNF608, HIVEP1, PNN, RNF6, CTTNBP2NL, MAML2, ONECUT2 and ZC3H12C.\n\n- **Study:** E-MTAB-5477 is not a diabetes study. It is RNA-seq comparing purified P-bodies with the pre-sorted fraction in HEK293 cells, and it has a single contrast.\n- **Filters:** I kept only results with adjusted p-value ≤ 0.05. Of those, I kept genes that pankgraph's PanKbase data marks as \"Upregulated in T1D\" or \"Downregulated in T1D\" in beta cells (CL_0000169).\n- **Gene IRIs:** the study's results point at NCBI Gene IRIs, such as `https://www.ncbi.nlm.nih.gov/gene/3624`. I matched them to pankgraph through each gene's Ensembl accession.\n- **Ties:** fold changes are reported to one decimal, so several genes tie. Ties are ordered alphabetically by symbol, and no two rows tied on symbol as well. ZC3H12C (3.1) is the last row in; the next genes, from ATXN1 onward, have 3.0 or lower.\n- **Fold change and direction:** all 10 genes are enriched in P-bodies (positive log2 fold change). The \"Downregulated in T1D\" label for PNN, RNF6 and MAML2 comes from the beta-cell data, not from this study.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

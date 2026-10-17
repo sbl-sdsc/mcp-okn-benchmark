@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 49.95,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. All ten also link to at least one disease entry in the rare-disease catalogue (rdkg).\n\n| gene_symbol | gene_iri | weight | disease_count |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Trait:** Retinitis pigmentosa is the Orphanet term `http://www.orpha.net/ORDO/Orphanet_791` in digcfdekg. I left out the related traits \"Retinitis punctata albescens\" and \"Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene\".\n- **Weights:** Every link is a single PIGEAN combined score; no gene had more than one weight for this trait in what I checked. CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5; ties are ordered alphabetically by symbol.\n- **Disease counts:** A disease entry is anything rdkg types as a Disease that is linked to the gene by any relationship. I counted links running from the gene to the disease and from the disease to the gene separately, and the two counts matched for every gene.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
