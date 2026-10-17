@@ -1,0 +1,13 @@
+# mcp-okn from a local checkout (branch void-schema-loader), with get_schema reading the
+# VoID/introspection-built entity files in metadata/void_entities instead of the curated
+# files in mcp-proto-okn. The relative path resolves inside the checkout, because
+# `uv run --directory` starts the server there. Used for the runs-opus-*_void* runs.
+name = "mcp-okn"
+
+[upstream]
+transport = "stdio"
+command = "uv"
+args = ["run", "--directory", "~/GitRepositories/mcp-okn", "mcp-okn"]
+
+[upstream.env]
+MCP_OKN_ENTITY_METADATA_BASE = "metadata/void_entities"

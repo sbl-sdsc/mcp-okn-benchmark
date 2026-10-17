@@ -1,9 +1,11 @@
 #+ summary: For the key event titled "Epithelial Mesenchymal Transition", take the human genes it
 #+          names as targets, and count for each how many distinct assays whose first experimental
 #+          group is spaceflight and whose second experimental group is ground control report that
-#+          gene as differentially expressed with an adjusted p-value at or below 0.05. Return
-#+          gene symbol, gene IRI, and assay count for the top 10 by descending assay count,
-#+          breaking ties alphabetically by gene symbol and then by gene IRI.
+#+          gene as differentially expressed with an adjusted p-value at or below 0.05. Count only
+#+          an assay that reports the human gene itself: do not count an assay that reports only
+#+          an ortholog of it in another species. Return gene symbol, gene IRI, and assay count
+#+          for the top 10 by descending assay count, breaking ties alphabetically by gene symbol
+#+          and then by gene IRI.
 #+ tags:
 #+   - biobricks-aopwiki
 #+   - spoke-genelab
@@ -26,6 +28,11 @@ WHERE {
   BIND(IRI(CONCAT("http://www.ncbi.nlm.nih.gov/gene/",
                   REPLACE(STR(?entrez), "^.*/ncbigene/", ""))) AS ?gene)
 
+  # The human gene itself, not its orthologs. Most spoke-genelab assays measure mouse or
+  # rat genes, and counting through orthologs is a different question with a different
+  # answer (SLC22A3 139 rather than VIM 37). With the tools withheld, Opus 5.5 took that
+  # reading in 3 of 3 attempts (runs-opus-cross_void), so the summary says so as of
+  # 2026-10-16. The query itself is unchanged.
   GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> {
     ?assay gl:factor_space_1 "Space Flight" ;
            gl:factor_space_2 "Ground Control" .

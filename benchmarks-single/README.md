@@ -22,7 +22,7 @@ One per knowledge graph, named for it.
 | File | Asks for | Key rows |
 |---|---|---:|
 | [`biobricks-aopwiki_single.rq`](biobricks-aopwiki_single.rq) | adverse outcome pathways with TCDD as a stressor | 7 |
-| [`biomarkerkg_single.rq`](biomarkerkg_single.rq) | biomarkers diagnostic for cirrhosis, with a specimen source | 40 |
+| [`biomarkerkg_single.rq`](biomarkerkg_single.rq) | biomarkers diagnostic for cirrhosis, with a named specimen source | 40 |
 | [`digcfdekg_single.rq`](digcfdekg_single.rq) | top human genes for type 2 diabetes by association weight | 10 |
 | [`gene-expression-atlas-okn_single.rq`](gene-expression-atlas-okn_single.rq) | differential expression in study E-GEOD-54456 | 10 |
 | [`ncipidkg_single.rq`](ncipidkg_single.rq) | protein–protein relationships annotated as SUMOylation | 87 |
@@ -84,7 +84,8 @@ than one statement record, carrying the same evidence count — because "list ea
 count, neither repeating the pair nor adding the counts together" is the difference between two
 defensible answers. `biomarkerkg_single` spends a clause distinguishing *diagnostic for* from
 indicating risk, prognosis or ongoing status, the same distinction its cross-graph counterpart
-turns into a trap. And `spoke-genelab_single` is the longest summary in the corpus, because
+turns into a trap, and a sentence on two sample sources recorded under an IRI with no name
+(`obo:0000232`), which an answer could defensibly keep with a blank name or leave out. And `spoke-genelab_single` is the longest summary in the corpus, because
 "the assay where the two groups are otherwise identical" has to be defined — *setting aside the
 spaceflight and ground-control labels themselves, neither group may carry any factor the other
 does not* — before the record has one answer instead of several.
