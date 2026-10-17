@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 185.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins prokn records as involved in each.\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Picking the processes:** pankgraph lists GCK's GO terms but doesn't say which are processes and which are functions or locations. I kept only the terms that prokn labels \"Biological Process\", which left 22.\n- **Counting proteins:** I counted proteins that prokn links to each process with the \"actively involved in\" relation. I left out related relations such as \"acts upstream of\", which would change the counts if you count them as involvement.\n- **NOT involved:** prokn marks these as negative assertions. I dropped any protein with a negative assertion for that process. Every count came out the same as when I dropped only the negative records themselves.\n- **Ties:** none of the top 10 are tied, so the alphabetical tie-break didn't apply.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

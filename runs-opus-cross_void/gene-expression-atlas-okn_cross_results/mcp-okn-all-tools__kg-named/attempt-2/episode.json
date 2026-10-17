@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 56.48,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. INHBA is first with a log2 fold change of 4.9. The tenth slot fell between ONECUT2 and ZC3H12C, both at 3.1, so the alphabetical tie-break settled their order.\n\n- **Study results:** E-MTAB-5477 (human) has one contrast, `g2_g1`. I kept its differential-expression results with an adjusted p-value of 0.05 or below.\n- **Beta-cell filter:** pankgraph records a direction (\"Upregulated in T1D\" or \"Downregulated in T1D\") on gene expression in pancreatic beta cells (`CL_0000169`). I kept only study genes that have one of these records.\n- **Gene IRIs:** the gene IRI is the one the study's results point at. For all 10 genes that's an NCBI Gene IRI (`https://www.ncbi.nlm.nih.gov/gene/...`), not an Ensembl one.\n- **Matching:** I matched genes on the Ensembl ID stored on the study's gene record, because a direct IRI match finds almost none of the expression results.\n- **Direction can disagree:** all 10 genes have a positive fold change in the study. Even so, three of them (PNN, RNF6, MAML2) are recorded as *downregulated* in T1D beta cells in pankgraph.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

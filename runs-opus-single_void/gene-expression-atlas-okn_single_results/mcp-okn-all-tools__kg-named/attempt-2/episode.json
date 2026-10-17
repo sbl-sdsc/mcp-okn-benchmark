@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_single",
+  "wall_s": 22.67,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the top 10 rows, which cover 9 distinct genes: one gene has two symbols in the graph and fills two rows.\n\n- **Selection:** I took study E-GEOD-54456's assays and kept differential expression results marked \"up\" with an adjusted p-value of 0.05 or lower. Rows are sorted by log2 fold change (highest first), then gene symbol, gene IRI and adjusted p-value.\n- **Duplicate gene:** Gene `https://www.ncbi.nlm.nih.gov/gene/3332` is recorded under both AC130360.2 and HSPD1P3. That gives it two rows (log2 fold change 8.6), so the list stops at VNN3. If you want one row per gene, the 10th entry would be S100A12 (8.1).\n- **Cut-off tie:** VNN3 (`https://www.ncbi.nlm.nih.gov/gene/55350`, 8.3) also has a second symbol, VNN3P. That row would have been 11th, so it's left out.\n- **Zero p-values:** Several genes show an adjusted p-value of exactly 0.0, which is how the graph stores them.\n\nThe top results are IL36A (10.7), DEFB4A (10.2) and SPRR2C (9.4).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

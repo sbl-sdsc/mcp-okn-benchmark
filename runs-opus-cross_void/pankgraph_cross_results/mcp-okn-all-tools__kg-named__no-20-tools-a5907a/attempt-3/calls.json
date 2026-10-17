@@ -1,0 +1,133 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/pankgraph> { ?s ?p ?o . FILTER(isLiteral(?o) && str(?o)=\\\"GCK\\\") } } LIMIT 20\"}",
+      "duration_s": 120.008,
+      "ok": false,
+      "error": "Timed out while waiting for response to ClientRequest. Waited 120.0 seconds.",
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/pankgraph> { ?s ?p \\\"GCK\\\" . } } LIMIT 20\"}",
+      "duration_s": 9.895,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"http://identifiers.org/ensembl/ENSG00000106633\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/1334061\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/1340896\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/429278\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/480591\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_b\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/509565\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_b\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/657412\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/670672\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/672925\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/675550\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/686695\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/776200\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/823187\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/824233\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_b\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/824942\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    },\n    {\n      \"s\": \"https://purl.org/okn/frink/kg/pankgraph/relationship/877790\",\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/official_symbol_interactor_a\"\n    }\n  ],\n  \"row_count\": 16\n}",
+      "result_chars": 2843,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o ?ol WHERE { GRAPH <https://purl.org/okn/frink/kg/pankgraph> { <http://identifiers.org/ensembl/ENSG00000106633> ?p ?o . OPTIONAL { ?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol } } } LIMIT 300\"}",
+      "duration_s": 2.956,
+      "ok": true,
+      "error": null,
+      "row_count": 66,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\",\n    \"ol\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/id_version\",\n      \"o\": 18\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/start_loc\",\n      \"o\": 44143213\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/end_loc\",\n      \"o\": 44198170\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/GC_percentage\",\n      \"o\": 49.87\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/strand\",\n      \"o\": \"-1.0\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/chr\",\n      \"o\": \"7\"\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"Ensembl\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"GCK\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/gencode_annotation\",\n      \"o\": \"GENCODE basic\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#comment\",\n      \"o\": \"glucokinase [Source:HGNC Symbol;Acc:HGNC:4195]\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/data_version\",\n      \"o\": \"GRCh38.p14\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\",\n      \"o\": \"https://www.ensembl.org/id/ENSG00000106633\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/pankgraph/schema/type\",\n      \"o\": \"protein_coding\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000084734\",\n      \"ol\": \"GCKR\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000089639\",\n      \"ol\": \"GMIP\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000123836\",\n      \"ol\": \"PFKFB2\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000139626\",\n      \"ol\": \"ITGB7\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000141744\",\n      \"ol\": \"PNMT\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000159399\",\n      \"ol\": \"HK2\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000162688\",\n      \"ol\": \"AGL\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000169764\",\n      \"ol\": \"UGP2\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000170525\",\n      \"ol\": \"PFKFB3\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000183318\",\n      \"ol\": \"SPDYE4\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000185345\",\n      \"ol\": \"PRKN\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/interacts_with\",\n      \"o\": \"http://identifiers.org/ensembl/ENSG00000275052\",\n      \"ol\": \"PPP4R3B\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000169\",\n      \"ol\": \"Beta Cell\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000171\",\n      \"ol\": \"Alpha Cell\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/expressed_in\",\n      \"o\": \"http://purl.obolibrary.org/obo/CL_0000173\",\n      \"ol\": \"Delta Cell\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0001678\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0004340\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0004396\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005515\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005524\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005536\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005634\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005654\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005737\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005739\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005829\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0005975\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006006\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006007\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006096\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006110\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006739\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0008865\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0009749\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0016301\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0016773\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0019158\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0019318\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0032024\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0032869\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0042593\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0043266\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0044320\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0045721\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0045725\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0046835\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0050796\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0051156\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0061621\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0070509\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0141089\"\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/functional_association\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_1901135\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/Gene\"\n    }\n  ],\n  \"row_count\": 66\n}",
+      "result_chars": 8903,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?st WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?s ?p <http://purl.obolibrary.org/obo/GO_0006096> . OPTIONAL { ?s a ?st } } } LIMIT 10\"}",
+      "duration_s": 5.553,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"st\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/GO_0006096\",\n      \"p\": \"http://schema.org/identifier\",\n      \"st\": \"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/GO_0061615\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"st\": \"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/GO_0061625\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"st\": \"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/GO_0061688\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"st\": \"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\"\n    },\n    {\n      \"s\": \"http://purl.obolibrary.org/obo/GO_0061704\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"st\": \"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\"\n    },\n    {\n      \"s\": \"http://purl.uniprot.org/uniprot/A6NNW6\",\n      \"p\": \"https://w3id.org/biolink/vocab/actively_involved_in\",\n      \"st\": \"http://purl.uniprot.org/core/Protein\"\n    },\n    {\n      \"s\": \"http://purl.uniprot.org/uniprot/O14556\",\n      \"p\": \"https://w3id.org/biolink/vocab/actively_involved_in\",\n      \"st\": \"http://purl.uniprot.org/core/Protein\"\n    },\n    {\n      \"s\": \"http://purl.uniprot.org/uniprot/O60825\",\n      \"p\": \"https://w3id.org/biolink/vocab/actively_involved_in\",\n      \"st\": \"http://purl.uniprot.org/core/Protein\"\n    },\n    {\n      \"s\": \"http://purl.uniprot.org/uniprot/P00338\",\n      \"p\": \"https://w3id.org/biolink/vocab/actively_involved_in\",\n      \"st\": \"http://purl.uniprot.org/core/Protein\"\n    },\n    {\n      \"s\": \"http://purl.uniprot.org/uniprot/P00558\",\n      \"p\": \"https://w3id.org/biolink/vocab/actively_involved_in\",\n      \"st\": \"http://purl.uniprot.org/core/Protein\"\n    }\n  ],\n  \"row_count\": 10\n}",
+      "result_chars": 1992,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { <http://purl.obolibrary.org/obo/GO_0006096> ?p ?o } } LIMIT 50\"}",
+      "duration_s": 0.128,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"GO\"\n    },\n    {\n      \"p\": \"http://schema.org/identifier\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006096\"\n    },\n    {\n      \"p\": \"http://www.geneontology.org/formats/oboInOwl#hasOBONamespace\",\n      \"o\": \"Biological Process\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"glycolytic process\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006090\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0006091\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0009060\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0016052\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0019364\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0046032\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0046034\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#subClassOf\",\n      \"o\": \"http://purl.obolibrary.org/obo/GO_0046496\"\n    }\n  ],\n  \"row_count\": 13\n}",
+      "result_chars": 1665,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?s ?p ?o . ?s a <http://purl.uniprot.org/core/Protein> . ?o a <https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm> } } GROUP BY ?p\"}",
+      "duration_s": 0.86,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.uniprot.org/core/partOf\",\n      \"n\": 76842\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/active_in\",\n      \"n\": 5190\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/actively_involved_in\",\n      \"n\": 120926\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/acts_upstream_of_negative_effect\",\n      \"n\": 33\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/acts_upstream_of_or_within_negative_effect\",\n      \"n\": 11\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/acts_upstream_of_or_within_positive_effect\",\n      \"n\": 42\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/acts_upstream_of_or_within\",\n      \"n\": 2432\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/acts_upstream_of_positive_effect\",\n      \"n\": 101\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/catalyzes\",\n      \"n\": 90528\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/colocalizes_with\",\n      \"n\": 858\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/contributes_to\",\n      \"n\": 932\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/part_of\",\n      \"n\": 8467\n    },\n    {\n      \"p\": \"https://w3id.org/biolink/vocab/precedes\",\n      \"n\": 527\n    }\n  ],\n  \"row_count\": 13\n}",
+      "result_chars": 1301,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?name ?go (COUNT(DISTINCT ?prot) AS ?protein_count) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/pankgraph> { <http://identifiers.org/ensembl/ENSG00000106633> <https://w3id.org/biolink/vocab/functional_association> ?go }\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> {\\n    ?go <http://www.geneontology.org/formats/oboInOwl#hasOBONamespace> \\\"Biological Process\\\" ; <http://www.w3.org/2000/01/rdf-schema#label> ?name .\\n    ?prot <https://w3id.org/biolink/vocab/actively_involved_in> ?go .\\n  }\\n} GROUP BY ?name ?go ORDER BY DESC(?protein_count) ?name ?go\"}",
+      "duration_s": 0.455,
+      "ok": true,
+      "error": null,
+      "row_count": 22,
+      "result": "{\n  \"vars\": [\n    \"name\",\n    \"go\",\n    \"protein_count\"\n  ],\n  \"rows\": [\n    {\n      \"name\": \"carbohydrate metabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0005975\",\n      \"protein_count\": 173\n    },\n    {\n      \"name\": \"glucose homeostasis\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0042593\",\n      \"protein_count\": 92\n    },\n    {\n      \"name\": \"cellular response to insulin stimulus\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0032869\",\n      \"protein_count\": 86\n    },\n    {\n      \"name\": \"response to glucose\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0009749\",\n      \"protein_count\": 46\n    },\n    {\n      \"name\": \"positive regulation of insulin secretion\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0032024\",\n      \"protein_count\": 45\n    },\n    {\n      \"name\": \"glucose metabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0006006\",\n      \"protein_count\": 44\n    },\n    {\n      \"name\": \"regulation of insulin secretion\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0050796\",\n      \"protein_count\": 42\n    },\n    {\n      \"name\": \"glycolytic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0006096\",\n      \"protein_count\": 41\n    },\n    {\n      \"name\": \"intracellular glucose homeostasis\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0001678\",\n      \"protein_count\": 26\n    },\n    {\n      \"name\": \"carbohydrate phosphorylation\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0046835\",\n      \"protein_count\": 25\n    },\n    {\n      \"name\": \"carbohydrate derivative metabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_1901135\",\n      \"protein_count\": 21\n    },\n    {\n      \"name\": \"calcium ion import\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0070509\",\n      \"protein_count\": 17\n    },\n    {\n      \"name\": \"negative regulation of gluconeogenesis\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0045721\",\n      \"protein_count\": 17\n    },\n    {\n      \"name\": \"canonical glycolysis\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0061621\",\n      \"protein_count\": 16\n    },\n    {\n      \"name\": \"positive regulation of glycogen biosynthetic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0045725\",\n      \"protein_count\": 14\n    },\n    {\n      \"name\": \"regulation of glycolytic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0006110\",\n      \"protein_count\": 12\n    },\n    {\n      \"name\": \"cellular response to leptin stimulus\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0044320\",\n      \"protein_count\": 10\n    },\n    {\n      \"name\": \"glucose 6-phosphate metabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0051156\",\n      \"protein_count\": 9\n    },\n    {\n      \"name\": \"NADP+ metabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0006739\",\n      \"protein_count\": 9\n    },\n    {\n      \"name\": \"regulation of potassium ion transport\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0043266\",\n      \"protein_count\": 9\n    },\n    {\n      \"name\": \"hexose metabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0019318\",\n      \"protein_count\": 6\n    },\n    {\n      \"name\": \"glucose catabolic process\",\n      \"go\": \"http://purl.obolibrary.org/obo/GO_0006007\",\n      \"protein_count\": 5\n    }\n  ],\n  \"row_count\": 22\n}",
+      "result_chars": 3263,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "780 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 7,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 7,
+    "queries_ok": 6,
+    "queries_errored": 1,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 139.856,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

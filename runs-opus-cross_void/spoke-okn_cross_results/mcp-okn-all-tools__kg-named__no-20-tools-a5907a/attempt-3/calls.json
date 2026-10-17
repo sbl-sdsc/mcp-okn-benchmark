@@ -1,0 +1,107 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?l ?t WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?d rdfs:label ?l . FILTER(LCASE(STR(?l))=\\\"cardiomyopathy\\\") OPTIONAL{?d a ?t} } } LIMIT 20\"}",
+      "duration_s": 38.993,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"d\",\n    \"l\",\n    \"t\"\n  ],\n  \"rows\": [\n    {\n      \"d\": \"http://purl.obolibrary.org/obo/DOID_0050700\",\n      \"l\": \"cardiomyopathy\",\n      \"t\": \"https://w3id.org/biolink/vocab/Disease\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 231,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 60\"}",
+      "duration_s": 0.45,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"n\": 60329442\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"http://www.w3.org/ns/prov#wasGeneratedBy\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"n\": 29999697\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\n      \"n\": 11921693\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToFactor\",\n      \"n\": 9030717\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToFactor\",\n      \"n\": 6683676\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\",\n      \"n\": 1268467\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToTrait\",\n      \"n\": 937470\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"n\": 330044\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/traitToFactor\",\n      \"n\": 36711\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/originalLabel\",\n      \"n\": 10\n    }\n  ],\n  \"row_count\": 17\n}",
+      "result_chars": 1766,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?dir (COUNT(*) AS ?n) (SAMPLE(?x) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { { ?x ?p <http://purl.obolibrary.org/obo/DOID_0050700> BIND(\\\"in\\\" AS ?dir) } UNION { <http://purl.obolibrary.org/obo/DOID_0050700> ?p ?x BIND(\\\"out\\\" AS ?dir) } } } GROUP BY ?p ?dir\"}",
+      "duration_s": 0.187,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"dir\",\n    \"n\",\n    \"ex\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"dir\": \"in\",\n      \"n\": 200,\n      \"ex\": \"https://purl.org/okn/frink/kg/spoke-okn/relationship/5846220\"\n    },\n    {\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"dir\": \"out\",\n      \"n\": 1,\n      \"ex\": \"Disease Ontology\"\n    },\n    {\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"dir\": \"out\",\n      \"n\": 1,\n      \"ex\": \"https://w3id.org/biolink/vocab/Disease\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"dir\": \"out\",\n      \"n\": 1,\n      \"ex\": \"cardiomyopathy\"\n    },\n    {\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#seeAlso\",\n      \"dir\": \"out\",\n      \"n\": 1,\n      \"ex\": \"<a href=https://staging.knowwheregraph.org/browse/#kwgr:topic.DOID0050700 target=\\\"_blank\\\">kwgr:topic.DOID0050700</a>\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/ASSOCIATES_DaG\",\n      \"dir\": \"out\",\n      \"n\": 607,\n      \"ex\": \"http://www.ncbi.nlm.nih.gov/gene/57158\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/mesh_list\",\n      \"dir\": \"out\",\n      \"n\": 1,\n      \"ex\": \"https://id.nlm.nih.gov/mesh/D009202\"\n    },\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/PREVALENCE_DpL\",\n      \"dir\": \"out\",\n      \"n\": 200,\n      \"ex\": \"https://purl.org/okn/frink/kg/spoke-okn/location/NZ\"\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 1474,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT * WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?st <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait> ; ?p ?o . } } LIMIT 12\"}",
+      "duration_s": 0.663,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\n  \"vars\": [\n    \"st\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"PIGEAN\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"o\": \"http://www.orpha.net/ORDO/Orphanet_522522\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\n      \"o\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\n      \"o\": \"http://www.ncbi.nlm.nih.gov/gene/6515\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"http://www.w3.org/ns/prov#wasGeneratedBy\",\n      \"o\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEAN\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",\n      \"o\": \"Gene_to_Trait\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",\n      \"o\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0000071bc5e558ffe9ae\",\n      \"p\": \"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",\n      \"o\": 2.01\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/000008c5fffe4abb8ee6\",\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"PIGEAN\"\n    },\n    {\n      \"st\": \"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/000008c5fffe4abb8ee6\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\n      \"o\": \"https://purl.org/okn/frink/kg/digcfdekg/node/trait/bc10ce697cc3f0ead506\"\n    }\n  ],\n  \"row_count\": 12\n}",
+      "result_chars": 2853,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX dig: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?sym ?dsym ?trait ?tname ?w WHERE {\\n  { SELECT DISTINCT ?gene WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { <http://purl.obolibrary.org/obo/DOID_0050700> <https://purl.org/okn/frink/kg/spoke-okn/schema/ASSOCIATES_DaG> ?gene } } }\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?st rdf:predicate dig:geneToTrait ; rdf:subject ?gene ; rdf:object ?trait ; dig:weight ?w .\\n    OPTIONAL { ?trait rdfs:label ?tname }\\n    OPTIONAL { ?gene rdfs:label ?dsym }\\n  }\\n  OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?gene rdfs:label ?sym } }\\n} ORDER BY DESC(?w) ?sym ?tname LIMIT 30\"}",
+      "duration_s": 5.56,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\n  \"vars\": [\n    \"gene\",\n    \"sym\",\n    \"dsym\",\n    \"trait\",\n    \"tname\",\n    \"w\"\n  ],\n  \"rows\": [\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"sym\": \"DMD\",\n      \"dsym\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_183497\",\n      \"tname\": \"Genetic neuromuscular disease\",\n      \"w\": 13.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"sym\": \"DES\",\n      \"dsym\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_183497\",\n      \"tname\": \"Genetic neuromuscular disease\",\n      \"w\": 13.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6262\",\n      \"sym\": \"RYR2\",\n      \"dsym\": \"RYR2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_97929\",\n      \"tname\": \"Rare cardiac disease\",\n      \"w\": 13.4\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6262\",\n      \"sym\": \"RYR2\",\n      \"dsym\": \"RYR2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_98054\",\n      \"tname\": \"Rare genetic cardiac disease\",\n      \"w\": 13.2\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"sym\": \"DES\",\n      \"dsym\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_68381\",\n      \"tname\": \"Neuromuscular disease\",\n      \"w\": 13.1\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/54903\",\n      \"sym\": \"MKS1\",\n      \"dsym\": \"MKS1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_156162\",\n      \"tname\": \"Renal ciliopathy\",\n      \"w\": 13.1\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"sym\": \"DMD\",\n      \"dsym\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_68381\",\n      \"tname\": \"Neuromuscular disease\",\n      \"w\": 12.9\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/374291\",\n      \"sym\": \"NDUFS7\",\n      \"dsym\": \"NDUFS7\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_98486\",\n      \"tname\": \"Metabolic myopathy\",\n      \"w\": 12.9\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6331\",\n      \"sym\": \"SCN5A\",\n      \"dsym\": \"SCN5A\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_97929\",\n      \"tname\": \"Rare cardiac disease\",\n      \"w\": 12.9\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"sym\": \"DES\",\n      \"dsym\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_207049\",\n      \"tname\": \"Qualitative or quantitative protein defects in neuromuscular diseases\",\n      \"w\": 12.8\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1756\",\n      \"sym\": \"DMD\",\n      \"dsym\": \"DMD\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_207049\",\n      \"tname\": \"Qualitative or quantitative protein defects in neuromuscular diseases\",\n      \"w\": 12.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6262\",\n      \"sym\": \"RYR2\",\n      \"dsym\": \"RYR2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_101934\",\n      \"tname\": \"Genetic cardiac rhythm disease\",\n      \"w\": 12.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/6262\",\n      \"sym\": \"RYR2\",\n      \"dsym\": \"RYR2\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_218436\",\n      \"tname\": \"Rare cardiac rhythm disease\",\n      \"w\": 12.7\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/585\",\n      \"sym\": \"BBS4\",\n      \"dsym\": \"BBS4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_363250\",\n      \"tname\": \"Ciliopathy\",\n      \"w\": 12.6\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/54903\",\n      \"sym\": \"MKS1\",\n      \"dsym\": \"MKS1\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_93587\",\n      \"tname\": \"Genetic cystic renal disease\",\n      \"w\": 12.6\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/84100\",\n      \"sym\": \"ARL6\",\n      \"dsym\": \"ARL6\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_363250\",\n      \"tname\": \"Ciliopathy\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/585\",\n      \"sym\": \"BBS4\",\n      \"dsym\": \"BBS4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_71862\",\n      \"tname\": \"Inherited retinal disorder\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/585\",\n      \"sym\": \"BBS4\",\n      \"dsym\": \"BBS4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_519311\",\n      \"tname\": \"Rare disorder of the posterior segment of the eye\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/585\",\n      \"sym\": \"BBS4\",\n      \"dsym\": \"BBS4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_522570\",\n      \"tname\": \"Rare genetic disorder of the posterior segment of the eye\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/585\",\n      \"sym\": \"BBS4\",\n      \"dsym\": \"BBS4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_522572\",\n      \"tname\": \"Rare genetic retinal disorder\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/585\",\n      \"sym\": \"BBS4\",\n      \"dsym\": \"BBS4\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_519315\",\n      \"tname\": \"Rare retinal disorder\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/1674\",\n      \"sym\": \"DES\",\n      \"dsym\": \"DES\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_206634\",\n      \"tname\": \"Genetic skeletal muscle disease\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/3845\",\n      \"sym\": \"KRAS\",\n      \"dsym\": \"KRAS\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_619340\",\n      \"tname\": \"Inherited hematologic cancer-predisposing syndrome\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4000\",\n      \"sym\": \"LMNA\",\n      \"dsym\": \"LMNA\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_506207\",\n      \"tname\": \"Rare disorder potentially indicated for transplant\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4000\",\n      \"sym\": \"LMNA\",\n      \"dsym\": \"LMNA\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_565779\",\n      \"tname\": \"Rare disorder potentially indicated for transplant or complication after transplantation\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4715\",\n      \"sym\": \"NDUFB9\",\n      \"dsym\": \"NDUFB9\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_225696\",\n      \"tname\": \"Energy metabolism disorder with epilepsy\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4715\",\n      \"sym\": \"NDUFB9\",\n      \"dsym\": \"NDUFB9\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_98486\",\n      \"tname\": \"Metabolic myopathy\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/4715\",\n      \"sym\": \"NDUFB9\",\n      \"dsym\": \"NDUFB9\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_225700\",\n      \"tname\": \"Mitochondrial disease with epilepsy\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/374291\",\n      \"sym\": \"NDUFS7\",\n      \"dsym\": \"NDUFS7\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_79200\",\n      \"tname\": \"Disorder of energy metabolism\",\n      \"w\": 12.5\n    },\n    {\n      \"gene\": \"http://www.ncbi.nlm.nih.gov/gene/374291\",\n      \"sym\": \"NDUFS7\",\n      \"dsym\": \"NDUFS7\",\n      \"trait\": \"http://www.orpha.net/ORDO/Orphanet_225696\",\n      \"tname\": \"Energy metabolism disorder with epilepsy\",\n      \"w\": 12.5\n    }\n  ],\n  \"row_count\": 30\n}",
+      "result_chars": 7316,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "409 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 5,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 6,
+    "queries_run": 5,
+    "queries_ok": 5,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 45.854,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

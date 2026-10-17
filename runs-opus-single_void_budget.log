@@ -1,0 +1,21 @@
+mcp-okn build: 831e984
+condition: mcp-okn-all-tools__kg-named   model=opus effort=high
+  3 questions x3, serial, -> runs-opus-single_void_budget
+  excluded: biobricks-aopwiki_single, biomarkerkg_single, digcfdekg_single, gene-expression-atlas-okn_single, ncipidkg_single, nde_single, oard-kg_single, rdkg_single, spoke-genelab_single
+
+    ok   run 1/3   f1=1.00 queries=3 wall=27s
+    ok   run 2/3   f1=1.00 queries=3 wall=35s
+    ok   run 3/3   f1=1.00 queries=3 wall=28s
+  ok   pankgraph_single                   3/3 exact tools=3 queries=3 wall=30s (server 2s)
+    ok   run 1/3   f1=1.00 queries=3 wall=38s
+    ok   run 2/3   f1=1.00 queries=3 wall=29s
+    ok   run 3/3   f1=1.00 queries=3 wall=72s
+  ok   prokn_single                       3/3 exact tools=3 queries=3 wall=46s (server 10s)
+    ok   run 1/3   f1=1.00 queries=4 wall=41s
+    ok   run 2/3   f1=1.00 queries=5 wall=61s
+    ok   run 3/3   f1=1.00 queries=3 wall=31s
+  ok   spoke-okn_single                   3/3 exact tools=3 queries=4 wall=44s (server 3s)
+
+  always exact 3/3   mean rate 100%   mean F1 1.00   ever exact 3/3   flaky 0
+  wrote runs-opus-single_void_budget/conditions/mcp-okn-all-tools__kg-named.json
+  (362.0s total)

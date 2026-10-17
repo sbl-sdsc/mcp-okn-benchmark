@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 69.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene leads at 5,059 locations, followed by ammonia (4,763) and naphthalene (4,256), down to chloroform (3,651) in tenth place.\n\n- **Detections:** these come from spoke-okn's \"found in location\" links (`FOUNDIN_CfL`). I counted distinct locations per chemical.\n- **Catalogue match:** spoke-okn stores most detected chemicals under PubChem InChIKey IRIs. I matched the key at the end of each IRI to the InChIKey on ChEMBL compounds in prokn. The structure identifier column is that InChIKey.\n- **Excluded chemicals:** 36 detected chemicals use ChEBI or ChEMBL IRIs, which carry no InChIKey, so they couldn't be matched and aren't in the ranking.\n- **Chemical name:** taken from spoke-okn, because prokn labels its compounds only with ChEMBL IDs.\n- **Molecular weight:** taken from prokn's `MI_2025` property. I'm assuming that property is molecular weight; the values fit (544.6 for CHEMBL1, 92.14 for toluene). If several ChEMBL entries share one InChIKey, the query takes one weight per key without checking they agree.\n\nThere were no ties in the top 10, so the tie-break rules weren't needed. Benzene isn't in the list; I didn't check whether that's because it isn't detected or because it has no ChEMBL match.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

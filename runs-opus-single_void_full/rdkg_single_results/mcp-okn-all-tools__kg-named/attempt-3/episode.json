@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 52.12,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 to the CSV, ranked by phenotype count.\n\n| Disease | Phenotype count | IRI |\n|---|---|---|\n| mitochondrial complex I deficiency | 254 | http://purl.obolibrary.org/obo/MONDO_0100133 |\n| mitochondrial complex III deficiency | 203 | http://purl.obolibrary.org/obo/MONDO_0015448 |\n| cytochrome-c oxidase deficiency disease | 201 | http://purl.obolibrary.org/obo/MONDO_0009068 |\n| retinitis pigmentosa | 176 | https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4 |\n| familial isolated dilated cardiomyopathy | 123 | http://purl.obolibrary.org/obo/MONDO_0015470 |\n| Leigh syndrome | 117 | http://purl.obolibrary.org/obo/MONDO_0009723 |\n| MELAS syndrome | 103 | http://purl.obolibrary.org/obo/MONDO_0010789 |\n| mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria | 59 | http://purl.obolibrary.org/obo/MONDO_0012791 |\n| maternally-inherited Leigh syndrome | 57 | http://purl.obolibrary.org/obo/MONDO_0016814 |\n| mitochondrial myopathy with diabetes | 51 | http://purl.obolibrary.org/obo/MONDO_0010773 |\n\n- **How I matched diseases:** 16 diseases in the graph have mitochondrial inheritance (HP_0001427) and list sensorineural hearing impairment (HP_0000407) as a phenotype. None of the counts tie, so the name and IRI tie-breakers never applied.\n- **How I counted phenotypes:** I only counted links running from the disease to the phenotype. The graph also has some links stored the other way, from a phenotype to a disease. For these diseases those cover fewer terms, so I left them out.\n- **Grouped entry:** \"retinitis pigmentosa\" isn't a standard MONDO disease ID. It's a grouped record in the graph's own namespace (rdaccelerate.org). I kept it because the graph types it as a disease.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

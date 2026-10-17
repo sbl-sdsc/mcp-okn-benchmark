@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 35.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. It lists the top 20 cardiovascular conditions by number of distinct dataset records tagged with them as a studied health condition. Cardiac arrest is first with 1,409 records and situs inversus is 20th with 101. There were no ties inside the top 20, so the tie-break rules didn't change the order.\n\nI counted only conditions tagged with MONDO identifiers. I took everything under MONDO's \"cardiovascular disorder\" (MONDO_0004995) at any depth, including that term itself, using the subclass hierarchy in ubergraph. Condition names are the MONDO labels.\n\n- **Tags I left out:** dataset tags are split across four ontologies: MONDO (about 208,000), NCIT (about 32,000), DOID (about 5,400) and HP (about 5,100). I didn't map the NCIT, DOID or HP tags to MONDO, so any cardiovascular records tagged only that way are missing and some counts may be slightly low.\n- **Unexpected entries:** Kaposi's sarcoma (18th) and situs inversus (20th) appear because MONDO files them under cardiovascular disorder. I kept them since the question asks for the hierarchy as it stands.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

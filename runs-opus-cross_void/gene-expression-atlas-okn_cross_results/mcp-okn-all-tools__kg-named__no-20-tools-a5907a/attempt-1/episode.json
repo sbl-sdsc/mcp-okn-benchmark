@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 210.79,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. INHBA ranks first (log2 fold change 4.9, adjusted p ≈ 4.2e-14, recorded as up-regulated in type 1 diabetes in beta cells). Seven of the ten are recorded as up-regulated and three as down-regulated (PNN, RNF6, MAML2).\n\nHow I built it:\n- **Study results:** E-MTAB-5477 has one comparison (`E-MTAB-5477-g2_g1`) in gene-expression-atlas-okn. I kept results with an adjusted p-value of 0.05 or less. The gene IRIs are the NCBI Gene IRIs the results point at, e.g. `https://www.ncbi.nlm.nih.gov/gene/3624`.\n- **Beta-cell direction:** pankgraph records \"Upregulated in T1D\" or \"Downregulated in T1D\" for several cell types. I used only pancreatic beta cells (`CL_0000169`).\n- **Joining the two:** pankgraph identifies genes by Ensembl ID, so I matched on the Ensembl ID stored on each atlas gene. Any gene in the atlas without an Ensembl ID couldn't be matched.\n- **Ties:** fold changes are rounded to one decimal, so several genes tie (e.g. JADE1 and ZNF608 at 3.4). These are ordered alphabetically by symbol, as you asked.\n\nNone of the top 10 genes has conflicting up and down records in beta cells.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

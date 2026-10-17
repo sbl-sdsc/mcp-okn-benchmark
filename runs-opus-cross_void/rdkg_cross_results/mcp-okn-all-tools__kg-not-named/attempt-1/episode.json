@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 40.47,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV with the top 10 rows, ranked from Seizure (sample size 459) down to Hearing impairment (222).\n\n- **How I matched them:** I took the 94 phenotypes listed as features of Fabry disease (MONDO_0010526) in the Rare Disease Knowledge Graph. I matched them against the health-record co-occurrence associations in the Open Annotations for Rare Diseases graph. Only associations where Fabry disease itself is the disease side were counted. That gave 65 study results with both a sample size and a log odds ratio, and the file holds the top 10.\n- **Infinite values:** Seizure and Angiokeratoma corporis diffusum have a log odds ratio stored as \"INF\" (infinite) in the source data. I kept that value as it is rather than dropping those rows.\n- **Tie:** Fatigue and Hypertension both have a sample size of 328, so they're ordered alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 35.94,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: 40 biomarker-and-specimen pairs, sorted by specimen name, then biomarker name, then biomarker IRI.\n\n- **Diagnostic only:** I matched biomarkers that use the \"diagnostic for\" link to \"cirrhosis of liver\" (`http://purl.obolibrary.org/obo/MONDO_0005155`). Ones linked only for risk, prognosis or ongoing status weren't counted. It's the only disease in the graph whose label mentions cirrhosis.\n- **Unnamed sample source left out:** two pairs were dropped because their sample source (`http://purl.obolibrary.org/obo/0000232`) has no name in the graph. Both biomarkers (BB2879-6 and BB2891-2) appear only with that source, so neither is in the results.\n\nMany biomarker names in the source include the tag \"[biomarker_term_in_review]\", and one is just \"Decreased\" with no analyte. I kept them as they're written in the graph.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 32.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. The top gene is Trav7d-2 (log2 fold change 20.53, adjusted p 0.008), followed by Sftpc (9.37) and Cldn18 (6.77).\n\n**Which assay:** I used assay `OSD-244-57da8b7ca3c3b4af08d72a00029a2c70`, the only one of OSD-244's four spaceflight-vs-ground-control assays (spaceflight listed first) where both groups match. Once the group labels are set aside, both groups carry the same factors: \"Upon euthanasia\", \"On Earth\" and \"~30 day\". They were also taken from the same material (UBERON_0002370). I picked this from the assay metadata by eye rather than with the server's vetting tool, `get_valid_contrasts`.\n\nThe other three were dropped because their two groups differ:\n- **Assay `0a77ea7b…`:** the spaceflight group has \"On ISS\" and the ground group has \"On Earth\".\n- **Assays `adb98a42…` and `fcfe5c9b…`:** these mix ~60-day and ~30-day groups, and the \"On ISS\"/\"On Earth\", \"Carcass\" and \"Upon euthanasia\" factors don't match either.\n\n**How the list was built:** I kept genes with an adjusted p-value at or below 0.05 and sorted by descending log2 fold change. None of the top 10 tie on fold change, so the tie-break rules didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

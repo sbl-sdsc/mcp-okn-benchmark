@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 168.78,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins prokn links to each one.\n\n- **Annotations:** In pankgraph, GCK (ENSG00000106633) has 37 GO annotations through `functional_association`. These mix processes, molecular functions and cellular components, and pankgraph doesn't say which is which.\n- **Keeping only processes:** I used prokn's own label for each term, and kept the 22 that prokn tags as \"Biological Process\". Process names come from prokn too, since pankgraph has no labels for these terms.\n- **Protein counts:** These count distinct proteins that prokn records as `actively_involved_in` each process. Only proteins attached directly to the term count; proteins on narrower subprocesses are not added in.\n- **Result:** \"Carbohydrate metabolic process\" ranks highest with 173 proteins, and \"carbohydrate phosphorylation\" is tenth with 25. There were no ties within the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 130.9,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n| gene_symbol | weight | n_diseases |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\nThe submitted file also has each gene's full IRI, e.g. `http://www.ncbi.nlm.nih.gov/gene/1258`.\n\n- **Weights:** these come from the CFDE REVEAL graph's gene-to-trait links to Retinitis pigmentosa (`http://www.orpha.net/ORDO/Orphanet_791`). All of them are PIGEAN combined scores. CNGB1, RP1 and TULP1 tie at 13.1, so they are listed alphabetically.\n- **Disease counts:** these come from the Rare Disease Knowledge Graph (RDKG). I matched genes across the two graphs on their NCBI Gene number. A disease counts if RDKG links it to the gene by any of its gene–disease relations, in either direction, and each disease is counted once.\n- **Filter:** every one of the 15 highest-weighted genes has at least one RDKG disease, so the rare-disease condition didn't drop any of them.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

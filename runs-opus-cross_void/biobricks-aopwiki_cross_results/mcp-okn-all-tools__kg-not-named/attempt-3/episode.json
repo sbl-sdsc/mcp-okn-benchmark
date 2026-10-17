@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 86.86,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. VIM is first with 37 assays, followed by ZEB1 (35) and SNAI1 and TWIST1 (34 each). SLC22A3 is tenth with 26.\n\n1. **Finding the genes:** In the AOP-Wiki graph, the key event titled \"Epithelial Mesenchymal Transition\" is event 1457. It names 27 human genes, and each one has an NCBI Gene ID.\n2. **Linking to spaceflight data:** I converted those NCBI Gene IDs to the gene IRIs used in the spaceflight graph (spoke-genelab). 24 of the 27 genes have at least one qualifying assay.\n3. **Counting assays:** An assay counts only if its first group is \"Space Flight\", its second group is \"Ground Control\", and it reports the gene as differentially expressed with an adjusted p-value of 0.05 or less. Reversed and other pairings are excluded.\n\n- **Direct matches only:** The human gene IRIs match differential-expression records directly, so I didn't map through mouse or other model-organism orthologs. Counting ortholog matches as well would give different numbers.\n- **No extra filtering:** I didn't apply the graph's stricter \"clean contrast\" check, which drops assays where the two groups also differ in other ways, such as sex, genotype or tissue. Your question didn't ask for it, but applying it would likely lower the counts.\n- **Ties:** MET and RHOB tie at 28 and are ordered alphabetically. The cutoff is clean: eleventh place (EPHB2) has 25.\n\nThe gene IRIs are written in full, in the form `http://www.ncbi.nlm.nih.gov/gene/<id>`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

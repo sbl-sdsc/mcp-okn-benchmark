@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_single",
+  "wall_s": 161.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 up-regulated genes from study E-GEOD-54456 that have an adjusted p-value of 0.05 or lower. Two genes are each listed twice, so the 10 rows cover only 8 distinct genes:\n\n- **`gene/3332`** is listed as both AC130360.2 and HSPD1P3.\n- **`gene/55350`** is listed as both VNN3 and VNN3P.\n\nThat's because the graph records two symbols for each of those genes. I treated each symbol as its own row, since symbol is one of the sort keys. If you'd rather have one row per gene, the list would extend to include S100A12 and SPRR2F (both log2 fold change 8.1).\n\nThe study has one assay (`E-GEOD-54456-g2_g1`), and every result comes from it. Fold changes run from 10.7 (IL36A) down to 8.3. Several adjusted p-values are stored as exactly 0.0.\n\n| gene_symbol | gene_iri | log2fc | adj_p_value |\n|---|---|---|---|\n| IL36A | https://www.ncbi.nlm.nih.gov/gene/27179 | 10.7 | 0.0 |\n| DEFB4A | https://www.ncbi.nlm.nih.gov/gene/1673 | 10.2 | 8.52931e-255 |\n| SPRR2C | https://www.ncbi.nlm.nih.gov/gene/6702 | 9.4 | 0.0 |\n| IL19 | https://www.ncbi.nlm.nih.gov/gene/29949 | 9.3 | 4.21523e-185 |\n| PI3 | https://www.ncbi.nlm.nih.gov/gene/5266 | 8.9 | 0.0 |\n| AC130360.2 | https://www.ncbi.nlm.nih.gov/gene/3332 | 8.6 | 2.07047e-168 |\n| HSPD1P3 | https://www.ncbi.nlm.nih.gov/gene/3332 | 8.6 | 2.07047e-168 |\n| CLEC3A | https://www.ncbi.nlm.nih.gov/gene/10143 | 8.5 | 1.57593e-98 |\n| DEFB4B | https://www.ncbi.nlm.nih.gov/gene/100289462 | 8.3 | 4.88314e-96 |\n| VNN3 | https://www.ncbi.nlm.nih.gov/gene/55350 | 8.3 | 0.0 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
