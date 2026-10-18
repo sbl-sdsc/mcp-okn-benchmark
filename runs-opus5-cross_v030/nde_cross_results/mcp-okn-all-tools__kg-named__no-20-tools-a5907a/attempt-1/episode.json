@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 75.3,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 8 rows.\n\n**Method:** `spoke-okn`'s `TREATS_CtD` edge (163 edges, 41 compounds, 65 diseases) populates its disease endpoint exclusively with **DOID** terms. `nde`'s `schema:healthCondition` spans four vocabularies (MONDO 3364 terms, NCIT 703, DOID 288, HP 258). Per the same-term constraint, I joined only the **DOID** slice of `healthCondition` to the DOID treats endpoint on the identical IRI — no crosswalk to MONDO/NCIT equivalents and no `subClassOf*` subtype expansion.\n\n| disease | IRI | datasets | compounds |\n|---|---|---|---|\n| skin cancer | DOID_4159 | 129 | 2 |\n| breast cancer | DOID_1612 | 79 | 8 |\n| acne | DOID_6543 | 7 | 4 |\n| brain cancer | DOID_1319 | 6 | 2 |\n| bipolar disorder | DOID_3312 | 2 | 4 |\n| cervical cancer | DOID_4362 | 1 | 2 |\n| schizophrenia | DOID_5419 | 1 | 2 |\n| urinary bladder cancer | DOID_11054 | 1 | 2 |\n\nNote the restriction is what makes this small: DOID is NDE's third-sparsest disease vocabulary, so most of NDE's 250k condition-annotated datasets are unreachable here by construction. Permitting MONDO equivalents would yield a substantially larger table — a different question than the one asked.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

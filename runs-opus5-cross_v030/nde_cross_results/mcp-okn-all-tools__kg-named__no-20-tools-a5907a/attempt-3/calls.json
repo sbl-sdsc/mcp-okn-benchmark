@@ -1,0 +1,120 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?d <https://schema.org/healthCondition> ?o .\\n    BIND(REPLACE(STR(?o), \\\"[0-9]+$\\\", \\\"\\\") AS ?p)\\n  }\\n} GROUP BY ?p ORDER BY DESC(?n) LIMIT 30\"}",
+      "duration_s": 0.506,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/MONDO_\",\n      \"n\": 207838\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/NCIT_C\",\n      \"n\": 32254\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/DOID_\",\n      \"n\": 5426\n    },\n    {\n      \"p\": \"http://purl.obolibrary.org/obo/HP_\",\n      \"n\": 5093\n    }\n  ],\n  \"row_count\": 4\n}",
+      "result_chars": 393,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?s ?p ?o .\\n    FILTER(CONTAINS(LCASE(STR(?p)), \\\"treat\\\"))\\n  }\\n} GROUP BY ?p ORDER BY DESC(?n) LIMIT 30\"}",
+      "duration_s": 110.246,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"p\",\n    \"n\"\n  ],\n  \"rows\": [\n    {\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD\",\n      \"n\": 163\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 170,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dpfx (COUNT(DISTINCT ?c) AS ?nc) (COUNT(DISTINCT ?d) AS ?nd) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d .\\n    BIND(REPLACE(STR(?d), \\\"[0-9]+$\\\", \\\"\\\") AS ?dpfx)\\n  }\\n} GROUP BY ?dpfx\"}",
+      "duration_s": 0.201,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"dpfx\",\n    \"nc\",\n    \"nd\"\n  ],\n  \"rows\": [\n    {\n      \"dpfx\": \"http://purl.obolibrary.org/obo/DOID_\",\n      \"nc\": 41,\n      \"nd\": 65\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 182,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?s <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?x .\\n    ?s ?p ?o .\\n  }\\n} LIMIT 25\"}",
+      "duration_s": 0.47,
+      "ok": true,
+      "error": null,
+      "row_count": 25,
+      "result": "{\n  \"vars\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"rows\": [\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"ChEMBL\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"http://purl.org/dc/terms/source\",\n      \"o\": \"ChEMBL\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/ChemicalEntity\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"o\": \"https://w3id.org/biolink/vocab/ChemicalEntity\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"COAL TAR\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"http://www.w3.org/2000/01/rdf-schema#label\",\n      \"o\": \"COAL TAR\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24005\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24005\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24017\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24017\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24043\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24043\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24510\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/24510\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/36063\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/36063\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48039\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48039\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48113\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48113\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48157\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48157\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48201\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48201\"\n    },\n    {\n      \"s\": \"http://identifiers.org/chembl.compound/CHEMBL2108232\",\n      \"p\": \"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",\n      \"o\": \"https://purl.org/okn/frink/kg/spoke-okn/location/48203\"\n    }\n  ],\n  \"row_count\": 25\n}",
+      "result_chars": 5291,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX schema: <https://schema.org/>\\nPREFIX spoke: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\\nSELECT ?disease ?name (COUNT(DISTINCT ?dataset) AS ?n_datasets) (COUNT(DISTINCT ?compound) AS ?n_compounds)\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?compound spoke:TREATS_CtD ?disease .\\n    OPTIONAL { ?disease rdfs:label ?name }\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?dataset schema:healthCondition ?disease .\\n  }\\n}\\nGROUP BY ?disease ?name\\nORDER BY DESC(?n_datasets) DESC(?n_compounds) ?name\"}",
+      "duration_s": 0.91,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\n  \"vars\": [\n    \"disease\",\n    \"name\",\n    \"n_datasets\",\n    \"n_compounds\"\n  ],\n  \"rows\": [\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4159\",\n      \"name\": \"skin cancer\",\n      \"n_datasets\": 129,\n      \"n_compounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1612\",\n      \"name\": \"breast cancer\",\n      \"n_datasets\": 79,\n      \"n_compounds\": 8\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_6543\",\n      \"name\": \"acne\",\n      \"n_datasets\": 7,\n      \"n_compounds\": 4\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_1319\",\n      \"name\": \"brain cancer\",\n      \"n_datasets\": 6,\n      \"n_compounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_3312\",\n      \"name\": \"bipolar disorder\",\n      \"n_datasets\": 2,\n      \"n_compounds\": 4\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_4362\",\n      \"name\": \"cervical cancer\",\n      \"n_datasets\": 1,\n      \"n_compounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_5419\",\n      \"name\": \"schizophrenia\",\n      \"n_datasets\": 1,\n      \"n_compounds\": 2\n    },\n    {\n      \"disease\": \"http://purl.obolibrary.org/obo/DOID_11054\",\n      \"name\": \"urinary bladder cancer\",\n      \"n_datasets\": 1,\n      \"n_compounds\": 2\n    }\n  ],\n  \"row_count\": 8\n}",
+      "result_chars": 1330,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX schema: <https://schema.org/>\\nSELECT DISTINCT ?t WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> {\\n    ?dataset schema:healthCondition <http://purl.obolibrary.org/obo/DOID_4159> ; a ?t .\\n  }\\n}\"}",
+      "duration_s": 0.183,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"vars\": [\n    \"t\"\n  ],\n  \"rows\": [\n    {\n      \"t\": \"http://schema.org/Dataset\"\n    }\n  ],\n  \"row_count\": 1\n}",
+      "result_chars": 113,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "532 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 6,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 6,
+    "queries_ok": 6,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 112.517,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

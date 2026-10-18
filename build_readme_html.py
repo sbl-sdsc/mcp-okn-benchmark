@@ -3,7 +3,7 @@
     uv run python build_readme_html.py
 
 GitHub renders a `README.md` when you browse to its directory; GitHub Pages does
-not — it serves the raw markdown as plain text. So the seven prose READMEs that
+not — it serves the raw markdown as plain text. So the eight prose READMEs that
 explain this repository are readable on github.com and unreadable on the
 published site, which is where the figures actually render. This closes that gap.
 
@@ -11,14 +11,14 @@ The conversion is :mod:`okn_benchmark.mdhtml` and the link rules are
 :mod:`okn_benchmark.site`, both shared with the three ``results-*/build_html.py``.
 This script only declares which documents to convert.
 
-Sixteen documents are converted: the seven prose READMEs, and the nine generated
+Twenty-three documents are converted: the eight prose READMEs, and the fifteen generated
 per-root reports in ``runs-*/``.
 
 The nine are **generated** — ``okn-benchmark report`` writes them from the
 recorded episodes — so their HTML is a copy of a copy and goes stale the moment a
 root is re-run or rescored. Two things keep that honest. ``--check`` re-derives
 every page and fails if one is out of date, which is what CI should run; and this
-script regenerates all sixteen every time, so the fix is always to run it again
+script regenerates all twenty-three every time, so the fix is always to run it again
 rather than to edit a page. After any ``run``, ``rescore`` or ``report``, refresh
 the markdown first and this second:
 

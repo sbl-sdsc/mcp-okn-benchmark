@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 39.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Method:** In `ncipidkg`, I selected reified statements whose `ncipid:processType` edge property is `GO_0016567` (protein ubiquitination), requiring both `rdf:subject` and `rdf:object` to be `sio:SIO_010043` proteins, then bound each participant from either side. Per your instruction, I joined `prokn` directly on the participant's **own** `purl.uniprot.org/uniprot/` node IRI — no `owl:sameAs` alias hop — and counted `COUNT(DISTINCT ?var)` over `biolink_model:has_sequence_variant` targets typed `up:Natural_Variant_Annotation`.\n\n**Note on the rank-10 cut:** ATR and TGFBR1 both carry 21 variants. Your tiebreak rules (descending count, then symbol alphabetically) place ATR 10th and TGFBR1 11th, so TGFBR1 falls just outside the returned set.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

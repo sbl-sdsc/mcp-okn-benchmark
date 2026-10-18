@@ -27,6 +27,13 @@ be read in this order, because each one is the control for the next.
 | [**What the tooling is worth**](results-cross_2/SUMMARY.md) ([read it](https://sbl-sdsc.github.io/mcp-okn-benchmark/results-cross_2/SUMMARY.html)) | how much of a model's success on **cross-graph joins** comes from the server, not the model? | 324 | [`benchmarks-cross/`](benchmarks-cross) |
 | [**Unprompted ontology expansion**](results-ontology_2/SUMMARY.md) ([read it](https://sbl-sdsc.github.io/mcp-okn-benchmark/results-ontology_2/SUMMARY.html)) | does a model walk a **hierarchy** when nobody tells it to? | 108 | [`benchmarks-ontology/`](benchmarks-ontology) |
 
+**A fourth study holds the model family fixed and changes the server instead.**
+[**mcp-okn v0.1.0 against v0.3.0**](results-opus-v010-v030/SUMMARY.md)
+([read it](https://sbl-sdsc.github.io/mcp-okn-benchmark/results-opus-v010-v030/SUMMARY.html)) reruns
+all three corpora with Opus on v0.3.0, twice — once with `claude-opus-5`, the model the `_2` Opus arm
+ran, and once with `claude-opus-5-5`, which `--model opus` resolves to now — so the build and the
+model can be read apart. 360 further episodes, in `runs-opus5-*_v030/` and `runs-opus-*_v030/`.
+
 **The floor comes first because it is what makes the other two readable.** Opus answers 35 of 36
 single-graph attempts, so an Opus failure recorded in the other two studies is a failure at joining
 or at expanding a hierarchy — not at reading a schema and writing a query. Haiku, by contrast,
@@ -48,13 +55,13 @@ to add another. The runs behind every number are in
 `runs-{opus,sonnet,haiku}-{single_2,cross_2,ontology_2}/`, one directory per model per corpus, each
 with a generated README of its own.
 
-Every README here also exists as self-contained HTML beside it — the seven prose ones and the nine
+Every README here also exists as self-contained HTML beside it — the eight prose ones and the fifteen
 generated per-root reports — because GitHub Pages serves a `.md` file as plain text rather than
 rendering it. Rebuild after editing a README, or after any `run`, `rescore` or `report` that
 rewrites a runs root's own:
 
 ```bash
-uv run python build_readme_html.py            # rewrite all sixteen
+uv run python build_readme_html.py            # rewrite all twenty-three
 uv run python build_readme_html.py --check    # fail if any is out of date; CI runs this
 ```
 

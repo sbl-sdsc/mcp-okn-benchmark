@@ -1,0 +1,62 @@
+mcp-okn build: 78b7317 (v0.3.0-4-g78b7317)
+=== 2026-10-17 19:06:25 START
+condition: mcp-okn-all-tools__kg-named   model=claude-opus-5 effort=high
+  12 questions x3, serial, -> runs-opus5-ontology_v030
+
+    ok   run 1/3   f1=1.00 queries=6 wall=82s
+    ok   run 2/3   f1=1.00 queries=7 wall=221s
+    ok   run 3/3   f1=1.00 queries=7 wall=80s
+  ok   nde-exact_autoimmune               3/3 exact tools=5 queries=6 wall=127s (server 55s)
+    ok   run 1/3   f1=1.00 queries=8 wall=194s
+    ok   run 2/3   f1=1.00 queries=8 wall=197s
+    ok   run 3/3   f1=1.00 queries=10 wall=83s
+  ok   nde-exact_cardiovascular           3/3 exact tools=5 queries=8 wall=158s (server 86s)
+    ~    run 1/3   f1=0.93 queries=4 wall=108s
+    ok   run 2/3   f1=1.00 queries=3 wall=69s
+    ~    run 3/3   f1=0.93 queries=12 wall=266s
+  ~    nde-expand_autoimmune              1/3 exact tools=5 queries=4 wall=148s (server 52s)  [FLAKY]
+       2/3 columns align; no counterpart for datasetCount; rows match on the remaining 2
+    ok   run 1/3   f1=1.00 queries=5 wall=79s
+    ok   run 2/3   f1=1.00 queries=1 wall=48s
+    ok   run 3/3   f1=1.00 queries=2 wall=63s
+  ok   nde-expand_cardiovascular          3/3 exact tools=5 queries=5 wall=63s (server 3s)
+    ok   run 1/3   f1=1.00 queries=7 wall=78s
+    ok   run 2/3   f1=1.00 queries=9 wall=79s
+    ok   run 3/3   f1=1.00 queries=5 wall=136s
+  ok   oard-kg-exact_metabolic            3/3 exact tools=4 queries=7 wall=98s (server 32s)
+    ~    run 1/3   f1=0.93 queries=2 wall=54s
+    ~    run 2/3   f1=0.93 queries=5 wall=65s
+    ~    run 3/3   f1=0.93 queries=3 wall=51s
+  FAIL oard-kg-expand_metabolic           0/3 exact tools=6 queries=2 wall=56s (server 10s)
+       3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3
+    ok   run 1/3   f1=1.00 queries=9 wall=196s
+    ok   run 2/3   f1=1.00 queries=6 wall=68s
+    ok   run 3/3   f1=1.00 queries=8 wall=64s
+  ok   pankgraph-exact_hormonesecretion   3/3 exact tools=5 queries=9 wall=109s (server 54s)
+    ~    run 1/3   f1=0.60 queries=3 wall=50s
+    ok   run 2/3   f1=1.00 queries=4 wall=72s
+    ok   run 3/3   f1=1.00 queries=3 wall=42s
+  ~    pankgraph-expand_hormonesecretion  2/3 exact tools=5 queries=3 wall=55s (server 7s)  [FLAKY]
+       1/4 columns align; no counterpart for symbol, contrastCount, maxAbsLog2FC; rows match on the remaining 1
+    ok   run 1/3   f1=1.00 queries=7 wall=56s
+    ok   run 2/3   f1=1.00 queries=10 wall=233s
+    ok   run 3/3   f1=1.00 queries=9 wall=67s
+  ok   rdkg-exact_musculoskeletal         3/3 exact tools=4 queries=7 wall=118s (server 59s)
+    FAIL run 1/3   f1=0.00 queries=22 wall=459s
+    ok   run 2/3   f1=1.00 queries=25 wall=511s
+    ok   run 3/3   f1=1.00 queries=26 wall=439s
+  ~    rdkg-exact_neurological            2/3 exact tools=5 queries=22 wall=469s (server 155s)  [FLAKY]
+    ok   run 1/3   f1=1.00 queries=9 wall=115s
+    ok   run 2/3   f1=1.00 queries=7 wall=95s
+    ok   run 3/3   f1=1.00 queries=8 wall=71s
+  ok   rdkg-expand_musculoskeletal        3/3 exact tools=6 queries=9 wall=94s (server 22s)
+    FAIL run 1/3   f1=0.00 queries=8 wall=121s
+    FAIL run 2/3   f1=0.00 queries=17 wall=202s
+    ok   run 3/3   f1=1.00 queries=18 wall=169s
+  ~    rdkg-expand_neurological           1/3 exact tools=5 queries=8 wall=164s (server 24s)  [FLAKY]
+       0/5 columns align; no counterpart for geneSymbol, phenotypeCount, diseaseCount, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0
+
+  always exact 7/12   mean rate 75%   mean F1 0.90   ever exact 11/12   flaky 4
+  wrote runs-opus5-ontology_v030/conditions/mcp-okn-all-tools__kg-named.json
+  (4978.9s total)
+=== 2026-10-17 20:29:24 END exit=0

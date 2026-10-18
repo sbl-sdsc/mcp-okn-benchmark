@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 438.56,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — header row only (empty result).\n\n**Why:** the phenotype term \"neurological involvement\" resolves in rdkg to the single HPO term `http://purl.obolibrary.org/obo/HP_0000707` (*Abnormality of the nervous system*), used exactly, with no descendants. 308 rdkg diseases carry that term directly, but **none** of them has a `SequenceVariant causes_condition` record, so there are zero causal genes to carry into the Gene Expression Atlas join — the result is empty before the |log2FC| ≥ 2 / adj-p < 1e-10 filters ever apply.\n\nThe plumbing itself is sound: the identical query with HP:0000707 expanded over `subClassOf*` yields 78 causal genes / 101 diseases, confirming the empty result comes from the exact-term restriction you specified, not a broken join.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

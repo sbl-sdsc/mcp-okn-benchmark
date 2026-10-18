@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 459.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Method:** rdkg phenotype terms whose own label is neurological (used exactly, no `subClassOf*` expansion: *Neurological speech impairment*, *Progressive neurologic deterioration*, *Rapid neurologic deterioration*) → diseases via `biolink:has_phenotype` → **causal** genes only (`SequenceVariant causes_condition Disease` + `has_gene`, excluding `related_to`/`genetic_association`/`contributes_to`) → bridged on NCBI Gene id (`identifiers.org/ncbigene/N` → `ncbi.nlm.nih.gov/gene/N`) into gene-expression-atlas-okn, keeping human studies (`organism \"Homo sapiens\"`) with |log2FC| ≥ 2 and adjusted p < 1e-10; contrasts counted as distinct assays. 17 genes qualified; top 15 reported.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

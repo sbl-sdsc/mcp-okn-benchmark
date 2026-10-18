@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 169.17,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — 15 rows.\n\n**Method:** Causal genes came from rdkg's variant-level evidence only (`SequenceVariant → causes_condition → Disease` joined to `SequenceVariant → has_gene → Gene`), deliberately excluding `genetic_association`, `related_to`, and `contributes_to` edges. Neurological involvement was defined as any HPO phenotype on those diseases falling under HP:0000707 (*Abnormality of the nervous system*), expanded transitively via ubergraph's `subClassOf*`. Of 94 causal genes in rdkg, 78 had neurological features.\n\nThe cross-graph join uses NCBI Gene IDs: rdkg's `http://identifiers.org/ncbigene/N` rewritten to GXA's `https://www.ncbi.nlm.nih.gov/gene/N`. Expression filters were `|log2fc| ≥ 2` and `adj_p_value < 1e-10`, restricted to studies with `organism = \"Homo sapiens\"`; contrasts were counted as distinct Assay nodes. 75 of the 78 genes matched.\n\n**One caveat worth flagging:** GXA stores human genes under two IRI namespaces, and I checked whether the Ensembl-IRI nodes held duplicate records for these genes under the same symbols — they returned nothing for a sample of six, so the NCBI-keyed join appears complete rather than partial. That spot-check covered six symbols, not all 75, so a small undercount can't be fully excluded.\n\nAlso note the `max_abs_log2fc` values arrive pre-rounded to one decimal in the source data, and GATM is 15th on an alphabetical tiebreak against HNF4A and OTOF, all three at 26 contrasts.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

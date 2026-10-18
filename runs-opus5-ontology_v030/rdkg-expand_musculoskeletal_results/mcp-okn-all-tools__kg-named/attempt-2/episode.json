@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 94.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Method:** Expanded `MONDO_0002081` (\"musculoskeletal system disorder\") through ubergraph's `rdfs:subClassOf*` closure, required each disease to be the object of at least one biomarkerkg biomarker assertion (`diagnostic for`, `monitors status of`, `prognostic for`, `indicates risk of developing` — all four verified to carry MONDO objects), then counted distinct `biolink:PhenotypicFeature` nodes linked via `has_phenotype` in rdkg.\n\n**Notes on the result:**\n- 39 musculoskeletal diseases satisfy both conditions; the top 15 are reported, ordered by phenotype count with IRI as tiebreaker (two ties resolved: 67 and 61).\n- The cut between rank 15 (45) and rank 16 (42) is clean, so no arbitrary truncation of a tied group.\n- rdkg stores `has_phenotype` in both directions (480k forward, 151k reverse). I verified the reverse edges contribute no additional distinct features — counts were identical — so the ranking is not an artifact of edge direction.\n- One correction worth flagging: my initial guess of `MONDO_0005271` for \"musculoskeletal\" is actually *allergic disease*; I looked the term up by label rather than assuming it.\n- The joined MONDO key is the current one — biomarkerkg migrated its disease axis from DOID to MONDO, and the residual DOID IRIs in that graph are label-only stubs reaching no biomarker.\n\nSeveral top hits (mucopolysaccharidoses, glycogen storage disease II, the acyl-CoA dehydrogenase deficiencies) are metabolic diseases that classify under the musculoskeletal branch because of their skeletal/muscular manifestations, and some leukemias appear for the same structural reason. That is faithful to the MONDO hierarchy you asked to query, but if you meant primarily *orthopedic/rheumatologic* conditions, a narrower root such as bone or joint disease would give a different list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
