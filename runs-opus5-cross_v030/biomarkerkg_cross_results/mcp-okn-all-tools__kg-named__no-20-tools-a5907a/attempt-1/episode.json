@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 220.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted. Note correction to my remark: the 10th row falls inside a 3-way tie at count 2 (SREBF1, STAT3, THBD), broken alphabetically in favour of SREBF1 as specified.\n\n**Results** (diagnostic protein biomarkers that are also AOP key-event targets, top 10 by distinct AOP count):\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\nMethod: in `biomarkerkg`, the BEST classification is reified both as a class and a parallel relation, so \"diagnostic\" was taken as the presence of `OBCI_1000002` (*diagnostic_for*) → MONDO disease, which excludes `OBCI_1000008` (risk), `OBCI_1000006` (prognostic) and `OBCI_1000003` (monitoring). The biomarker's analyte was read off the `indicated_by_*_level_of`/`presence_of` predicates (`OBCI_1000009/15/16/17`) and restricted to UniProt IRIs — 85 distinct accessions. Bridged to `biobricks-aopwiki` by rewriting `http://purl.uniprot.org/uniprot/{acc}` to `https://identifiers.org/uniprot/{acc}`, which the HGNC gene entities carry as `skos:exactMatch`; those entities are the `edam:data_1025` targets of `aop:KeyEvent`s, counted over distinct `dcterms:isPartOf` AOPs. Gene symbols come from `edam:data_2298` on the same HGNC entity, so symbol and accession are internally consistent. Only 20 proteins satisfy both conditions at all.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

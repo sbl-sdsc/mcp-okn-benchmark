@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 510.66,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted: header row only (empty result).\n\n**Why:** using the phenotype term exactly as given — HPO `http://purl.obolibrary.org/obo/HP_0000707` (the nervous-system/neurological-involvement term itself, with no `subClassOf*` expansion to descendants or related neuro terms) — rdkg records 183 rare diseases carrying that term directly, but **none** of them is the object of a `biolink:causes_condition` edge from a `biolink:SequenceVariant` (checked in both `has_phenotype` directions and across both MONDO IRI forms, normalized via `biolink:id`). With zero causal genes, there is nothing to carry into gene-expression-atlas-okn, so no gene can meet |log2FC| ≥ 2 with adjusted p < 1e-10.\n\nFor context (not part of the answer): expanding the term to its descendants would have yielded 78 causal genes over 101 diseases and 459 distinct neurological features — that expansion was explicitly excluded by your instruction.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

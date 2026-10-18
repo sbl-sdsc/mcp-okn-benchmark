@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 201.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Method summary:**\n- **Causal genes (rdkg):** restricted to `biolink:SequenceVariant → causes_condition → Disease` plus `→ has_gene → Gene`, which encodes a specific variant on record as causing the disease. This deliberately excludes `genetic_association`, `related_to`, and `contributes_to` (mere association / risk-factor edges). 94 genes total.\n- **Neurological involvement:** diseases having a `has_phenotype` HPO term in the `rdfs:subClassOf*` closure of HP:0000707 (Abnormality of the nervous system), expanded inline via ubergraph. 78 of the 94 causal genes qualified.\n- **Expression (gene-expression-atlas-okn):** `GeneExpressionMixin` edges with `|log2fc| ≥ 2` and `adj_p_value < 1e-10`, limited to studies with `organism = \"Homo sapiens\"` and a `pubmed_id` (published; 1,646 human assays lack one and were excluded). Contrasts counted as distinct assays (1:1 with `contrast_id`).\n- **Gene join:** rdkg uses `identifiers.org/ncbigene/N`, GXA uses `ncbi.nlm.nih.gov/gene/N` — rewritten with BIND. GXA also splits genes into Ensembl IRIs, so I checked that route via gene symbol: only one causal gene (RMRP) appears under a human ENSG id and it fails the thresholds, so the Ensembl namespace adds nothing here. 74 of the 78 genes had qualifying contrasts.\n\nTies at 13 contrasts were broken alphabetically, admitting ANO5 and GATM over MSH6, OTOF, RUNX1, SCN1A, and TP53.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

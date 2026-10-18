@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 89.12,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted.\n\n**Approach:** Joined two KGs on shared ontology IRIs (Fabry disease = `MONDO_0010526` in both, phenotypes as HP terms):\n\n- **`rdkg`** (Rare Disease KG) — curated features via `MONDO_0010526 biolink:has_phenotype ?pheno`, restricted to `biolink:PhenotypicFeature` (93 of the 94 objects; one was a MONDO term, not a phenotype).\n- **`oard-kg`** (Open Annotations for Rare Diseases, EHR co-occurrence) — `DiseaseToPhenotypicFeatureAssociation` with **`subject` pinned to Fabry disease** itself, which enforces the \"not an association between the phenotype and some other disease\" condition. Then `has_supporting_studies` → `Study` → `has_study_results` → `LogOddsAnalysisResult`, requiring both `total_sample_size` and `log_odds_ratio` to be present.\n\n**Notes:**\n- Checked both edge directions in `rdkg` — the reverse (`?pheno has_phenotype ?disease`, 69 terms) is a strict subset of the forward direction (94), so the forward direction is the complete curated set.\n- Requiring class `LogOddsAnalysisResult` matters: `Study has_study_results` also points at `ConceptCountAnalysisResult` nodes, which carry neither of the two required measures.\n- The top two rows (Seizure, Angiokeratoma corporis diffusum) carry a log odds ratio of `INF` — a reported value in the source (an infinite odds ratio from a zero cell in the contingency table), so they satisfy \"reports a log odds ratio\" and are retained rather than dropped.\n- The 328 tie (Fatigue / Hypertension) was broken alphabetically; the 10-row cutoff is clean (222 vs. 180 next), so no tie-breaking was needed at the boundary.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

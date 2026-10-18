@@ -1,0 +1,159 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 100\"}",
+      "duration_s": 0.558,
+      "ok": true,
+      "error": null,
+      "row_count": 22,
+      "result": "{\n  \"columns\": [\n    \"p\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"https://w3id.org/biolink/vocab/has_phenotype\",\n      480109\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/related_to\",\n      225579\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/subclass_of\",\n      142047\n    ],\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      72376\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/category\",\n      72368\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/id\",\n      72368\n    ],\n    [\n      \"http://www.w3.org/2000/01/rdf-schema#label\",\n      65009\n    ],\n    [\n      \"http://www.w3.org/2004/02/skos/core#prefLabel\",\n      65001\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/contraindicated_for\",\n      61351\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/treats\",\n      39043\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_onset\",\n      11548\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/causes_condition\",\n      7971\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_gene\",\n      7397\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\n      5216\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/contributes_to\",\n      4622\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/genetic_association\",\n      546\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/prevented_by\",\n      74\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/disease_has_location\",\n      67\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/gene_associated_with_condition\",\n      32\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/associated_with\",\n      14\n    ],\n    [\n      \"http://www.w3.org/2000/01/rdf-schema#comment\",\n      8\n    ],\n    [\n      \"http://www.w3.org/2002/07/owl#versionInfo\",\n      1\n    ]\n  ],\n  \"count\": 22\n}",
+      "result_chars": 1798,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 100\"}",
+      "duration_s": 0.431,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\n  \"columns\": [\n    \"p\",\n    \"n\"\n  ],\n  \"data\": [\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      10126552\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/category\",\n      10126552\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_study_results\",\n      5198318\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",\n      5177770\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/concept_count_object\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/concept_count_subject\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/concept_pair_count\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/dataset_count\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/log_odds_ratio\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/supporting_data_set\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/total_sample_size\",\n      2599159\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/object\",\n      2320279\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/predicate\",\n      2320279\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/subject\",\n      2320279\n    ],\n    [\n      \"http://www.w3.org/2000/01/rdf-schema#label\",\n      8796\n    ],\n    [\n      \"http://www.geneontology.org/formats/oboInOwl#inSubset\",\n      2297\n    ]\n  ],\n  \"count\": 17\n}",
+      "result_chars": 1482,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?d ?label WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?d <http://www.w3.org/2000/01/rdf-schema#label> ?label . FILTER(CONTAINS(LCASE(?label),\\\"fabry\\\")) } } LIMIT 50\"}",
+      "duration_s": 0.33,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\n  \"columns\": [\n    \"d\",\n    \"label\"\n  ],\n  \"data\": [\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0010526\",\n      \"Fabry disease\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0023194\",\n      \"frints de Smet Fabry Fryns syndrome\"\n    ],\n    [\n      \"http://purl.obolibrary.org/obo/MONDO_0023200\",\n      \"Fryns Fabry Remans syndrome\"\n    ]\n  ],\n  \"count\": 3\n}",
+      "result_chars": 376,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s <https://w3id.org/biolink/vocab/has_supporting_studies> ?x . ?s ?p ?o } } LIMIT 60\"}",
+      "duration_s": 0.8,
+      "ok": true,
+      "error": null,
+      "row_count": 60,
+      "result": "{\n  \"columns\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"data\": [\n    [\n      \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_f5be8bf90966\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0033658\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_0000079faf0a\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/MONDO_0018952\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00000bb60433\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00000bb60433\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00000bb60433\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_a5284af2a6cd\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00000bb60433\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0005897\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00000bb60433\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00000bb60433\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/HP_0000077\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000012860390\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000012860390\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000012860390\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_179e6b4634f1\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000012860390\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0031200\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000012860390\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000012860390\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/HP_0003641\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001486881c\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001486881c\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001486881c\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_3087b0cdf43a\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001486881c\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0045025\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001486881c\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001486881c\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/HP_0000176\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000019535bd9\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000019535bd9\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000019535bd9\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_5d5a623b8a71\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000019535bd9\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0012583\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000019535bd9\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000019535bd9\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/HP_0002617\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001e7f9d03\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001e7f9d03\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001e7f9d03\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_422c112f371b\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001e7f9d03\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0003474\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001e7f9d03\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00001e7f9d03\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/HP_0001913\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00002ccc658a\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00002ccc658a\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00002ccc658a\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_a720363bf7b8\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00002ccc658a\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0100510\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00002ccc658a\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00002ccc658a\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/HP_0000275\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000039df0ebf\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000039df0ebf\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000039df0ebf\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_e06da7b01b3a\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000039df0ebf\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/MONDO_0020128\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000039df0ebf\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_000039df0ebf\",\n      \"https://w3id.org/biolink/vocab/subject\",\n      \"http://purl.obolibrary.org/obo/MONDO_0015364\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_605ec3d8d9a1\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_605ec3d8d9a1\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_e7fbf4ca9d3e\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/has_supporting_studies\",\n      \"https://rare.cohd.io/study_e7fbf4ca9d3e\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0100699\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/object\",\n      \"http://purl.obolibrary.org/obo/HP_0100699\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ],\n    [\n      \"https://rare.cohd.io/assoc_00003dd91ead\",\n      \"https://w3id.org/biolink/vocab/predicate\",\n      \"https://w3id.org/biolink/vocab/positively_correlated_with\"\n    ]\n  ],\n  \"count\": 60\n}",
+      "result_chars": 10792,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { <https://rare.cohd.io/study_f5be8bf90966> ?p ?o } } LIMIT 50\"}",
+      "duration_s": 0.13,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\n  \"columns\": [\n    \"p\",\n    \"o\"\n  ],\n  \"data\": [\n    [\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/Study\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/Study\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_study_results\",\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\"\n    ],\n    [\n      \"https://w3id.org/biolink/vocab/has_study_results\",\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\"\n    ]\n  ],\n  \"count\": 4\n}",
+      "result_chars": 546,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { <http://purl.obolibrary.org/obo/MONDO_0010526> <https://w3id.org/biolink/vocab/has_phenotype> ?p } }\"}",
+      "duration_s": 0.307,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\n  \"columns\": [\n    \"n\"\n  ],\n  \"data\": [\n    [\n      94\n    ]\n  ],\n  \"count\": 1\n}",
+      "result_chars": 82,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { VALUES ?s { <https://rare.cohd.io/result_count_fe7b290a2b4b> <https://rare.cohd.io/result_log_odds_fe7b290a2b4b> } ?s ?p ?o } }\"}",
+      "duration_s": 0.361,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\n  \"columns\": [\n    \"s\",\n    \"p\",\n    \"o\"\n  ],\n  \"data\": [\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\"\n    ],\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\"\n    ],\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/concept_count_object\",\n      175\n    ],\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/concept_count_subject\",\n      4817\n    ],\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/concept_pair_count\",\n      18\n    ],\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/dataset_count\",\n      1349866\n    ],\n    [\n      \"https://rare.cohd.io/result_count_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/supporting_data_set\",\n      \"https://rare.cohd.io/dataset_2\"\n    ],\n    [\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\",\n      \"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\n      \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\"\n    ],\n    [\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/category\",\n      \"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\"\n    ],\n    [\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",\n      2.98122\n    ],\n    [\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",\n      3.95835\n    ],\n    [\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/log_odds_ratio\",\n      3.46979\n    ],\n    [\n      \"https://rare.cohd.io/result_log_odds_fe7b290a2b4b\",\n      \"https://w3id.org/biolink/vocab/total_sample_size\",\n      18\n    ]\n  ],\n  \"count\": 13\n}",
+      "result_chars": 2125,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?phenotype_name ?phenotype_iri ?total_sample_size ?log_odds_ratio WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    <http://purl.obolibrary.org/obo/MONDO_0010526> bl:has_phenotype ?pheno .\\n    OPTIONAL { ?pheno rdfs:label ?lab }\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n    { ?assoc bl:subject <http://purl.obolibrary.org/obo/MONDO_0010526> ; bl:object ?pheno . }\\n    UNION\\n    { ?assoc bl:subject ?pheno ; bl:object <http://purl.obolibrary.org/obo/MONDO_0010526> . }\\n    ?assoc bl:has_supporting_studies ?study .\\n    ?study bl:has_study_results ?result .\\n    ?result bl:total_sample_size ?total_sample_size ;\\n            bl:log_odds_ratio ?log_odds_ratio .\\n    OPTIONAL { ?pheno rdfs:label ?lab2 }\\n  }\\n  BIND(COALESCE(?lab, ?lab2) AS ?phenotype_name)\\n  BIND(?pheno AS ?phenotype_iri)\\n}\\nORDER BY DESC(?total_sample_size) ?phenotype_name ?phenotype_iri\\nLIMIT 25\"}",
+      "duration_s": 1.918,
+      "ok": true,
+      "error": null,
+      "row_count": 25,
+      "result": "{\n  \"columns\": [\n    \"phenotype_name\",\n    \"phenotype_iri\",\n    \"total_sample_size\",\n    \"log_odds_ratio\"\n  ],\n  \"data\": [\n    [\n      \"Seizure\",\n      \"http://purl.obolibrary.org/obo/HP_0001250\",\n      459,\n      \"INF\"\n    ],\n    [\n      \"Angiokeratoma corporis diffusum\",\n      \"http://purl.obolibrary.org/obo/HP_0001071\",\n      427,\n      \"INF\"\n    ],\n    [\n      \"Fatigue\",\n      \"http://purl.obolibrary.org/obo/HP_0012378\",\n      328,\n      1.73496\n    ],\n    [\n      \"Hypertension\",\n      \"http://purl.obolibrary.org/obo/HP_0000822\",\n      328,\n      2.00853\n    ],\n    [\n      \"Vertigo\",\n      \"http://purl.obolibrary.org/obo/HP_0002321\",\n      298,\n      1.62189\n    ],\n    [\n      \"Arrhythmia\",\n      \"http://purl.obolibrary.org/obo/HP_0011675\",\n      297,\n      2.92615\n    ],\n    [\n      \"Hyperhidrosis\",\n      \"http://purl.obolibrary.org/obo/HP_0000975\",\n      295,\n      2.9345\n    ],\n    [\n      \"Anxiety\",\n      \"http://purl.obolibrary.org/obo/HP_0000739\",\n      283,\n      1.76205\n    ],\n    [\n      \"Nausea\",\n      \"http://purl.obolibrary.org/obo/HP_0002018\",\n      266,\n      1.31002\n    ],\n    [\n      \"Hearing impairment\",\n      \"http://purl.obolibrary.org/obo/HP_0000365\",\n      222,\n      2.02718\n    ],\n    [\n      \"Nausea and vomiting\",\n      \"http://purl.obolibrary.org/obo/HP_0002017\",\n      180,\n      1.51482\n    ],\n    [\n      \"Stroke\",\n      \"http://purl.obolibrary.org/obo/HP_0001297\",\n      173,\n      2.18261\n    ],\n    [\n      \"Myalgia\",\n      \"http://purl.obolibrary.org/obo/HP_0003326\",\n      170,\n      1.58979\n    ],\n    [\n      \"Paresthesia\",\n      \"http://purl.obolibrary.org/obo/HP_0003401\",\n      166,\n      1.90899\n    ],\n    [\n      \"Hematuria\",\n      \"http://purl.obolibrary.org/obo/HP_0000790\",\n      161,\n      1.84594\n    ],\n    [\n      \"Arthralgia\",\n      \"http://purl.obolibrary.org/obo/HP_0002829\",\n      140,\n      1.92925\n    ],\n    [\n      \"Behavioral abnormality\",\n      \"http://purl.obolibrary.org/obo/HP_0000708\",\n      137,\n      1.67368\n    ],\n    [\n      \"Arthritis\",\n      \"http://purl.obolibrary.org/obo/HP_0001369\",\n      129,\n      1.71527\n    ],\n    [\n      \"Developmental regression\",\n      \"http://purl.obolibrary.org/obo/HP_0002376\",\n      128,\n      2.88317\n    ],\n    [\n      \"Nephropathy\",\n      \"http://purl.obolibrary.org/obo/HP_0000112\",\n      128,\n      1.70476\n    ],\n    [\n      \"Cataract\",\n      \"http://purl.obolibrary.org/obo/HP_0000518\",\n      105,\n      2.2636\n    ],\n    [\n      \"Chronic pain\",\n      \"http://purl.obolibrary.org/obo/HP_0012532\",\n      104,\n      2.65269\n    ],\n    [\n      \"Renal insufficiency\",\n      \"http://purl.obolibrary.org/obo/HP_0000083\",\n      94,\n      2.7153\n    ],\n    [\n      \"Myocardial infarction\",\n      \"http://purl.obolibrary.org/obo/HP_0001658\",\n      88,\n      1.35928\n    ],\n    [\n      \"Exercise intolerance\",\n      \"http://purl.obolibrary.org/obo/HP_0003546\",\n      81,\n      2.99073\n    ]\n  ],\n  \"count\": 25\n}",
+      "result_chars": 2933,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"compact\": true, \"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?phenotype_name ?phenotype_iri ?total_sample_size ?log_odds_ratio (DATATYPE(?log_odds_ratio) AS ?dt) (STR(?log_odds_ratio) AS ?s) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    <http://purl.obolibrary.org/obo/MONDO_0010526> bl:has_phenotype ?pheno .\\n    ?pheno rdfs:label ?phenotype_name .\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n    { ?assoc bl:subject <http://purl.obolibrary.org/obo/MONDO_0010526> ; bl:object ?pheno . }\\n    UNION\\n    { ?assoc bl:subject ?pheno ; bl:object <http://purl.obolibrary.org/obo/MONDO_0010526> . }\\n    ?assoc bl:has_supporting_studies ?study .\\n    ?study bl:has_study_results ?result .\\n    ?result bl:total_sample_size ?total_sample_size ;\\n            bl:log_odds_ratio ?log_odds_ratio .\\n  }\\n  BIND(?pheno AS ?phenotype_iri)\\n  FILTER(?total_sample_size > 400)\\n}\"}",
+      "duration_s": 0.532,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\n  \"columns\": [\n    \"phenotype_name\",\n    \"phenotype_iri\",\n    \"total_sample_size\",\n    \"log_odds_ratio\",\n    \"dt\",\n    \"s\"\n  ],\n  \"data\": [\n    [\n      \"Angiokeratoma corporis diffusum\",\n      \"http://purl.obolibrary.org/obo/HP_0001071\",\n      427,\n      \"INF\",\n      \"http://www.w3.org/2001/XMLSchema#double\",\n      \"INF\"\n    ],\n    [\n      \"Seizure\",\n      \"http://purl.obolibrary.org/obo/HP_0001250\",\n      459,\n      \"INF\",\n      \"http://www.w3.org/2001/XMLSchema#double\",\n      \"INF\"\n    ]\n  ],\n  \"count\": 2\n}",
+      "result_chars": 516,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "721 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 9,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 10,
+    "queries_run": 9,
+    "queries_ok": 9,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 5.368,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

@@ -1,8 +1,8 @@
 # State of the repository — 2026-10-17
 
-All three studies are complete. The repository holds **two sweeps**: the `_2`
-studies, three models each, and an Opus-only rerun of all three corpora against
-mcp-okn v0.3.0 (`_v030`). The runs from before `_2` were deleted on 2026-09-04 as
+All four studies are complete. The repository holds **two sweeps**: the `_2`
+studies, three models each on mcp-okn v0.1.0, and an Opus-only rerun of all three
+corpora against mcp-okn v0.3.0 (`_v030`), written up as its own study. The runs from before `_2` were deleted on 2026-09-04 as
 obsolete, and every document that referenced them has been rewritten to stand
 alone.
 
@@ -13,9 +13,9 @@ alone.
 | single-graph floor | `runs-{opus,sonnet,haiku}-single_2/` | `results-single_2/` | 108 |
 | cross-graph, 3 arms | `runs-{opus,sonnet,haiku}-cross_2/` | `results-cross_2/` | 324 |
 | ontology expansion | `runs-{opus,sonnet,haiku}-ontology_2/` | `results-ontology_2/` | 108 |
-| v0.3.0 rerun, Opus only | `runs-opus-{single,cross,ontology}_v030/` | — | 180 |
+| v0.1.0 against v0.3.0, Opus only | `runs-opus5-*_v030/`, `runs-opus-*_v030/` | `results-opus-v010-v030/` | 360 |
 
-720 recorded episodes, all against mcp-okn from a local checkout over stdio.
+900 recorded episodes, all against mcp-okn from a local checkout over stdio.
 
 **The single-graph Opus arm is on a later build than its siblings.** Sonnet and
 Haiku ran 2026-09-02 on `3ee9662`; Opus ran 2026-09-04 on `c9e73ea`. Opus was run
@@ -63,33 +63,31 @@ corpus is named for is not the mechanism behind any win.
 ## The v0.3.0 rerun
 
 Run 2026-10-17 against mcp-okn `78b7317` (v0.3.0, which reads the VoID-built
-schema files by default), with the `_2` conditions unchanged: `--model opus`,
-effort high, three attempts per record.
+schema files by default), with the `_2` conditions otherwise unchanged. It was run
+twice, because `--model opus` had moved from `claude-opus-5` to `claude-opus-5-5`
+between the sweeps: once under the alias (`runs-opus-*_v030/`) and once pinned to
+`claude-opus-5` (`runs-opus5-*_v030/`). The pinned run is the server comparison;
+the pair on v0.3.0 is the model comparison.
+[`results-opus-v010-v030/SUMMARY.md`](results-opus-v010-v030/SUMMARY.md) has it all.
 
-| Study / arm | `_2` Opus exact | `_v030` exact | `_2` queries/attempt | `_v030` queries/attempt |
-|---|---:|---:|---:|---:|
-| single | 35/36 | 36/36 | 5.6 | 2.7 |
-| cross, KG named | 36/36 | 36/36 | 5.6 | 3.0 |
-| cross, KG not named | 35/36 | 36/36 | 5.1 | 3.2 |
-| cross, 20 tools withheld | 35/36 | 32/36 | 12.3 | 9.3 |
-| ontology | 33/36 | 30/36 | 9.4 | 5.7 |
+| Study / arm | v0.1.0 · Opus 5 | v0.3.0 · Opus 5 | v0.3.0 · Opus 5.5 |
+|---|---:|---:|---:|
+| exact attempts, all five arms | 174/180 | 168/180 | 170/180 |
+| queries per attempt | 7.6 | 6.4 | 4.8 |
+| cost | $87.58 | $108.83 | $61.97 |
 
-Queries fall in every arm, by 37% overall. Accuracy holds or rises wherever the
-toolkit is complete and no hierarchy is involved, and drops by three attempts in
-the ablated arm and in ontology. Every one of those misses has the right join or
-hierarchy and the wrong columns, counts or filter. All 36 `expand` attempts
-wrote `subClassOf*`.
-
-**This is not a clean server comparison.** `--model opus` resolved to
-`claude-opus-5` for `_2` and to `claude-opus-5-5` here, so every delta mixes the
-two. The ablated arm withholds the server's helper tools, so its drop points
-more to the model than to the build. Three records were reworded between the
-sweeps (`biomarkerkg_single`, `biobricks-aopwiki_cross`, `pankgraph_cross`); the
-other 33 prompts are byte-identical.
+With the model fixed, v0.3.0 holds accuracy on the single- and cross-graph corpora
+with 17% fewer queries, about 40% fewer where the graph is named, and costs 24%
+more because `get_schema` replies are more than twice as long. The ontology corpus
+drops from 33 to 27 exact on three records, every miss a counting difference on a
+correctly expanded set. Three prompts were reworded between the sweeps, and the
+endpoint now runs slow queries past the 120 s client timeout rather than failing
+them with a 429; both are in that summary's §6.
 
 ## Figures
 
-Each study folder carries seven figures (ontology has eight), SVG plus 2× PNG.
+Each `_2` study folder carries seven figures (ontology has eight), and
+`results-opus-v010-v030/` sixteen, all SVG plus 2× PNG.
 `f1-by-model.svg` was added on 2026-09-04 and grades wrong attempts in five F1
 bands rather than scoring them right or wrong — it is what distinguishes a
 one-row miss from a collapse, and it caught two incorrect claims in the prose on
@@ -111,7 +109,5 @@ uv run python build_paper_tables.py                    # the manuscript's four t
   `results-single_2/` does.
 - `results-ontology_2/build_stats.py` exists; the other two studies have no
   equivalent, so their summaries are checked by hand rather than recomputed.
-- The `_v030` sweep has no `results-*` folder, no `SUMMARY.md` and no figures; the
-  table above is its only write-up.
-- Separating the server from the model in the `_v030` deltas needs a run of
-  v0.3.0 with `--model claude-opus-5`.
+- The v0.3.0 ontology drop rests on three records at three attempts each; a rerun
+  of `benchmarks-ontology` at more attempts would say whether it is real.

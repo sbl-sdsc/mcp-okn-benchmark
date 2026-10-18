@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 232.72,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5",
+  "result_text": "Submitted — an empty result (header row only).\n\n**What I did:**\n- Resolved \"musculoskeletal disease/disorders\" to the exact MONDO term `http://purl.obolibrary.org/obo/MONDO_0002081` (\"musculoskeletal system disease\", whose exact synonyms include *musculoskeletal disease* / *musculoskeletal disorder*). The other 6 rdkg labels containing \"musculoskeletal\" are subtypes or related terms (e.g. *musculoskeletal system cancer*, *autoimmune disease of musculoskeletal system*), which your instruction excludes.\n- Verified the rdkg↔biomarkerkg bridge joins directly on MONDO IRIs (754 shared diseases), so the two conditions are testable on the same key.\n- Checked the exact term in both directions: in rdkg, MONDO_0002081 carries only `subclass_of` (1,832), `related_to` (30), `treats` (8) and labels — **zero** `has_phenotype` edges. In biomarkerkg it is referenced by **no** biomarker assertion (`diagnostic for`, `monitors status of`, `prognostic for`, `indicates risk of developing`), in either subject or object position.\n\n**Conclusion:** `MONDO_0002081` is a pure grouping node — the phenotype and biomarker records in these graphs attach to its descendants, not to the term itself. Restricted to the term exactly as given, nothing has both recorded phenotypic features and a curated biomarker, so the result is the header row alone.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
