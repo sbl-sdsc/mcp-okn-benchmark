@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 52.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 diseases. The first is mucopolysaccharidosis type 1 with 124 phenotypic features and the last is juvenile dermatomyositis with 45.\n\nHow it was built:\n- **Musculoskeletal disorders:** every disease under \"musculoskeletal system disorder\" (MONDO_0002081) in the MONDO hierarchy. I took the hierarchy from ubergraph, an ontology graph outside the two you named, because rdkg's own parent–child links give a smaller set (2,555 diseases against 2,911).\n- **Phenotypic features:** distinct features linked to the disease in rdkg. Counting links in both directions gave the same numbers.\n- **Curated biomarker:** at least one biomarkerkg biomarker that is diagnostic for, prognostic for, a risk indicator for, or monitors the disease.\n- **Ties:** where counts are equal, the disease with the smaller IRI comes first (e.g. the two at 67).\n\nSome entries aren't classic muscle or bone diseases. Acquired polycythemia vera (51 features) is in the list, and just below the cut-off are primary myelofibrosis (42) and acute promyelocytic leukemia (40). MONDO files bone-marrow diseases under bone disease, which puts them inside the musculoskeletal group. If you'd rather leave them out, that branch would need to be excluded and the list re-run.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

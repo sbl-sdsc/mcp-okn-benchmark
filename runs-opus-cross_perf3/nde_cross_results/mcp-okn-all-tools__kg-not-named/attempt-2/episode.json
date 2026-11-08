@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 33.1,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 8 diseases are both treated by at least one compound and the recorded health condition of at least one dataset. Skin cancer has the most datasets (129, with 2 compounds), followed by breast cancer (79 datasets, 8 compounds).\n\n- **Treatment side:** I used the SPOKE-OKN graph's \"compound treats disease\" links. All of its diseases are Disease Ontology (DOID) terms. Another graph, the Rare Disease Knowledge Graph, also has \"drug treats disease\" links, keyed on a different vocabulary (MONDO). I didn't use it because your question says \"compound\", which matches SPOKE-OKN's wording. Using that graph instead would give a different, much larger list.\n- **Dataset side:** I counted a dataset in the NIAID Data Ecosystem catalogue only if it records the exact same DOID term. I didn't map to equivalent terms in other vocabularies or include subtypes. I checked that everything counted is typed as a dataset.\n\nThe 8 rows are ordered by dataset count, then compound count, then name.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

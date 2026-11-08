@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 35.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes from E-MTAB-5477 by log2 fold change.\n\n- **How the sources were joined:** the study's genes were matched to pankgraph using the Ensembl ID that each gene node stores on `biolink:id`. Matching on the gene IRI alone would have found almost none of them, because the study attaches its results to the NCBI Gene IRIs.\n- **What counts as \"recorded direction\":** I used pankgraph's `UpOrDownRegulation` value on its expression record for beta cells (CL_0000169).\n- **Ties:** INHBA is first at 4.9, and the cutoff falls cleanly with ONECUT2 and ZC3H12C both at 3.1. The next gene is at 3.0, so no tie crosses position 10.\n- **Directions in the top 10:** PNN, RNF6 and MAML2 are recorded as down-regulated in beta cells even though the study shows them strongly up. The other seven agree in direction.\n\nIn total 623 study results passed both filters.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

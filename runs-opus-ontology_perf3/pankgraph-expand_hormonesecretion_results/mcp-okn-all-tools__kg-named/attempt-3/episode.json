@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 43.31,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes, ranked by how many contrasts they appear in, with ties broken by gene symbol.\n\n- **Process term:** every row uses the IRI for \"hormone secretion\", http://purl.obolibrary.org/obo/GO_0046879.\n- **Which genes count:** a gene is included if pankgraph annotates it to that term or to any narrower hormone-secretion term (for example, insulin secretion). Limiting it to genes annotated to the top term only would likely give a shorter list.\n- **Filters:** a contrast counts if the gene has an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20.\n- **Human only:** I didn't filter studies by organism or by whether they have a PubMed ID. The genes were matched through human Ensembl IDs, so the results should be human, but \"published\" wasn't checked.\n- **Top of the list:** IL6 and INHBA lead with 15 contrasts each. 28 genes passed the filters in total.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

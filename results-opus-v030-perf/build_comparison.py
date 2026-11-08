@@ -2,7 +2,7 @@
 
     uv run python results-opus-v030-perf/build_comparison.py
 
-The model is held fixed (``claude-opus-5-5``, effort high) and three server
+The model is held fixed (``claude-opus-5-5``, effort high) and four server
 builds are stacked as bands:
 
 ``v0.3.0``
@@ -14,12 +14,15 @@ builds are stacked as bands:
 ``perf round 2``
     ``runs-opus-*_perf2/``: the second round (zero-row diagnosis, refusing
     certain-to-fail queries, standard prefixes, gateway retries).
+``perf round 3``
+    ``runs-opus-*_perf3/``: the ``perf/round-3`` branch (shorter tool
+    descriptions, schemas fetched in one turn, ASK results, leaner replies).
 
 Sixteen figures are built. One overview, ``overview.svg``, puts every study arm
 on one page as exact attempts and queries per attempt. The other fifteen are
 the per-attempt grids the sibling studies use, five per corpus —
 ``{outcome,f1,queries,server-time,cost}-{single,cross,ontology}.svg`` — with the
-three runs as bands where those studies have three models.
+four runs as bands where those studies have three models.
 
 Visual language is imported from :mod:`okn_benchmark.figure` rather than
 re-chosen, so these sit beside the three-model figures without the reader having
@@ -72,6 +75,7 @@ RUNS = (
     ("mcp-okn v0.3.0\nclaude-opus-5-5", "runs-opus-{c}_v030"),
     ("perf round 1\nclaude-opus-5-5", "runs-opus-{c}_perf"),
     ("perf round 2\nclaude-opus-5-5", "runs-opus-{c}_perf2"),
+    ("perf round 3\nclaude-opus-5-5", "runs-opus-{c}_perf3"),
 )
 
 CORPORA = (
@@ -239,7 +243,7 @@ def heat_figure(
         ),
         totals=("total", per_row(corpus, summed(get, fmt_total))),
         title=title,
-        desc=f"Heatmap of {what} per attempt, Opus 5.5 against three "
+        desc=f"Heatmap of {what} per attempt, Opus 5.5 against four "
         "mcp-okn builds, three attempts per question.",
         order=order,
     )
@@ -269,7 +273,7 @@ def corpus_figures(corpus: str, corpus_title: str) -> None:
             legend=lambda x0: _swatch_legend(x0, states),
             totals=("exact", per_row(corpus, exact)),
             title=f"Outcome per Attempt, v0.3.0 vs perf — {corpus_title}",
-            desc=f"{n_att} episodes: Opus 5.5 against three mcp-okn builds.",
+            desc=f"{n_att} episodes: Opus 5.5 against four mcp-okn builds.",
             order=order,
         ),
         f"outcome-{corpus}.svg",
@@ -406,8 +410,8 @@ def overview_svg() -> str:
         f'width="1000" height="{height:.0f}" '
         'font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">',
         "<title>Exact Attempts and Queries per Attempt, v0.3.0 vs perf</title>",
-        "<desc>Five study arms, three runs each: Opus 5.5 on mcp-okn v0.3.0 and on "
-        "two rounds of the perf branch. Left, exact attempts out of 36; right, "
+        "<desc>Five study arms, four runs each: Opus 5.5 on mcp-okn v0.3.0 and on "
+        "three rounds of the perf work. Left, exact attempts out of 36; right, "
         "mean queries per attempt.</desc>",
         f'<rect width="1000" height="{height:.0f}" fill="{SURFACE}"/>',
         f'<text x="22" y="22" font-size="15" font-weight="600" fill="{INK}">'

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 62.77,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 15 causal genes, led by TRANK1 (68 contrasts), DYSF (53) and LDLR (49).\n\nHow I ran it:\n- **Causal genes:** I took the genes that rdkg links to a disease through a variant recorded as causing it. I left out genes that are only \"associated with\" a disease or listed as contributing to it.\n- **Neurological involvement:** a disease counted if at least one of its phenotypes falls under \"Abnormality of the nervous system\" (HP:0000707) or any of its subterms. The feature count is the number of distinct such phenotypes across a gene's qualifying diseases. The disease count covers only those qualifying diseases.\n- **Expression:** I matched genes to the expression atlas (gene-expression-atlas-okn) by gene symbol, because rdkg uses NCBI Gene IDs and the atlas uses Ensembl IDs. I kept only Homo sapiens studies, with an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. Contrasts are counted as distinct assays.\n- **Ties:** HNF4A and OTOF also have 26 contrasts, the same as GATM. Sorting by symbol puts GATM 15th, so those two are left out.\n\nThings to be aware of:\n- **Missing diseases:** many diseases caused by a variant have no phenotypes recorded in rdkg. Cerebral creatine deficiency syndrome is one example. Those diseases can't qualify as neurological under this definition, so the gene list is probably incomplete. Only 101 diseases and 78 genes qualified.\n- **Loose neurological matches:** the phenotype test counts any nervous-system abnormality. That's why genes like LDLR, BRCA1/2 and ITGB3 appear, along with ANO5 and RUNX1, which have just one neurological feature.\n\nOf the 78 qualifying genes, 76 had a matching expression result.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 26.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene is first, found at 5,059 distinct locations, and Chloroform is tenth at 3,651. No two chemicals had the same location count, so the tie-break rules never came into play.\n\n- **Join:** chemicals were matched on InChIKey. In spoke-okn the InChIKey is part of each chemical's IRI. In prokn it's a text value on ChEMBL compounds. About 143 chemicals match this way.\n- **Columns:** the location count is the number of distinct locations each chemical has a \"Found In\" link to in spoke-okn. The chemical name comes from spoke-okn and the molecular weight from prokn.\n- **Identifier format:** the InChIKey column holds the bare InChIKey text, not an IRI, because that's the value both graphs share. The full IRI form would be `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/{InChIKey}`.\n- **Not used:** a wider route through the babel graph reaches about 278 chemicals. I left it out because it matches by cross-referenced database IDs rather than chemical structure.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

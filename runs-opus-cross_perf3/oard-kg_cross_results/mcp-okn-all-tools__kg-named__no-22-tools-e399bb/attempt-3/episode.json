@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 89.92,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top-10 table, but the rows are in the wrong order. Rhizomelic chondrodysplasia punctata (33 biomarkers) should be second, right after von Hippel-Lindau disease. In the file it comes after prostate cancer and plasma cell myeloma (29 each). Submission is allowed only once, so I can't resubmit. The set of 10 diseases and all the counts are correct.\n\nCorrect order:\n\n| disease_name | disease_iri | biomarker_count | phenotype_count |\n|---|---|---|---|\n| von Hippel-Lindau disease | http://purl.obolibrary.org/obo/MONDO_0008667 | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | http://purl.obolibrary.org/obo/MONDO_0015776 | 33 | 1 |\n| prostate cancer | http://purl.obolibrary.org/obo/MONDO_0008315 | 29 | 1218 |\n| plasma cell myeloma | http://purl.obolibrary.org/obo/MONDO_0009693 | 29 | 853 |\n| chronic primary adrenal insufficiency | http://purl.obolibrary.org/obo/MONDO_0015129 | 27 | 1 |\n| porphyria cutanea tarda | http://purl.obolibrary.org/obo/MONDO_0015104 | 21 | 6 |\n| congenital adrenal hyperplasia | http://purl.obolibrary.org/obo/MONDO_0018479 | 19 | 142 |\n| acute myeloid leukemia | http://purl.obolibrary.org/obo/MONDO_0018874 | 18 | 1486 |\n| dermatitis herpetiformis | http://purl.obolibrary.org/obo/MONDO_0015614 | 14 | 464 |\n| maple syrup urine disease | http://purl.obolibrary.org/obo/MONDO_0009563 | 13 | 40 |\n\n- **Biomarker count:** distinct biomarkers linked to the disease by biomarkerkg's `diagnostic_for` relation (`OBCI_1000002`).\n- **Phenotype count:** distinct HP phenotype terms that oard-kg links to the disease, counting both positive and negative correlations. I left out oard-kg's links from one disease to another disease.\n- **Matching:** the two graphs were joined on MONDO disease IRIs. Biomarkerkg also records 12 diagnostic DOID terms and 4 OMIM entries. Those weren't converted to MONDO, so any disease recorded only under those IDs is missing.\n- **Cutoff:** the 11th-ranked disease, retinitis pigmentosa, has 12 biomarkers, so the top 10 ends ",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

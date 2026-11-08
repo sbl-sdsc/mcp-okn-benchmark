@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 35.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 15 cardiovascular conditions as CSV. The top two are cardiomyopathy (384 datasets) and dilated cardiomyopathy (215).\n\n- **How it was built:** I took every condition under MONDO's \"cardiovascular disorder\" and kept those that appear both as health conditions in NDE datasets and as the disease in oard-kg's disease-to-phenotypic-feature associations. I counted distinct datasets per condition.\n- **Tie at the cutoff:** mucocutaneous lymph node syndrome and angiosarcoma both have 33 datasets. The IRI tie-break puts mucocutaneous lymph node syndrome (`MONDO_0012727`) in 15th place and leaves angiosarcoma out.\n- **Some non-heart conditions made the list:** Kaposi's sarcoma and adrenal cortex carcinoma are included because MONDO files them under cardiovascular disorder.\n- **Common conditions are missing:** none of hypertension, heart failure or coronary artery disease appear. They didn't come up in the overlap at all (81 conditions matched), apparently because oard-kg's disease list leans towards rare diseases.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

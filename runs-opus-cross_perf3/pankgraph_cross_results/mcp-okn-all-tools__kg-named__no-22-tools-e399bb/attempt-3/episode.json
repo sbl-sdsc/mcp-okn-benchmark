@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 96.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 of GCK's 22 biological processes; carbohydrate metabolic process ranks first with 173 proteins.\n\n| process_name | process_iri | protein_count |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\nHow the counts were made:\n- **Processes:** GCK's GO terms come from pankgraph. I kept only the terms that prokn labels as \"Biological Process\".\n- **\"Involved in\":** prokn stores this relation as `actively_involved_in`. I counted only that relation and ignored \"acts upstream of or within\" and the other weaker links.\n- **NOT involved:** prokn marks a negative record with a separate type (`NegativePropertyAssertion`). I dropped any protein that has one for a given process, even if it also has a positive record.\n- **Distinct proteins:** each separate protein identifier counts once. Isoform identifiers (such as P30613-2) count separately from the main protein.\n\nThere are no ties in the top 10, so the tie-breaking rules weren't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

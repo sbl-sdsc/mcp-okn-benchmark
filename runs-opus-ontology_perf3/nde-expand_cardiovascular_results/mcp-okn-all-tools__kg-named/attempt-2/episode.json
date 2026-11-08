@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 32.24,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 cardiovascular conditions that have both NDE research datasets and EHR-derived disease-to-phenotype associations in oard-kg.\n\nI counted every condition under \"cardiovascular disorder\" (MONDO_0004995) in the MONDO hierarchy, matched on MONDO IDs in both graphs. 81 conditions qualified. Mucocutaneous lymph node syndrome and angiosarcoma tied for 15th with 33 datasets each, so the IRI tie-break kept mucocutaneous lymph node syndrome.\n\nSome entries may not look cardiovascular, such as adrenal cortex carcinoma and Kaposi's sarcoma. They're included because the ontology files them under cardiovascular disorder, and I didn't remove them by hand. Multifocal atrial tachycardia's count of 143 also looks high for such a rare condition, so it's worth checking that the NDE datasets tagged with it really match. Common conditions like heart failure and atrial fibrillation didn't come through either way, probably because oard-kg mostly covers rare diseases.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

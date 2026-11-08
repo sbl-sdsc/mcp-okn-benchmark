@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 54.31,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes, from INHBA (log2 fold change 4.9) down to ZC3H12C (3.1).\n\n- **Study results:** E-MTAB-5477 has one comparison in the expression atlas (P-bodies sorted from HEK293 cells versus the fraction before sorting). I kept results with an adjusted p-value of 0.05 or lower. The gene IRIs are the NCBI Gene IRIs those results point at.\n- **Beta-cell filter:** pankgraph records \"Upregulated in T1D\" or \"Downregulated in T1D\" per gene for five cell types. I used only the beta-cell records (`http://purl.obolibrary.org/obo/CL_0000169`). Seven of the ten are up-regulated; PNN, RNF6 and MAML2 are down-regulated.\n- **Linking the two sources:** pankgraph identifies genes by Ensembl ID, so I matched them through the Ensembl ID stored on each atlas gene. Matching on gene symbol instead gave the same top 10.\n- **Ties:** several genes share a fold change (for example JADE1 and ZNF608 at 3.4). These are ordered alphabetically by symbol as you asked; the gene IRI tie-breaker never came into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

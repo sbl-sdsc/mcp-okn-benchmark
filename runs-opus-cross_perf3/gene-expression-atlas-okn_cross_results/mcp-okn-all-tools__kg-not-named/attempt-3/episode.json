@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 45.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 genes as the CSV. The two sources overlap on 623 rows. INHBA is first, with a log2 fold change of 4.9.\n\nE-MTAB-5477 has only one comparison: purified P-bodies against the pre-sorted fraction, in HEK293 cells. The study's results come from the Gene Expression Atlas. The beta-cell direction (up- or down-regulated in type 1 diabetes) comes from PanKgraph's beta-cell results (CL_0000169).\n\nI matched genes on their Ensembl accession, comparing the Atlas's gene ID field against the ID inside PanKgraph's gene IRIs. The Atlas attaches its fold-change results to NCBI Gene IRIs, so those are the IRIs in the file.\n\nSeveral genes are tied at 3.4, 3.3, 3.2 and 3.1. Within each tie they are ordered alphabetically by symbol.\n\nFurther down the list (outside the top 10), some NCBI gene IRIs appear twice under different symbols, such as KIAA1551 and RESF1. None of these duplicates fall in the top 10.\n\n| gene_symbol | log2_fold_change | adjusted_p_value | beta_cell_direction |\n|---|---|---|---|\n| INHBA | 4.9 | 4.19e-14 | Upregulated in T1D |\n| JADE1 | 3.4 | 3.32e-57 | Upregulated in T1D |\n| ZNF608 | 3.4 | 8.22e-65 | Upregulated in T1D |\n| HIVEP1 | 3.3 | 5.99e-32 | Upregulated in T1D |\n| PNN | 3.3 | 7.65e-24 | Downregulated in T1D |\n| RNF6 | 3.3 | 5.43e-27 | Downregulated in T1D |\n| CTTNBP2NL | 3.2 | 1.90e-40 | Upregulated in T1D |\n| MAML2 | 3.2 | 3.27e-37 | Downregulated in T1D |\n| ONECUT2 | 3.1 | 7.83e-30 | Upregulated in T1D |\n| ZC3H12C | 3.1 | 9.09e-47 | Upregulated in T1D |\n\nThe p-values here are rounded; the submitted file has the full values and the full gene IRIs (for example, https://www.ncbi.nlm.nih.gov/gene/3624 for INHBA).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

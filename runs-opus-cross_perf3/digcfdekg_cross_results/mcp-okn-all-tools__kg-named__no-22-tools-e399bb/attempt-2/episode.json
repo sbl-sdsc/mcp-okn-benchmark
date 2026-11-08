@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 141.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes for retinitis pigmentosa, ranked by association weight.\n\n| gene_symbol | weight | disease_count |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\n- **Trait:** in digcfdekg the trait is Orphanet_791. It has 594 genes linked to it, all scored by a single method (\"PIGEAN combined score\"), so each gene has one weight.\n- **Join:** the two graphs write gene IDs differently, so I rewrote digcfdekg's `http://www.ncbi.nlm.nih.gov/gene/N` as `http://identifiers.org/ncbigene/N` to match rdkg. Genes not found in rdkg drop out.\n- **Disease count:** this is the number of distinct rdkg disease entries the gene is linked to. For these 10 genes I checked every gene–disease link in either direction, and the count came out the same.\n- **Ties:** the three genes at 13.1 and the two at 11.5 are in alphabetical order by symbol.\n\nThe submitted file also has the full gene IRI for each row.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

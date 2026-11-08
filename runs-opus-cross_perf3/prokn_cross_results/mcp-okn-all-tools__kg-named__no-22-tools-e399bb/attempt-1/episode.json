@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 56.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 chemicals, ranked by the number of distinct locations where each was detected:\n\n| Chemical | InChIKey | Molecular weight | Locations |\n|---|---|---|---|\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n| 1,1,1-Trichloroethane | UOCLXMDMGBRAIB-UHFFFAOYSA-N | 133.41 | 3529 |\n| Lithium | WHXSMMKQMYFTQS-UHFFFAOYSA-N | 6.94 | 3447 |\n| Selenium | BUGBHKTXTAQXES-UHFFFAOYSA-N | 78.96 | 3435 |\n| Diethanolamine | ZBCBWPMODOFKDW-UHFFFAOYSA-N | 105.14 | 3309 |\n| Hydroquinone | QIGBRXMKCJKVMJ-UHFFFAOYSA-N | 110.11 | 3220 |\n| Carbon Dioxide | CURLTUGMZLYLDI-UHFFFAOYSA-N | 44.01 | 3192 |\n\n- **How they were matched:** the detection records come from spoke-okn. The curated catalogue is the ChEMBL drug records in prokn. The two were joined on InChIKey, which is the shared structure identifier.\n- **Names and weights:** chemical names are spoke-okn's labels, because prokn only labels compounds with IDs like \"DRUG_CHEMBL1190\". Molecular weight comes from prokn's `MI_2025` property. I took that to be molecular weight because the values fit, for example 17.03 for ammonia.\n- **Tie at the cutoff:** Carbon Dioxide, Carbon Monoxide and Nitrous Oxide were all detected at 3,192 locations. Sorting by name puts Carbon Dioxide 10th, so the other two fall just outside the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 44.62,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 40 biomarker-and-specimen pairs for cirrhosis of liver (MONDO_0005155), ordered by specimen name, then biomarker name, then IRI.\n\n- **Which biomarkers count:** only those linked to cirrhosis by the graph's \"diagnostic for\" relationship. Biomarkers recorded as indicating risk, prognosis or ongoing status were left out.\n- **Unnamed sample source left out:** two biomarkers point to a sample source (`http://purl.obolibrary.org/obo/0000232`) that has no name in the graph, so they're excluded. They are BB2879-6 (increased ALT) and BB2891-2 (increased AST).\n- **Exact term only:** I matched cirrhosis of liver itself, not broader or narrower liver diseases.\n- **Some odd records in the data:** these are as stored, not errors in the query. One biomarker is named just \"Decreased [biomarker_term_in_review]\". Several pairs are clinically unlikely, such as amniotic fluid or semen for cirrhosis.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 73.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins, led by TP53 (P04637) with 1,363 variants, then INSR (82) and PIK3CA (51).\n\nHow the list was built:\n- **Signaling relationships (ncipidkg):** I took statements tagged with protein ubiquitination (GO:0016567) where both sides are UniProt accessions. Proteins on either side were included.\n- **Variants (prokn):** I counted distinct natural sequence variants linked directly to that exact accession. I didn't follow any aliases, so a participant listed under a secondary or TrEMBL accession only gets variants recorded under that accession.\n- **Symbols:** these are the labels ncipidkg gives each accession.\n\nThree ties were settled alphabetically by symbol:\n- IL2RG comes before TERT (both 36).\n- MTOR comes before WAS (both 31).\n- ATR and TGFBR1 both have 21 variants. Only one fits in the 10th spot, so ATR (Q13535) is in and TGFBR1 (P36897) is left out.\n\nParticipants identified by name in ncipidkg rather than by a UniProt accession were left out, since they have no variant records to match.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

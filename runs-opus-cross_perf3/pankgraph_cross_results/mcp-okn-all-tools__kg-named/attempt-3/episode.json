@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 37.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 GCK biological processes, ranked by how many proteins are recorded as \"involved in\" each one.\n\n1. **GCK's processes:** in pankgraph, GCK has 37 GO annotations. 22 of them are biological processes, according to how prokn classifies each GO term.\n2. **Protein counts:** prokn stores the \"involved in\" relation as `biolink:actively_involved_in`, so I counted only that. Links like \"acts upstream of or within\" were left out.\n3. **NOT annotations:** prokn also stores \"NOT involved\" annotations as ordinary positive links, so I removed a protein whenever prokn has a \"NOT involved\" record for it on that process. Without this step, glucose homeostasis would be 92 instead of 91.\n4. **Check:** limiting the count to records typed as UniProt proteins gave the same numbers.\n\nThe top three are carbohydrate metabolic process (173 proteins), glucose homeostasis (91) and cellular response to insulin stimulus (86). There are no tied counts in the top 10, so the tie-break rules didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

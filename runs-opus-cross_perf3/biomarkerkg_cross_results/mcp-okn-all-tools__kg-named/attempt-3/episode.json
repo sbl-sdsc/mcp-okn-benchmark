@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 48.71,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. It lists the top 10 proteins: IL6 (52 pathways), BCL2 (46), TP53 (45), CXCL8 (21), NEFL (7), SLPI (5), IL1B (4), SIGLEC1 (4), CTSB (3) and SREBF1 (2).\n\n- **Tie at rank 10:** SREBF1, STAT3 and THBD each appear in 2 pathways. SREBF1 made the cut only because it comes first alphabetically.\n- **Which biomarkers count:** a protein counts if biomarkerkg has a biomarker on it marked \"diagnostic for\" a disease. I included biomarkers based on the protein being above normal level, below normal level, present or absent, not just above normal level.\n- **How the graphs were joined:** I matched UniProt accessions between the two graphs. A protein counts in a pathway if it is the target gene of any of that pathway's key events. Linking key events to pathways in a second way gave the same counts.\n- **Overall:** 20 proteins met both conditions. The accession column holds plain accession strings, not full UniProt IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

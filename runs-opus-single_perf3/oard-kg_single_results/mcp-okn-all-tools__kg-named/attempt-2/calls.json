@@ -1,0 +1,96 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"compact\": false, \"shortname\": \"oard-kg\"}",
+      "duration_s": 0.041,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"oard-kg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"biolink:ConceptCountAnalysisResult\",\"A result of a concept count analysis.\",2599159],[\"biolink:Dataset\",\"A collection of data items or records that can be used as evidence or supporting data in a study.\",3],[\"biolink:Disease\",\"A pathological condition or disorder that affects an organism and is associated with signs symptoms or abnormal biological processes.\",2297],[\"biolink:DiseaseToPhenotypicFeatureAssociation\",\"An association between a disease and a phenotypic feature that may be observed in or characteristic of the disease.\",406403],[\"biolink:EntityToDiseaseAssociation\",\"An association between an entity and a disease.\",27424],[\"biolink:LogOddsAnalysisResult\",\"A result of a log odds ratio analysis.\",2599159],[\"biolink:PhenotypicFeature\",\"A biological feature or observable characteristic of an organism that can be measured or described as part of a phenotype.\",6496],[\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"An association between two phenotypic features.\",1886452],[\"biolink:Study\",\"A planned investigation or analysis that produces study results and may use datasets or other evidence.\",2599159]],\"count\":9},\"predicates\":{\"columns\":[\"uri\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"biolink:category\",\"A Biolink category or class assigned to an entity, association, or result node.\",\"biolink:ConceptCountAnalysisResult\",\"\",false,\"direct\",10126552,\"LogOddsAnalysisResult → ? (2,599,159); Study → ? (2,599,159); PhenotypicFeatureToPhenotypicFeatureAssociation → ? (1,886,452); +5 more\"],[\"biolink:concept_count_object\",\"The number of instances in a dataset or cohort whose records contain the concept in the object slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_count_subject\",\"The number of instances in a dataset or cohort whose records contain the concept in the subject slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_pair_count\",\"The number of instances in a dataset or cohort whose records contain both the subject and object concept of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:dataset_count\",\"The total number of instances in a dataset or cohort.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:supporting_data_set\",\"Connects a study result or analysis result to the dataset that supports it.\",\"biolink:ConceptCountAnalysisResult\",\"biolink:Dataset\",false,\"direct\",2599159,\"\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"A human-readable version of a resource name.\",\"biolink:PhenotypicFeature\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",false,\"direct\",8796,\"Disease → langString (2,297); Dataset → langString (3)\"],[\"http://www.geneontology.org/formats/oboInOwl#inSubset\",\"An annotation property indicating that an ontology term belongs to a named subset (slim) of an ontology.\",\"biolink:Disease\",\"\",false,\"direct\",2297,\"\"],[\"biolink:has_supporting_studies\",\"Connects an association to one or more studies that support or provide evidence for the association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:Study\",false,\"direct\",2599159,\"DiseaseToPhenotypicFeatureAssociation → Study (436,166); EntityToDiseaseAssociation → Study (29,592)\"],[\"biolink:object\",\"Connects an association to the object of the association, such as the phenotype in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → PhenotypicFeature (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:predicate\",\"The relationship type or edge label for an association, corresponding to rdf:predicate in RDF.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → ? (406,403); EntityToDiseaseAssociation → ? (27,424)\"],[\"biolink:subject\",\"Connects an association to the subject of the association, such as the disease in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → Disease (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:log_odds_ratio\",\"The natural logarithm of the odds ratio for an event or association in an exposed group versus a non-exposed group.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",2599159,\"\"],[\"biolink:log_odds_ratio_95_ci\",\"The 95 percent confidence interval within which the true log odds ratio for the sample population is expected to fall.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",5177770,\"\"],[\"biolink:total_sample_size\",\"The total sample size represented by an analysis result.\",\"biolink:LogOddsAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:has_study_results\",\"Connects a study to instances of its study result.\",\"biolink:Study\",\"biolink:ConceptCountAnalysisResult\",false,\"direct\",5198318,\"Study → LogOddsAnalysisResult (2,599,159)\"]],\"count\":16},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('oard-kg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('oard-kg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\"}",
+      "result_chars": 5979,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?d a biolink:Disease ; rdfs:label ?l . FILTER(CONTAINS(LCASE(STR(?l)),\\\"marfan\\\")) } }\"}",
+      "duration_s": 0.239,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"d\",\"l\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0007947\",\"Marfan syndrome\"]],\"count\":1,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 143,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dir ?atype ?p ?pl ?lor ?n ?ds WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n { ?a biolink:subject <http://purl.obolibrary.org/obo/MONDO_0007947> ; biolink:object ?p . BIND(\\\"s\\\" AS ?dir) }\\n UNION { ?a biolink:object <http://purl.obolibrary.org/obo/MONDO_0007947> ; biolink:subject ?p . BIND(\\\"o\\\" AS ?dir) }\\n ?p a biolink:PhenotypicFeature . OPTIONAL { ?p rdfs:label ?pl }\\n ?a a ?atype ; biolink:has_supporting_studies ?st . ?st biolink:has_study_results ?r . ?r biolink:log_odds_ratio ?lor . OPTIONAL { ?r biolink:total_sample_size ?n } OPTIONAL { ?r biolink:supporting_data_set ?ds }\\n} } ORDER BY DESC(?lor) ?pl ?p LIMIT 40\"}",
+      "duration_s": 0.484,
+      "ok": true,
+      "error": null,
+      "row_count": 40,
+      "result": "{\"columns\":[\"dir\",\"atype\",\"p\",\"pl\",\"lor\",\"n\",\"ds\"],\"data\":[[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0012771\",\"Increased arm span\",7.35364,11,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001166\",\"Arachnodactyly\",6.54267,38,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001657\",\"Prolonged QT interval\",6.26843,423,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001519\",\"Disproportionate tall stature\",6.16881,30,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0100775\",\"Dural ectasia\",5.98697,17,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001238\",\"Slender finger\",5.85969,15,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001083\",\"Ectopia lentis\",5.72587,44,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000678\",\"Dental crowding\",5.55086,18,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000098\",\"Tall stature\",5.11402,44,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001644\",\"Dilated cardiomyopathy\",5.02672,421,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0025578\",\"Aortic valve prolapse\",4.86772,35,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000767\",\"Pectus excavatum\",4.59803,87,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000766\",\"Abnormal sternum morphology\",4.46636,22,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001707\",\"Abnormal right ventricle morphology\",4.46095,12,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0012383\",\"Bidirectional shunt\",4.39151,13,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000768\",\"Pectus carinatum\",4.39055,29,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001382\",\"Joint hypermobility\",4.29836,55,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001604\",\"Vocal cord paresis\",4.15883,56,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0002647\",\"Aortic dissection\",4.12633,56,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0004933\",\"Ascending aortic dissection\",4.10606,18,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001373\",\"Joint dislocation\",4.04309,23,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0002616\",\"Aortic root aneurysm\",4.02531,42,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001704\",\"Tricuspid valve prolapse\",4.02124,11,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0100807\",\"Long fingers\",3.98316,31,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0002108\",\"Spontaneous pneumothorax\",3.9481,30,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001638\",\"Cardiomyopathy\",3.91882,449,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000218\",\"High palate\",3.82715,36,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000494\",\"Downslanted palpebral fissures\",3.79804,11,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0200128\",\"Biventricular hypertrophy\",3.79313,39,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001833\",\"Long foot\",3.77544,11,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001533\",\"Slender build\",3.69546,15,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0005294\",\"Arterial dissection\",3.67287,19,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001605\",\"Vocal cord paralysis\",3.63108,58,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0006695\",\"Atrioventricular canal defect\",3.61092,11,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0032079\",\"Medial degeneration\",3.55481,42,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0012020\",\"Right aortic arch\",3.52363,20,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0000316\",\"Hypertelorism\",3.49767,19,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0012727\",\"Thoracic aortic aneurysm\",3.48023,40,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0011682\",\"Perimembranous ventricular septal defect\",3.40883,12,null],[\"s\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",\"http://purl.obolibrary.org/obo/HP_0001684\",\"Secundum atrial septal defect\",3.4036,25,null]],\"count\":40,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 6504,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?phenotype ?phenotype_name ?log_odds_ratio ?total_sample_size WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n { ?a biolink:subject <http://purl.obolibrary.org/obo/MONDO_0007947> ; biolink:object ?phenotype . }\\n UNION { ?a biolink:object <http://purl.obolibrary.org/obo/MONDO_0007947> ; biolink:subject ?phenotype . }\\n ?phenotype a biolink:PhenotypicFeature . OPTIONAL { ?phenotype rdfs:label ?phenotype_name }\\n ?a biolink:has_supporting_studies ?st . ?st biolink:has_study_results ?r . ?r biolink:log_odds_ratio ?log_odds_ratio . OPTIONAL { ?r biolink:total_sample_size ?total_sample_size }\\n} } ORDER BY DESC(?log_odds_ratio) ?phenotype_name ?phenotype LIMIT 10\"}",
+      "duration_s": 0.589,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"phenotype\",\"phenotype_name\",\"log_odds_ratio\",\"total_sample_size\"],\"data\":[[\"http://purl.obolibrary.org/obo/HP_0012771\",\"Increased arm span\",7.35364,11],[\"http://purl.obolibrary.org/obo/HP_0001166\",\"Arachnodactyly\",6.54267,38],[\"http://purl.obolibrary.org/obo/HP_0001657\",\"Prolonged QT interval\",6.26843,423],[\"http://purl.obolibrary.org/obo/HP_0001519\",\"Disproportionate tall stature\",6.16881,30],[\"http://purl.obolibrary.org/obo/HP_0100775\",\"Dural ectasia\",5.98697,17],[\"http://purl.obolibrary.org/obo/HP_0001238\",\"Slender finger\",5.85969,15],[\"http://purl.obolibrary.org/obo/HP_0001083\",\"Ectopia lentis\",5.72587,44],[\"http://purl.obolibrary.org/obo/HP_0000678\",\"Dental crowding\",5.55086,18],[\"http://purl.obolibrary.org/obo/HP_0000098\",\"Tall stature\",5.11402,44],[\"http://purl.obolibrary.org/obo/HP_0001644\",\"Dilated cardiomyopathy\",5.02672,421]],\"count\":10,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 909,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "772 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "sparql_query": 3,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 5,
+    "queries_run": 3,
+    "queries_ok": 3,
+    "queries_errored": 0,
+    "queries_introspective": 1,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 1.354,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

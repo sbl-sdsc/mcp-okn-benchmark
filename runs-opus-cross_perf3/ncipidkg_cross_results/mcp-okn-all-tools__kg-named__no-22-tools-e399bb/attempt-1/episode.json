@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 105.09,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 proteins. TP53 is far ahead with 1,363 variants; the rest run from INSR (82) down to ATR (21).\n\nHow I built it:\n- **Signaling relationships:** I took the ubiquitination statements in ncipidkg (process type GO_0016567) where both the subject and the object are proteins. Each protein counts whether it appears on the subject or the object side.\n- **Variants:** For each protein, I counted the distinct natural variant annotations in prokn linked to that same UniProt accession. I didn't follow any aliases to other entries.\n- **Ties:** ATR and TGFBR1 both have 21 variants. ATR takes tenth place because ties are broken alphabetically, so TGFBR1 is left out. The other ties (IL2RG and TERT at 36, MTOR and WAS at 31) are also in alphabetical order.\n\nFive ubiquitination statements had a small molecule as the subject and one had a gene family. I left those out because they aren't protein-to-protein, so a protein that appears only in them isn't counted.\n\n| protein_symbol | protein_iri | variant_count |\n|---|---|---|\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 1363 |\n| INSR | http://purl.uniprot.org/uniprot/P06213 | 82 |\n| PIK3CA | http://purl.uniprot.org/uniprot/P42336 | 51 |\n| IL2RG | http://purl.uniprot.org/uniprot/P31785 | 36 |\n| TERT | http://purl.uniprot.org/uniprot/O14746 | 36 |\n| CD40LG | http://purl.uniprot.org/uniprot/P29965 | 35 |\n| MTOR | http://purl.uniprot.org/uniprot/P42345 | 31 |\n| WAS | http://purl.uniprot.org/uniprot/P42768 | 31 |\n| INS | http://purl.uniprot.org/uniprot/P01308 | 27 |\n| ATR | http://purl.uniprot.org/uniprot/Q13535 | 21 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 113.67,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals, led by Ammonia at 4,763 distinct locations and ending with Chloroethane at 3,315.\n\n- **How the two graphs were joined:** I matched them on the SMILES string, a text code for a chemical's structure. The detected chemicals are in spoke-okn, where each one is linked to the locations it was found in. The curated catalogue is the ChEMBL compound set in prokn. 42 detected chemicals have an exact SMILES match in prokn.\n- **No InChIKey join:** spoke-okn doesn't store InChIKeys, which is the other common structure identifier, so SMILES was the only structure field both graphs share.\n- **ChEMBL ID join found nothing:** I also tried joining on the ChEMBL ID after converting the different web-address formats the two graphs use. It matched zero compounds. I didn't look into why, but the question asked for a structure match anyway.\n- **Columns:** Names and location counts come from spoke-okn. Molecular weight comes from the property prokn's ChEMBL records use for it.\n- **Ties:** None of the top 10 share a location count, so the tie-break rules didn't come into play.\n\nOne oddity further down the list, outside the top 10: Sodium Cyanide shows a molecular weight of 27.03, which looks wrong. I didn't check it, so prokn's weights for salts and mixtures may need a look.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

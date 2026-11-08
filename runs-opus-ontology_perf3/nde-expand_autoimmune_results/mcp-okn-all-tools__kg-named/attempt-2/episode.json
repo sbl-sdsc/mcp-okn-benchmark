@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 33.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 conditions.\n\n32 conditions matched; the top three are systemic lupus erythematosus with 594 datasets, systemic sclerosis with 167, and Sjogren syndrome with 61. The tie-break was by IRI: Sjogren syndrome and scleroderma both have 61 datasets, as do cutaneous lupus and autoimmune thrombocytopenic purpura with 12 each.\n\nHow I picked them:\n- **Autoimmune:** the condition is \"autoimmune disease\" (MONDO_0007179) or a subtype of it in MONDO.\n- **EHR evidence:** the condition is the disease side of at least one disease-to-phenotype association in oard-kg.\n- **Datasets:** the number of distinct NDE datasets that list the condition as a health condition.\n\nSome well-known autoimmune diseases are missing, such as type 1 diabetes, rheumatoid arthritis and multiple sclerosis. They don't appear under \"autoimmune disease\" in MONDO, or have no phenotype associations in oard-kg. I didn't check which reason applies. Also, datasets are counted only for the exact condition, not its subtypes, so systemic lupus doesn't include the cutaneous or discoid lupus datasets.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

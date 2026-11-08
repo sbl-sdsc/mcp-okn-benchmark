@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 78.4,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 15 genes. TRANK1 ranks first with 68 contrasts, followed by DYSF (53) and LDLR (49). GATM and HNF4A tie at 26 contrasts, so GATM takes 15th place on the symbol tie-break.\n\nHow I built it:\n- **Causal genes:** I took only genes with a variant on record in rdkg as causing a disease. Genes listed as merely associated or contributing were left out.\n- **Neurological involvement:** a disease counted if it has at least one phenotype under \"Abnormality of the nervous system\" (HP:0000707) in the Human Phenotype Ontology. The feature count is the number of distinct such phenotypes across a gene's diseases. The disease count only includes diseases that have one. 78 genes passed this step.\n- **Expression:** a contrast counted if the gene had an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10, in studies whose organism is Homo sapiens. 76 of the 78 genes appear in at least one such contrast.\n\nTwo choices could change the ranking:\n- **Matching on symbol:** rdkg identifies genes by NCBI Gene ID, but the expression atlas uses Ensembl IDs and has no NCBI IDs, so I matched the two graphs on gene symbol.\n- **\"Published\" studies:** I treated every Expression Atlas study as published. If you only count studies with a PubMed ID, the counts drop a lot (TRANK1 goes to 40) and the order changes: ACVRL1 moves to second, HNF4A comes into the top 15 and ITGB3 drops out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

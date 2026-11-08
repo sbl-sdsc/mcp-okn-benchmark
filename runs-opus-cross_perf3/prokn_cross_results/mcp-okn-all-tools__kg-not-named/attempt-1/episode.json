@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 36.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted a CSV of the 10 chemicals found at the most distinct locations, sorted as you asked:\n\n| Chemical name | InChIKey | Molecular weight | Location count |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n\n- **Data sources:** the location detections come from the SPOKE-OKN graph. The compound catalogue is ProKN's ChEMBL compound set, which supplies the molecular weights.\n- **Structure match:** the shared structure identifier is the InChIKey. The two graphs match on it directly for 143 chemicals. A wider route through an ID-mapping graph reaches 278, but it doesn't match on structure, so I didn't use it.\n- **Unchecked:** if one InChIKey maps to several ChEMBL compounds, I took any one of their molecular weights. I didn't check whether those values differ.\n\nThere were no ties in the top 10, so the tie-breaking rules didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

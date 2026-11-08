@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 36.35,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: the top 10 of GCK's 22 biological processes, ranked by how many proteins are involved in each.\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Sources:** GCK's annotations come from the PanKbase islet graph (`pankgraph`). Protein counts come from the protein graph (`prokn`).\n- **Processes only:** GCK has 37 GO annotations in total. I used the protein graph's GO categories to keep only the 22 biological processes. The rest are molecular functions and cellular components.\n- **\"Involved in\":** I counted only the protein graph's `actively_involved_in` link, which it labels as the GO \"involved in\" annotation. \"Acts upstream of or within\" and other links were not counted.\n- **NOT annotations removed:** The protein graph also stores its \"NOT involved\" annotations as ordinary links, so I dropped them explicitly. As a check, glucose homeostasis comes out at 91 proteins, the figure the federation's join notes give once the NOT entries are removed.\n- **Ties:** There were no ties in the top 10, so the tie-break rules didn't apply.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

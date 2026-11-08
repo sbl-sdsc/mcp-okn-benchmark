@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 24.74,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 diseases as a CSV with columns disease_name, disease_iri, biomarker_count and phenotype_count. Von Hippel-Lindau disease is far ahead, with 288 distinct diagnostic biomarkers. Next is rhizomelic chondrodysplasia punctata with 33, and the tenth is maple syrup urine disease with 13. There were no ties at the 10th-place cutoff, since the 11th disease has 12 biomarkers.\n\nHow I matched the two graphs:\n- **Diagnostic biomarkers:** I counted every biomarker in biomarkerkg linked to a disease by the \"diagnostic for\" relation, whatever its biomarker type.\n- **Phenotypes:** I counted the distinct phenotypic features in oard-kg's disease-to-phenotype associations where the disease is the subject.\n- **Join:** the two graphs were matched on the full MONDO disease IRI. Disease names come from oard-kg.\n\nThree diseases in the list have very few associated phenotypes: two have only one and porphyria cutanea tarda has six. They still meet the \"has both\" condition, so they are included.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

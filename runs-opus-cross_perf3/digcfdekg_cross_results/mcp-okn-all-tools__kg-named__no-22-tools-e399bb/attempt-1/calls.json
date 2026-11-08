@@ -1,0 +1,133 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 30.881,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",60329442],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",29999697],[\"http://www.w3.org/ns/prov#wasGeneratedBy\",29999697],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",29999697],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",29999697],[\"http://purl.org/dc/terms/source\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",11921693],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToFactor\",9030717],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToFactor\",6683676],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\",1268467],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToTrait\",937470],[\"http://www.w3.org/2000/01/rdf-schema#label\",330044],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/traitToFactor\",36711],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/originalLabel\",10]],\"count\":17}",
+      "result_chars": 1158,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?c (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?s a ?c } } GROUP BY ?c ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 4.837,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\"columns\":[\"c\",\"n\"],\"data\":[[\"https://w3id.org/biolink/vocab/Disease\",26106],[\"https://w3id.org/biolink/vocab/Drug\",16875],[\"https://w3id.org/biolink/vocab/PhenotypicFeature\",11709],[\"https://w3id.org/biolink/vocab/Gene\",9326],[\"https://w3id.org/biolink/vocab/SequenceVariant\",7367],[\"https://w3id.org/biolink/vocab/ChemicalExposure\",474],[\"https://w3id.org/biolink/vocab/Treatment\",227],[\"https://w3id.org/biolink/vocab/BiologicalProcess\",153],[\"https://w3id.org/biolink/vocab/AnatomicalEntity\",96],[\"https://w3id.org/biolink/vocab/ChemicalEntity\",21],[\"https://w3id.org/biolink/vocab/ExposureEvent\",14],[\"http://www.w3.org/2002/07/owl#ObjectProperty\",7],[\"http://www.w3.org/2002/07/owl#Ontology\",1]],\"count\":13}",
+      "result_chars": 714,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?t ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?t rdfs:label ?l . FILTER(CONTAINS(LCASE(STR(?l)), \\\"retinitis pigmentosa\\\")) } } LIMIT 50\"}",
+      "duration_s": 11.702,
+      "ok": true,
+      "error": null,
+      "row_count": 50,
+      "result": "{\"columns\":[\"t\",\"l\"],\"data\":[[\"http://www.orpha.net/ORDO/Orphanet_156168\",\"Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene\"],[\"http://www.orpha.net/ORDO/Orphanet_791\",\"Retinitis pigmentosa\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/0611d084d825d1a614b1\",\"Retinal thinning and degeneration (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/08fab675f21993f7bd0d\",\"Phototransduction pathway genes (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/09df019b435b3db6ec26\",\"Fetal photoreceptor development (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/0a00aebcaadd7b8c7cf8\",\"Eye and ear physiology abnormalities (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/109aae1a0bfdb89b2a11\",\"Rod photoreceptor outer segment (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/11a3ddfde1b38e9f0493\",\"Photoreceptor connecting cilium disorders (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/1474a508aab2c57d8899\",\"Vision and eye physiology genes (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/1c8ceedebf597f275489\",\"Cone degeneration and function (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/1de846f6853d8e2e6302\",\"Retinal degeneration with splicing genes (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/2087d750a279466488e9\",\"Cone phototransduction and morphology (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/22ba929971b2c66d1959\",\"BBSome cargo trafficking (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/232f485fe5829b8e988e\",\"Photoreceptor cilium genes (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/23a68595aa6b91144a9b\",\"Ciliary biology and disease (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/2d68f721401f7144fd9d\",\"Phototransduction pathway genes (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/2e552304265524172497\",\"Photoreceptor morphology and ciliopathy (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/3587edf6d89df0e29960\",\"Ciliary basal body components (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/37b7c3616cc6ee23ad66\",\"Photoreceptor differentiation and ciliopathy (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/38f0ff05a2b4bccaadab\",\"Intraflagellar transport and ciliogenesis (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/3f4aeeea27a500838448\",\"Ciliary trafficking and BBS genes (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/45f385fdc9656a06842e\",\"Vision and photoreceptor components (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/4614fb7fc16865694d4b\",\"Photoreceptor segments and ciliopathy (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/4f54fb3cee436a68539d\",\"Photoreceptor degeneration and cilium (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/58e551a4c375c82d7208\",\"ERG and photoreceptor abnormalities (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/5bed03988862daa759a8\",\"Photoreceptor degeneration (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/5f8e985f28acc5932ac2\",\"Age-related retinal degeneration features (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/6098540bf42c170531c2\",\"Cone and retina degeneration features (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/74a4dcd95a34013131c3\",\"Rod and cone degeneration (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/75376d1858a0cdb70cde\",\"Photoreceptor degeneration and function (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/7ac54ba6187fb4d942e5\",\"Photoreceptor development and differentiation (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/808ec24195434e5e6e87\",\"Rod outer segment abnormalities (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/8347234d9824ce7ff1a0\",\"Photoreceptor morphology and degeneration (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/89ca0e434a07c2cb334d\",\"Cone cell morphology and degeneration (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/8b878f66e3bc37ad8031\",\"Retina development and photoreceptors (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/8e975d59cae4c3c7eaef\",\"Spliceosome components (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/9119d3e70b3574368143\",\"Photoreceptor outer segment defects (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/97840464ea30034f8373\",\"Fetal photoreceptor development (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/97e4c78455f64edb27ab\",\"Spliceosome-related retinal degeneration (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/993e11d520500192b48c\",\"Photoreceptor segments and cilium (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/99be5bea01ba2bf38b99\",\"Photoreceptor outer segment defects (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/9e68b87d81d25eb1e4d0\",\"Retina development and morphology (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/9fd216930423024a2afd\",\"Photoreceptor maintenance and stereocilia (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/a1363316b8574360e6de\",\"Ciliary assembly and basal body (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/a22a71fc54e9400125f0\",\"Photoreceptor connecting cilium defects (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/a3ade1cebe1413a69281\",\"Intraflagellar transport genes (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/a599a4e72f35229ae74c\",\"Retina phenotypes and genes (trait context: Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/ab0d862d28c8bbc117fb\",\"Retina and vision genes (trait context: Retinitis pigmentosa)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/ad5fdb5a049c8765c298\",\"Retinitis pigmentosa and photoreceptor degeneration (trait context: Congenital stationary night blindness)\"],[\"https://purl.org/okn/frink/kg/digcfdekg/node/factor/bb01951b08033a2440de\",\"Cone and rod photoreceptor degeneration (trait context: Retinitis pigmentosa)\"]],\"count\":50,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 8805,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p ?dc ?oc (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?s a <https://w3id.org/biolink/vocab/Gene> . ?s ?p ?o . OPTIONAL { ?o a ?oc } } } GROUP BY ?p ?dc ?oc ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 23.277,
+      "ok": true,
+      "error": null,
+      "row_count": 6,
+      "result": "{\"columns\":[\"p\",\"dc\",\"oc\",\"n\"],\"data\":[[\"https://w3id.org/biolink/vocab/related_to\",null,\"https://w3id.org/biolink/vocab/Disease\",80335],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",null,null,9326],[\"http://www.w3.org/2000/01/rdf-schema#label\",null,null,9326],[\"http://www.w3.org/2004/02/skos/core#prefLabel\",null,null,9326],[\"https://w3id.org/biolink/vocab/category\",null,null,9326],[\"https://w3id.org/biolink/vocab/id\",null,null,9326]],\"count\":6}",
+      "result_chars": 454,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX s: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?st ?g ?gl ?w ?typ ?src WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?st rdf:object <http://www.orpha.net/ORDO/Orphanet_791> ; rdf:predicate s:geneToTrait ; rdf:subject ?g ; s:weight ?w ; s:scoreType ?typ ; <http://purl.org/dc/terms/source> ?src . OPTIONAL { ?g rdfs:label ?gl } } } ORDER BY DESC(?w) LIMIT 15\"}",
+      "duration_s": 1.444,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\"columns\":[\"st\",\"g\",\"gl\",\"w\",\"typ\",\"src\"],\"data\":[[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/eb003808ea5f8fe2477f\",\"http://www.ncbi.nlm.nih.gov/gene/1258\",\"CNGB1\",13.1,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/6ff7120c7fbfcc674c71\",\"http://www.ncbi.nlm.nih.gov/gene/6101\",\"RP1\",13.1,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/51993aeee6a77b31994a\",\"http://www.ncbi.nlm.nih.gov/gene/7287\",\"TULP1\",13.1,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/2a1f3101e95c047be63c\",\"http://www.ncbi.nlm.nih.gov/gene/6010\",\"RHO\",12.8,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/f01f01a3062ad2518abf\",\"http://www.ncbi.nlm.nih.gov/gene/5158\",\"PDE6B\",12.0,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/bb81751c6e91a0d35094\",\"http://www.ncbi.nlm.nih.gov/gene/94137\",\"RP1L1\",11.9,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/e66747af9af23a7fcc66\",\"http://www.ncbi.nlm.nih.gov/gene/5145\",\"PDE6A\",11.6,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/1e7bb639efe4e0a701bc\",\"http://www.ncbi.nlm.nih.gov/gene/1406\",\"CRX\",11.5,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/2eb800c600b3ab8422e3\",\"http://www.ncbi.nlm.nih.gov/gene/24\",\"ABCA4\",11.5,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/e00b4ee34933c5fc5e98\",\"http://www.ncbi.nlm.nih.gov/gene/5961\",\"PRPH2\",11.4,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/24a850a9800d0acd50ad\",\"http://www.ncbi.nlm.nih.gov/gene/6094\",\"ROM1\",11.1,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/dda2b7dd5d526c2535de\",\"http://www.ncbi.nlm.nih.gov/gene/50939\",\"IMPG2\",10.9,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0632baa38ec05d26ae89\",\"http://www.ncbi.nlm.nih.gov/gene/768206\",\"PRCD\",10.8,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0dda57384fb8cad6a1da\",\"http://www.ncbi.nlm.nih.gov/gene/4901\",\"NRL\",10.8,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/e3ada464b20ddbf25799\",\"http://www.ncbi.nlm.nih.gov/gene/1259\",\"CNGA1\",10.6,\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",\"PIGEAN\"]],\"count\":15,\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 3432,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?l ?id ?d WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?g a <https://w3id.org/biolink/vocab/Gene> ; rdfs:label ?l ; <https://w3id.org/biolink/vocab/id> ?id ; <https://w3id.org/biolink/vocab/related_to> ?d } } LIMIT 5\"}",
+      "duration_s": 0.698,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"g\",\"l\",\"id\",\"d\"],\"data\":[[\"http://identifiers.org/ncbigene/1\",\"A1BG\",\"NCBIGene:1\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_596ef4d461715b3e\"],[\"http://identifiers.org/ncbigene/10\",\"NAT2\",\"NCBIGene:10\",\"http://purl.obolibrary.org/obo/MONDO_0001187\"],[\"http://identifiers.org/ncbigene/10\",\"NAT2\",\"NCBIGene:10\",\"http://purl.obolibrary.org/obo/MONDO_0002277\"],[\"http://identifiers.org/ncbigene/10\",\"NAT2\",\"NCBIGene:10\",\"http://purl.obolibrary.org/obo/MONDO_0002691\"],[\"http://identifiers.org/ncbigene/10\",\"NAT2\",\"NCBIGene:10\",\"http://purl.obolibrary.org/obo/MONDO_0003582\"]],\"count\":5,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 634,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX s: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?sym ?g ?w (COUNT(DISTINCT ?d) AS ?nd) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?st rdf:object <http://www.orpha.net/ORDO/Orphanet_791> ; rdf:predicate s:geneToTrait ; rdf:subject ?g ; s:weight ?w . OPTIONAL { ?g rdfs:label ?sym } }\\n  BIND(IRI(REPLACE(STR(?g), \\\"^http://www.ncbi.nlm.nih.gov/gene/\\\", \\\"http://identifiers.org/ncbigene/\\\")) AS ?rg)\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?rg <https://w3id.org/biolink/vocab/related_to> ?d . }\\n} GROUP BY ?sym ?g ?w ORDER BY DESC(?w) ?sym ?g LIMIT 25\"}",
+      "duration_s": 1.768,
+      "ok": true,
+      "error": null,
+      "row_count": 25,
+      "result": "{\"columns\":[\"sym\",\"g\",\"w\",\"nd\"],\"data\":[[\"CNGB1\",\"http://www.ncbi.nlm.nih.gov/gene/1258\",13.1,1],[\"RP1\",\"http://www.ncbi.nlm.nih.gov/gene/6101\",13.1,1],[\"TULP1\",\"http://www.ncbi.nlm.nih.gov/gene/7287\",13.1,2],[\"RHO\",\"http://www.ncbi.nlm.nih.gov/gene/6010\",12.8,6],[\"PDE6B\",\"http://www.ncbi.nlm.nih.gov/gene/5158\",12.0,4],[\"RP1L1\",\"http://www.ncbi.nlm.nih.gov/gene/94137\",11.9,1],[\"PDE6A\",\"http://www.ncbi.nlm.nih.gov/gene/5145\",11.6,1],[\"ABCA4\",\"http://www.ncbi.nlm.nih.gov/gene/24\",11.5,18],[\"CRX\",\"http://www.ncbi.nlm.nih.gov/gene/1406\",11.5,9],[\"PRPH2\",\"http://www.ncbi.nlm.nih.gov/gene/5961\",11.4,14],[\"ROM1\",\"http://www.ncbi.nlm.nih.gov/gene/6094\",11.1,1],[\"IMPG2\",\"http://www.ncbi.nlm.nih.gov/gene/50939\",10.9,3],[\"NRL\",\"http://www.ncbi.nlm.nih.gov/gene/4901\",10.8,4],[\"PRCD\",\"http://www.ncbi.nlm.nih.gov/gene/768206\",10.8,1],[\"CNGA1\",\"http://www.ncbi.nlm.nih.gov/gene/1259\",10.6,1],[\"RP2\",\"http://www.ncbi.nlm.nih.gov/gene/6102\",10.6,2],[\"LRAT\",\"http://www.ncbi.nlm.nih.gov/gene/9227\",10.5,15],[\"BBS2\",\"http://www.ncbi.nlm.nih.gov/gene/583\",10.4,6],[\"CRB1\",\"http://www.ncbi.nlm.nih.gov/gene/23418\",10.3,18],[\"SPATA7\",\"http://www.ncbi.nlm.nih.gov/gene/55812\",10.3,3],[\"AHI1\",\"http://www.ncbi.nlm.nih.gov/gene/54806\",10.2,11],[\"RPE65\",\"http://www.ncbi.nlm.nih.gov/gene/6121\",9.92,5],[\"GUCA1B\",\"http://www.ncbi.nlm.nih.gov/gene/2979\",9.9,1],[\"MAK\",\"http://www.ncbi.nlm.nih.gov/gene/4117\",9.75,1],[\"PCARE\",\"http://www.ncbi.nlm.nih.gov/gene/388939\",9.73,1]],\"count\":25,\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 1503,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "547 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 7,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 7,
+    "queries_ok": 7,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 74.608,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}
