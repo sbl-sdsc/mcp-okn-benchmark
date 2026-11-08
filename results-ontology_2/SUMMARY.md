@@ -56,12 +56,12 @@ of only calling the answer wrong.
 ![outcome-by-model.svg](outcome-by-model.svg)
 | Model | always exact | mean rate | mean F1 | ever exact | flaky |
 |---|---:|---:|---:|---:|---:|
-| Opus 5 | 10/12 | 92% | 0.97 | 12/12 | 2 |
-| Sonnet 5 | 6/12 | 69% | 0.82 | 10/12 | 4 |
-| Haiku 4.5 | 4/12 | 42% | 0.45 | 6/12 | 2 |
+| Opus 5 | 10/12 | 94% | 0.97 | 12/12 | 2 |
+| Sonnet 5 | 6/12 | 67% | 0.82 | 10/12 | 4 |
+| Haiku 4.5 | 4/12 | 36% | 0.45 | 5/12 | 1 |
 
 Opus is never permanently beaten: all twelve records are exact on at least one attempt. Sonnet
-never gets two records right; Haiku never gets six.
+never gets two records right; Haiku never gets seven.
 
 Splitting the corpus the way it was built to be split:
 
@@ -85,9 +85,9 @@ figure with them dropped.
 The outcome grid is binary. This one grades the wrong attempts in five bands, which matters here
 because §5 turns on the difference between a collapse and a one-row miss.
 
-**The near-miss band is where Opus and Sonnet's failures live, and Haiku's do not.** Opus's 3 wrong
-attempts include 2 at F1 >= 0.90; Sonnet's 11 include 5. Haiku has 1 of 21. Its wrong attempts are
-overwhelmingly hard zeros — 18 of 21 — which is what separates "expanded the hierarchy imperfectly"
+**The near-miss band is where Opus and Sonnet's failures live, and Haiku's do not.** Opus's 2 wrong
+attempts include 1 at F1 >= 0.90; Sonnet's 12 include 6. Haiku has 3 of 23. Its wrong attempts are
+overwhelmingly hard zeros — 18 of 23 — which is what separates "expanded the hierarchy imperfectly"
 from "did not expand it". Read alongside the root-term-only control in §4: a model that stops at the
 root does not score 0.9, it scores 0.
 
@@ -97,9 +97,9 @@ Three of the fourteen controls fired. What each model's wrong episodes reproduce
 
 | Model | stopped at the root term | matched the category word | unmatched | wrong episodes |
 |---|---:|---:|---:|---:|
-| Opus 5 | 0 | 0 | 3 | 3 |
-| Sonnet 5 | 3 | 0 | 8 | 11 |
-| Haiku 4.5 | 2 | 2 | 17 | 21 |
+| Opus 5 | 0 | 0 | 2 | 2 |
+| Sonnet 5 | 3 | 0 | 9 | 12 |
+| Haiku 4.5 | 2 | 2 | 19 | 23 |
 
 **`pankgraph-expand_hormonesecretion` is the sharpest record in the corpus.** Opus scores 3/3.
 Sonnet and Haiku both score 0/3, and both reproduce `hormonesecretion/A-root-term-only`: two rows
@@ -134,9 +134,9 @@ reader who stops there sees 0.933 for both models and infers a shared boundary c
 them actually has.
 
 The same caution applies to `oard-kg-expand_metabolic`, the only record no model answers reliably:
-Opus 1/3 at F1 0.96, Sonnet 2/3 at 0.98, Haiku 2/3 at 0.67. Counted by near-misses rather than by
-exact match, 2 of Opus's 3 wrong episodes and 5 of Sonnet's 11 clear precision and recall of 0.9 —
-against 1 of Haiku's 21.
+Opus 2/3 at F1 0.98, Sonnet 1/3 at 0.96, Haiku 0/3 at 0.62. Counted by near-misses rather than by
+exact match, 1 of Opus's 2 wrong episodes and 6 of Sonnet's 12 clear precision and recall of 0.9 —
+against 3 of Haiku's 23. (These figures use the corrected answer key; see §9.)
 
 ## 6. Where the time goes
 
@@ -174,9 +174,9 @@ nothing was re-run.
 
 | Model | ≤10s | ≤20s | ≤40s | ≤80s | no cap |
 |---|---:|---:|---:|---:|---:|
-| Opus 5 | 13 | 19 | 22 | 29 | **33** |
-| Sonnet 5 | 6 | 10 | 12 | 18 | **25** |
-| Haiku 4.5 | 4 | 5 | 8 | 9 | **15** |
+| Opus 5 | 14 | 20 | 23 | 30 | **34** |
+| Sonnet 5 | 6 | 10 | 11 | 17 | **24** |
+| Haiku 4.5 | 4 | 5 | 6 | 7 | **13** |
 
 ![budget-by-cost.svg](budget-by-cost.svg)
 
@@ -184,9 +184,9 @@ nothing was re-run.
 
 | Model | ≤$0.05 | ≤$0.10 | ≤$0.25 | ≤$0.50 | no cap |
 |---|---:|---:|---:|---:|---:|
-| Opus 5 | 0 | 0 | 4 | 23 | **33** |
-| Sonnet 5 | 0 | 1 | 8 | 22 | **25** |
-| Haiku 4.5 | 0 | 4 | 12 | 14 | **15** |
+| Opus 5 | 0 | 0 | 4 | 24 | **34** |
+| Sonnet 5 | 0 | 1 | 7 | 21 | **24** |
+| Haiku 4.5 | 0 | 4 | 10 | 12 | **13** |
 
 Episodes answered correctly and within the budget, out of 36.
 
@@ -209,9 +209,15 @@ resource.
 - **One episode hit the deadline.** Sonnet's `rdkg-exact_neurological` attempt 3 was killed at 900s.
   Its server time stopped early and its cost was never reported, so Sonnet's totals above are lower
   bounds.
-- **The unmatched wrong answers are unexplained.** 8 of Sonnet's 11 and 17 of Haiku's 21 wrong
+- **The unmatched wrong answers are unexplained.** 9 of Sonnet's 12 and 19 of Haiku's 23 wrong
   episodes reproduce no control. They are not keyword matching and not root-term-only; what they are
   needs reading the episodes, not the summary.
+- **One answer key was corrected after these runs, and all three are re-scored against it.**
+  `oard-kg-expand_metabolic` counted every rdkg `has_phenotype` object, so Fabry disease scored 94
+  features, one of them a disease. The key now counts only `biolink:PhenotypicFeature` objects, as the
+  question asks, giving 93. The episodes are unchanged; `okn-benchmark rescore` re-judged the stored
+  answers. Opus gains one attempt (1/3 → 2/3); Sonnet (2/3 → 1/3) and Haiku (2/3 → 0/3) lose them,
+  because their exact answers had counted the disease too.
 - **No paired baseline.** See §1 — there is nothing on disk to difference this against.
 
 ## 10. Reproducing it

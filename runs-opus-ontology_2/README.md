@@ -39,7 +39,7 @@ high count is reporting reliability as much as accuracy.
 
 | Condition | Questions | Attempts each | Always | Ever | Success rate | Flaky | Timed out |
 |---|---|---|---|---|---|---|---|
-| mcp-okn, all tools · KG named | 12 | 3 | 10/12 (83%) | 12/12 (100%) | 92% | 2 | — |
+| mcp-okn, all tools · KG named | 12 | 3 | 10/12 (83%) | 12/12 (100%) | 94% | 2 | — |
 
 ## How hard did it have to work?
 
@@ -154,7 +154,7 @@ Every column is a **per-attempt average**: *Exact* counts attempts that matched,
 
 | Condition | Exact | Order | F1 | Queries | Tools called | Wall | Server | Notes |
 |---|---|---|---|---|---|---|---|---|
-| mcp-okn, all tools · KG named | 1/3 ⚠ | ✗ | 0.96 | 5.3 | `sparql_query` ×5.3, `get_schema` ×2, `probe_namespaces` ×1.7, `get_join_strategy` ×1, `submit_csv` ×1 | 61s | 8s | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
+| mcp-okn, all tools · KG named | 2/3 ⚠ | ✗ | 0.98 | 5.3 | `sparql_query` ×5.3, `get_schema` ×2, `probe_namespaces` ×1.7, `get_join_strategy` ×1, `submit_csv` ×1 | 61s | 8s | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 
 _The answer key itself runs in 1.2s — the floor any agent query is judged against._
 

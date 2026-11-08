@@ -23,7 +23,7 @@ of them is the empty table.
 **Expansion separates the models, and the server's expansion tool is not what delivers it.**
 
 - **Opus 10/12 always exact, Sonnet 6/12, Haiku 4/12.** Opus is exact at least once on all twelve;
-  Sonnet never gets two records, Haiku never gets six.
+  Sonnet never gets two records, Haiku never gets seven.
 - **`expand_ontology_term` was called 0.06 times per record by Opus, 0.19 by Sonnet, and never once
   by Haiku.** Every model that succeeds writes `subClassOf*` into its own SPARQL. The tool this
   corpus is named for is not the mechanism behind any win.
@@ -48,12 +48,18 @@ of them is the empty table.
   MONDO categories, which is also the reference answer, so "stopped at the root" and "correctly
   returned nothing" are the same table. Only `hormonesecretion` has a non-empty root, and that is
   the one place A fired.
-- **Most wrong answers are unexplained.** 8 of Sonnet's 11 and 17 of Haiku's 21 wrong episodes match
+- **Most wrong answers are unexplained.** 9 of Sonnet's 12 and 19 of Haiku's 23 wrong episodes match
   no control.
 - **One 0/3 record is a near-miss, not a collapse.** Sonnet scores 0/3 on
   `rdkg-expand_musculoskeletal` at precision and recall 0.933 on all three attempts — one wrong row
   of fifteen. Haiku's 0/3 on the same record only looks alike in the record-level table: its
   per-attempt F1s are 0.933, 0.160 and 0.267.
+- **One answer key was corrected after these runs, and all three are re-scored against it.**
+  `oard-kg-expand_metabolic` counted every rdkg `has_phenotype` object, so Fabry disease scored 94
+  features, one of them a disease. The key now counts only `biolink:PhenotypicFeature` objects, as the
+  question asks, giving 93. The episodes are unchanged; `okn-benchmark rescore` re-judged the stored
+  answers. Opus gains one attempt (1/3 → 2/3); Sonnet (2/3 → 1/3) and Haiku (2/3 → 0/3) lose them,
+  because their exact answers had counted the disease too.
 - **One episode hit the 900s deadline** (Sonnet, `rdkg-exact_neurological` attempt 3), so Sonnet's
   server-time and cost totals are lower bounds.
 - **Haiku's score is not an ontology-specific weakness.** It misses 6 of 12 on the single-graph

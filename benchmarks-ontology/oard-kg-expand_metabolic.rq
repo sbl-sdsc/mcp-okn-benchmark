@@ -55,8 +55,16 @@ WHERE {
   # relationship two ways cannot be scored, because agents pick one route, answer consistently
   # within it, and disagree with any key that picked the other — which is what retired this
   # record's predecessor. See "The seventh criterion" in the corpus README.
+  #
+  # The type test is what the question's "phenotypic features" means, and it is not decorative.
+  # rdkg also points has_phenotype at 52 DISEASES, and one lands in this top 15: Fabry disease ->
+  # MONDO_0005066 "metabolic disease", which makes 94 objects but 93 features. The key used to
+  # count all 94, while 12 of the 15 Opus 5.5 attempts in the v0.3.0-to-perf4 runs typed the
+  # object and answered 93, a defensible reading scored as a miss. Counting features only gives
+  # the question one answer. (No other has_phenotype key in these corpora changes with the test.)
   GRAPH <https://purl.org/okn/frink/kg/rdkg> {
     ?disease bl:has_phenotype ?curatedPhenotype .
+    ?curatedPhenotype a bl:PhenotypicFeature .
   }
 }
 GROUP BY ?disease ?diseaseName

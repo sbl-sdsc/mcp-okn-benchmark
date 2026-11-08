@@ -58,7 +58,7 @@ li { margin:0 0 .4rem; }
 <h2>The short version</h2>
 <p><strong>Expansion separates the models, and the server's expansion tool is not what delivers it.</strong></p>
 <ul>
-<li><strong>Opus 10/12 always exact, Sonnet 6/12, Haiku 4/12.</strong> Opus is exact at least once on all twelve; Sonnet never gets two records, Haiku never gets six.</li>
+<li><strong>Opus 10/12 always exact, Sonnet 6/12, Haiku 4/12.</strong> Opus is exact at least once on all twelve; Sonnet never gets two records, Haiku never gets seven.</li>
 <li><strong><code>expand_ontology_term</code> was called 0.06 times per record by Opus, 0.19 by Sonnet, and never once by Haiku.</strong> Every model that succeeds writes <code>subClassOf*</code> into its own SPARQL. The tool this corpus is named for is not the mechanism behind any win.</li>
 <li><strong><code>pankgraph-expand_hormonesecretion</code> splits the field cleanly.</strong> Opus 3/3; Sonnet and Haiku both 0/3, both reproducing the <code>A-root-term-only</code> control — two rows against fifteen, everything annotated to the GO root term with no descent to child terms.</li>
 <li><strong>Effort runs opposite to accuracy.</strong> Haiku spends 2.3× Opus's endpoint time and 48% more SPARQL to score less than half as well. Cost inverts it: Haiku's arm cost $7.17 against Opus's $22.53, which is why the two budget readings order the models differently.</li>
@@ -69,8 +69,9 @@ li { margin:0 0 .4rem; }
 <li><strong>A standalone measurement, not a comparison.</strong> The <code>_2</code> matches <a href="../results-single_2/README.html"><code>results-single_2/</code></a> and <a href="../results-cross_2/README.html"><code>results-cross_2/</code></a> in settings — same server, same efforts, same attempt count — so the three studies are comparable with each other. Nothing here is differenced against an earlier ontology run.</li>
 <li><strong>One condition, so no ablation.</strong> Nothing here prices the tooling.</li>
 <li><strong>Five of fourteen controls cannot fire.</strong> <code>A-root-term-only</code> keys to the empty table for all five MONDO categories, which is also the reference answer, so "stopped at the root" and "correctly returned nothing" are the same table. Only <code>hormonesecretion</code> has a non-empty root, and that is the one place A fired.</li>
-<li><strong>Most wrong answers are unexplained.</strong> 8 of Sonnet's 11 and 17 of Haiku's 21 wrong episodes match no control.</li>
+<li><strong>Most wrong answers are unexplained.</strong> 9 of Sonnet's 12 and 19 of Haiku's 23 wrong episodes match no control.</li>
 <li><strong>One 0/3 record is a near-miss, not a collapse.</strong> Sonnet scores 0/3 on <code>rdkg-expand_musculoskeletal</code> at precision and recall 0.933 on all three attempts — one wrong row of fifteen. Haiku's 0/3 on the same record only looks alike in the record-level table: its per-attempt F1s are 0.933, 0.160 and 0.267.</li>
+<li><strong>One answer key was corrected after these runs, and all three are re-scored against it.</strong> <code>oard-kg-expand_metabolic</code> counted every rdkg <code>has_phenotype</code> object, so Fabry disease scored 94 features, one of them a disease. The key now counts only <code>biolink:PhenotypicFeature</code> objects, as the question asks, giving 93. The episodes are unchanged; <code>okn-benchmark rescore</code> re-judged the stored answers. Opus gains one attempt (1/3 → 2/3); Sonnet (2/3 → 1/3) and Haiku (2/3 → 0/3) lose them, because their exact answers had counted the disease too.</li>
 <li><strong>One episode hit the 900s deadline</strong> (Sonnet, <code>rdkg-exact_neurological</code> attempt 3), so Sonnet's server-time and cost totals are lower bounds.</li>
 <li><strong>Haiku's score is not an ontology-specific weakness.</strong> It misses 6 of 12 on the single-graph floor before any hierarchy is involved.</li>
 </ul>
