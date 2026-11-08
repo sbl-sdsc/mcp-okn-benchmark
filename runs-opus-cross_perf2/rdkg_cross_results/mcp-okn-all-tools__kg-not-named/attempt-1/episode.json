@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 62.66,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows, one per supporting study result.\n\n- **Disease:** Fabry disease has the same identifier in both graphs I used (MONDO_0010526). Its curated phenotypes come from the rare disease graph's \"has phenotype\" links. The health-record associations come from the Open Annotations for Rare Diseases (OARD) graph, which pairs diseases with phenotypes from electronic health records.\n- **Fabry disease only:** I kept only associations where Fabry disease itself is the subject.\n- **Infinite values:** Seizure (sample size 459) and Angiokeratoma corporis diffusum (427) have a log odds ratio of \"INF\". I kept them because a value is recorded. If infinite values don't count as a reported log odds ratio, drop those two and Myalgia (170) and Nausea and vomiting (180) are among the rows that would move into the top 10.\n- **Ties:** Fatigue and Hypertension both have a sample size of 328, so they're listed alphabetically.\n\nSome phenotypes, such as Fatigue and Vertigo, have more than one supporting study. Only their largest study made the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

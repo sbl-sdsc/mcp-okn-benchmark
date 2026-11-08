@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 71.72,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Eight diseases are both a health condition of at least one dataset and treated by at least one compound:\n\n| Disease | IRI | Datasets | Compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **How the two sides match:** In spoke-okn, every disease a compound treats is a DOID term (65 in all). The dataset catalogue (nde) records health conditions under four vocabularies: MONDO, DOID, HP and NCIT. As you asked, I matched only on the exact DOID IRI. I did not map MONDO, HP or NCIT terms across to DOID, and I did not include subtypes.\n- **What counts as a dataset:** Every nde record with a DOID health condition is typed `schema:Dataset`, so nothing was left out on that check.\n- **Disease names:** These are the labels spoke-okn gives each DOID term.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

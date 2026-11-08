@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 136.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. In total, 20 proteins qualify.\n\n| gene_symbol | protein | pathway_count |\n|---|---|---|\n| IL6 | http://purl.uniprot.org/uniprot/P05231 | 52 |\n| BCL2 | http://purl.uniprot.org/uniprot/P10415 | 46 |\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 45 |\n| CXCL8 | http://purl.uniprot.org/uniprot/P10145 | 21 |\n| NEFL | http://purl.uniprot.org/uniprot/P07196 | 7 |\n| SLPI | http://purl.uniprot.org/uniprot/P03973 | 5 |\n| IL1B | http://purl.uniprot.org/uniprot/P01584 | 4 |\n| SIGLEC1 | http://purl.uniprot.org/uniprot/Q9BZZ2 | 4 |\n| CTSB | http://purl.uniprot.org/uniprot/P07858 | 3 |\n| SREBF1 | http://purl.uniprot.org/uniprot/P36956 | 2 |\n\nThe cut at 10 splits a tie: STAT3 and THBD also appear in 2 pathways. SREBF1 makes the list only because it comes first alphabetically.\n\n- **Diagnostic biomarkers:** I counted biomarker records that use the `diagnostic_for` relation. Risk, prognostic and monitoring records were left out. The protein had to be linked by an above-normal or below-normal level.\n- **Key event targets:** AOP-Wiki doesn't link key events to UniProt directly. I went from each key event to its HGNC gene, then to that gene's UniProt match, and took the gene symbol from HGNC.\n- **Second link not used:** AOP-Wiki also tags key events with Protein Ontology terms. I didn't use those, so proteins reachable only that way are missing.\n- **Pathway count:** this is the number of distinct adverse outcome pathways containing at least one such key event.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 46.84,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases. Von Hippel-Lindau disease is far ahead with 288 diagnostic biomarkers. Second is rhizomelic chondrodysplasia punctata with 33. There's no tie at the cutoff: 10th place has 13 biomarkers and 11th has 12.\n\nHow I built it:\n- **Join:** the two graphs were matched directly on MONDO disease IRIs.\n- **Biomarker count:** distinct biomarkers linked to each disease by biomarkerkg's \"diagnostic for\" relation.\n- **Phenotype count:** distinct phenotypic features in oard-kg's EHR-derived disease-to-phenotype associations, where the disease is the subject.\n- **Disease names:** taken from oard-kg's labels.\n\nTwo diseases, rhizomelic chondrodysplasia punctata and chronic primary adrenal insufficiency, each have only one associated phenotype. They still meet your \"has associations\" condition, so they're included.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

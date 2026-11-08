@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 28.34,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 structures, ordered by separate-collection assay count, highest first.\n\n- **Shared structures:** The two sources have 27 UBERON organ and tissue terms in common. That matches the count the join recipe had already verified.\n- **Spaceflight repository counts:** I counted every distinct assay linked to the structure, with no filter on flown versus ground, vivarium or basal control.\n- **Separate-collection counts:** I counted only records typed as assays. The same structure attribute on that collection's studies was left out.\n- **Cell types:** None appear, because I only used the repository's link from assays to anatomy, which holds UBERON terms. Cell types sit on a separate link that I didn't use.\n- **Ties:** There were none in the top 10, so the IRI tie-break never applied.\n- **One borderline entry:** `UBERON_0000468` (second place) is \"multicellular organism\", meaning the whole body rather than a specific organ. Both sources record it as an anatomical structure, so I kept it. If you want only true organs and tissues, drop it and move the 11th term (`UBERON_0002106`, 356 / 120) into the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

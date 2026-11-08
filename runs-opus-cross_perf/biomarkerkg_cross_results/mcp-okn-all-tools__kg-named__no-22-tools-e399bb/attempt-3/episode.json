@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 222.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. IL6 is first with 52 distinct adverse outcome pathways, then BCL2 (46) and TP53 (45). The 10th place was a tie: SREBF1, STAT3 and THBD each have 2 pathways. SREBF1 made the list because its symbol comes first alphabetically.\n\nHow I matched the two graphs:\n- **Diagnostic proteins:** I kept biomarkerkg records whose role is \"diagnostic biomarker\" and dropped the risk, prognostic, monitoring and other roles. Records name their protein through one of two properties. I used both, which gives 78 and 7 distinct proteins.\n- **Joining to AOP-Wiki:** I turned each protein address from biomarkerkg into the matching UniProt address in AOP-Wiki. From there I followed the exact-match links to the HGNC gene entry, which also gave the gene symbol.\n- **Counting pathways:** I counted the distinct pathways that contain a key event naming that gene. Twenty proteins matched in total.\n\nA record could have the diagnostic role alongside other roles. I counted it as long as diagnostic was one of them.\n\nProtein accessions are full IRIs in the form `http://purl.uniprot.org/uniprot/…`, as biomarkerkg writes them.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

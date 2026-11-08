@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 39.46,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 processes; none of the counts were tied.\n\n- **Processes:** GCK's process annotations come from the pancreatic-islet graph (pankgraph). That graph doesn't label its GO terms as processes, functions or components, so I used the protein graph's (ProKN's) GO term types to keep only the 22 biological processes.\n- **Counts:** I counted distinct ProKN proteins linked to each process by the \"actively involved in\" relation only. I left out \"acts upstream of or within\" and the other GO relations.\n- **NOT annotations:** ProKN also stores its \"NOT involved\" annotations as ordinary links, so I removed every protein that has a NOT annotation for that process. The glucose homeostasis count is 91, which matches a pre-checked figure in the tool's notes on joining these two graphs. That figure would be 92 if the NOT annotations weren't removed.\n\n| process_name | process_iri | protein_count |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

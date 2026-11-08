@@ -1,0 +1,109 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"rdkg\"}",
+      "duration_s": 0.041,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"rdkg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"label\",\"description\",\"instances\"],\"data\":[[\"owl:ObjectProperty\",\"ObjectProperty\",\"The class of object properties. (source: OWL)\",7],[\"owl:Ontology\",\"Ontology\",\"The class of ontologies. (source: OWL)\",1],[\"biolink:AnatomicalEntity\",\"Anatomical Entity\",\"An anatomical structure or body part.\",96],[\"biolink:BiologicalProcess\",\"Biological Process\",\"A biological process.\",153],[\"biolink:ChemicalEntity\",\"Chemical Entity\",\"A chemical substance or entity.\",21],[\"biolink:ChemicalExposure\",\"Chemical Exposure\",\"An exposure to a chemical, represented as a risk or contributing factor for disease.\",474],[\"biolink:Disease\",\"Disease\",\"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",26106],[\"biolink:Drug\",\"Drug\",\"A drug or pharmaceutical agent used to treat disease.\",16875],[\"biolink:ExposureEvent\",\"Exposure Event\",\"An exposure event associated with disease.\",14],[\"biolink:Gene\",\"Gene\",\"A gene associated with disease, identified by its NCBI Gene identifier.\",9326],[\"biolink:PhenotypicFeature\",\"Phenotypic Feature\",\"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",11709],[\"biolink:SequenceVariant\",\"Sequence Variant\",\"A genomic sequence variant.\",7367],[\"biolink:Treatment\",\"Treatment\",\"A treatment or therapeutic intervention.\",227]],\"count\":13},\"predicates\":{\"columns\":[\"uri\",\"label\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#comment\",\"comment\",\"A descriptive comment or definition for an entity.\",\"owl:ObjectProperty\",\"xsd:string\",false,\"direct\",8,\"Ontology → string (1)\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"label\",\"A human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65009,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +8 more\"],[\"owl:versionInfo\",\"versionInfo\",\"Version information for the knowledge graph.\",\"owl:Ontology\",\"xsd:string\",false,\"direct\",1,\"\"],[\"http://www.w3.org/2004/02/skos/core#prefLabel\",\"prefLabel\",\"The preferred human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65001,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +6 more\"],[\"biolink:category\",\"category\",\"The Biolink category assigned to an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:id\",\"id\",\"The compact identifier (CURIE) of an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:contributes_to\",\"Contributes To\",\"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\"biolink:ChemicalExposure\",\"biolink:Disease\",false,\"direct\",4622,\"Disease → ChemicalExposure (2,304); Disease → Gene (14)\"],[\"biolink:associated_with\",\"Associated With\",\"A general association between a disease and a related entity such as a treatment.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",14,\"\"],[\"biolink:contraindicated_for\",\"Contraindicated For\",\"Indicates a drug or treatment that is contraindicated for a disease.\",\"biolink:Disease\",\"biolink:Drug\",false,\"direct\",61351,\"Drug → Disease (30,674); Treatment → Disease (3)\"],[\"biolink:disease_has_location\",\"Disease Has Location\",\"Relates a disease to the anatomical structure or biological process where it manifests.\",\"biolink:Disease\",\"biolink:AnatomicalEntity\",false,\"direct\",67,\"Disease → BiologicalProcess (2)\"],[\"biolink:gene_associated_with_condition\",\"Gene Associated With Condition\",\"Relates a gene to a disease condition.\",\"biolink:Disease\",\"biolink:BiologicalProcess\",false,\"direct\",32,\"Disease → Gene (14); Disease → AnatomicalEntity (3); Disease → ChemicalEntity (1)\"],[\"biolink:genetic_association\",\"Genetic Association\",\"A genetic association between a disease and a gene.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",546,\"\"],[\"biolink:has_mode_of_inheritance\",\"Has Mode Of Inheritance\",\"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",5216,\"\"],[\"biolink:has_onset\",\"Has Onset\",\"Relates a disease to its age or type of onset.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",11548,\"\"],[\"biolink:has_phenotype\",\"Has Phenotype\",\"Relates a disease to its associated phenotypes.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",480109,\"PhenotypicFeature → Disease (151,304); Disease → Disease (52)\"],[\"biolink:prevented_by\",\"Prevented By\",\"Relates a disease to a treatment that prevents it.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",74,\"\"],[\"biolink:related_to\",\"Related To\",\"A general association between entities.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",225579,\"Gene → Disease (80,335); Disease → Disease (64,584); Disease → BiologicalProcess (150); +3 more\"],[\"biolink:subclass_of\",\"Subclass Of\",\"Indicates a hierarchical relationship between diseases.\",\"biolink:Disease\",\"biolink:Disease\",false,\"direct\",142047,\"\"],[\"biolink:treats\",\"Treats\",\"Relates a drug to the disease it treats.\",\"biolink:Drug\",\"biolink:Disease\",false,\"direct\",39043,\"Treatment → Disease (455)\"],[\"biolink:causes_condition\",\"Causes Condition\",\"Relates a variant to the disease it causes.\",\"biolink:SequenceVariant\",\"biolink:Disease\",false,\"direct\",7971,\"\"],[\"biolink:has_gene\",\"Has Gene\",\"Relates a variant to its gene.\",\"biolink:SequenceVariant\",\"biolink:Gene\",false,\"direct\",7397,\"\"]],\"count\":21},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"label\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('rdkg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('rdkg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\"}",
+      "result_chars": 6380,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT ?moi ?l (COUNT(?d) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?d biolink:has_mode_of_inheritance ?moi . OPTIONAL {?moi <http://www.w3.org/2000/01/rdf-schema#label> ?l} } } GROUP BY ?moi ?l\"}",
+      "duration_s": 1.7,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"moi\",\"l\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/HP_0000006\",\"Autosomal dominant inheritance\",1923],[\"http://purl.obolibrary.org/obo/HP_0000007\",\"Autosomal recessive inheritance\",2560],[\"http://purl.obolibrary.org/obo/HP_0001427\",\"Mitochondrial inheritance\",39],[\"http://purl.obolibrary.org/obo/HP_0001426\",\"Multifactorial inheritance\",200],[\"http://purl.obolibrary.org/obo/HP_0001423\",\"X-linked dominant inheritance\",103],[\"http://purl.obolibrary.org/obo/HP_0001417\",\"X-linked inheritance\",388],[\"http://purl.obolibrary.org/obo/HP_0001450\",\"Y-linked inheritance\",3]],\"count\":7}",
+      "result_chars": 597,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT ?p ?l ?id WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?p a biolink:PhenotypicFeature ; <http://www.w3.org/2000/01/rdf-schema#label> ?l ; biolink:id ?id . FILTER(CONTAINS(LCASE(?l),\\\"sensorineural hearing\\\")) } }\"}",
+      "duration_s": 6.685,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\"columns\":[\"p\",\"l\",\"id\"],\"data\":[[\"http://purl.obolibrary.org/obo/HP_0000399\",\"Prelingual sensorineural hearing impairment\",\"HP:0000399\"],[\"http://purl.obolibrary.org/obo/HP_0000407\",\"Sensorineural hearing impairment\",\"HP:0000407\"],[\"http://purl.obolibrary.org/obo/HP_0000408\",\"Progressive sensorineural hearing impairment\",\"HP:0000408\"],[\"http://purl.obolibrary.org/obo/HP_0001757\",\"High-frequency sensorineural hearing impairment\",\"HP:0001757\"],[\"http://purl.obolibrary.org/obo/HP_0008504\",\"Moderate sensorineural hearing impairment\",\"HP:0008504\"],[\"http://purl.obolibrary.org/obo/HP_0008527\",\"Congenital sensorineural hearing impairment\",\"HP:0008527\"],[\"http://purl.obolibrary.org/obo/HP_0008573\",\"Low-frequency sensorineural hearing impairment\",\"HP:0008573\"],[\"http://purl.obolibrary.org/obo/HP_0008596\",\"Postlingual sensorineural hearing impairment\",\"HP:0008596\"],[\"http://purl.obolibrary.org/obo/HP_0008610\",\"Infantile sensorineural hearing impairment\",\"HP:0008610\"],[\"http://purl.obolibrary.org/obo/HP_0008615\",\"Adult onset sensorineural hearing impairment\",\"HP:0008615\"],[\"http://purl.obolibrary.org/obo/HP_0008619\",\"Bilateral sensorineural hearing impairment\",\"HP:0008619\"],[\"http://purl.obolibrary.org/obo/HP_0008625\",\"Severe sensorineural hearing impairment\",\"HP:0008625\"],[\"http://purl.obolibrary.org/obo/HP_0011474\",\"Childhood onset sensorineural hearing impairment\",\"HP:0011474\"],[\"http://purl.obolibrary.org/obo/HP_0011476\",\"Profound sensorineural hearing impairment\",\"HP:0011476\"],[\"http://purl.obolibrary.org/obo/HP_0025797\",\"Unilateral sensorineural hearing impairment\",\"HP:0025797\"],[\"http://purl.obolibrary.org/obo/HP_0040113\",\"Old-aged sensorineural hearing impairment\",\"HP:0040113\"]],\"count\":16}",
+      "result_chars": 1718,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nSELECT ?d ?name (COUNT(DISTINCT ?p) AS ?n) (COUNT(DISTINCT ?p2) AS ?nrev) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n ?d biolink:has_mode_of_inheritance <http://purl.obolibrary.org/obo/HP_0001427> .\\n { ?d biolink:has_phenotype <http://purl.obolibrary.org/obo/HP_0000407> } UNION { <http://purl.obolibrary.org/obo/HP_0000407> biolink:has_phenotype ?d }\\n OPTIONAL { ?d rdfs:label ?name }\\n OPTIONAL { ?d biolink:has_phenotype ?p . ?p a biolink:PhenotypicFeature }\\n OPTIONAL { ?p2 biolink:has_phenotype ?d . ?p2 a biolink:PhenotypicFeature }\\n} } GROUP BY ?d ?name ORDER BY DESC(?n) ?name ?d\"}",
+      "duration_s": 2.407,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\"columns\":[\"d\",\"name\",\"n\",\"nrev\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0100133\",\"mitochondrial complex I deficiency\",254,32],[\"http://purl.obolibrary.org/obo/MONDO_0015448\",\"mitochondrial complex III deficiency\",203,0],[\"http://purl.obolibrary.org/obo/MONDO_0009068\",\"cytochrome-c oxidase deficiency disease\",201,35],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\",\"retinitis pigmentosa\",176,119],[\"http://purl.obolibrary.org/obo/MONDO_0015470\",\"familial isolated dilated cardiomyopathy\",123,6],[\"http://purl.obolibrary.org/obo/MONDO_0009723\",\"Leigh syndrome\",117,107],[\"http://purl.obolibrary.org/obo/MONDO_0010789\",\"MELAS syndrome\",103,90],[\"http://purl.obolibrary.org/obo/MONDO_0012791\",\"mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria\",59,43],[\"http://purl.obolibrary.org/obo/MONDO_0016814\",\"maternally-inherited Leigh syndrome\",57,47],[\"http://purl.obolibrary.org/obo/MONDO_0010773\",\"mitochondrial myopathy with diabetes\",51,44],[\"http://purl.obolibrary.org/obo/MONDO_0010787\",\"Kearns-Sayre syndrome\",43,29],[\"http://purl.obolibrary.org/obo/MONDO_0011038\",\"cerebellar ataxia-areflexia-pes cavus-optic atrophy-sensorineural hearing loss syndrome\",42,25],[\"http://purl.obolibrary.org/obo/MONDO_0015283\",\"maternally-inherited cardiomyopathy and hearing loss\",30,25],[\"http://purl.obolibrary.org/obo/MONDO_0010790\",\"MERRF syndrome\",18,17],[\"http://purl.obolibrary.org/obo/MONDO_0010779\",\"mitochondrial non-syndromic sensorineural hearing loss\",12,0],[\"http://purl.obolibrary.org/obo/MONDO_0007852\",\"palmoplantar keratoderma-deafness syndrome\",6,5]],\"count\":16}",
+      "result_chars": 1640,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nSELECT ?d (COUNT(DISTINCT ?p) AS ?n) (SAMPLE(?f) AS ?fwd) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n ?d biolink:has_mode_of_inheritance <http://purl.obolibrary.org/obo/HP_0001427> .\\n ?d biolink:has_phenotype ?p .\\n OPTIONAL { ?d biolink:has_phenotype ?f . FILTER(?f = <http://purl.obolibrary.org/obo/HP_0000407>) }\\n} } GROUP BY ?d ORDER BY DESC(?n)\"}",
+      "duration_s": 0.239,
+      "ok": true,
+      "error": null,
+      "row_count": 35,
+      "result": "{\"columns\":[\"d\",\"n\",\"fwd\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0100133\",254,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0015448\",203,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0009068\",201,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\",176,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0015470\",123,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0009723\",117,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0010789\",103,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0010797\",97,null],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_10080_16394_15518\",87,null],[\"http://purl.obolibrary.org/obo/MONDO_0018002\",70,null],[\"http://purl.obolibrary.org/obo/MONDO_0010080\",61,null],[\"http://purl.obolibrary.org/obo/MONDO_0012791\",59,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0016814\",57,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_14152_11403_14042_14163_18901_12285\",55,null],[\"http://purl.obolibrary.org/obo/MONDO_0010773\",51,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0010787\",43,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0011038\",42,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0017320\",42,null],[\"http://purl.obolibrary.org/obo/MONDO_0010780\",39,null],[\"http://purl.obolibrary.org/obo/MONDO_0010788\",35,null],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_8422_14804_8785_16828_15194\",34,null],[\"http://purl.obolibrary.org/obo/MONDO_0016807\",34,null],[\"http://purl.obolibrary.org/obo/MONDO_0010794\",32,null],[\"http://purl.obolibrary.org/obo/MONDO_0015283\",30,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_12044_20791_7380_32904_18102_4686\",28,null],[\"http://purl.obolibrary.org/obo/MONDO_0007908\",27,null],[\"http://purl.obolibrary.org/obo/MONDO_0018861\",22,null],[\"http://purl.obolibrary.org/obo/MONDO_0020478\",19,null],[\"http://purl.obolibrary.org/obo/MONDO_0017917\",18,null],[\"http://purl.obolibrary.org/obo/MONDO_0019016\",18,null],[\"http://purl.obolibrary.org/obo/MONDO_0010790\",18,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0010792\",15,null],[\"http://purl.obolibrary.org/obo/MONDO_0010779\",12,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0007852\",6,\"http://purl.obolibrary.org/obo/HP_0000407\"],[\"http://purl.obolibrary.org/obo/MONDO_0010923\",4,null]],\"count\":35}",
+      "result_chars": 2825,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "923 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "sparql_query": 4,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 6,
+    "queries_run": 4,
+    "queries_ok": 4,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 11.073,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

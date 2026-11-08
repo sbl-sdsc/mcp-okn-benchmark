@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 25.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases.\n\n| Disease | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nThe two knowledge graphs were matched on MONDO disease IDs, and the file has the full disease IRIs.\n\n- **Biomarkers:** a biomarker counts if biomarkerkg records it as \"diagnostic for\" the disease. I didn't filter on the biomarker's class.\n- **Phenotypic features:** I counted the distinct features linked to the disease in oard-kg's disease-to-phenotype associations, where the disease is the subject.\n- **Names:** these come from oard-kg's disease labels.\n\nThere's a clear gap after 10th place: the next diseases (retinitis pigmentosa, sideroblastic anemia, scurvy) have 12 biomarkers each.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

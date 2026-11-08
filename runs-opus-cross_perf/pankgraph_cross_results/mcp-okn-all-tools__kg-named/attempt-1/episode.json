@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 60.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with GCK's top 10 biological processes, ranked by how many distinct proteins prokn records as involved in each.\n\n| Process | Protein count |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\n- **GCK's annotations:** pankgraph links GCK to 37 GO terms. 22 are biological processes; the other 15 are molecular functions or cellular components and were left out. Pankgraph doesn't say which kind each term is, so I took the term type and the process names from a third graph, ubergraph.\n- **What was counted:** only prokn's direct \"involved in\" relation, not \"acts upstream of or within\". Proteins that prokn records as NOT involved were removed, even though prokn also stores those as ordinary links.\n- **Check:** the glucose homeostasis count of 91 matches the figure in the tool's join notes. That figure was 92 before one protein recorded as NOT involved (SLC30A8) was removed.\n- **Ties:** none in the top 10, so the alphabetical tie-break rules weren't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

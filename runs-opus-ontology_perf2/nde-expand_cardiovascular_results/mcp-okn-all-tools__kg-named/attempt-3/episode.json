@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 30.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 cardiovascular conditions.\n\nTo build it, I took every condition classed under cardiovascular disorder (MONDO_0004995) in the ontology hierarchy. I kept the ones that have at least one dataset in nde and at least one EHR-derived disease-to-phenotypic-feature association in oard-kg, then counted distinct datasets per condition. 81 conditions qualified; cardiomyopathy leads with 384 datasets.\n\n- **Tie at the cutoff:** Mucocutaneous lymph node syndrome and angiosarcoma both have 33 datasets. The lower IRI won the tie, so mucocutaneous lymph node syndrome takes 15th place.\n- **Some entries aren't heart conditions:** Kaposi's sarcoma and adrenal cortex carcinoma appear because the ontology files them under cardiovascular disorder. I left them in rather than filter by hand.\n- **Common conditions don't appear:** There's no hypertension or heart failure. Most of the conditions with EHR associations in oard-kg are rare diseases, so the common ones didn't qualify.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

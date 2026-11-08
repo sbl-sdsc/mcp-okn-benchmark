@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 46.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 10 rows (columns: phenotype_name, phenotype_iri, total_sample_size, log_odds_ratio).\n\n- **Disease:** Fabry disease is http://purl.obolibrary.org/obo/MONDO_0010526 in both graphs I used.\n- **Curated phenotypes:** I took these from the Rare Disease Knowledge Graph, linked from Fabry disease to each phenotype. I kept phenotype terms only, which dropped one linked entry typed as a disease.\n- **Health-record associations:** These come from the Open Annotations for Rare Diseases graph. I kept only associations with Fabry disease as the subject and the phenotype as the object, where the supporting study result reports both a sample size and a log odds ratio. That gave 65 study-result rows, and I kept the 10 largest by sample size.\n- **Infinite values:** The top two rows (Seizure, 459; Angiokeratoma corporis diffusum, 427) have a log odds ratio stored as \"INF\". I left that value as stored rather than dropping those rows.\n- **Ties:** Fatigue and Hypertension both have 328 and are ordered alphabetically.\n- **Repeated phenotypes:** Some phenotypes, such as Fatigue and Vertigo, have more than one study result. Only their largest-sample result made the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

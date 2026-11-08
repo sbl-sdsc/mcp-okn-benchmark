@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 32.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 chemicals, ranked by how many distinct locations each was detected at. Toluene leads with 5,059 locations, then Ammonia (4,763) and Naphthalene (4,256), down to Chloroform (3,651) in 10th place.\n\n- **Detections:** a detection is a \"found in\" link from a chemical to an administrative area in spoke-okn.\n- **Matching:** chemicals were matched to prokn's ChEMBL compound catalogue on InChIKey, a standard code for a chemical structure. That InChIKey is the shared identifier column. Molecular weight comes from prokn.\n- **Names:** I used spoke-okn's names, because many prokn labels are just ChEMBL codes such as \"CHEMBL9113\".\n- **Ties:** none of the top 10 share a location count, so the alphabetical and InChIKey tie-breaks didn't come into play.\n- **Coverage:** only the direct InChIKey match was used. A wider route through another graph (babel) links roughly twice as many spoke-okn chemicals to prokn, but it doesn't match on structure, so I didn't use it.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

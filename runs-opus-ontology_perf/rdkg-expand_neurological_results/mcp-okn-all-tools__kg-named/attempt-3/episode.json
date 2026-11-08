@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 70.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 leads with 68 expression contrasts, followed by DYSF (53) and LDLR (49). GATM fills the 15th slot: it ties with HNF4A and OTOF at 26 contrasts and comes first by symbol.\n\nHow the table was built:\n- **Causal genes:** only genes with a variant on record as causing the disease in rdkg. Genes listed only as associated with a disease or contributing to it were left out.\n- **Neurological involvement:** a disease counts if at least one of its recorded phenotypes falls under \"Abnormality of the nervous system\" in the Human Phenotype Ontology (HP:0000707, the term and everything under it). On that basis, 78 causal genes cause 101 such diseases.\n- **Feature and disease counts:** these cover only the neurological phenotypes and only the diseases that have at least one. A gene's other diseases and non-neurological features aren't counted.\n- **Expression:** I matched genes on their NCBI Gene ID and kept results from Homo sapiens studies with |log2 fold change| ≥ 2 and adjusted p < 1e-10. Each contrast is one Gene Expression Atlas assay. 75 genes passed the filter.\n\nThree things to check before relying on it:\n- **Phenotype direction:** rdkg stores some disease–phenotype links in reverse (phenotype → disease). I counted both directions, so a few features may come only from those reversed links.\n- **Disease-specific relevance:** the expression filter applies to any human experiment, not just ones on that gene's disease. So a strong fold change for LDLR or BRCA1 may come from an unrelated study.\n- **Thin neurological evidence for some genes:** RUNX1 and ANO5 each have just one neurological feature, so their neurological link is weak.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

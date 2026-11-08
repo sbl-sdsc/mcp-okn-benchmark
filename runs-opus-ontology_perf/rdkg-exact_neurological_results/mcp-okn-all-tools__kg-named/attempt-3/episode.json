@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 107.09,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row, because no gene meets your criteria.\n\n- **Neurological involvement:** I matched this to the phenotype term \"Abnormality of the nervous system\" (http://purl.obolibrary.org/obo/HP_0000707). I used that term alone, with no subtypes, as you asked. In rdkg, 183 diseases are linked to it.\n- **Causal genes:** 211 diseases in rdkg have a variant on record as causing them, each linked to a gene.\n- **Overlap:** none of those 211 diseases are among the 183. That means there are no causal genes to look up in the Gene Expression Atlas, so I never ran the expression filter (|log2FC| ≥ 2, adjusted p < 1e-10).\n\nThe empty result comes from the exact-term restriction. If you allowed the term's descendants (such as \"Abnormal nervous system physiology\" or \"Abnormal nervous system morphology\"), the overlap would very likely not be empty.\n\nColumns submitted: gene_symbol, neurological_feature_count, disease_count, contrast_count, max_abs_log2fc.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

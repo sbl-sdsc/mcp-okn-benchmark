@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 71.3,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 ranks first with 68 contrasts, followed by DYSF (53) and LDLR (49). Tied genes are ordered by symbol: ADA, BRCA1 and MYO7A at 32, and FBN1 and RUNX1 at 27. The ranking stops at GATM with 26 contrasts, but HNF4A and OTOF also have 26 and fall just outside the 15.\n\nHow I defined each piece:\n- **Causal gene:** a gene has a variant recorded in rdkg as *causing* a disease. I didn't count genes that are only listed as associated with a disease or contributing to it. Only 94 genes in rdkg meet this.\n- **Neurological involvement:** a disease counts if it has at least one recorded phenotype under \"Abnormality of the nervous system\" (HP:0000707) or any of its subterms. 78 of the 94 causal genes cause at least one such disease.\n- **Feature and disease counts:** the feature count is the number of distinct neurological phenotypes across the qualifying diseases a gene causes. The disease count only includes diseases with neurological involvement, not every disease the gene causes.\n- **Expression:** I only used *Homo sapiens* studies from the Expression Atlas. I matched genes between the two graphs on their NCBI Gene ID. A contrast counts when the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. The contrast count is the number of distinct comparisons that pass, and the last column is the largest absolute log2 fold change among them.\n\nEvery disease in rdkg is a rare disease, so I didn't apply a separate rarity filter. The neurological filter is fairly loose: a disease qualifies on even one nervous-system phenotype. That's why genes like ADA, ANO5 and RUNX1 make the list with only one or two neurological features recorded.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

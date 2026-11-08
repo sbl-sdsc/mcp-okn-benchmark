@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 49.02,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene ranks first at 5,059 locations, and Chloroform is tenth at 3,651.\n\n- **How the graphs were joined:** I took chemicals from spoke-okn whose identifiers are InChIKey links and counted their distinct locations from spoke-okn's \"found in\" records. I then matched each InChIKey to the drug catalogue in prokn (DrugCentral), which stores the InChIKey as plain text.\n- **Columns:**\n  - **Chemical name:** from spoke-okn.\n  - **Structure identifier:** the shared InChIKey, as a plain string rather than an IRI.\n  - **Molecular weight:** from prokn.\n- **Ties:** none of the top 10 tie on location count, so the alphabetical and identifier tie-breaks never came into play.\n- **Assumption:** I counted only spoke-okn chemicals identified by InChIKey, because that is the only key prokn can match on. Chemicals identified some other way couldn't be matched and aren't included.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

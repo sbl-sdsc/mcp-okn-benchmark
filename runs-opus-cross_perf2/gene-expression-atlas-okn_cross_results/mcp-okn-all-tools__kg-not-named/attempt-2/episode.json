@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 49.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 genes as a CSV.\n\n| gene_symbol | gene_iri | log2fc | adj_p_value | beta_cell_direction |\n|---|---|---|---|---|\n| INHBA | https://www.ncbi.nlm.nih.gov/gene/3624 | 4.9 | 4.19287e-14 | Upregulated in T1D |\n| JADE1 | https://www.ncbi.nlm.nih.gov/gene/79960 | 3.4 | 3.31651e-57 | Upregulated in T1D |\n| ZNF608 | https://www.ncbi.nlm.nih.gov/gene/57507 | 3.4 | 8.22151e-65 | Upregulated in T1D |\n| HIVEP1 | https://www.ncbi.nlm.nih.gov/gene/3096 | 3.3 | 5.98667e-32 | Upregulated in T1D |\n| PNN | https://www.ncbi.nlm.nih.gov/gene/5411 | 3.3 | 7.64673e-24 | Downregulated in T1D |\n| RNF6 | https://www.ncbi.nlm.nih.gov/gene/6049 | 3.3 | 5.42567e-27 | Downregulated in T1D |\n| CTTNBP2NL | https://www.ncbi.nlm.nih.gov/gene/55917 | 3.2 | 1.89717e-40 | Upregulated in T1D |\n| MAML2 | https://www.ncbi.nlm.nih.gov/gene/84441 | 3.2 | 3.26593e-37 | Downregulated in T1D |\n| ONECUT2 | https://www.ncbi.nlm.nih.gov/gene/9480 | 3.1 | 7.83287e-30 | Upregulated in T1D |\n| ZC3H12C | https://www.ncbi.nlm.nih.gov/gene/85463 | 3.1 | 9.09257e-47 | Upregulated in T1D |\n\n- **Sources:** the expression results come from the Gene Expression Atlas graph. The up/down direction in beta cells comes from PanKgraph, which records it for beta cells (CL_0000169) as \"Upregulated in T1D\" or \"Downregulated in T1D\".\n- **How the sources were joined:** genes were matched on Ensembl ID. The gene IRI is the one the study's results point to, which is an NCBI Gene IRI for each of these genes.\n- **Study mismatch:** E-MTAB-5477 is an RNA-seq study of P-bodies purified from HEK293 cells, a kidney-derived cell line. It has nothing to do with diabetes or the pancreas, so this is a gene-level overlap only.\n- **Size:** 623 study results passed the adjusted p-value cutoff and have a recorded beta-cell direction. There were no ties at the 10th place, so the cutoff is clean.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

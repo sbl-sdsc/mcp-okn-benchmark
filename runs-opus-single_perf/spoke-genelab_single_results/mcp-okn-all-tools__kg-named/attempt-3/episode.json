@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 30.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 genes as a CSV with `submit_csv`.\n\nThe assay I used is `https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-244-57da8b7ca3c3b4af08d72a00029a2c70`. It's the only OSD-244 assay with spaceflight as the first group and ground control as the second where both groups have the same other factors: \"Upon euthanasia\", \"On Earth\" and \"~30 day\". Each of the other spaceflight-first assays has a factor in one group that the other lacks, such as \"On ISS\" versus \"On Earth\" or \"~60 day\" versus \"~30 day\". I did this check by reading each assay's factor lists directly, not with the `get_valid_contrasts` tool.\n\nThe top gene, Trav7d-2, has a log2 fold change of 20.53, far above the next one (Sftpc at 9.37). I left it in, but a value that large is often a quirk of very low read counts rather than a real effect.\n\n| gene_symbol | gene_iri | log2fc | adj_p_value |\n|---|---|---|---|\n| Trav7d-2 | http://www.ncbi.nlm.nih.gov/gene/100042410 | 20.5265 | 0.00798883 |\n| Sftpc | http://www.ncbi.nlm.nih.gov/gene/20389 | 9.37254 | 0.00630548 |\n| Cldn18 | http://www.ncbi.nlm.nih.gov/gene/56492 | 6.76904 | 0.0113795 |\n| Sftpb | http://www.ncbi.nlm.nih.gov/gene/20388 | 6.76578 | 0.0103936 |\n| Cxcl15 | http://www.ncbi.nlm.nih.gov/gene/20309 | 6.35094 | 0.0163216 |\n| Slc34a2 | http://www.ncbi.nlm.nih.gov/gene/20531 | 5.12845 | 0.00708907 |\n| Prss27 | http://www.ncbi.nlm.nih.gov/gene/213171 | 5.01079 | 0.00498665 |\n| Dbh | http://www.ncbi.nlm.nih.gov/gene/13166 | 4.99222 | 0.00961535 |\n| Ly6g6c | http://www.ncbi.nlm.nih.gov/gene/68468 | 4.33885 | 0.0114948 |\n| Lamp3 | http://www.ncbi.nlm.nih.gov/gene/239739 | 4.28941 | 0.0116189 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

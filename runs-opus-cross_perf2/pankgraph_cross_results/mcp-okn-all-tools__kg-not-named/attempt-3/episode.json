@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 40.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins are recorded as involved in each.\n\n| Process | Process IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Gene annotations:** GCK's GO terms come from PanKgraph, the pancreatic-islet graph (gene ENSG00000106633). That graph doesn't say which branch of GO a term belongs to, so I kept the biological processes using the GO ontology (Ubergraph), which also gave the names. 22 of GCK's terms are processes.\n- **Protein counts:** These come from ProKN. Only its \"actively involved in\" relation counts, which is how it stores GO's \"involved in\". The weaker relations, like \"acts upstream of or within\", are left out.\n- **NOT annotations:** ProKN stores \"NOT involved\" annotations as ordinary positive links and marks them only on a separate record. I dropped those. The tool's own reference figure is 91 proteins for glucose homeostasis once they're removed (92 with them), and my result matches that.\n- **Ties:** There were none in the top 10. Rank 10 has 25 proteins and the next process has 21.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

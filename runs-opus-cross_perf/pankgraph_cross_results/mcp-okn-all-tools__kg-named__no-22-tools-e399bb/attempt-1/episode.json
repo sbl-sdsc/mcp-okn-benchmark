@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 98.66,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 processes as a CSV with columns process_name, process_iri and protein_count. Carbohydrate metabolic process ranks first with 173 proteins and carbohydrate phosphorylation is tenth with 25. There were no ties.\n\n- **GCK's processes (pankgraph):** GCK is gene ENSG00000106633. Pankgraph links it to GO terms but doesn't say which are biological processes, so I kept only the terms that prokn labels as \"Biological Process\". That left 22 processes.\n- **Protein counts (prokn):** I counted distinct proteins with an \"involved in\" record for each process. Prokn stores this as the biolink relation `actively_involved_in`; I left out \"acts upstream of or within\" and the other weaker links.\n- **NOT records:** Prokn marks these as negative assertions. I dropped any protein that has one for that process, even if it also has a positive record.\n- **What counts as a protein:** Protein isoforms (e.g. P30613-2) have their own IDs in prokn, so each isoform counts as a separate protein. Counts are not limited to human; proteins from all species are included.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 56.95,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 10 rows: phenotype name, phenotype IRI, total sample size and log odds ratio.\n\n- **Curated features:** I took Fabry disease's phenotypes from rdkg's `has_phenotype` links.\n- **Health-record match:** I kept only those that also appear in an oard-kg association with Fabry disease itself as the subject and the phenotype as the object, where the study result reports both a total sample size and a log odds ratio.\n- **Ranking:** 65 study results matched, sorted by sample size, then phenotype name, then IRI. Fatigue and Hypertension tie at 328 and are in alphabetical order. No other ties fall inside the top 10.\n\nThe top two rows, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio of `INF` (infinite) in the source data. I kept that value as it is.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

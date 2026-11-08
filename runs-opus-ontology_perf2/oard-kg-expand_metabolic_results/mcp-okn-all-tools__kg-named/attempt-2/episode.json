@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 43.48,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 15 inborn errors of metabolism that appear in both graphs, ranked by the health-record count. No two diseases tied, so the IRI tie-break never applied. Mucolipidosis type II is first by a wide margin: 2,880 distinct features in the health records against 143 curated ones.\n\nHow I built it:\n- **Disease set:** every disease filed under \"inborn errors of metabolism\" in the MONDO disease ontology (MONDO_0019052), including the term itself.\n- **Health-record count:** distinct phenotypic features linked to each disease in oard-kg.\n- **Curated count:** distinct features linked from each disease to a phenotype in rdkg.\n\nDecision for you: rdkg also stores about 151,000 links pointing the other way, from a feature to a disease. I left these out because some point from inheritance terms like \"autosomal recessive inheritance\", and I didn't check whether they repeat the forward links. Including them could raise the curated counts.\n\nThe list includes a few diseases that MONDO files under inborn errors of metabolism but you might not expect there, such as histiocytoid cardiomyopathy and Leber hereditary optic neuropathy.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

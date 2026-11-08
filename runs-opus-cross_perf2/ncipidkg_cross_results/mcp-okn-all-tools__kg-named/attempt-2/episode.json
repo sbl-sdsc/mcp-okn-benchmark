@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 31.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 proteins by variant count.\n\n- **How I matched:** I took the relationships in ncipidkg tagged with protein ubiquitination (GO_0016567) where both sides are proteins. I then counted each protein's distinct natural sequence variants in prokn, using only the accession that protein has in ncipidkg. I did not follow the alias links (`owl:sameAs`) to other accessions.\n- **What this leaves out:** the graph notes say many proteins in these relationships are recorded under a secondary or TrEMBL accession. Those proteins have variants only under their canonical accession, so they drop out of this list.\n- **Results:** TP53 (P04637) far outranks the rest with 1,363 variants. INSR has 82 and PIK3CA has 51.\n- **Ties:** ATR and TGFBR1 both have 21 variants. ATR takes 10th place because it comes first alphabetically, so TGFBR1 is just outside the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

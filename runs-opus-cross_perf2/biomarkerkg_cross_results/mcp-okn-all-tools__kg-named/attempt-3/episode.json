@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 60.87,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins: IL6 (52 pathways), BCL2 (46), TP53 (45), CXCL8 (21), NEFL (7), SLPI (5), IL1B (4), SIGLEC1 (4), CTSB (3) and SREBF1 (2).\n\n- **Tie at 10th place:** SREBF1, STAT3 and THBD all have 2 pathways. SREBF1 made the cut because it comes first alphabetically, so STAT3 and THBD were left out.\n- **Selection:** I took proteins whose biomarker record is marked \"diagnostic for\" a disease. In biomarkerkg, those proteins are flagged by an above-normal level (78 proteins) or a below-normal level (7). Twenty of them are also key-event targets in AOP-Wiki.\n- **Pathway counts:** these are distinct pathways that list the key event as a key event, initiating event or adverse outcome. Counting by the key events' \"part of\" links instead gave the same numbers.\n- **Gene symbols:** these come from AOP-Wiki's HGNC identifiers, because biomarkerkg only stores full protein names.\n- **Accessions:** I gave plain UniProt accessions (e.g. P05231) rather than full web addresses. I read an accession as an identifier, not an IRI. If you want the full form, it's `http://purl.uniprot.org/uniprot/P05231`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

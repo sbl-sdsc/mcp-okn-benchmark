@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 49.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only two genes pass both cutoffs, so the table has 2 rows rather than 15:\n\n| symbol | go_term | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Process term:** I used \"hormone secretion\" (GO_0046879) exactly, with no sub-processes. In pankgraph, five islet genes are annotated directly to it: LTBP4, GHRHR, GLP1R, CREB1 and FFAR4.\n- **Human experiments:** I counted only contrasts from Gene Expression Atlas studies whose organism is recorded as Homo sapiens. Each contrast was counted once per gene.\n- **Genes that dropped out:** GHRHR reaches an absolute log2 fold change of 6.4, but not in any contrast with an adjusted p-value below 1e-20. LTBP4 (4.7) and CREB1 (3.3) never reach a fold change of 6.\n- **Max fold change:** this is the largest value among the contrasts that passed both cutoffs. GLP1R's 7.1 is below its overall peak of 8.7, which came from a contrast that missed the p-value cutoff.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

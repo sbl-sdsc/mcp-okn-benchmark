@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 46.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: 40 biomarker-and-specimen pairs, sorted by specimen name, then biomarker name, then biomarker IRI.\n\n- **Diagnostic only:** I matched only biomarkers linked to \"cirrhosis of liver\" (`http://purl.obolibrary.org/obo/MONDO_0005155`) by the graph's \"diagnostic for\" relationship. Risk, prognosis and status links use separate relationships, so they aren't included.\n- **Exact term only:** narrower liver terms, such as fatty liver disease, weren't included.\n- **Unnamed sample source left out:** two pairs were dropped, both pointing to `http://purl.obolibrary.org/obo/0000232`, which has no name in the graph. Those are the alanine aminotransferase biomarker BB2879-6 and the aspartate aminotransferase biomarker BB2891-2. Every other matching biomarker has at least one named sample source.\n- **Odd entries kept as recorded:** many biomarker names carry a \"[biomarker_term_in_review]\" tag. One name is just \"Decreased\" (BB2728-3). Some specimens look unlikely for this disease, such as semen, amniotic fluid and cerebrospinal fluid. I didn't filter any of these out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

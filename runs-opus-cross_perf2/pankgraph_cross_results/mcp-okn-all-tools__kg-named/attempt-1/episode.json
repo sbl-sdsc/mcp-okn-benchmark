@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 54.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. GCK has 22 biological processes in total that ProKN (the protein graph, prokn) also records as \"involved in\".\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\nHow I got there:\n- **GCK's terms:** I took every Gene Ontology term pankgraph links to GCK. Pankgraph doesn't say which terms are processes, so I kept only the ones ProKN files as \"Biological Process\".\n- **\"Involved in\":** I counted only ProKN's `actively_involved_in` link, which I took to be GO's \"involved in\". I left out \"acts upstream of or within\" and the other weaker links.\n- **NOT annotations:** ProKN also stores its \"NOT involved\" records as ordinary links, so I removed those by hand. The glucose homeostasis count of 91 matches the figure in the join notes, which say SLC30A8 would wrongly make it 92.\n\nThere are no ties in the top 10, so the alphabetical tie-break didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

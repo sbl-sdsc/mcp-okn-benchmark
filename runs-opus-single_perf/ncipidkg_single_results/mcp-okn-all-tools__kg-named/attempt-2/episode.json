@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 42.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. It lists 87 source/target protein pairs whose relationships are annotated with the protein SUMOylation process (GO:0016925), each with its evidence count.\n\n- **What matched:** 90 relationship records in ncipidkg carry the SUMOylation annotation. In all of them, both ends are proteins, and every relationship is of the \"directly regulates\" type.\n- **Repeated pairs:** Three pairs are described by two records each: CDKN2A→TP53 (3), CDKN2A→MDM2 (2) and CDKN2A→TP63 (2). In each case both records give the same count, so each pair appears once with that count. That accounts for 90 records becoming 87 rows.\n- **Sort order:** Rows are sorted by evidence count, highest first, from PIAS1→MYC (21) and SUMO1→NR3C1 (18) down to several pairs with 1. Ties are ordered by source symbol, then target symbol.\n- **One pair in both directions:** TBL1X→TBL1XR1 and TBL1XR1→TBL1X each have a count of 2. I kept them as two rows because the source and target differ.\n\nThe table uses the protein symbols the graph stores as labels, not UniProt IRIs, since you asked for symbols.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

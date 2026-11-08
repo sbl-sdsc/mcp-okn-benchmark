@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 63.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a 10-row CSV with the top genes by log2 fold change. Seven are upregulated in type 1 diabetes in beta cells and three (PNN, RNF6, MAML2) are downregulated.\n\n- **Study results:** E-MTAB-5477 has one comparison in the expression atlas graph: P-bodies against the pre-sorted fraction in HEK293 cells. I kept its results with an adjusted p-value at or below 0.05. Each result points at an NCBI gene IRI, and those are the IRIs in the file.\n- **Beta-cell direction:** pankgraph records \"Upregulated in T1D\" or \"Downregulated in T1D\" for \"Beta Cell\" (`http://purl.obolibrary.org/obo/CL_0000169`). It also has records for other islet cell types, which I left out.\n- **Matching genes:** pankgraph identifies genes by Ensembl ID, not NCBI. I matched on the Ensembl ID that the expression atlas stores for each gene. For all 10 genes, the atlas symbol is the same as pankgraph's label.\n- **Ties:** 623 matched rows passed the filters. Rank 10 is ZC3H12C (log2 fold change 3.1), and the next value is 3.0, so no tie crosses the cut-off. Within each tie, genes are in alphabetical order.\n\nSome genes have more than one symbol in the expression atlas (for example RESF1/KIAA1551), so they would appear twice further down the list. None of those are in the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

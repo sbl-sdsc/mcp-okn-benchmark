@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 227.36,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows. The top three genes (CNGB1, RP1 and TULP1) tie at a weight of 13.1. RHO comes next at 12.8, and PRPH2 is tenth at 11.4. There is no tie at the cut-off, since the next gene, ROM1, scores 11.1.\n\nHow the result was built:\n- **Trait:** retinitis pigmentosa is Orphanet_791 in digcfdekg. All the weights are the PIGEAN combined score on its gene-to-trait links.\n- **Disease count:** in rdkg, a gene's count is the number of distinct disease entries linked to it directly. Every gene I checked was linked only through `related_to`, which runs in both directions. I didn't count genes that reach a disease only through a ClinVar variant (`has_gene` plus `causes_condition`). None of the genes I looked at had such links, so the counts shouldn't change.\n- **Gene IRI:** I used digcfdekg's form (`http://www.ncbi.nlm.nih.gov/gene/N`). rdkg writes the same gene as `http://identifiers.org/ncbigene/N`, and I converted between the two to match genes across the graphs.\n- **Top 10 check:** I matched genes against rdkg for the 21 highest-weighted retinitis pigmentosa genes. All 21 had at least one disease entry, so no gene was dropped from the top 10.\n\nTwo of the 21 genes I checked have particularly broad disease links: ABCA4 and CRB1 each link to 18 disease entries.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

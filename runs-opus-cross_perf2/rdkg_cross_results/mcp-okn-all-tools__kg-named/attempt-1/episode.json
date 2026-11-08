@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 46.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with 10 rows plus a header row.\n\n- **Two rows have an infinite log odds ratio:** Seizure and Angiokeratoma corporis diffusum show `INF`. I copied this value exactly as the data stores it.\n- **One tie:** Fatigue and Hypertension both have a total sample size of 328, so they are ordered alphabetically.\n\nTo get these rows, I took Fabry disease (`http://purl.obolibrary.org/obo/MONDO_0010526`) and its 94 curated phenotypes in rdkg. I kept only those with an electronic-health-record association with Fabry disease itself in oard-kg, in either direction. Each supporting study result also had to report both a total sample size and a log odds ratio. That left 65 study results, and I kept the 10 with the largest total sample size.\n\nSeveral phenotypes outside the top 10 have more than one supporting study result, such as Fatigue with a second result of 67. Each of those study results counts as its own row.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 35.28,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene was found at the most distinct locations (5,059), followed by Ammonia (4,763) and Naphthalene (4,256). Chloroform is 10th with 3,651.\n\n- **Where the data comes from:** chemicals and their locations come from the SPOKE-OKN graph, using its \"found in location\" links. The compound catalogue is ProKN's ChEMBL compounds, which supply the molecular weights.\n- **How they're matched:** I matched the two on the InChIKey, which is the structure identifier in the second column. Chemical names are SPOKE-OKN's labels.\n- **Counts:** each count is the number of distinct locations. Locations include ZIP codes, cities, counties, states and countries, and they overlap, so a chemical found in a ZIP code may also be counted at its county.\n\nI used only the direct InChIKey match, which covers 143 chemicals. A wider route through an identifier-mapping graph reaches about 278, but it doesn't match on structure, so I left it out.\n\nThere were no ties in the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 27.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 structures. 27 UBERON structures (organs and tissues, no cell types) appear in both sources.\n\n| Structure IRI | Repository assays | Collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Spaceflight repository (spoke-genelab):** I counted every assay linked to the structure, with no filter on flown versus ground, vivarium or basal control.\n- **Separate collection (gene-expression-atlas-okn):** I counted only records typed as assays, so studies carrying the same attribute are left out.\n- **Overlap check:** the 27 shared structures match the number the server's precomputed join recipe expects.\n\nUBERON_0000468 (second row) is \"multicellular organism\", so it means whole-organism samples rather than a specific organ or tissue. I kept it because both sources record it as an anatomical structure. If you'd rather exclude it, the next structure in line is UBERON_0002106 (356 repository assays, 120 collection assays).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

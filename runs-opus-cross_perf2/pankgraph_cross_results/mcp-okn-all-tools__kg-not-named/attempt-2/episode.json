@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 64.28,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 biological processes for GCK, ranked by protein count.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\n- **Sources:** GCK's process annotations come from the pancreatic-islet graph (pankgraph). The protein counts come from a separate protein graph (ProKN). The two are joined on the GO term ID.\n- **Which terms count as processes:** ProKN labels each GO term as a biological process, molecular function or cellular component, and I kept only the processes. GCK has 22 processes with at least one involved protein; the CSV holds the top 10.\n- **\"Involved in\" only:** ProKN stores GO \"involved in\" as the predicate `actively_involved_in`, and I counted only that. Weaker links such as \"acts upstream of or within\" are left out.\n- **NOT annotations:** ProKN also stores its \"NOT involved\" records as ordinary positive links. I removed any protein with a \"NOT involved\" record for that process. This matters: without it, glucose homeostasis would count 92, wrongly including SLC30A8. The 91 I got matches the figure in the tool's documented join recipe.\n- **What counts as a protein:** I counted every distinct subject of these links, so a few protein isoforms may be counted alongside the main protein entries.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

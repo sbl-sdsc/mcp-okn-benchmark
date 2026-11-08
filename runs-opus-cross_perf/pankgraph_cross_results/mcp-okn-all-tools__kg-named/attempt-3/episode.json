@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 44.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV with the top 10 processes.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\n- **Which processes:** GCK has 22 biological-process annotations in pankgraph (its other GO terms are functions and cell locations). I used prokn's GO namespace tag to tell them apart.\n- **What was counted:** distinct proteins prokn links to each process through \"actively involved in\", which is how it stores GO's \"involved in\". Weaker links such as \"acts upstream of or within\" were left out.\n- **NOT annotations:** prokn also stores its \"NOT involved in\" annotations as ordinary links, so I removed them explicitly. Without that step, glucose homeostasis would count 92 instead of 91, because it would include SLC30A8, which is recorded as not involved. The 91 matches the figure in the tool's checked notes for this pair of graphs.\n- **Ties:** none of the top 10 counts are tied, so the tie-break rules didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

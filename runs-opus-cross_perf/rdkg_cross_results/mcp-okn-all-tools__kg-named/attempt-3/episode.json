@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 34.63,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows, one per supporting study result, sorted by total sample size from largest to smallest.\n\n- **Matching:** Fabry disease is MONDO_0010526. I took its curated phenotypes from rdkg and kept those that also appear in an oard-kg EHR association with Fabry disease itself as the subject. 65 study results across these phenotypes report both a sample size and a log odds ratio.\n- **Infinite values:** the two largest, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio stored as `INF` rather than a number. I counted that as reported and kept them. If you want only finite values, drop those two and add the next two, Nausea and vomiting (180) and Stroke (173).\n- **Tie:** Fatigue and Hypertension both have 328 and are ordered alphabetically.\n- **Names:** phenotype names are the labels from rdkg.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

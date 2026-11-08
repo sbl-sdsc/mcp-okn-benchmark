@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 47.63,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals; there were no ties to break. Toluene comes first at 5,059 distinct locations, and Chloroform is 10th at 3,651.\n\n- **Detected chemicals:** these come from spoke-okn, which links a chemical to a location with a \"found in\" relation (`FOUNDIN_CfL`). I counted distinct locations per chemical.\n- **Curated catalogue:** this is the DrugCentral drug set in prokn (`schema:Drug`).\n- **Structure match:** I matched the two on InChIKey, the standard chemical structure key. Spoke-okn puts it in the chemical's IRI; prokn stores it as a separate string. Each matched chemical paired with exactly one prokn drug.\n- **Molecular weight:** this comes from prokn's `MI_2025` property. I'm reading it as molecular weight because the values fit (92.14 for toluene, for example), but the property isn't labelled that way.\n- **Coverage:** 36 of the 798 detected chemicals in spoke-okn have no InChIKey in their IRI (35 ChEBI and 1 ChEMBL), so they couldn't be matched and were left out.\n\nThe structure identifier column holds the bare InChIKey text, which is the value the two graphs share. If you want it as the full spoke-okn IRI instead (`http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` plus the key), that's an easy swap.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

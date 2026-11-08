@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 30.43,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 8 diseases are both treated by at least one compound and recorded as the health condition of at least one dataset under the same term.\n\n- **Treatment side:** compound-treats-disease links from the SPOKE-OKN graph, where all diseases are Disease Ontology (DOID) terms. Other graphs also have treatment data (the Rare Disease Knowledge Graph, keyed on MONDO), but I picked SPOKE-OKN because its relation is literally \"compound treats disease\". Using a different source would change the list.\n- **Dataset side:** the NIAID Data Ecosystem catalogue, counting a dataset only when it records that exact DOID term. I didn't map across to MONDO or other vocabularies and didn't include subtypes.\n\nTwo things I didn't check:\n- I counted every record that carries the health-condition tag as a dataset, without separately confirming each one is typed as a dataset.\n- Disease names are the labels from the treatment graph.\n\nSkin cancer leads with 129 datasets, then breast cancer with 79 datasets and 8 treating compounds. The other six have between 1 and 7 datasets each.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
