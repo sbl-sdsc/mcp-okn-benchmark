@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 41.45,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. IL6 and INHBA come first, each in 15 contrasts that pass your cutoffs.\n\n- **Process term:** \"hormone secretion\" is `http://purl.obolibrary.org/obo/GO_0046879`. I counted a gene if it was annotated to that term or to any of its subterms, such as insulin secretion and peptide hormone secretion.\n- **Islet genes:** these are genes annotated to those terms in pankgraph. I matched them to the expression atlas by Ensembl ID.\n- **Human experiments:** I kept only contrasts from studies whose organism is Homo sapiens.\n- **Cutoffs:** absolute log2 fold change of at least 6 and adjusted p-value below 1e-20.\n- **Counts:** a contrast is one comparison within a study. The fold-change column is the largest absolute value across those contrasts.\n\n28 genes passed in total, and the CSV keeps the first 15. The last five (HNF1A, GAL, GATA3, TBX3, HNF1B) were not cut off by a tie at the boundary: the 16th gene, CPLX1, has only 2 contrasts.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

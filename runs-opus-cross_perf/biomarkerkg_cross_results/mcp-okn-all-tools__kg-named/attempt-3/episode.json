@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 98.98,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 proteins as a CSV with three columns: gene_symbol, protein_accession and pathway_count. IL6 leads with 52 distinct adverse outcome pathways, followed by BCL2 (46), TP53 (45) and CXCL8 (21). Counts then drop to single digits, ending with SREBF1 at 2.\n\n- **Tie at the cutoff:** SREBF1, STAT3 and THBD each appear in 2 pathways. SREBF1 takes the 10th place because it comes first alphabetically. STAT3 and THBD are left out only because of the tie-break.\n- **Diagnostic proteins:** these are biomarkers classed as diagnostic with a \"diagnostic for\" disease link, where the protein is measured as above normal, below normal, present or absent.\n- **Key-event targets:** I counted pathways that list a key event whose target gene maps to the protein's UniProt accession. Gene symbols come from the HGNC identifiers in AOP-Wiki, because biomarkerkg only has full protein names.\n- **What I left out:** AOP-Wiki also attaches genes to the links between key events, not just to the key events themselves. Counting those inflates the totals (for example, CXCL8 rises from 21 to 31, and MMP9 goes from 0 to 8), so I excluded them.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

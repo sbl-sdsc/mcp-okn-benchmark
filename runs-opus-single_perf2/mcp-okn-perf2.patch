@@ -1,0 +1,3678 @@
+diff --git a/README.md b/README.md
+index da93847..363b303 100644
+--- a/README.md
++++ b/README.md
+@@ -398,14 +398,15 @@ query → record**. The single table below is grouped in that order.
+ | `probe_namespaces(shortname, predicate, sample=0)` | Report which identifier/ontology namespaces populate a predicate's objects. `get_schema` lists a KG's predicates but not which controlled vocabularies fill their values — call this before the main query whenever a predicate's objects are ontology terms (diseases, chemicals, genes, anatomy) to see the actual namespace distribution and pick the best identifier to join on. Exploratory — not logged. |
+ | `find_crosswalks(shortname, sample=0)` | Find ontology/database ids in a KG however they are encoded, profiling all three places at once: mapping predicates (`rdfs:seeAlso`, `owl:sameAs`, SKOS `*Match`, `oboInOwl:hasDbXref`), node IRIs that *are* the ontology term (`role="subject"`), and domain-specific predicates carrying an id (`role="object"`). The latter two are invisible to a mapping-predicate-only scan. Use whenever a KG seems to lack the identifier you need on its obvious predicates. |
+ | **3. Plan a cross-graph join** | |
+-| `list_crosswalks(include_examples=True)` | List **every** verified cross-KG integration point in one call — a global map of which graphs connect and on what shared key. Rows are grouped by `domain` (Genes, Geospatial, Disease & phenotype, …) and sorted by ontology, ready to render as a table. Each row is a compact summary (`domain`, connected `kgs` in join order by official shortname, `shared_key`, `bridge_kg`, `verified_count`, and an `example_question` by default; set `include_examples=False` for a terser list). Use `get_join_strategy(kg_a, kg_b)` for a single pair's full recipe. |
+-| `get_join_strategy(kg_a, kg_b=None)` | Look up a precomputed, hand-verified recipe for joining two KGs — predicates, roles, shared identifier, bridge graph, verified count, and a runnable `skeleton_query` (the example SPARQL to copy and build on; it already encodes the IRI rewrites). Call **before** writing a federated join. Returns `verified` / `known_non_join` / `unknown`; with `kg_b` omitted, lists every join touching `kg_a`. |
++| `list_crosswalks(include_examples=False)` | List **every** verified cross-KG integration point in one call — a global map of which graphs connect and on what shared key. Rows are grouped by `domain` (Genes, Geospatial, Disease & phenotype, …) and sorted by ontology, ready to render as a table. Each row is a compact summary (`domain`, connected `kgs` in join order by official shortname, `shared_key`, `bridge_kg`, `verified_count`, and an `example_question` by default; set `include_examples=False` for a terser list). Use `get_join_strategy(kg_a, kg_b)` for a single pair's full recipe. |
++| `get_join_strategy(kg_a, kg_b=None)` | Look up a precomputed, hand-verified recipe for joining two KGs — predicates, roles, shared identifier, bridge graph, verified count, and a runnable `skeleton_query` (the example SPARQL to copy and build on; it already encodes the IRI rewrites). Call **before** writing a federated join. Returns `verified` / `known_non_join` / `unknown`; with `kg_b` omitted, lists every join touching `kg_a`. A listing too large to deliver (hub KGs) comes back as a one-line-per-join index (`"detail": "index"`). |
+ | `find_context_sources(want=None, join_key=None)` | Reverse capability index — the inverse of `get_join_strategy`. Answers "which KGs **supply** pathway / GO / trait / disease … for an entity I can join on `join_key`?" by combining the per-KG `payload` tags with the verified crosswalk table. Returns, per requested context type, the supplier KGs with predicate + shared key + verified join `size`, **sorted biggest-join-first**, plus a `payload_only` bucket (KGs that carry the type but key it differently, e.g. Ensembl vs Entrez). A requested type that yields an empty list is positive evidence nothing supplies it on that key — so you never conclude a context is "unavailable" without checking. |
+ | `taxon_overlap(kg_a, kg_b)` | Compose the NCBITaxon overlap between two hub KGs *through* `ubergraph`. Returns two runnable skeletons — `exact_id` (same taxon id) and `clade_membership` (kg_b taxa under kg_a's clades via `subClassOf*`, which can be far larger when one side is coarser-grained) — plus, for a pair with a precomputed non-zero overlap, the materialized counts under `materialized_overlap` (the same per-pair counts `list_crosswalks` surfaces in the NCBITaxon hub row). Run a skeleton with `sparql_query`. |
+ | `point_to_s2(lat, lng, level=13)` | Convert a lat/long point to its spatialkg/KWG S2 cell IRI (Level-13 default) — the deterministic primitive behind the spatial bridge. Use when a KG carries POINT coordinates but no S2 key and you need the cell IRI spatialkg stores. |
+ | `spatial_bridge(point_query, target_pattern, select_vars="*", extra_prefixes="", limit=500)` | Generic point→S2 bridge for **any** point-bearing graph that lacks a stored S2 key (sudokn is the first such graph). `point_query` must `SELECT ?site ?lat ?lng`; the server computes each cell in Python and injects `(?site ?cell)` as a `VALUES` block into a federated query whose `target_pattern` joins `?cell` to spatialkg/fiokg/sawgraph (e.g. county/FIPS). Nothing is persisted — the computed key lives only inside the request. |
+ | **4. Run queries** | |
+-| `sparql_query(query, format="json", exploratory=False, compact=False)` | Run a SPARQL query on the federation endpoint. Substantive results are logged for the transcript unless `exploratory=True`. Pass `compact=True` for a token-efficient json shape — `{"columns", "data", "count"}` with positional rows — instead of the default repeated-key `{"vars", "rows", "row_count"}` (affects only the returned payload, not the transcript). A bracketed `<https://schema.org/…>` IRI is canonicalized to the `http://` form most KGs store (string literals and `IRI(CONCAT(…))` are left as written). A few KGs store the `https://` form (nikg, ruralkg, ufokn); reach those predicates by binding the predicate as a variable and matching scheme-free, e.g. `FILTER(STRENDS(STR(?p),'schema.org/location'))`. |
++| `sparql_query(query, format="json", exploratory=False, compact=True, allow_scan=False)` | Run a SPARQL query on the federation endpoint (stopped after 60 s, `OKN_SPARQL_TIMEOUT`; a known full-scan shape such as an unanchored `?s ?p ?o` under a string FILTER gets 15 s and a rewrite, unless `allow_scan=True`; a reply over ~40K characters is cut to its leading rows, marked `truncated`). Substantive results are logged for the transcript unless `exploratory=True`. json results come back in a token-efficient shape — `{"columns", "data", "count"}` with positional rows; pass `compact=False` for the repeated-key `{"vars", "rows", "row_count"}` (affects only the returned payload, not the transcript). A bracketed `<https://schema.org/…>` IRI is canonicalized to the `http://` form most KGs store (string literals and `IRI(CONCAT(…))` are left as written). A few KGs store the `https://` form (nikg, ruralkg, ufokn); reach those predicates by binding the predicate as a variable and matching scheme-free, e.g. `FILTER(STRENDS(STR(?p),'schema.org/location'))`. |
++| `lookup_term(label, ontology=None, limit=25)` | Resolve an ontology term's name to its IRI (exact match on `rdfs:label` and OBO synonyms in `ubergraph`, ignoring case). It is an index lookup, never a label scan. |
+ | `expand_ontology_term(term, relation="subClassOf", direction="descendants", include_self=True, limit=1000)` | Expand an ontology term to its full subtree/closure via the `ubergraph` graph. |
+ | **5. Record a reproducible transcript** | |
+ | `reset_query_log()` | Clear the session query log. Call at the **start** of an analysis to scope a transcript. |
+diff --git a/pyproject.toml b/pyproject.toml
+index 9864025..7b57114 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -15,6 +15,7 @@ dependencies = [
+     "pyyaml>=6.0",
+     "s2sphere>=0.2.5",
+     "sparql-to-mermaid>=0.5.1",
++    "rdflib>=7.0",
+     "markdown-it-py[linkify]>=3.0",
+ ]
+ 
+diff --git a/src/mcp_okn/app.py b/src/mcp_okn/app.py
+index df42e0f..8fbd73d 100644
+--- a/src/mcp_okn/app.py
++++ b/src/mcp_okn/app.py
+@@ -11,6 +11,7 @@ from __future__ import annotations
+ 
+ from mcp.server.fastmcp import FastMCP
+ 
++from . import compact_output
+ from .contrasts import (
+     SPOKE_GENELAB_CONTRAST_GUIDANCE,
+     SPOKE_GENELAB_CONTRAST_SNIPPET,
+@@ -63,7 +64,11 @@ it" is not the same as "it isn't there"; do not conclude absence without that
+ enumeration.
+ 4. Call `sparql_query` with a SPARQL query that scopes each KG with
+    `GRAPH <https://purl.org/okn/frink/kg/{shortname}> { ... }`. A single query
+-   may span multiple named graphs (that is the point of federation).
++   may span multiple named graphs (that is the point of federation). Bind known
++   values exactly (`?s rdfs:label "asthma"@en`, `?s ?p "E-MTAB-5477"`); an
++   all-variable `?s ?p ?o` filtered by CONTAINS/REGEX scans the whole graph and
++   times out. Find predicates with `get_schema(kg, match=...)`, and an ontology
++   term's IRI with `lookup_term(label)`.
+ 
+ TRANSCRIPTS: Substantive `sparql_query`/`expand_ontology_term` calls are logged
+ automatically — but queries that error or return no rows are NOT logged, and you
+@@ -210,6 +215,9 @@ INSTRUCTIONS += (
+ 
+ mcp = FastMCP("mcp-okn", instructions=INSTRUCTIONS)
+ 
++# Dict replies go out as compact JSON, not FastMCP's indent=2 (see compact_output).
++compact_output.install()
++
+ 
+ # Unauthenticated liveness/readiness endpoints for k8s probes / load balancers.
+ # Registered on the HTTP transport's Starlette app; inert under stdio.
+diff --git a/src/mcp_okn/budget.py b/src/mcp_okn/budget.py
+new file mode 100644
+index 0000000..3526a97
+--- /dev/null
++++ b/src/mcp_okn/budget.py
+@@ -0,0 +1,120 @@
++"""A size budget shared by every tool whose reply can grow without bound.
++
++Clients cap a tool reply. Claude Code saves anything over 25,000 tokens to a file and
++hands the agent a pointer. An agent that cannot read files (the benchmark disables
++Read) gets no data at all; one that can spends extra turns reading the file back. In
++the v0.3.0 benchmark, replies of 60K to 670K characters went that way:
++``get_valid_contrasts`` with no tissue, ``list_crosswalks`` with examples,
++``get_join_strategy`` with one KG, ``find_context_sources`` with no join key, and
++SPARQL results of up to 2.2M characters. In the GXA case, the agent re-ran the same
++query with ``LIMIT 25`` after its 623-row reply was spilled.
++
++Every tool therefore keeps its reply under :data:`REPLY_CHAR_BUDGET` characters of
++compact JSON. That is the form a client receives (see :mod:`compact_output`). When a
++reply is cut, the tool says so in the reply: the full count, what was left out, and
++the narrower call that gets the rest.
++"""
++
++from __future__ import annotations
++
++import json
++from collections.abc import Callable
++from typing import Any
++
++#: Characters of compact JSON a reply may use. Claude Code delivered a 43,920-
++#: character schema and spilled a 49,800-character one; 40,000 leaves room for
++#: clients that count more conservatively.
++REPLY_CHAR_BUDGET = 40_000
++
++
++def reply_size(reply: Any) -> int:
++    """Length of ``reply`` as compact JSON, the form a client receives."""
++    return len(json.dumps(reply, separators=(",", ":"), default=str))
++
++
++def cap_items(
++    reply: Any,
++    get: Callable[[], list[Any]],
++    put: Callable[[list[Any]], None],
++    budget: int = REPLY_CHAR_BUDGET,
++    floor: int = 0,
++) -> int:
++    """Keep the longest prefix of ``get()`` (never below ``floor``) that fits.
++
++    ``put`` writes a candidate prefix into ``reply``; the size is measured on the
++    whole reply, so any notes already in it count. Returns how many items were cut.
++    """
++    items = get()
++    if reply_size(reply) <= budget or len(items) <= floor:
++        return 0
++    lo, hi = floor, len(items)
++    while lo < hi:
++        mid = (lo + hi + 1) // 2
++        put(items[:mid])
++        if reply_size(reply) <= budget:
++            lo = mid
++        else:
++            hi = mid - 1
++    put(items[:lo])
++    return len(items) - lo
++
++
++#: Appended to a SPARQL reply that was cut to fit.
++SPARQL_TRUNCATED_HINT = (
++    "Only the first {returned} of {total} rows are shown (the reply is capped at "
++    "about {budget:,} characters; the rows follow your ORDER BY). Don't re-run the "
++    "query to see the rest. Instead, aggregate (COUNT/GROUP BY), add a LIMIT, or "
++    "select fewer columns. The transcript log keeps the complete result."
++)
++
++
++def fit_sparql_result(
++    result: dict[str, Any], budget: int = REPLY_CHAR_BUDGET
++) -> dict[str, Any]:
++    """Cut a ``sparql_query`` reply to ``budget``, keeping the leading rows.
++
++    Handles all three reply shapes: dict rows (``rows``/``row_count``), columnar
++    (``data``/``count``) and csv/tsv text (``text``). The returned dict reports
++    ``truncated``, ``returned`` and the full count, plus a hint. A reply that
++    already fits is returned unchanged (the same object).
++    """
++    if reply_size(result) <= budget:
++        return result
++    out = dict(result)
++    if "text" in out and isinstance(out["text"], str):
++        lines = out["text"].splitlines(keepends=True)
++        header, body = lines[:1], lines[1:]
++        total = len(body)
++        out.update(truncated=True, returned=0, total_rows=total)
++        out["hint"] = SPARQL_TRUNCATED_HINT.format(
++            returned=total, total=total, budget=budget
++        )
++
++        def put_text(rows: list[str]) -> None:
++            out["text"] = "".join(header + rows)
++            out["returned"] = len(rows)
++            out["hint"] = SPARQL_TRUNCATED_HINT.format(
++                returned=len(rows), total=total, budget=budget
++            )
++
++        cap_items(out, lambda: body, put_text, budget)
++        return out
++
++    key = "data" if "data" in out else "rows"
++    count_key = "count" if key == "data" else "row_count"
++    rows = list(out.get(key) or [])
++    total = out.get(count_key, len(rows))
++    out.update(truncated=True, returned=len(rows))
++    out["hint"] = SPARQL_TRUNCATED_HINT.format(
++        returned=len(rows), total=total, budget=budget
++    )
++
++    def put_rows(kept: list[Any]) -> None:
++        out[key] = kept
++        out["returned"] = len(kept)
++        out["hint"] = SPARQL_TRUNCATED_HINT.format(
++            returned=len(kept), total=total, budget=budget
++        )
++
++    cap_items(out, lambda: rows, put_rows, budget)
++    return out
+diff --git a/src/mcp_okn/compact_output.py b/src/mcp_okn/compact_output.py
+new file mode 100644
+index 0000000..ec2793c
+--- /dev/null
++++ b/src/mcp_okn/compact_output.py
+@@ -0,0 +1,67 @@
++"""Serialize tool replies as compact JSON instead of FastMCP's indented JSON.
++
++FastMCP turns a non-string tool return value into its text content with
++``pydantic_core.to_json(result, indent=2)``. Every nested value then sits on its own
++line behind its indentation, and a ``{"columns", "data"}`` table puts each cell on a
++separate line. In the v0.3.0 benchmark (360 episodes) compact JSON was 26% shorter
++for ``get_schema`` replies and 24% shorter for ``sparql_query`` replies. The agent
++reads the reply again on every later turn, so that whitespace was paid for many
++times over.
++
++The text block is the only part this changes. ``structuredContent`` is produced from
++the same value elsewhere and is left alone.
++
++``_convert_to_content`` is private to the MCP SDK, so the override is defensive: if
++a future SDK renames it, :func:`install` does nothing and replies are indented as
++before. ``tests/test_compact_output.py`` checks that the override is in place.
++"""
++
++from __future__ import annotations
++
++from collections.abc import Callable, Sequence
++from typing import Any
++
++import pydantic_core
++
++
++def dumps(value: Any) -> str:
++    """Compact JSON text, matching FastMCP's serializer apart from the indent."""
++    return pydantic_core.to_json(value, fallback=str).decode()
++
++
++def _make_converter(original: Callable[[Any], Sequence[Any]]) -> Callable[..., Any]:
++    def convert(result: Any) -> Sequence[Any]:
++        # Anything FastMCP handles specially (strings, content blocks, images, and
++        # lists of those) goes to the original. Everything else (dicts, models,
++        # numbers) is turned into a string here, and FastMCP passes a string
++        # through unchanged.
++        if result is None or isinstance(result, str):
++            return original(result)
++        if isinstance(result, list | tuple):
++            # A list of plain JSON values is serialized as ONE compact block,
++            # which is what FastMCP's indented path effectively produced too.
++            # Lists of content blocks still go item by item.
++            if all(isinstance(x, dict | str | int | float | bool) for x in result):
++                return original(dumps(list(result)))
++            return original(result)
++        if isinstance(result, dict):
++            return original(dumps(result))
++        return original(result)
++
++    convert.__wrapped__ = original  # type: ignore[attr-defined]
++    return convert
++
++
++def install() -> bool:
++    """Make FastMCP serialize dict replies compactly. Returns True if installed."""
++    try:
++        from mcp.server.fastmcp.utilities import func_metadata
++    except ImportError:  # pragma: no cover - SDK layout changed
++        return False
++    original = getattr(func_metadata, "_convert_to_content", None)
++    if original is None:  # pragma: no cover - SDK renamed it
++        return False
++    if getattr(original, "__wrapped__", None) is not None:
++        return True  # already installed
++    func_metadata._convert_to_content = _make_converter(original)
++    return True
+diff --git a/src/mcp_okn/crosswalks.py b/src/mcp_okn/crosswalks.py
+index 5f4182b..3ecf591 100644
+--- a/src/mcp_okn/crosswalks.py
++++ b/src/mcp_okn/crosswalks.py
+@@ -81,6 +81,11 @@ def for_query(entry: dict[str, Any]) -> dict[str, Any]:
+     so a multi-join listing groups consistently with ``list_crosswalks``.
+     """
+     out = {k: v for k, v in entry.items() if k not in _RECIPE_ONLY_FIELDS}
++    # `example_question` is pinned to example_questions[0] for back-compat in the
++    # table; sending both repeats the question in every recipe.
++    qs = out.get("example_questions")
++    if qs and out.get("example_question") == qs[0]:
++        out.pop("example_question")
+     out["domain"] = domain_of(entry)
+     return out
+ 
+diff --git a/src/mcp_okn/diagnose.py b/src/mcp_okn/diagnose.py
+new file mode 100644
+index 0000000..d8dcbfc
+--- /dev/null
++++ b/src/mcp_okn/diagnose.py
+@@ -0,0 +1,416 @@
++"""Say why a query returned no rows, by testing its parts on the endpoint.
++
++An empty result tells an agent nothing about where the rows were lost, so it
++spends its next turns finding out: in the benchmark, most zero-row queries were
++followed by one to three probes (describe the IRI, count each side of the join,
++sample a join variable). The usual answers are mechanical: one triple pattern
++matches nothing in its graph (an IRI in the wrong namespace, a predicate the graph
++doesn't use, a literal stored as ``"x"@en`` rather than ``"x"``); or every part
++matches and the rows vanish where two GRAPH blocks join, because the two graphs
++write the shared identifier differently.
++
++:func:`diagnose_empty` runs those probes itself, briefly, and returns one line per
++finding:
++
++1. Each triple pattern with a constant subject or object (a VALUES-bound variable
++   counts) is tested alone in its GRAPH with ``LIMIT 1``. A pattern that matches
++   nothing is reported, and its constants are looked up: does the IRI occur in
++   that graph at all, and as what; is the predicate used there; does the literal
++   exist with a language tag or in another case.
++2. If those all match, each GRAPH block is tested whole. In a block that is empty,
++   the patterns with only a constant predicate are tested next; if they match too,
++   the variables the block's patterns share are named.
++3. If every block matches, the variables two blocks share (or that a FILTER
++   compares across blocks) are sampled from each side, which shows a namespace
++   mismatch directly, and the blocks are joined without their FILTERs, which
++   tells "the blocks share no value" from "a FILTER removes the rows".
++
++Each probe is an indexed lookup with a short time limit, run one at a time (the
++federation answers concurrent bursts with 429s, which would read as empties). A
++probe that fails is left out rather than reported as empty. The whole diagnosis is
++capped at :data:`MAX_PROBES` queries and :data:`TOTAL_SECONDS` seconds. Parts it
++does not test (UNION branches, OPTIONAL, MINUS, NOT EXISTS) are never blamed.
++"""
++
++from __future__ import annotations
++
++import time
++from dataclasses import dataclass, field
++from typing import Any
++
++from rdflib.term import Literal, URIRef, Variable
++
++from .query_lint import _algebra, _exists_pattern, _expr_vars
++from .sparql import run_sparql
++
++MAX_PROBES = 12
++PROBE_SECONDS = 6.0
++TOTAL_SECONDS = 12.0
++
++_XSD_STRING = "http://www.w3.org/2001/XMLSchema#string"
++
++Triple = tuple[Any, Any, Any]
++
++
++@dataclass
++class _Block:
++    graph: str
++    triples: list[Triple] = field(default_factory=list)
++
++
++@dataclass
++class _Shape:
++    blocks: dict[str, _Block] = field(default_factory=dict)
++    values: dict[Variable, list[Any]] = field(default_factory=dict)
++    filter_vars: list[set[Variable]] = field(default_factory=list)
++    #: Parts of the query the diagnosis leaves untested (UNION, …).
++    untested: set[str] = field(default_factory=set)
++
++
++def _collect(node: Any, graph: str | None, shape: _Shape) -> None:
++    """Gather the required parts: patterns every solution must match."""
++    name = getattr(node, "name", None)
++    if name is None:
++        return
++    if name == "Graph":
++        term = node.get("term")
++        if not isinstance(term, URIRef):
++            shape.untested.add("GRAPH ?g")
++        _collect(node.get("p"), str(term) if isinstance(term, URIRef) else None, shape)
++        return
++    if name == "BGP":
++        if graph is not None:
++            block = shape.blocks.setdefault(graph, _Block(graph))
++            block.triples += list(node.get("triples") or [])
++        elif node.get("triples"):
++            shape.untested.add("patterns outside any GRAPH block")
++        return
++    if name == "values":
++        for row in node.get("res") or []:
++            for var, value in row.items():
++                if isinstance(value, URIRef | Literal):
++                    shape.values.setdefault(var, [])
++                    if value not in shape.values[var]:
++                        shape.values[var].append(value)
++        return
++    if name == "Filter":
++        expr = node.get("expr")
++        shape.filter_vars.append(_expr_vars(expr))
++        # FILTER EXISTS { … } is a requirement like any pattern; test it too.
++        if getattr(expr, "name", None) == "Builtin_EXISTS":
++            pattern = _exists_pattern(expr)
++            if pattern is not None:
++                _collect(pattern, graph, shape)
++    if name == "Union":
++        shape.untested.add("UNION")
++        return  # a union is empty only if every branch is; not attributed
++    if name in ("LeftJoin", "Minus"):
++        _collect(node.get("p1"), graph, shape)
++        return
++    for key in ("p", "p1", "p2"):
++        if key in node:
++            _collect(node[key], graph, shape)
++
++
++def _short(graph: str) -> str:
++    return graph.rsplit("/kg/", 1)[-1]
++
++
++def _n3(term: Any) -> str:
++    return str(term.n3())
++
++
++def _vars(triples: list[Triple]) -> set[Variable]:
++    return {t for tr in triples for t in tr if isinstance(t, Variable)}
++
++
++def _is_constant(term: Any) -> bool:
++    return isinstance(term, URIRef | Literal)
++
++
++class _Query:
++    """Builds probe queries with the query's VALUES applied."""
++
++    def __init__(self, values: dict[Variable, list[Any]]) -> None:
++        self.values = values
++
++    def term(self, term: Any) -> Any:
++        if isinstance(term, Variable) and len(self.values.get(term, [])) == 1:
++            return self.values[term][0]
++        return term
++
++    def pattern(self, triple: Triple) -> str:
++        return " ".join(_n3(self.term(t)) for t in triple)
++
++    def shown(self, triple: Triple) -> str:
++        """A pattern as reported, naming any VALUES list it uses."""
++        text = f"`{self.pattern(triple)}`"
++        lists = [
++            f"?{v} from its VALUES list ({len(self.values[v])})"
++            for v in sorted(_vars([triple]))
++            if len(self.values.get(v, [])) > 1
++        ]
++        return text + (f" with {', '.join(lists)}" if lists else "")
++
++    def clause(self, triples: list[Triple]) -> str:
++        return " ".join(
++            f"VALUES ?{v} {{ {' '.join(x.n3() for x in self.values[v])} }}"
++            for v in sorted(_vars(triples))
++            if len(self.values.get(v, [])) > 1
++        )
++
++    def select(self, blocks: list[tuple[str, list[Triple]]], head: str = "*") -> str:
++        triples = [t for _, ts in blocks for t in ts]
++        body = " ".join(
++            f"GRAPH <{g}> {{ {' . '.join(self.pattern(t) for t in ts)} }}"
++            for g, ts in blocks
++        )
++        return f"SELECT {head} WHERE {{ {self.clause(triples)} {body} }}"
++
++    def anchored(self, triple: Triple) -> bool:
++        s, _p, o = triple
++        return any(
++            _is_constant(self.term(t)) or (isinstance(t, Variable) and t in self.values)
++            for t in (s, o)
++        )
++
++
++class _Prober:
++    def __init__(self) -> None:
++        self.used = 0
++        self.deadline = time.monotonic() + TOTAL_SECONDS
++
++    async def rows(self, query: str) -> list[dict[str, Any]] | None:
++        """Rows of a probe, or None when it could not be run."""
++        if self.used >= MAX_PROBES or time.monotonic() >= self.deadline:
++            return None
++        self.used += 1
++        limit = min(PROBE_SECONDS, max(1.0, self.deadline - time.monotonic()))
++        try:
++            result = await run_sparql(query, timeout=limit, max_retries=0)
++        except Exception:
++            return None
++        return list(result.get("rows") or [])
++
++
++def _literal_text(row: dict[str, Any]) -> str:
++    text = Literal(str(row.get("text", ""))).n3()
++    if row.get("lang"):
++        return f"{text}@{row['lang']}"
++    dt = row.get("dt")
++    if dt and dt != _XSD_STRING:
++        return f"{text}^^<{dt}>"
++    return text
++
++
++async def _explain(prober: _Prober, q: _Query, graph: str, triple: Triple) -> list[str]:
++    """Look up the constants of a pattern that matched nothing."""
++    notes: list[str] = []
++    kg = _short(graph)
++    s, p, o = (q.term(t) for t in triple)
++    for term in (s, o):
++        if not isinstance(term, URIRef):
++            continue
++        rows = await prober.rows(
++            f"SELECT ?p ?dir (COUNT(*) AS ?n) WHERE {{ GRAPH <{graph}> {{ "
++            f'{{ <{term}> ?p ?x BIND("subject" AS ?dir) }} UNION '
++            f'{{ ?x ?p <{term}> BIND("object" AS ?dir) }} }} }} GROUP BY ?p ?dir '
++            "ORDER BY DESC(?n) LIMIT 5"
++        )
++        if rows is None:
++            continue
++        if not rows:
++            notes.append(
++                f"<{term}> occurs nowhere in {kg}: that graph may write this id in "
++                "another namespace or form (see get_join_strategy's "
++                "iri_normalization, or probe_namespaces)."
++            )
++        else:
++            uses = ", ".join(
++                f"{r.get('dir')} of <{r.get('p')}> ({r.get('n')})" for r in rows
++            )
++            notes.append(f"<{term}> does occur in {kg}, as {uses}.")
++    if isinstance(p, URIRef):
++        rows = await prober.rows(
++            f"SELECT ?s WHERE {{ GRAPH <{graph}> {{ ?s <{p}> ?o }} }} LIMIT 1"
++        )
++        if rows == []:
++            notes.append(f"<{p}> is not used in {kg} at all.")
++        elif rows and isinstance(o, Literal):
++            text = str(o)
++            variants = sorted({text, text.lower(), text.capitalize(), text.title()})
++            forms = " ".join(
++                f"{Literal(v).n3()} {Literal(v, lang='en').n3()}" for v in variants
++            )
++            found = await prober.rows(
++                "SELECT DISTINCT (STR(?o) AS ?text) (LANG(?o) AS ?lang) "
++                f"(STR(DATATYPE(?o)) AS ?dt) WHERE {{ VALUES ?o {{ {forms} }} "
++                f"GRAPH <{graph}> {{ ?s <{p}> ?o }} }} LIMIT 3"
++            )
++            if found:
++                shown = ", ".join(_literal_text(r) for r in found)
++                notes.append(
++                    f"{o.n3()} is not stored as an object of <{p}>, but {shown} is "
++                    "(the language tag or the case differs)."
++                )
++            elif found == []:
++                notes.append(
++                    f"No object of <{p}> in {kg} equals {o.n3()} in any common case "
++                    "or language-tag form."
++                )
++    return notes
++
++
++def _shared_within(triples: list[Triple]) -> list[Variable]:
++    seen: dict[Variable, int] = {}
++    for triple in triples:
++        for v in {t for t in triple if isinstance(t, Variable)}:
++            seen[v] = seen.get(v, 0) + 1
++    return sorted(v for v, n in seen.items() if n > 1)
++
++
++def _ties(shape: _Shape) -> list[list[tuple[Variable, str]]]:
++    """What ties the blocks together, as (variable, block) pairs to sample.
++
++    That is each variable two blocks share, and each FILTER that compares
++    variables from different blocks.
++    """
++    where: dict[Variable, list[str]] = {}
++    for graph, block in shape.blocks.items():
++        for v in _vars(block.triples):
++            where.setdefault(v, []).append(graph)
++    groups = [
++        [(v, g) for g in gs]
++        for v, gs in where.items()
++        if len(gs) > 1 and v not in shape.values
++    ]
++    for used in shape.filter_vars:
++        pairs = [(v, where[v][0]) for v in sorted(used) if len(where.get(v, [])) == 1]
++        if len({g for _, g in pairs}) > 1:
++            groups.append(pairs)
++    return groups
++
++
++def _connected(shape: _Shape) -> bool:
++    """True when shared variables link every GRAPH block to the others."""
++    graphs = list(shape.blocks)
++    seen = {graphs[0]}
++    frontier = [graphs[0]]
++    while frontier:
++        here = _vars(shape.blocks[frontier.pop()].triples) - set(shape.values)
++        for g in graphs:
++            if g not in seen and here & _vars(shape.blocks[g].triples):
++                seen.add(g)
++                frontier.append(g)
++    return len(seen) == len(graphs)
++
++
++def _caveat(shape: _Shape) -> str:
++    if not shape.untested:
++        return ""
++    return f" (Not tested: {', '.join(sorted(shape.untested))}.)"
++
++
++async def diagnose_empty(query: str) -> list[str]:
++    """Findings that locate where a zero-row query lost its rows (may be empty)."""
++    algebra = _algebra(query)
++    if algebra is None:
++        return []
++    shape = _Shape()
++    _collect(algebra, None, shape)
++    if not shape.blocks:
++        return []
++    prober = _Prober()
++    q = _Query(shape.values)
++
++    # 1. Each pattern with a constant subject or object, alone in its graph.
++    empty: list[tuple[str, Triple]] = []
++    for graph, block in shape.blocks.items():
++        for triple in block.triples:
++            if not q.anchored(triple):
++                continue
++            rows = await prober.rows(q.select([(graph, [triple])]) + " LIMIT 1")
++            if rows is None:
++                return []
++            if not rows:
++                empty.append((graph, triple))
++    if empty:
++        notes: list[str] = []
++        for graph, triple in empty[:2]:
++            notes.append(f"No match in {_short(graph)} for {q.shown(triple)}.")
++            notes += await _explain(prober, q, graph, triple)
++        return notes
++
++    # 2. Each GRAPH block whole; in an empty one, its predicate-only patterns.
++    for graph, block in shape.blocks.items():
++        if len(block.triples) < 2:
++            continue
++        rows = await prober.rows(q.select([(graph, block.triples)]) + " LIMIT 1")
++        if rows is None:
++            return []
++        if rows:
++            continue
++        for triple in block.triples:
++            if q.anchored(triple):
++                continue
++            alone = await prober.rows(q.select([(graph, [triple])]) + " LIMIT 1")
++            if alone == []:
++                return [
++                    f"No match in {_short(graph)} for {q.shown(triple)}.",
++                    *await _explain(prober, q, graph, triple),
++                ]
++        shared = ", ".join(f"?{v}" for v in _shared_within(block.triples))
++        return [
++            f"In {_short(graph)} each pattern matches on its own, but not all "
++            f"together: check how they connect through {shared} (a wrong "
++            "direction, or a predicate that links other node types)."
++        ]
++
++    # 3. What ties the blocks together.
++    notes = []
++    for group in _ties(shape)[:2]:
++        samples = []
++        for var, graph in group:
++            rows = await prober.rows(
++                q.select([(graph, shape.blocks[graph].triples)], f"DISTINCT ?{var}")
++                + " LIMIT 2"
++            )
++            if rows:
++                shown = ", ".join(str(r.get(str(var))) for r in rows)
++                samples.append(f"?{var} in {_short(graph)}: {shown}")
++        if len(samples) >= 2:
++            notes.append("Where the GRAPH blocks meet, " + "; ".join(samples) + ".")
++    joined = None
++    if len(shape.blocks) > 1 and not _connected(shape):
++        notes.append(
++            "The GRAPH blocks share no variable, so only a FILTER relates them (or "
++            "they form a cross product). Put that FILTER outside and after the "
++            "GRAPH blocks, and check it compares like with like (the values "
++            "above); or give both blocks one shared variable, e.g. "
++            "BIND(IRI(CONCAT('<namespace>', ?id)) AS ?x) on one side." + _caveat(shape)
++        )
++        return notes
++    if len(shape.blocks) > 1:
++        joined = await prober.rows(
++            q.select([(g, b.triples) for g, b in shape.blocks.items()]) + " LIMIT 1"
++        )
++    if joined:
++        notes.append(
++            "Every GRAPH block matches, and they join when the FILTERs are left "
++            "out, so a FILTER (or NOT EXISTS / MINUS) removes the rows: check its "
++            "value forms and that it sits where its variables are bound."
++            + _caveat(shape)
++        )
++    elif joined == []:
++        notes.append(
++            "Every GRAPH block matches on its own, but they share no value: compare "
++            "the forms above and rewrite one side, e.g. BIND(IRI(REPLACE(STR(?x), "
++            "'^old', 'new')) AS ?y), comparing outside the GRAPH blocks."
++            + _caveat(shape)
++        )
++    elif len(shape.blocks) == 1:
++        notes.append(
++            "Every pattern matches, so a FILTER (or NOT EXISTS / MINUS / HAVING) "
++            "removes the rows." + _caveat(shape)
++        )
++    return notes
+diff --git a/src/mcp_okn/query_lint.py b/src/mcp_okn/query_lint.py
+new file mode 100644
+index 0000000..e571089
+--- /dev/null
++++ b/src/mcp_okn/query_lint.py
+@@ -0,0 +1,601 @@
++"""Check a SPARQL query before it is sent: scan shapes, scoping slips, prefixes.
++
++In the v0.3.0 benchmark (2,005 queries, 360 episodes), about 5% of queries took
++roughly 38% of all endpoint time. Most of them ran into the 120 s client timeout,
++and each wasted two minutes of the agent's run. A later run on this branch showed
++which failures were still left: in about 850 queries, 28 QLever "Tried to allocate
++235 GB" errors, 18 timeouts and 16 undeclared prefixes. Each costs the agent a turn
++and often several, and each comes from one of a few shapes, checked here:
++
++1. **All-variable scan** (:func:`scan_problem`): a triple ``?s ?p ?o`` with nothing
++   anchoring it, constrained only by a string FILTER, e.g.
++   ``?s ?p ?o FILTER(CONTAINS(STR(?o), "E-MTAB-5477"))``. The engine has to read
++   every triple in the graph to apply the filter.
++2. **Label scan**: ``?t rdfs:label ?l FILTER(LCASE(STR(?l)) = "autoimmune
++   disease")``. An exact literal (``?t rdfs:label "autoimmune disease"``) is an
++   index lookup, and ``lookup_term`` does exactly that.
++3. **An anchor that cannot reach inside a group** (:func:`isolated_scan`). QLever
++   evaluates each UNION branch, MINUS and EXISTS on its own, before joining it to
++   the rest of the query. ``VALUES ?u {…} { ?u ?p ?o } UNION { ?o ?p ?u }`` looks
++   anchored, but inside the second branch ``?o ?p ?u`` is a scan of the whole
++   store, and QLever fails at once ("Tried to allocate 235.1 GB") or times out.
++   Repeating the anchor inside each branch runs in under a second. These fail
++   every time, so they are not sent.
++4. **Scoping slips** (:func:`scope_warnings`). ``{ BIND(?s AS ?x) } UNION
++   { BIND(?o AS ?x) }`` binds nothing: a group's BIND sees only that group, so
++   ``?x`` stays unbound and the query silently matches everything. The same goes
++   for a FILTER inside a branch that names a variable bound outside it. These
++   queries run, and the reply carries a warning.
++5. **Undeclared standard prefixes** (:func:`add_missing_prefixes`): ``xsd:`` above
++   all (52 of 71 such errors across the recorded runs). The declaration is added
++   and the reply says so.
++
++Shapes 1 and 2 are not refused: a short time limit (:data:`SCAN_TIMEOUT`) keeps the
++ones that finish (21 of 85 flagged in the v0.3.0 replay, some of them cached) and
++stops the rest after seconds instead of minutes. A variable is *anchored* when a
++triple ties it to a constant subject or object, when VALUES binds it, or when a
++triple links it to an anchored variable. A query rdflib cannot parse is never
++flagged: the endpoint reports its own errors.
++"""
++
++from __future__ import annotations
++
++import re
++from dataclasses import dataclass, field
++from typing import Any
++
++from rdflib.paths import Path
++from rdflib.term import Literal, URIRef, Variable
++
++#: rdflib names of the builtins that make a FILTER a string match.
++_STRING_BUILTINS = frozenset(
++    {
++        "Builtin_CONTAINS",
++        "Builtin_REGEX",
++        "Builtin_STRSTARTS",
++        "Builtin_STRENDS",
++        "Builtin_LCASE",
++        "Builtin_UCASE",
++        "Builtin_STR",
++    }
++)
++
++#: Label-like predicates; a string filter over their objects in ubergraph (or
++#: under ``GRAPH ?g``) is shape 2. Other graphs are left alone: replayed over the
++#: recorded runs, a 15 s limit there would have stopped 22 label filters that
++#: succeeded in 15-54 s to save 16 that failed.
++_LABEL_PREDICATES = frozenset(
++    {
++        "http://www.w3.org/2000/01/rdf-schema#label",
++        "http://www.w3.org/2004/02/skos/core#prefLabel",
++        "http://www.w3.org/2004/02/skos/core#altLabel",
++        "http://www.geneontology.org/formats/oboInOwl#hasExactSynonym",
++        "http://www.geneontology.org/formats/oboInOwl#hasRelatedSynonym",
++        "http://www.geneontology.org/formats/oboInOwl#hasNarrowSynonym",
++        "http://www.geneontology.org/formats/oboInOwl#hasBroadSynonym",
++    }
++)
++
++_UBERGRAPH_SUFFIX = "/kg/ubergraph"
++
++#: Seconds a flagged query may run. Every flagged query in the benchmark that
++#: succeeded did so in under 5 s.
++SCAN_TIMEOUT = 15.0
++
++ALL_VARIABLE_ADVICE = (
++    "This query was stopped after {seconds}s: `{triple}` has no anchor (no constant subject or "
++    "object, no VALUES, no link to an anchored variable), so the string FILTER on "
++    "{vars} would read every triple in the graph and time out. Instead: bind the "
++    'value exactly (`?s ?p "E-MTAB-5477"` or `?s rdfs:label "asthma"@en`); anchor '
++    "the subject to a class (`?s a <Class> ; ?p ?o`); or, to find a predicate by "
++    "name, call `get_schema(kg, match='term')`. If you really mean to scan, call "
++    "again with `allow_scan=True` (full time limit)."
++)
++
++UBERGRAPH_LABEL_ADVICE = (
++    "This query was stopped after {seconds}s: a string FILTER over {vars} in "
++    "{where} compares every label there, which times out. Use "
++    '`lookup_term("<name>")` (an exact-name index lookup), or bind the label '
++    'exactly: `?t rdfs:label "autoimmune disease"` (try `"…"@en` too). Restricting '
++    "?t first (e.g. `?t a <Class>` or `?t rdfs:subClassOf* <root>`) also works. To "
++    "scan anyway, call again with `allow_scan=True` (full time limit)."
++)
++
++ISOLATED_ADVICE = (
++    "Not run: QLever evaluates each {kind} on its own before joining it to the "
++    "rest of the query, so what binds {vars} outside it does not reach inside, and "
++    "`{triple}` there would read every triple in the store (QLever fails with "
++    '"Tried to allocate 235 GB", times out, or takes minutes). Repeat the anchor '
++    "inside the "
++    "{kind}: `{{ VALUES ?u {{…}} ?u ?p ?o }} UNION {{ VALUES ?u {{…}} ?o ?p ?u }}`, "
++    "or `{{ ?u a <Class> . ?u ?p ?o }} UNION {{ ?u a <Class> . ?o ?p ?u }}`; or run "
++    "each direction as its own query. (`allow_scan=True` sends it anyway.)"
++)
++
++BIND_SCOPE_WARNING = (
++    "`BIND(… AS ?{target})` uses {vars}, which is bound only outside the group "
++    "the BIND sits in (its {{ }}, GRAPH block, UNION branch or OPTIONAL). A BIND "
++    "sees only its own group, so {vars} is unbound there and ?{target} comes out "
++    "unbound or wrong (e.g. `{{ BIND(?s AS ?x) }} UNION {{ BIND(?o AS ?x) }}` binds "
++    "nothing, and the query then matches far too much). Move the BIND to where "
++    "{vars} is bound, or bind inside each branch, e.g. `{{ ?st rdf:subject ?x }} "
++    "UNION {{ ?st rdf:object ?x }}`."
++)
++
++FILTER_SCOPE_WARNING = (
++    "A FILTER inside a GRAPH block, nested {{ }} group or UNION branch uses "
++    "{vars}, which is bound only outside that group. The group is evaluated on "
++    "its own, so the variable is unbound there and the FILTER drops every row of "
++    "the group (often the whole result). Move the FILTER outside, after both "
++    "GRAPH blocks, e.g. `GRAPH <a> {{ … ?x … }} GRAPH <b> {{ … ?y … }} "
++    "FILTER(?x = ?y)`."
++)
++
++
++# ── standard prefixes ────────────────────────────────────────────────────────
++
++#: Prefixes whose meaning is unambiguous, added when a query uses one without
++#: declaring it. ``schema:`` (http vs https), ``biolink:`` (two namespaces in the
++#: federation) and ``kg:`` (one per graph) are deliberately absent.
++STANDARD_PREFIXES = {
++    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
++    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
++    "xsd": "http://www.w3.org/2001/XMLSchema#",
++    "owl": "http://www.w3.org/2002/07/owl#",
++    "skos": "http://www.w3.org/2004/02/skos/core#",
++    "dcterms": "http://purl.org/dc/terms/",
++    "dct": "http://purl.org/dc/terms/",
++    "dc": "http://purl.org/dc/elements/1.1/",
++    "foaf": "http://xmlns.com/foaf/0.1/",
++    "prov": "http://www.w3.org/ns/prov#",
++    "bibo": "http://purl.org/ontology/bibo/",
++    "obo": "http://purl.obolibrary.org/obo/",
++    "oboInOwl": "http://www.geneontology.org/formats/oboInOwl#",
++    "sio": "http://semanticscience.org/resource/",
++    "up": "http://purl.uniprot.org/core/",
++    "geo": "http://www.opengis.net/ont/geosparql#",
++    "sosa": "http://www.w3.org/ns/sosa/",
++    "time": "http://www.w3.org/2006/time#",
++    "qudt": "http://qudt.org/schema/qudt/",
++}
++
++#: Strings, IRIs and comments, which can contain text that looks like a prefixed name.
++_OPAQUE = re.compile(
++    r'"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\''
++    r"|<[^<>\"{}|^`\\\s]*>|#[^\n]*"
++)
++_DECLARED = re.compile(r"(?i)\bPREFIX\s+([A-Za-z][\w.\-]*)?\s*:")
++_USED = re.compile(r"(?<![\w?$:.\-])([A-Za-z][\w\-]*):(?=[A-Za-z0-9_%(])")
++
++
++def add_missing_prefixes(query: str) -> tuple[str, list[str]]:
++    """Declare any standard prefix the query uses but doesn't declare.
++
++    Returns the (possibly) extended query and the names added, in order of use.
++    """
++    bare = _OPAQUE.sub(" ", query)
++    declared = {m.group(1) or "" for m in _DECLARED.finditer(bare)}
++    added: list[str] = []
++    for m in _USED.finditer(_DECLARED.sub(" ", bare)):
++        name = m.group(1)
++        if name in STANDARD_PREFIXES and name not in declared and name not in added:
++            added.append(name)
++    if not added:
++        return query, []
++    head = "".join(f"PREFIX {n}: <{STANDARD_PREFIXES[n]}>\n" for n in added)
++    return head + query, added
++
++
++# ── algebra helpers ──────────────────────────────────────────────────────────
++
++
++def _algebra(query: str) -> Any | None:
++    try:
++        from rdflib.plugins.sparql.algebra import translateQuery
++        from rdflib.plugins.sparql.parser import parseQuery
++
++        return translateQuery(parseQuery(query)).algebra
++    except Exception:
++        return None
++
++
++def _exists_pattern(node: Any) -> Any | None:
++    """The translated pattern of an EXISTS / NOT EXISTS expression."""
++    try:
++        from rdflib.plugins.sparql.algebra import translateGroupGraphPattern
++
++        graph = node.get("graph")
++        if getattr(graph, "name", None) == "GroupGraphPatternSub":
++            return translateGroupGraphPattern(graph)
++        return graph
++    except Exception:
++        return None
++
++
++def _walk(node: Any, graph: Any, out: dict[str, list[Any]]) -> None:
++    """Collect BGP triples (with their GRAPH term), filters and VALUES variables."""
++    name = getattr(node, "name", None)
++    if name == "Graph":
++        _walk(node.get("p"), node.get("term"), out)
++        return
++    if name == "BGP":
++        out["triples"] += [(t, graph) for t in node.get("triples") or []]
++        return
++    if name == "Filter":
++        out["filters"].append(node.get("expr"))
++    if name == "values":
++        for row in node.get("res") or []:
++            out["values"] += [v for v in row if isinstance(v, Variable)]
++    if isinstance(node, dict):
++        for key, value in node.items():
++            if key == "expr" and name == "Filter":
++                continue
++            _walk(value, graph, out)
++    elif isinstance(node, list | tuple):
++        for value in node:
++            _walk(value, graph, out)
++
++
++def _string_filter_vars(expr: Any) -> set[Variable]:
++    """Variables used inside a string builtin anywhere in ``expr``."""
++    found: set[Variable] = set()
++
++    def visit(node: Any, inside: bool) -> None:
++        if isinstance(node, Variable):
++            if inside:
++                found.add(node)
++            return
++        name = getattr(node, "name", None)
++        now = inside or name in _STRING_BUILTINS
++        if isinstance(node, dict):
++            for value in node.values():
++                visit(value, now)
++        elif isinstance(node, list | tuple):
++            for value in node:
++                visit(value, now)
++
++    visit(expr, False)
++    return found
++
++
++def _expr_vars(expr: Any) -> set[Variable]:
++    """Variables an expression reads, leaving out EXISTS patterns."""
++    found: set[Variable] = set()
++
++    def visit(node: Any) -> None:
++        if isinstance(node, Variable):
++            found.add(node)
++            return
++        if getattr(node, "name", None) in ("Builtin_EXISTS", "Builtin_NOTEXISTS"):
++            return
++        if isinstance(node, dict):
++            for key, value in node.items():
++                if key != "_vars":
++                    visit(value)
++        elif isinstance(node, list | tuple):
++            for value in node:
++                visit(value)
++
++    visit(expr)
++    return found
++
++
++def _is_constant(term: Any) -> bool:
++    return isinstance(term, URIRef | Literal)
++
++
++def _anchored(triples: list[tuple[Any, Any]], seeds: set[Variable]) -> set[Variable]:
++    """Variables tied to a constant subject/object, VALUES, or each other."""
++    anchored = set(seeds)
++    for (s, _p, o), _g in triples:
++        if _is_constant(s) or _is_constant(o):
++            anchored |= {t for t in (s, o) if isinstance(t, Variable)}
++    changed = True
++    while changed:
++        changed = False
++        for (s, p, o), _g in triples:
++            terms = {t for t in (s, p, o) if isinstance(t, Variable)}
++            if terms & anchored and not terms <= anchored:
++                # A link through a path or predicate variable still bounds the far
++                # end by the anchored end.
++                anchored |= terms
++                changed = True
++    return anchored
++
++
++def _scope(node: Any) -> set[Variable]:
++    """Variables a graph pattern can bind (its in-scope variables)."""
++    name = getattr(node, "name", None)
++    if name == "BGP":
++        out: set[Variable] = set()
++        for s, p, o in node.get("triples") or []:
++            out |= {t for t in (s, p, o) if isinstance(t, Variable)}
++        return out
++    if name == "values":
++        return {v for row in node.get("res") or [] for v in row}
++    if name == "Extend":
++        return _scope(node.get("p")) | {node.get("var")}
++    if name == "Graph":
++        term = node.get("term")
++        return _scope(node.get("p")) | ({term} if isinstance(term, Variable) else set())
++    if name == "Project":
++        return set(node.get("PV") or [])
++    if name == "Minus":
++        return _scope(node.get("p1"))
++    out = set()
++    if isinstance(node, dict):
++        for key in ("p", "p1", "p2"):
++            if key in node:
++                out |= _scope(node[key])
++    return out
++
++
++#: Algebra nodes QLever evaluates on their own: (node name, child key, label).
++_ISOLATING = (
++    ("Union", "p1", "UNION branch"),
++    ("Union", "p2", "UNION branch"),
++    ("Minus", "p2", "MINUS group"),
++)
++
++
++def _own_triples(node: Any, graph: Any = None) -> tuple[list[Any], set[Variable]]:
++    """Triples and VALUES variables of a group, minus its isolated sub-groups.
++
++    UNION branches, MINUS, OPTIONAL right sides and subqueries are left out.
++    """
++    name = getattr(node, "name", None)
++    if name == "Graph":
++        return _own_triples(node.get("p"), node.get("term"))
++    if name == "BGP":
++        return [(t, graph) for t in node.get("triples") or []], set()
++    if name == "values":
++        return [], {v for row in node.get("res") or [] for v in row}
++    if name in ("Union", "Project"):
++        return [], set()
++    if name in ("Minus", "LeftJoin"):
++        return _own_triples(node.get("p1"), graph)
++    triples: list[Any] = []
++    values: set[Variable] = set()
++    if isinstance(node, dict):
++        for key in ("p", "p1", "p2"):
++            if key in node:
++                t, v = _own_triples(node[key], graph)
++                triples += t
++                values |= v
++    return triples, values
++
++
++def _groups(node: Any, out: list[tuple[str, Any]]) -> None:
++    """Collect every isolated group in the query, with a label for it."""
++    name = getattr(node, "name", None)
++    for owner, key, label in _ISOLATING:
++        if name == owner and key in node:
++            out.append((label, node[key]))
++    if name in ("Builtin_EXISTS", "Builtin_NOTEXISTS"):
++        pattern = _exists_pattern(node)
++        if pattern is not None:
++            out.append(("EXISTS group", pattern))
++            _groups(pattern, out)
++        return
++    if isinstance(node, dict):
++        for key, value in node.items():
++            if key != "_vars":
++                _groups(value, out)
++    elif isinstance(node, list | tuple):
++        for value in node:
++            _groups(value, out)
++
++
++#: The wrappers a query's own WHERE pattern sits in (not subqueries).
++_WRAPPERS = frozenset(
++    {
++        "SelectQuery",
++        "ConstructQuery",
++        "AskQuery",
++        "DescribeQuery",
++        "Project",
++        "Distinct",
++        "Reduced",
++        "Slice",
++        "OrderBy",
++        "Group",
++        "AggregateJoin",
++    }
++)
++
++
++def _main_pattern(algebra: Any) -> Any:
++    """The query's WHERE pattern, below SELECT / DISTINCT / LIMIT / GROUP BY."""
++    node = algebra
++    while getattr(node, "name", None) in _WRAPPERS and "p" in node:
++        node = node["p"]
++    return node
++
++
++def isolated_scan(algebra: Any) -> str | None:
++    """Shape 3: an all-variable triple an outside anchor cannot reach."""
++    # Anchors in the query's main group only: what the agent meant to reach
++    # inside. (An anchor in an enclosing branch is not counted, which can only
++    # make this check flag less.)
++    main_triples, main_values = _own_triples(_main_pattern(algebra))
++    outside = _anchored(main_triples, main_values)
++    groups: list[tuple[str, Any]] = []
++    _groups(algebra, groups)
++    for label, group in groups:
++        triples, values = _own_triples(group)
++        inside = _anchored(triples, values)
++        for (s, p, o), _graph in triples:
++            terms = (s, p, o)
++            if not all(isinstance(t, Variable) for t in terms):
++                continue
++            if set(terms) & inside:
++                continue
++            reached = sorted(set(terms) & outside)
++            if reached:
++                return ISOLATED_ADVICE.format(
++                    kind=label,
++                    vars=", ".join(f"?{v}" for v in reached),
++                    triple=f"?{s} ?{p} ?{o}",
++                )
++    return None
++
++
++def _all_vars(algebra: Any) -> set[Variable]:
++    found: set[Variable] = set()
++
++    def visit(node: Any) -> None:
++        if isinstance(node, Variable):
++            found.add(node)
++        elif isinstance(node, dict):
++            for key, value in node.items():
++                if key != "_vars":
++                    visit(value)
++        elif isinstance(node, list | tuple):
++            for value in node:
++                visit(value)
++
++    visit(algebra)
++    return found
++
++
++def scope_warnings(algebra: Any) -> list[str]:
++    """Shape 4: a BIND or FILTER naming a variable its group cannot see."""
++    bindable = _bindable_vars(algebra)
++    warnings: list[str] = []
++
++    def visit(node: Any, nested: bool) -> None:
++        name = getattr(node, "name", None)
++        if name == "Extend":
++            missing = sorted(
++                (_expr_vars(node.get("expr")) & bindable) - _scope(node.get("p"))
++            )
++            if missing:
++                warnings.append(
++                    BIND_SCOPE_WARNING.format(
++                        target=node.get("var"),
++                        vars=", ".join(f"?{v}" for v in missing),
++                    )
++                )
++        if name == "Filter" and nested:
++            missing = sorted(
++                (_expr_vars(node.get("expr")) & bindable) - _scope(node.get("p"))
++            )
++            if missing:
++                warnings.append(
++                    FILTER_SCOPE_WARNING.format(
++                        vars=", ".join(f"?{v}" for v in missing)
++                    )
++                )
++        for key in ("p", "p1", "p2"):
++            if isinstance(node, dict) and key in node:
++                # The operands of a join, a union and a MINUS are groups of their
++                # own; a FILTER at their top only sees what they bind.
++                child_nested = (
++                    nested
++                    or name in ("Union", "Join", "Minus")
++                    or (name == "LeftJoin" and key == "p2")
++                )
++                visit(node[key], child_nested)
++
++    visit(algebra, False)
++    # One of each kind is enough to point at the slip.
++    return list(dict.fromkeys(warnings))[:3]
++
++
++def _bindable_vars(algebra: Any) -> set[Variable]:
++    """Variables some triple, VALUES or BIND in the query can bind."""
++    found: dict[str, list[Any]] = {"triples": [], "filters": [], "values": []}
++    _walk(algebra, None, found)
++    out = set(found["values"])
++    for (s, p, o), _g in found["triples"]:
++        out |= {t for t in (s, p, o) if isinstance(t, Variable)}
++
++    def extends(node: Any) -> None:
++        if getattr(node, "name", None) == "Extend":
++            out.add(node.get("var"))
++        if isinstance(node, dict):
++            for key, value in node.items():
++                if key != "_vars":
++                    extends(value)
++        elif isinstance(node, list | tuple):
++            for value in node:
++                extends(value)
++
++    extends(algebra)
++    return out
++
++
++def _scan_from_algebra(algebra: Any) -> str | None:
++    found: dict[str, list[Any]] = {"triples": [], "filters": [], "values": []}
++    _walk(algebra, None, found)
++    filtered: set[Variable] = set()
++    for expr in found["filters"]:
++        filtered |= _string_filter_vars(expr)
++    if not filtered:
++        return None
++    anchored = _anchored(found["triples"], set(found["values"]))
++    loose = filtered - anchored
++    if not loose:
++        return None
++
++    for (s, p, o), _graph in found["triples"]:
++        terms = (s, p, o)
++        if all(isinstance(t, Variable) for t in terms) and set(terms) & loose:
++            return ALL_VARIABLE_ADVICE.format(
++                seconds=f"{SCAN_TIMEOUT:g}",
++                triple=f"?{s} ?{p} ?{o}",
++                vars=", ".join(f"?{v}" for v in sorted(set(terms) & loose)),
++            )
++    for (_s, p, o), graph in found["triples"]:
++        if isinstance(graph, URIRef) and str(graph).endswith(_UBERGRAPH_SUFFIX):
++            where = "ubergraph, the federation's largest graph,"
++        elif isinstance(graph, Variable):
++            where = f"every graph ?{graph} ranges over"
++        else:
++            continue
++        if (
++            not isinstance(p, Path)
++            and str(p) in _LABEL_PREDICATES
++            and isinstance(o, Variable)
++            and o in loose
++        ):
++            return UBERGRAPH_LABEL_ADVICE.format(
++                seconds=f"{SCAN_TIMEOUT:g}", vars=f"?{o}", where=where
++            )
++    return None
++
++
++def scan_problem(query: str) -> str | None:
++    """A rewrite message if ``query`` has a known full-scan shape, else None."""
++    algebra = _algebra(query)
++    return None if algebra is None else _scan_from_algebra(algebra)
++
++
++@dataclass
++class QueryCheck:
++    """Everything the pre-flight check found in one query."""
++
++    #: Shapes 1/2: run with the short limit; this is the rewrite if it hits it.
++    scan: str | None = None
++    #: Shape 3: don't send; this is the rewrite.
++    blocked: str | None = None
++    #: Shape 4: send, and pass these along with the result.
++    warnings: list[str] = field(default_factory=list)
++
++
++def check_query(query: str) -> QueryCheck:
++    """Run every pre-flight check on ``query`` (parsed once)."""
++    algebra = _algebra(query)
++    if algebra is None:
++        return QueryCheck()
++    try:
++        blocked = isolated_scan(algebra)
++    except Exception:  # pragma: no cover - a lint bug must never block a query
++        blocked = None
++    try:
++        warnings = scope_warnings(algebra)
++    except Exception:  # pragma: no cover
++        warnings = []
++    return QueryCheck(
++        scan=_scan_from_algebra(algebra), blocked=blocked, warnings=warnings
++    )
+diff --git a/src/mcp_okn/schema_view.py b/src/mcp_okn/schema_view.py
+index a97e258..a6f00ef 100644
+--- a/src/mcp_okn/schema_view.py
++++ b/src/mcp_okn/schema_view.py
+@@ -18,16 +18,18 @@ endpoint round trip.
+ from __future__ import annotations
+ 
+ import copy
+-import json
+ import re
+ from collections import Counter
+ from collections.abc import Callable
+ from typing import Any
+ 
+-#: Characters of compact JSON a reply may use. Claude Code delivered a 43,920-
+-#: character schema and spilled a 49,800-character one; 40,000 leaves room for
+-#: clients that count more conservatively.
+-SCHEMA_CHAR_BUDGET = 40_000
++from .budget import REPLY_CHAR_BUDGET, cap_items, reply_size
++
++#: Characters of compact JSON a reply may use (the budget all bulk tools share).
++SCHEMA_CHAR_BUDGET = REPLY_CHAR_BUDGET
++
++#: A ``match`` term this short or shorter must match a whole token.
++SHORT_TERM_CHARS = 3
+ 
+ #: Rows each table keeps before the last-resort pass may cut it further.
+ ROW_FLOORS = {"classes": 50, "node_properties": 50, "edge_properties": 20}
+@@ -41,11 +43,6 @@ MATCH_HINT = (
+ )
+ 
+ 
+-def reply_size(reply: dict[str, Any]) -> int:
+-    """Length of ``reply`` as compact JSON, the form a client receives."""
+-    return len(json.dumps(reply, separators=(",", ":")))
+-
+-
+ # ── tables ───────────────────────────────────────────────────────────────────
+ 
+ 
+@@ -88,7 +85,7 @@ def _drop_constant_columns(schema: dict[str, Any]) -> bool:
+         if not isinstance(table, dict) or "type" not in table.get("columns", []):
+             continue
+         i = table["columns"].index("type")
+-        if len({row[i] for row in table["data"]}) <= 1:
++        if table.get("data") and len({row[i] for row in table["data"]}) <= 1:
+             hit = _drop_column(table, "type") or hit
+     return hit
+ 
+@@ -195,10 +192,14 @@ def _iri_cells(schema: dict[str, Any]) -> list[tuple[Any, Any]]:
+         if not isinstance(table, dict):
+             continue
+         idx = [i for i, c in enumerate(table.get("columns", [])) if c in iri_cols]
+-        cells += [(row, i) for row in table["data"] for i in idx]
++        cells += [(row, i) for row in table.get("data", []) for i in idx]
+     for entry in (schema.get("edge_properties") or {}).values():
+-        cells += [(entry, k) for k in ("uri", "source_class", "target_class")]
+-        cells += [(p, "uri") for p in entry.get("properties", [])]
++        cells += [
++            (entry, k) for k in ("uri", "source_class", "target_class") if k in entry
++        ]
++        props = entry.get("properties", [])
++        for i, p in enumerate(props):
++            cells.append((props, i) if isinstance(p, str) else (p, "uri"))
+     for entry in (schema.get("pattern_guidance") or {}).values():
+         uris = entry.get("predicates")
+         if isinstance(uris, list):
+@@ -247,33 +248,133 @@ def compact_iris(schema: dict[str, Any]) -> dict[str, str]:
+     return {name: ns for ns, name in prefixes.items()}
+ 
+ 
+-# ── budget ───────────────────────────────────────────────────────────────────
++# ── lossless compaction ──────────────────────────────────────────────────────
++
++
++def _local_name(iri: Any) -> str | None:
++    parts = _split(iri) if isinstance(iri, str) else None
++    return parts[1] if parts else None
++
++
++def compact_reply(reply: dict[str, Any], templates: bool = True) -> dict[str, Any]:
++    """Rewrite a ``get_schema`` reply more compactly, keeping every fact.
+ 
++    Applied to every reply. In the v0.3.0 benchmark tool results were the main
++    cost: cache writes were 71% of spend, about 0.36 tokens per reply character.
++    Each step removes only what can be read back from what stays:
+ 
+-def _cap(
+-    reply: dict[str, Any],
+-    get: Callable[[], list[Any]],
+-    put: Callable[[list[Any]], None],
+-    budget: int,
+-    floor: int,
+-) -> int:
+-    """Keep the longest prefix of ``get()`` (not below ``floor``) that fits.
++    * a column whose value is the same on every row (``type``);
++    * ``has_edge_properties`` when ``edge_properties`` lists the same predicates;
++    * an edge property's constant ``"type": "EdgeProperty"``, and its ``label``
++      when it only repeats the IRI's local name;
++    * namespaces written out on every IRI: they become ``prefix:local``, with the
++      PREFIX lines once in ``sparql_prefixes`` (paste them into the query).
+ 
+-    Returns how many items were removed.
++    Replayed over the twelve benchmark KGs' schemas this is about 20% shorter.
++    Run :func:`match_schema` first: it matches against full IRIs.
+     """
+-    items = get()
+-    if reply_size(reply) <= budget or len(items) <= floor:
+-        return 0
+-    lo, hi = floor, len(items)
+-    while lo < hi:
+-        mid = (lo + hi + 1) // 2
+-        put(items[:mid])
+-        if reply_size(reply) <= budget:
+-            lo = mid
+-        else:
+-            hi = mid - 1
+-    put(items[:lo])
+-    return len(items) - lo
++    if "schema" not in reply:
++        return reply
++    reply = copy.deepcopy(reply)
++    schema = reply["schema"]
++    _drop_constant_columns(schema)
++    edges: dict[str, Any] = schema.get("edge_properties") or {}
++    if edges:
++        _drop_column(schema.get("predicates"), "has_edge_properties")
++    rows = {r.get("uri"): r for r in _rows(schema.get("predicates") or {})}
++    for name, entry in edges.items():
++        for prop in entry.get("properties", []):
++            if prop.get("type") == "EdgeProperty":
++                prop.pop("type")
++            if prop.get("label") and prop.get("label") == _local_name(prop.get("uri")):
++                prop.pop("label")
++        # The relationship's own facts are in its predicates row already.
++        if entry.get("label") == name:
++            entry.pop("label")
++        row = rows.get(entry.get("uri"))
++        for key in ("description", "source_class", "target_class"):
++            if row is not None and key in entry and row.get(key) == entry[key]:
++                entry.pop(key)
++        # The generic one-liner restates pattern_guidance, with the full IRI.
++        if _GENERIC_USAGE.match(entry.get("usage", "")):
++            entry.pop("usage")
++    prefixes = compact_iris(schema)
++    if prefixes:
++        reply["sparql_prefixes"] = "\n".join(
++            f"PREFIX {name}: <{ns}>" for name, ns in prefixes.items()
++        )
++    _hoist_edge_property_defs(schema)
++    if not templates:
++        _share_statement_template(schema, reply.get("shortname", "{kg}"))
++    return reply
++
++
++#: One reified-statement query for every direct;reified relationship, replacing
++#: the per-relationship ``query_template`` in the unmatched view. The templates
++#: differed only in the predicate and the property list (13 KB of pankgraph's
++#: reply); ``get_schema(kg, match=...)`` still returns them in full.
++STATEMENT_TEMPLATE = (
++    "SELECT ?s ?o ?value WHERE {{ GRAPH <https://purl.org/okn/frink/kg/{kg}> {{ "
++    "?st rdf:subject ?s ; rdf:predicate <RELATIONSHIP> ; rdf:object ?o . "
++    "OPTIONAL {{ ?st <EDGE_PROPERTY> ?value }} }} }}  (one OPTIONAL per edge "
++    "property; edge properties are sparse, so keep OPTIONAL except on those you "
++    "filter by)"
++)
++
++
++def _share_statement_template(schema: dict[str, Any], kg: str) -> None:
++    edges: dict[str, Any] = schema.get("edge_properties") or {}
++    shared = False
++    for entry in edges.values():
++        if entry.get("pattern") == "direct;reified" and "query_template" in entry:
++            entry.pop("query_template")
++            shared = True
++    guidance = (schema.get("pattern_guidance") or {}).get("direct;reified")
++    if shared and isinstance(guidance, dict):
++        guidance["guidance"] = str(guidance.get("guidance", "")).replace(
++            "use the relationship's edge_properties query_template",
++            "use statement_template",
++        )
++        guidance["statement_template"] = STATEMENT_TEMPLATE.format(kg=kg)
++
++
++#: The per-entry usage line ``schema.py`` writes for a direct;reified predicate.
++_GENERIC_USAGE = re.compile(
++    r"^Also a direct triple: use `\?s <[^>]+> \?o` unless you need edge properties\.$"
++)
++
++
++def _hoist_edge_property_defs(schema: dict[str, Any]) -> None:
++    """Define each edge property once, in ``edge_property_defs``.
++
++    Reified graphs attach the same properties (source, date, evidence, …) to many
++    relationships, and each entry used to repeat their labels and descriptions.
++    Entries now list property IRIs; a property whose definition differs between
++    entries stays inline as a dict, so nothing is lost.
++    """
++    edges: dict[str, Any] = schema.get("edge_properties") or {}
++    defs: dict[str, dict[str, Any]] = {}
++    for entry in edges.values():
++        props = entry.get("properties")
++        if not isinstance(props, list):
++            continue
++        out: list[Any] = []
++        for prop in props:
++            if not isinstance(prop, dict) or "uri" not in prop:
++                out.append(prop)
++                continue
++            uri = prop["uri"]
++            rest = {k: v for k, v in prop.items() if k != "uri"}
++            if not rest or defs.setdefault(uri, rest) == rest:
++                out.append(uri)
++            else:
++                out.append(prop)
++        entry["properties"] = out
++    if defs:
++        schema["edge_property_defs"] = defs
++
++
++# ── budget ───────────────────────────────────────────────────────────────────
+ 
+ 
+ def fit_to_budget(
+@@ -308,8 +409,11 @@ def fit_to_budget(
+         hit = False
+         for entry in edges.values():
+             for prop in entry.get("properties", []):
+-                hit = prop.pop("description", None) is not None or hit
+-                prop.pop("type", None)
++                if isinstance(prop, dict):
++                    hit = prop.pop("description", None) is not None or hit
++                    prop.pop("type", None)
++        for definition in (schema.get("edge_property_defs") or {}).values():
++            hit = definition.pop("description", None) is not None or hit
+         return hit
+ 
+     def prefix_iris() -> bool:
+@@ -373,7 +477,7 @@ def fit_to_budget(
+         before = omitted.get(name, 0)
+         omitted[name] = before + len(table.get("data", []))
+         table.setdefault("total", total)
+-        cut = _cap(reply, lambda: list(table["data"]), put, budget, floor)
++        cut = cap_items(reply, lambda: list(table["data"]), put, budget, floor)
+         omitted[name] = before + cut
+         if not cut and table["total"] == table["count"]:
+             del table["total"]
+@@ -390,7 +494,7 @@ def fit_to_budget(
+ 
+         before = omitted.get("edge_properties", 0)
+         omitted["edge_properties"] = before + len(names)
+-        cut = _cap(reply, lambda: names, put_from_snapshot, budget, floor)
++        cut = cap_items(reply, lambda: names, put_from_snapshot, budget, floor)
+         omitted["edge_properties"] = before + cut
+ 
+     # Rows go last, longest lists first, each down to a floor; then, only if
+@@ -421,7 +525,9 @@ def match_schema(reply: dict[str, Any], term: str) -> dict[str, Any]:
+     """Keep only the schema entries ``term`` finds, with their full detail.
+ 
+     ``term`` is a case-insensitive substring tested against each entry's IRI,
+-    label and description; ``|`` separates alternatives. A predicate is kept
++    label and description; ``|`` separates alternatives. A term of three
++    characters or fewer must match a whole token (``GO`` finds ``GO_0008150``
++    and "GO term", not "category"). A predicate is kept
+     when it matches, when its source or target class matches, or when one of
+     its edge properties matches; the classes those predicates connect are kept
+     with them, so the reply is a usable neighbourhood rather than a word list.
+@@ -429,12 +535,23 @@ def match_schema(reply: dict[str, Any], term: str) -> dict[str, Any]:
+     if "schema" not in reply:
+         return reply
+     terms = [t.strip().lower() for t in term.split("|") if t.strip()]
++    # A short term matches only as a whole token: as a substring, "GO" hits
++    # "category" and "algorithm", and the reply stays as large as the overview.
++    # `_` and `/` count as boundaries, so "GO" still finds obo:GO_0008150.
++    short = [
++        re.compile(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])")
++        for t in terms
++        if len(t) <= SHORT_TERM_CHARS
++    ]
++    long_terms = [t for t in terms if len(t) > SHORT_TERM_CHARS]
+     reply = copy.deepcopy(reply)
+     schema = reply["schema"]
+ 
+     def hit(*values: Any) -> bool:
+         text = " ".join(str(v) for v in values if v).lower()
+-        return any(t in text for t in terms)
++        return any(t in text for t in long_terms) or any(
++            rx.search(text) for rx in short
++        )
+ 
+     classes = _rows(schema.get("classes") or {})
+     preds = _rows(schema.get("predicates") or {})
+diff --git a/src/mcp_okn/sparql.py b/src/mcp_okn/sparql.py
+index abb6eab..78d6a2c 100644
+--- a/src/mcp_okn/sparql.py
++++ b/src/mcp_okn/sparql.py
+@@ -14,6 +14,7 @@ import json
+ import os
+ import random
+ import re
++import time
+ import weakref
+ from typing import Any
+ 
+@@ -24,25 +25,65 @@ FEDERATION_ENDPOINT = os.environ.get(
+     "FEDERATION_ENDPOINT", "https://apps.okn.us/federation/sparql"
+ )
+ 
++#: Seconds a query may run on the endpoint before QLever stops it (sent as its
++#: ``timeout`` parameter, which it answers with 429 "Operation timed out"). Override
++#: with ``OKN_SPARQL_TIMEOUT``. 60 s sits below the 120 s that MCP clients commonly
++#: allow for a tool call, so the agent gets the advice below rather than a bare
++#: client timeout. In the v0.3.0 benchmark (2,005 queries) no answer query took more
++#: than 30 s. Every query that ran past 60 s was an exploratory full scan.
++DEFAULT_TIMEOUT = float(os.environ.get("OKN_SPARQL_TIMEOUT", "60"))
++
++#: Extra seconds the HTTP request waits beyond the server-side limit, so QLever's
++#: own 429 normally arrives before the client gives up.
++_HTTP_GRACE = 15.0
++
++#: What a timed-out query is told. The benchmark's slow queries were nearly all
++#: one of these shapes.
++SCAN_ADVICE = (
++    "The query scanned too much. Common causes and fixes: (1) an all-variable "
++    "triple `?s ?p ?o` constrained only by a string FILTER (CONTAINS/REGEX/"
++    "LCASE(STR(..))) reads the whole graph, so bind the value exactly instead, "
++    'e.g. `?s ?p "E-MTAB-5477"` or `?s rdfs:label "autoimmune disease"@en`; '
++    "(2) looking up an ontology term by label in ubergraph: use "
++    "`lookup_term(label)`; (3) hunting for a predicate by name: use "
++    "`get_schema(kg, match='term')`, which reads metadata instantly; (4) a "
++    "COUNT/GROUP BY over a whole large graph: scope it to one class or add a "
++    "LIMIT in a subquery."
++)
++
+ #: Statuses worth retrying: the endpoint's server-side operation limit (429) and the
+ #: gateway/overload family. QLever's own query errors come back as 400 with an
+ #: `exception` body — deterministic, so retrying one only doubles the wait.
+ _RETRY_STATUSES = frozenset({429, 502, 503, 504})
+ 
+-#: 429 is QLever's "Operation timed out", and it does not fail fast: measured at ~30s
+-#: per attempt against the live endpoint. Retrying is still right — crosswalks.json
+-#: records skeletons sitting right at the limit that failed two runs in three and
+-#: passed the third — but each try is expensive, so it gets ONE, where a
+-#: gateway/overload status (which returns immediately) gets the full `max_retries`.
++#: 429 is QLever's "Operation timed out". A 429 that arrives at the limit sent with
++#: the query is final (see run_sparql). A quicker one reflects endpoint load:
++#: crosswalks.json records skeletons near the limit that failed two runs in three and
++#: passed on the third. It gets ONE retry, where a gateway/overload status (which
++#: returns immediately) gets the full `max_retries`.
+ _SLOW_STATUS_RETRIES = {429: 1}
+ 
+ #: Backoff before retry N (jittered).
+-_BACKOFF_SECONDS = (0.5, 2.0)
++_BACKOFF_SECONDS = (0.5, 2.0, 5.0, 10.0)
++
++#: Retries for a gateway/overload status that came back quickly. An endpoint
++#: restart lasts tens of seconds: in one benchmark episode the agent spent eleven
++#: turns re-sending queries into a ~2-minute outage. Waiting ~18 s here instead
++#: costs no turns. A slow one (a gateway timeout on an expensive query) gets the
++#: ordinary `max_retries`, since repeating it would repeat the wait.
++_GATEWAY_STATUSES = frozenset({502, 503, 504})
++_GATEWAY_RETRIES = 4
++_QUICK_FAILURE_SECONDS = 10.0
+ 
+ #: Cap on an honoured `Retry-After`, so a large one can't stall a tool call for minutes.
+ _MAX_RETRY_AFTER = 30.0
+ 
+ 
++def _now() -> float:
++    """Monotonic clock for timing a request. Patched in tests."""
++    return time.monotonic()
++
++
+ async def _sleep(seconds: float) -> None:
+     """Sleep between retries. Patched in tests so the suite doesn't actually wait."""
+     await asyncio.sleep(seconds)
+@@ -144,12 +185,39 @@ class SparqlError(RuntimeError):
+     """Raised when the endpoint returns an error for a query."""
+ 
+ 
++_HTML_TITLE = re.compile(r"(?is)<title>(.*?)</title>")
++
++
++def _error_text(body: str) -> str:
++    """The useful part of an error body: QLever's ``exception``, or an HTML title."""
++    try:
++        err = json.loads(body)
++    except (json.JSONDecodeError, ValueError):
++        err = None
++    if isinstance(err, dict) and err.get("exception"):
++        return str(err["exception"])
++    title = _HTML_TITLE.search(body)
++    if title:
++        return title.group(1).strip()
++    return body
++
++
++def error_summary(exc: BaseException) -> str:
++    """An error message without the echoed query, for a tool reply.
++
++    :class:`SparqlError` messages end with ``Query:`` and the full query text,
++    which helps a log reader but only repeats to an agent what it just sent.
++    """
++    return str(exc).split("\nQuery:\n", 1)[0]
++
++
+ def _flatten_bindings(payload: dict[str, Any]) -> list[dict[str, Any]]:
+     """Turn SPARQL JSON results bindings into compact {var: value} rows."""
+     rows: list[dict[str, Any]] = []
+     for binding in payload.get("results", {}).get("bindings", []):
+         row: dict[str, Any] = {}
+-        for var, cell in binding.items():
++        # QLever sends `null` for a row whose variables are all unbound.
++        for var, cell in (binding or {}).items():
+             value = cell.get("value")
+             # Cast common numeric/boolean datatypes for convenience.
+             dtype = cell.get("datatype", "")
+@@ -170,7 +238,7 @@ def _flatten_bindings(payload: dict[str, Any]) -> list[dict[str, Any]]:
+ async def run_sparql(
+     query: str,
+     fmt: str = "json",
+-    timeout: float = 120.0,
++    timeout: float | None = None,
+     client: httpx.AsyncClient | None = None,
+     normalize_schema: bool = True,
+     max_retries: int = 2,
+@@ -182,7 +250,10 @@ async def run_sparql(
+             ``GRAPH <https://purl.org/okn/frink/kg/{shortname}> { ... }``.
+         fmt: Output format: ``json`` (default, parsed into rows), ``csv`` or
+             ``tsv`` (returned as raw text).
+-        timeout: Request timeout in seconds.
++        timeout: Seconds the query may run on the endpoint (default
++            :data:`DEFAULT_TIMEOUT`). It is sent as QLever's ``timeout`` parameter,
++            so the server stops the scan, and the HTTP request waits a short grace
++            period longer.
+         client: Optional httpx.AsyncClient to use instead of this event loop's
+             shared one. A caller-supplied client is never closed here.
+         normalize_schema: Canonicalize bracketed ``<https://schema.org/…>`` IRIs
+@@ -212,35 +283,51 @@ async def run_sparql(
+     if normalize_schema:
+         query = normalize_schema_org(query)
+     headers = {"Accept": _ACCEPT[fmt]}
+-    data = {"query": query}
++    limit = DEFAULT_TIMEOUT if timeout is None else timeout
++    data = {"query": query, "timeout": f"{max(1, round(limit))}s"}
++    http_timeout = limit + _HTTP_GRACE
+ 
+     # A caller-supplied client belongs to the caller; the shared one is reused across
+     # queries. Either way this call never closes it.
+     if client is None:
+-        client = _shared_client(timeout)
++        client = _shared_client(http_timeout)
+ 
+     attempts = 0
+     while True:
+         attempts += 1
++        started = _now()
+         try:
+             resp = await client.post(
+-                FEDERATION_ENDPOINT, data=data, headers=headers, timeout=timeout
++                FEDERATION_ENDPOINT, data=data, headers=headers, timeout=http_timeout
+             )
+         except httpx.TimeoutException as exc:
+             # Surface as SparqlError so callers degrade uniformly instead of crashing
+-            # on a raw httpx traceback. A timeout means the scan was too broad to
+-            # finish in time — narrow it (e.g. add a `sample`/`LIMIT`). Not retried:
+-            # the same query would scan the same ground and burn another `timeout`s.
++            # on a raw httpx traceback. Not retried: the same query would scan the
++            # same ground and burn another `timeout`s.
+             raise SparqlError(
+-                f"SPARQL request timed out after {timeout}s — the query scanned too "
+-                f"much; narrow it with a sample/LIMIT.\nQuery:\n{query}"
++                f"SPARQL request timed out after {limit:g}s. {SCAN_ADVICE}"
++                f"\nQuery:\n{query}"
+             ) from exc
+-        # The endpoint's operation limit (429) and the gateway/overload family are
+-        # transient: the same query commonly succeeds moments later. Back off and
+-        # retry rather than handing the caller a failure it can do nothing about.
++        # A 429 that took (nearly) the whole limit is QLever stopping this query at
++        # the timeout we sent. The same query would hit the same limit again, so it
++        # is not retried.
++        if resp.status_code == 429 and _now() - started >= 0.9 * limit:
++            raise SparqlError(
++                f"SPARQL query stopped by the endpoint after {limit:g}s "
++                f"(Operation timed out). {SCAN_ADVICE}\nQuery:\n{query}"
++            )
++        # The gateway/overload family, and a 429 that came back quickly (load
++        # rather than this query's cost), are transient: the same query commonly
++        # succeeds moments later. Back off and retry.
+         budget = min(
+             max_retries, _SLOW_STATUS_RETRIES.get(resp.status_code, max_retries)
+         )
++        if (
++            resp.status_code in _GATEWAY_STATUSES
++            and max_retries > 0
++            and _now() - started < _QUICK_FAILURE_SECONDS
++        ):
++            budget = max(budget, _GATEWAY_RETRIES)
+         if resp.status_code in _RETRY_STATUSES and attempts <= budget:
+             await _sleep(_retry_delay(resp, attempts))
+             continue
+@@ -251,12 +338,7 @@ async def run_sparql(
+     # QLever returns HTTP 400 with a JSON body containing an "exception" field
+     # (e.g. the "Read-only file system" sort error) on query failure.
+     if resp.status_code != 200:
+-        message = text
+-        try:
+-            err = json.loads(text)
+-            message = err.get("exception", text)
+-        except (json.JSONDecodeError, ValueError):
+-            pass
++        message = _error_text(text)
+         # Name the retries when there were any, so an exhausted transient failure
+         # ("still overloaded after 3 tries") reads differently from a bad query.
+         tried = f" after {attempts} attempts" if attempts > 1 else ""
+diff --git a/src/mcp_okn/tools/contrasts_tools.py b/src/mcp_okn/tools/contrasts_tools.py
+index a86fbf4..346cf0b 100644
+--- a/src/mcp_okn/tools/contrasts_tools.py
++++ b/src/mcp_okn/tools/contrasts_tools.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ from typing import Any
+ 
+ from ..app import mcp
++from ..budget import REPLY_CHAR_BUDGET, cap_items, reply_size
+ from ..contrasts import classify_contrast
+ from ..sparql import SparqlError, named_graph, run_sparql
+ from ._shared import _to_uri
+@@ -171,4 +172,58 @@ async def get_valid_contrasts(
+             "covariate or material). Call with include_confounded=True to inspect "
+             "them with their confound_reason."
+         )
++    return _fit_contrasts(out, contrasts)
++
++
++#: Per-contrast fields kept when the full records do not fit.
++_SLIM_FIELDS = (
++    "assay",
++    "measurement",
++    "tissues",
++    "is_clean_contrast",
++    "confound_reason",
++    "contrast_label",
++)
++
++
++def _fit_contrasts(
++    out: dict[str, Any], contrasts: list[dict[str, Any]]
++) -> dict[str, Any]:
++    """Keep the reply deliverable when no tissue narrows it.
++
++    Unscoped, the full records run to ~670K characters and reach the agent as a
++    spilled file. Over budget, the reply gains a per-tissue tally (so the right
++    `tissue=` is one look away), each contrast keeps only the fields needed to
++    pick it, and the list is cut to fit, with the cut counted.
++    """
++    if reply_size(out) <= REPLY_CHAR_BUDGET:
++        return out
++    by_tissue: dict[str, dict[str, int]] = {}
++    for c in contrasts:
++        for t in c.get("tissues") or ["(none)"]:
++            tally = by_tissue.setdefault(t, {"clean": 0, "confounded": 0})
++            tally["clean" if c["is_clean_contrast"] else "confounded"] += 1
++    out["by_tissue"] = dict(
++        sorted(
++            by_tissue.items(), key=lambda kv: -(kv[1]["clean"] + kv[1]["confounded"])
++        )
++    )
++    full = out["contrasts"]
++    out["contrasts"] = [
++        {k: c.get(k) for k in _SLIM_FIELDS if c.get(k) is not None} for c in full
++    ]
++    out["detail"] = "slim"
++    out["note"] = (
++        out.get("note", "") + " The full records are too large to send unscoped, "
++        "so each contrast keeps only assay, measurement, tissues and its verdict. "
++        "Pass tissue= (see by_tissue) for the full records."
++    ).strip()
++    slim = out["contrasts"]
++
++    def put(kept: list[Any]) -> None:
++        out["contrasts"] = kept
++
++    cut = cap_items(out, lambda: slim, put)
++    if cut:
++        out["contrasts_omitted"] = cut
+     return out
+diff --git a/src/mcp_okn/tools/discovery.py b/src/mcp_okn/tools/discovery.py
+index 3f4d723..05e30fa 100644
+--- a/src/mcp_okn/tools/discovery.py
++++ b/src/mcp_okn/tools/discovery.py
+@@ -31,28 +31,48 @@ async def get_server_info() -> dict[str, Any]:
+ 
+ 
+ @mcp.tool()
+-async def list_kgs() -> list[dict[str, Any]]:
++async def list_kgs() -> dict[str, Any]:
+     """List all Proto-OKN knowledge graphs available on the OKN federation.
+ 
+-    Returns one entry per KG with its `shortname`, `title`, `description`,
+-    `homepage`, the `named_graph` URI to use inside `GRAPH <...> { ... }` blocks,
+-    and a `payload` list — the curated context types that KG SUPPLIES (e.g.
+-    `digcfdekg` → `["gene", "gene_set", "trait", "disease"]`, `prokn` → `["protein",
+-    "gene", "GO", "Reactome", "pathway", ...]`). The `payload` tags say what a graph
+-    adds, not just how it joins — judge a graph by them, NOT by its name (a graph
+-    named for one thing often carries much more). To go the other way — "which KGs
+-    SUPPLY pathway/GO/trait for a gene I can join on Entrez?" — call
+-    `find_context_sources(want=[...], join_key=...)`.
++    Returns a table, one row per KG: `shortname`, `title`, a one-line
++    `description`, and a `payload` list, the curated context types that KG
++    SUPPLIES (e.g. `digcfdekg` → `["gene", "gene_set", "trait", "disease"]`,
++    `prokn` → `["protein", "gene", "GO", "Reactome", "pathway", ...]`). Judge a
++    graph by its `payload` tags, NOT by its name: a graph named for one thing
++    often carries much more. To go the other way ("which KGs SUPPLY pathway/GO/
++    trait for a gene I can join on Entrez?"), call
++    `find_context_sources(want=[...], join_key=...)`. Every KG's named graph is
++    `https://purl.org/okn/frink/kg/{shortname}` (given once as `named_graph`).
+ 
+     Use the descriptions to decide which graph(s) to query. If these one-line
+     descriptions are too terse to tell which KG a question targets, call
+     `describe_kg(shortname, long_description=True)` on the candidates for the
+-    registry's ~150-word prose description before choosing.
++    registry's ~150-word prose description (and its homepage) before choosing.
++
++    Returns `{"named_graph", "columns": ["shortname", "title", "description",
++    "payload"], "data": [[...], ...], "count"}`.
+     """
+     kgs = await registry.list_kgs()
+     # Enrich at serve time rather than baking into the snapshot: kgs.json is
+     # regenerated from the live registry, which would wipe a hand-curated field.
+-    return [{**kg, "payload": payloads.payloads_for(kg["shortname"])} for kg in kgs]
++    # Columnar, without the per-row homepage (in describe_kg) and named_graph
++    # (derivable from the shortname): about a third shorter than dict rows.
++    cols = ["shortname", "title", "description", "payload"]
++    rows = [
++        [
++            kg.get("shortname"),
++            kg.get("title"),
++            kg.get("description"),
++            payloads.payloads_for(kg["shortname"]),
++        ]
++        for kg in kgs
++    ]
++    return {
++        "named_graph": "https://purl.org/okn/frink/kg/{shortname}",
++        "columns": cols,
++        "data": rows,
++        "count": len(rows),
++    }
+ 
+ 
+ @mcp.tool()
+diff --git a/src/mcp_okn/tools/joins.py b/src/mcp_okn/tools/joins.py
+index e32f94e..64a6841 100644
+--- a/src/mcp_okn/tools/joins.py
++++ b/src/mcp_okn/tools/joins.py
+@@ -5,12 +5,14 @@ get_join_strategy, taxon_overlap, list_crosswalks, find_context_sources.
+ 
+ from __future__ import annotations
+ 
++from collections.abc import Callable
+ from typing import Any
+ 
+ from .. import crosswalks as crosswalk_table
+ from .. import payloads as payload_table
+ from .. import taxon as taxon_hub
+ from ..app import mcp
++from ..budget import REPLY_CHAR_BUDGET, cap_items, reply_size
+ from ..taxon import TAXON_HUB_KGS
+ 
+ 
+@@ -38,6 +40,58 @@ def _complementary_note(joins: list[dict[str, Any]]) -> str | None:
+     )
+ 
+ 
++#: Fields an index row keeps: enough to pick a partner, not to run the join.
++_INDEX_FIELDS = (
++    "id",
++    "domain",
++    "left_kg",
++    "bridge_kg",
++    "right_kg",
++    "shared_key",
++    "verified_count",
++)
++
++
++def _join_index(full: dict[str, Any]) -> dict[str, Any]:
++    """Shrink a single-KG listing to one line per join when it is too big to send.
++
++    Hub KGs list dozens of recipes (ubergraph's full listing is ~235K characters),
++    and a reply that size reaches the agent as a spilled file, not data. The index
++    keeps every join's partners, key and count. The recipe and skeleton for a pair
++    are one ``get_join_strategy(kg_a, kg_b)`` call away.
++    """
++    out = dict(full)
++    out["detail"] = "index"
++    out["joins"] = [
++        {k: j.get(k) for k in _INDEX_FIELDS if j.get(k) is not None}
++        for j in full["joins"]
++    ]
++    out["known_non_joins"] = [
++        {
++            k: n.get(k)
++            for k in ("left_kg", "right_kg", "attempted_key", "result")
++            if n.get(k) is not None
++        }
++        for n in full.get("known_non_joins") or []
++    ]
++    total = len(out["joins"])
++    out["note"] = (
++        f"{total} verified joins touch {full['shortname']!r}, too many to send with "
++        "their recipes, so this is an index. Call get_join_strategy(kg_a, kg_b) for "
++        "a pair's predicates, roles and runnable skeleton_query."
++    )
++    joins = out["joins"]
++
++    def put(rows: list[Any]) -> None:
++        out["joins"] = rows
++
++    cut = cap_items(out, lambda: joins, put)
++    if cut:
++        out["joins_omitted"] = cut
++        out["note"] += f" {cut} of {total} index rows were left out to fit."
++    return out
++
++
+ @mcp.tool()
+ async def get_join_strategy(kg_a: str, kg_b: str | None = None) -> dict[str, Any]:
+     """Look up a PRECOMPUTED, verified recipe for joining two KGs.
+@@ -69,7 +123,7 @@ async def get_join_strategy(kg_a: str, kg_b: str | None = None) -> dict[str, Any
+         Each recipe carries `left_kg/right_kg`, `left_predicate/right_predicate`
+         (`"node-iri"` means the id IS the entity's own IRI — join directly on it),
+         `left_role/right_role`, `shared_key`, `key_namespace`, `bridge_kg`,
+-        `domain`, `verified_count`, `example_question`, and a runnable
++        `domain`, `verified_count`, `example_questions`, and a runnable
+         `skeleton_query` — the example SPARQL to copy and build on (it encodes the
+         IRI-normalization, so no separate prose recipe is returned).
+         `skeleton_verified: true` means it reproduced `verified_count` exactly when
+@@ -84,6 +138,10 @@ async def get_join_strategy(kg_a: str, kg_b: str | None = None) -> dict[str, Any
+     Returns (kg_b omitted) `{"shortname", "joins": [...], "island": {...}|None,
+     "known_non_joins": [...]}` — every verified join touching `kg_a`, the `joins`
+     grouped by `domain` (sorted by `(domain, shared_key)`) like `list_crosswalks`.
++    When that listing is too large to send whole (hub KGs such as ubergraph,
++    spoke-okn, prokn), it comes back as an index (`"detail": "index"`): one line
++    per join with its partners, `shared_key` and `verified_count`. Ask for the
++    pair to get the recipe.
+ 
+     `island`/`known_non_join` context is included whenever present so you can tell
+     apart "not yet profiled" from "verified to share no key". `verified_on` dates
+@@ -91,13 +149,14 @@ async def get_join_strategy(kg_a: str, kg_b: str | None = None) -> dict[str, Any
+     """
+     verified_on = crosswalk_table.verified_on()
+     if kg_b is None:
+-        return {
++        full = {
+             "shortname": kg_a,
+             "verified_on": verified_on,
+             "joins": crosswalk_table.verified_for(kg_a),
+             "island": crosswalk_table.island_status(kg_a),
+             "known_non_joins": crosswalk_table.nonjoin_for(kg_a),
+         }
++        return full if reply_size(full) <= REPLY_CHAR_BUDGET else _join_index(full)
+ 
+     joins = crosswalk_table.join_between(kg_a, kg_b)
+     if joins:
+@@ -224,7 +283,7 @@ async def taxon_overlap(kg_a: str, kg_b: str) -> dict[str, Any]:
+ 
+ 
+ @mcp.tool()
+-async def list_crosswalks(include_examples: bool = True) -> dict[str, Any]:
++async def list_crosswalks(include_examples: bool = False) -> dict[str, Any]:
+     """List EVERY precomputed cross-KG integration point in one call.
+ 
+     The federation ships a curated, hand-verified table of join recipes between
+@@ -235,9 +294,12 @@ async def list_crosswalks(include_examples: bool = True) -> dict[str, Any]:
+     recipe (predicates, roles, IRI-normalization snippet, counts).
+ 
+     Args:
+-        include_examples: when True (default), each row carries an
+-            `example_question` describing what the join answers. Set False for a
+-            more compact listing.
++        include_examples: when True, each row also carries an
++            `example_question` describing what the join answers. Off by default:
++            with examples the listing is about 180K characters, more than clients
++            deliver, so they are dropped again (with a `note`) whenever the result
++            would not fit. `get_join_strategy(kg_a, kg_b)` returns a pair's
++            examples.
+ 
+     Returns:
+         `{"verified_on", "count", "crosswalks": [...], "taxon_clade_note"?}`. Rows
+@@ -280,6 +342,25 @@ async def list_crosswalks(include_examples: bool = True) -> dict[str, Any]:
+     }
+     if any(r["shared_key"] == "NCBITaxon" for r in rows):
+         out["taxon_clade_note"] = crosswalk_table.TAXON_CLADE_NOTE
++    if include_examples and reply_size(out) > REPLY_CHAR_BUDGET:
++        out["crosswalks"] = crosswalk_table.all_crosswalks(include_examples=False)
++        out["note"] = (
++            "example_question was dropped from every row: with it the listing is "
++            "too large to deliver. get_join_strategy(kg_a, kg_b) returns a pair's "
++            "examples."
++        )
++    rows = out["crosswalks"]
++
++    def put(kept: list[Any]) -> None:
++        out["crosswalks"] = kept
++
++    cut = cap_items(out, lambda: rows, put)
++    if cut:
++        out["rows_omitted"] = cut
++        out["note"] = (
++            out.get("note", "") + f" {cut} of {len(rows)} rows left out to fit; "
++            "get_join_strategy(kg) lists one KG's joins."
++        ).strip()
+     return out
+ 
+ 
+@@ -431,4 +512,56 @@ async def find_context_sources(
+     if unmatched:
+         out["unmatched_want"] = unmatched
+         out["vocabulary"] = vocab
++    return _fit_context_sources(out)
++
++
++def _fit_context_sources(out: dict[str, Any]) -> dict[str, Any]:
++    """Trim per-supplier join lists until the reply fits the budget.
++
++    Without a ``join_key`` every supplier lists every key it joins on, and the
++    reply reaches 87K-433K characters. Trimming never drops a SUPPLIER: the point
++    of the tool is to enumerate them all. It shortens each supplier's ``joins`` to
++    its largest few and records ``joins_omitted``. Passing ``join_key`` returns
++    the rest.
++    """
++    if reply_size(out) <= REPLY_CHAR_BUDGET:
++        return out
++    out["note"] += (
++        " To fit, each supplier lists only its largest join(s), with "
++        "`joins_omitted` counting the rest. Pass `join_key` (or fewer `want` "
++        "types) for the complete join lists."
++    )
++
++    def shorten(keep: int) -> None:
++        for suppliers in out["sources"].values():
++            for supplier in suppliers:
++                joins = supplier["joins"]
++                if len(joins) > keep:
++                    if keep == 0:
++                        # Keep the headline even when the list goes.
++                        supplier["largest_join"] = {
++                            "shared_key": joins[0].get("shared_key"),
++                            "size": joins[0].get("size"),
++                        }
++                    supplier["joins_omitted"] = supplier.get("joins_omitted", 0) + (
++                        len(joins) - keep
++                    )
++                    supplier["joins"] = joins[:keep]
++
++    def drop_payloads() -> None:
++        # The payload list repeats for a supplier under every type it appears in.
++        for suppliers in out["sources"].values():
++            for supplier in suppliers:
++                supplier.pop("payloads", None)
++
++    steps: list[Callable[[], None]] = [
++        lambda: shorten(5),
++        drop_payloads,
++        lambda: shorten(1),
++        lambda: shorten(0),
++    ]
++    for step in steps:
++        if reply_size(out) <= REPLY_CHAR_BUDGET:
++            break
++        step()
+     return out
+diff --git a/src/mcp_okn/tools/query.py b/src/mcp_okn/tools/query.py
+index 78b1937..7e86e68 100644
+--- a/src/mcp_okn/tools/query.py
++++ b/src/mcp_okn/tools/query.py
+@@ -6,8 +6,12 @@ from typing import Any
+ 
+ from .. import session
+ from ..app import mcp
++from ..budget import fit_sparql_result
++from ..diagnose import diagnose_empty
++from ..query_lint import SCAN_TIMEOUT, add_missing_prefixes, check_query
+ from ..sparql import (
+     SparqlError,
++    error_summary,
+     named_graph,
+     normalize_schema_org,
+     run_sparql,
+@@ -30,8 +34,10 @@ def _compact(result: dict[str, Any]) -> dict[str, Any]:
+         "data": [[row.get(c) for c in cols] for row in result.get("rows", [])],
+         "count": result.get("row_count", 0),
+     }
+-    if "hint" in result:
+-        out["hint"] = result["hint"]
++    # Sidecar fields (hint, diagnosis, warnings, prefixes_added) ride along.
++    out.update(
++        {k: v for k, v in result.items() if k not in ("vars", "rows", "row_count")}
++    )
+     return out
+ 
+ 
+@@ -40,11 +46,23 @@ async def sparql_query(
+     query: str,
+     format: str = "json",
+     exploratory: bool = False,
+-    compact: bool = False,
++    compact: bool = True,
+     scope: str | None = None,
++    allow_scan: bool = False,
+ ) -> Any:
+     """Run a SPARQL query against the OKN federation endpoint.
+ 
++    AVOID FULL SCANS. They are what times out (each query is stopped after about
++    60 s). Bind known values exactly: `?s rdfs:label "asthma"@en`, or
++    `?s ?p "E-MTAB-5477"`. An all-variable `?s ?p ?o` constrained only by
++    `FILTER(CONTAINS/REGEX/LCASE(STR(..)))` reads every triple in the graph. To
++    find a predicate by name use `get_schema(kg, match="term")`. To find an
++    ontology term's IRI from its name use `lookup_term("term")`. Scope a
++    COUNT/GROUP BY to one class. Each UNION branch, MINUS and EXISTS is
++    evaluated on its own: repeat the anchor (VALUES, `?x a <Class>`) inside each
++    branch. A FILTER or BIND sees only its own group, so put one that compares
++    two GRAPH blocks after both blocks, not inside either.
++
+     Scope each knowledge graph with its named graph, e.g.::
+ 
+         PREFIX up: <http://purl.uniprot.org/core/>
+@@ -79,84 +97,129 @@ async def sparql_query(
+         }
+ 
+     Args:
+-        query: A complete SPARQL query string.
++        query: A complete SPARQL query string. Undeclared standard prefixes
++            (rdf, rdfs, xsd, owl, skos, dcterms, ...) are added for you.
+         format: `json` (default; parsed into rows), `csv`, or `tsv` (raw text).
+-        exploratory: Set True for schema-probing, sampling, or trial-and-error
+-            queries you don't want in the transcript. Exploratory queries are
+-            never logged. (Queries that error or return no rows are skipped
+-            automatically, exploratory or not.)
+-        compact: Set True to return json results in a token-efficient shape that
+-            lists the column names ONCE instead of repeating them on every row —
+-            useful for large, wide result sets. `{"columns": [...], "data":
+-            [[...], ...], "count": N}` where each `data` row is an array in
+-            `columns` order (unbound cells are `null`). Default False returns the
+-            self-describing dict-row shape below. Only affects json (csv/tsv and
+-            errors are unchanged) and only the returned payload — the transcript
+-            log is unaffected.
+-        scope: OPTIONAL log scope. Omit it for a normal single analysis. Pass a
+-            unique label when SEVERAL ANALYSES RUN CONCURRENTLY against this
+-            server — most importantly parallel subagents, which all share ONE MCP
+-            session. Without it their queries interleave in a single log and one
+-            agent's SPARQL ends up in another's transcript. Use the SAME scope
+-            string in `reset_query_log`, `sparql_query` and
+-            `create_chat_transcript` for a given analysis.
++        exploratory: True for schema probes, samples and trial-and-error you
++            don't want in the transcript (never logged). Queries that error or
++            return no rows are skipped automatically.
++        compact: json rows as `{"columns", "data": [[...]], "count"}` (default);
++            False gives `{"vars", "rows": [{...}], "row_count"}`.
++        scope: Log scope, only for SEVERAL analyses running concurrently on one
++            server (e.g. parallel subagents): pass the same unique label to
++            `reset_query_log`, `sparql_query` and `create_chat_transcript`.
++        allow_scan: Full time limit for a query with a known scan shape (which
++            otherwise gets 15 s and a rewrite), and send one the server would
++            refuse as certain to fail.
+ 
+     Returns:
+-        For json (default): `{"vars": [...], "rows": [...], "row_count": N}`.
+-        For json with `compact=True`: `{"columns": [...], "data": [[...], ...],
+-        "count": N}`.
+-        For csv/tsv: `{"format": ..., "text": "..."}`.
+-        A zero-row json result also carries a `hint` field — DON'T conclude the
+-        data is absent; the join term's identifier scheme is the usual culprit.
+-
+-    Note: The endpoint runs on a read-only filesystem, so queries needing a
+-    large external sort over a full-graph scan may fail; add a `LIMIT`, narrow
+-    the pattern, or scope to a named graph.
++        `{"columns", "data", "count"}`, or `{"format", "text"}` for csv/tsv.
++        Over ~40,000 characters the rows are cut (`truncated: true`, with
++        `returned` and the full count): aggregate or LIMIT instead of re-running.
++        A zero-row reply adds a `diagnosis` (which pattern or term matched
++        nothing, or the join values on each side) and a `hint`; `warnings` flag
++        a BIND/FILTER that cannot see its variable; `prefixes_added` lists
++        declarations added.
+     """
+     # Normalize up front so the logged/transcript query matches what executes
+     # (run_sparql normalizes again; the substitution is idempotent).
+     query = normalize_schema_org(query)
++    # An undeclared standard prefix (xsd: above all) is a guaranteed 400; declare
++    # it, and say so, so the logged query is the one that ran.
++    query, prefixes_added = add_missing_prefixes(query)
++    check = check_query(query)
++    if check.blocked and not allow_scan:
++        # Certain to fail (out of memory or a timeout); say how to rewrite it.
++        session.record(query, format, error=check.blocked, scope=scope)
++        return {"error": check.blocked}
++    # A known full-scan shape gets a short limit: the ones that finish do so in a
++    # few seconds, and the rest stop quickly with a rewrite instead of minutes in.
++    problem = None if allow_scan else check.scan
+     try:
+-        result = await run_sparql(query, fmt=format)
+-        # Always hand the query to the logger: it adds a productive query to the
+-        # log and files an exploratory/empty one into the skipped list (tagged
+-        # with the reason) so it is visible rather than silently dropped.
+-        session.record(
+-            query, format, result=result, exploratory=exploratory, scope=scope
++        result = await run_sparql(
++            query, fmt=format, timeout=SCAN_TIMEOUT if problem else None
+         )
+-        # Rescue the common "got lost on an empty result" failure: an
+-        # ontology-id join most often returns nothing because the predicate uses
+-        # a different namespace than assumed, or the id is only reachable via a
+-        # crosswalk predicate. Point at the diagnostics at the moment of need.
+-        if isinstance(result, dict) and result.get("row_count") == 0:
+-            result["hint"] = (
+-                "0 rows — do NOT assume the data is absent. If you joined on an "
+-                "ontology/identifier term, likely causes: (1) the predicate uses a "
+-                "different namespace than you assumed — run probe_namespaces(kg, "
+-                "predicate); (2) the id is reachable only via a crosswalk predicate "
+-                "like rdfs:seeAlso / owl:sameAs / skos:exactMatch / "
+-                "oboInOwl:hasDbXref — run find_crosswalks(kg); (3) the IRI FORM "
+-                "differs across graphs (subdomain e.g. www.omim.org vs omim.org, "
+-                "http vs https, trailing slash) so it silently matches nothing — "
+-                "rewrite with BIND(IRI(REPLACE(...))); (4) you joined on a "
+-                "schema.org predicate and this KG stores the non-canonical https "
+-                "form (nikg/ruralkg/ufokn do) — a bracketed <https://schema.org/X> "
+-                "is canonicalized to http, so name the predicate as a VARIABLE and "
+-                "match it scheme-free: ?s ?p ?o . "
+-                "FILTER(STRENDS(STR(?p),'schema.org/X')). Check, then retry."
+-            )
+-        # Compact LAST — after logging the dict-row result, so the transcript is
+-        # unaffected. Only json results (those with `rows`) reshape; csv/tsv pass
+-        # through.
+-        if compact and isinstance(result, dict) and "rows" in result:
+-            result = _compact(result)
+-        return result
+     except SparqlError as exc:
+         # Retain the failed query (with its error) in the skipped list so it is
+-        # not lost — this is the read-only-filesystem / oversized-sort case that
+-        # silently vanished before.
++        # not lost.
+         session.record(query, format, error=str(exc), scope=scope)
+-        return {"error": str(exc)}
++        if problem and _is_timeout(exc):
++            return {"error": problem}
++        reply: dict[str, Any] = {"error": error_summary(exc)}
++        if _is_out_of_memory(exc):
++            reply["hint"] = MEMORY_ADVICE
++        if check.warnings:
++            reply["warnings"] = check.warnings
++        if prefixes_added:
++            reply["prefixes_added"] = prefixes_added
++        return reply
++    # Always hand the query to the logger: it adds a productive query to the
++    # log and files an exploratory/empty one into the skipped list (tagged
++    # with the reason) so it is visible rather than silently dropped.
++    session.record(query, format, result=result, exploratory=exploratory, scope=scope)
++    if isinstance(result, dict) and result.get("row_count") == 0:
++        # Locate where the rows were lost (a missing term, a block that doesn't
++        # join), so the agent doesn't spend its next turns probing for it.
++        diagnosis = await diagnose_empty(query)
++        if diagnosis:
++            result["diagnosis"] = diagnosis
++        result["hint"] = ZERO_ROW_SHORT_HINT if diagnosis else ZERO_ROW_HINT
++    if check.warnings:
++        result["warnings"] = check.warnings
++    if prefixes_added:
++        result["prefixes_added"] = prefixes_added
++    # Compact LAST — after logging the dict-row result, so the transcript is
++    # unaffected. Only json results (those with `rows`) reshape; csv/tsv pass
++    # through.
++    if compact and isinstance(result, dict) and "rows" in result:
++        result = _compact(result)
++    # Cap the inline reply (leading rows, full count, a hint). Also after
++    # logging, so the transcript keeps every row.
++    if isinstance(result, dict):
++        result = fit_sparql_result(result)
++    return result
++
++
++#: Appended to every zero-row reply.
++ZERO_ROW_HINT = (
++    "0 rows. Don't assume the data is absent. Usual causes: (1) the "
++    "predicate uses another id namespace (probe_namespaces(kg, pred)); "
++    "(2) the id sits on a crosswalk predicate such as rdfs:seeAlso / "
++    "owl:sameAs / skos:exactMatch / oboInOwl:hasDbXref "
++    "(find_crosswalks(kg)); (3) the IRI form differs (www., http vs "
++    "https, trailing slash), so rewrite with BIND(IRI(REPLACE(...))); "
++    "(4) a schema.org predicate stored as https (nikg/ruralkg/ufokn): "
++    "match ?p with FILTER(STRENDS(STR(?p),'schema.org/X'))."
++)
++
++#: The hint beside a diagnosis, which already names the likely cause.
++ZERO_ROW_SHORT_HINT = (
++    "0 rows; the diagnosis says where they were lost. An id written in another "
++    "namespace is the usual cause (probe_namespaces, find_crosswalks, "
++    "get_join_strategy), so rule that out before concluding the data is absent."
++)
++
++#: Added to QLever's "Tried to allocate … GB" error.
++MEMORY_ADVICE = (
++    "QLever ran out of memory: some part of the query was evaluated without its "
++    "anchor and produced a huge intermediate result. Usual causes: (1) an "
++    "all-variable triple such as `?x ?p ?o` inside a UNION branch, OPTIONAL, "
++    "MINUS or EXISTS whose anchor (VALUES, `?x a <Class>`) sits outside it; QLever "
++    "evaluates such a group on its own, so repeat the anchor inside it; (2) a "
++    "variable predicate `?s ?p ?o` whose subject comes only from a BIND, which "
++    "does not anchor a triple; (3) two GRAPH blocks with no shared variable "
++    "(a cross product)."
++)
++
++
++def _is_out_of_memory(exc: SparqlError) -> bool:
++    text = str(exc)
++    return "Tried to allocate" in text or "memory limit" in text
++
++
++def _is_timeout(exc: SparqlError) -> bool:
++    text = str(exc)
++    return "timed out after" in text or "Operation timed out" in text
+ 
+ 
+ @mcp.tool()
+@@ -220,7 +283,123 @@ SELECT DISTINCT ?term ?label WHERE {{
+     try:
+         result = await run_sparql(query)
+         session.record(query, "json", result=result, scope=scope)
+-        return result
++        return fit_sparql_result(result)
++    except SparqlError as exc:
++        session.record(query, "json", error=str(exc), scope=scope)
++        return {"error": str(exc), "query": query}
++
++
++#: Synonym predicates searched after rdfs:label, best match first.
++_LOOKUP_PREDICATES = (
++    ("label", "rdfs:label"),
++    ("exact_synonym", "oio:hasExactSynonym"),
++    ("related_synonym", "oio:hasRelatedSynonym"),
++    ("narrow_synonym", "oio:hasNarrowSynonym"),
++    ("broad_synonym", "oio:hasBroadSynonym"),
++)
++
++
++def _case_variants(label: str) -> list[str]:
++    """The label as given plus its common capitalizations, deduplicated."""
++    text = " ".join(label.split())
++    forms = [text, text.lower(), text[:1].upper() + text[1:].lower(), text.title()]
++    return list(dict.fromkeys(f for f in forms if f))
++
++
++def _sparql_string(value: str) -> str:
++    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
++
++
++def _lookup_query(label: str, ontology: str | None, limit: int) -> str:
++    values = " ".join(
++        f"{lit} {lit}@en" for lit in map(_sparql_string, _case_variants(label))
++    )
++    branches = "\n    UNION\n    ".join(
++        f'{{ ?term {pred} ?lit . BIND("{name}" AS ?matched_on) }}'
++        for name, pred in _LOOKUP_PREDICATES
++    )
++    scope = ""
++    if ontology:
++        prefix = ontology.strip().rstrip(":_").upper()
++        scope = (
++            "\n  FILTER(STRSTARTS(STR(?term), "
++            f'"http://purl.obolibrary.org/obo/{prefix}_"))'
++        )
++    graph = named_graph("ubergraph")
++    return f"""\
++PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
++PREFIX oio: <http://www.geneontology.org/formats/oboInOwl#>
++SELECT DISTINCT ?term ?label ?matched_on ?matched_text WHERE {{
++  GRAPH <{graph}> {{
++    VALUES ?lit {{ {values} }}
++    {branches}
++    OPTIONAL {{ ?term rdfs:label ?label }}
++  }}
++  BIND(STR(?lit) AS ?matched_text){scope}
++}} LIMIT {int(limit)}"""
++
++
++@mcp.tool()
++async def lookup_term(
++    label: str,
++    ontology: str | None = None,
++    limit: int = 25,
++    scope: str | None = None,
++) -> Any:
++    """Find an ontology term's IRI from its name. A fast index lookup in ubergraph.
++
++    Use this to resolve a category name ("autoimmune disease", "hormone
++    secretion", "inborn errors of metabolism") to the IRI you then expand with
++    `rdfs:subClassOf*` or `expand_ontology_term`. Do NOT search labels with
++    `FILTER(CONTAINS(...))` or `LCASE(STR(?label)) = ...` over ubergraph: that
++    scans every label in the federation's largest graph and times out.
++
++    Matching is EXACT on the whole name (ignoring case), against `rdfs:label` and
++    the OBO exact, related, narrow and broad synonyms, with or without an `@en`
++    tag. Rows are ranked label first, then exact synonym, and so on. A name can
++    match terms in several ontologies (MONDO, NCIT, DOID, …). Pass `ontology` to
++    keep one, and pick the ontology the target KG actually stores (see
++    `probe_namespaces`).
++
++    Args:
++        label: The term's name, e.g. `"cardiovascular disease"`.
++        ontology: Optional OBO prefix to restrict to, e.g. `"MONDO"`, `"HP"`,
++            `"GO"`, `"CHEBI"`.
++        limit: Max rows.
++        scope: OPTIONAL log scope, as for `sparql_query`.
++
++    Returns `{"columns": ["term", "label", "matched_on", "matched_text"], "data":
++    [...], "count": N}`. `label` is the term's own rdfs:label, which can differ
++    from the name you searched (MONDO_0004995 is labelled "cardiovascular
++    disorder" and matches "cardiovascular disease" as an exact synonym). An empty
++    result means no term carries that exact name: try the formal name or a synonym
++    (e.g. HP's "Abnormality of the nervous system" for "neurological
++    involvement").
++    """
++    query = _lookup_query(label, ontology, limit)
++    try:
++        result = await run_sparql(query)
+     except SparqlError as exc:
+         session.record(query, "json", error=str(exc), scope=scope)
+         return {"error": str(exc), "query": query}
++    session.record(query, "json", result=result, scope=scope)
++    rank = {name: i for i, (name, _) in enumerate(_LOOKUP_PREDICATES)}
++    result["rows"].sort(
++        key=lambda r: (rank.get(r.get("matched_on"), 99), str(r.get("term")))
++    )
++    # One row per term, keeping its best match (a term whose label and exact
++    # synonym are the same text would otherwise appear twice).
++    best: dict[Any, dict[str, Any]] = {}
++    for row in result["rows"]:
++        best.setdefault(row.get("term"), row)
++    result["rows"] = list(best.values())
++    result["row_count"] = len(result["rows"])
++    out = _compact(result)
++    if not out["count"]:
++        out["hint"] = (
++            f"No term in ubergraph is named exactly {label!r}"
++            + (f" in {ontology}" if ontology else "")
++            + ". Try the formal name or a synonym, or drop `ontology`. Do not fall "
++            "back to a CONTAINS/REGEX scan over ubergraph labels: it times out."
++        )
++    return fit_sparql_result(out)
+diff --git a/src/mcp_okn/tools/schema_tools.py b/src/mcp_okn/tools/schema_tools.py
+index a3597e5..eb9985e 100644
+--- a/src/mcp_okn/tools/schema_tools.py
++++ b/src/mcp_okn/tools/schema_tools.py
+@@ -36,7 +36,9 @@ async def get_schema(
+ 
+     Returns:
+         `{"shortname": ..., "schema": {"classes", "predicates",
+-        "edge_properties", "node_properties"}}`. Each of `classes`/`predicates`/
++        "edge_properties", "node_properties"}, "sparql_prefixes": ...}`. IRIs
++        are written `prefix:local`; `sparql_prefixes` holds the PREFIX lines to
++        paste into your query. Each of `classes`/`predicates`/
+         `node_properties` is a `{"columns", "data", "count"}` table;
+         `edge_properties` maps relationship names to their properties and a
+         `query_template` showing the RDF reification pattern to query them.
+@@ -69,18 +71,15 @@ async def get_schema(
+         # tends to assume an ontology (DOID) instead of checking (MONDO).
+         result["next_step"] = (
+             "Before joining on a predicate whose objects are ontology terms "
+-            "(diseases, chemicals, genes, anatomy), call "
+-            f"probe_namespaces({shortname!r}, <predicate>) to see which identifier "
+-            "scheme actually populates it (e.g. MONDO vs DOID vs NCIT) and how "
+-            "many of each. Pick the richest namespace — do NOT infer the ontology "
+-            "from the predicate or KG name, and do not give up if your first guess "
+-            f"has no hierarchy in ubergraph. If the id you need isn't on an obvious "
+-            f"predicate, call find_crosswalks({shortname!r}): ontology ids are "
+-            "often attached via rdfs:seeAlso / owl:sameAs / skos:exactMatch rather "
+-            "than a domain predicate."
++            "(diseases, chemicals, genes, anatomy), check which identifier scheme "
++            f"fills it with probe_namespaces({shortname!r}, <predicate>) and pick the "
++            "richest; don't infer it from names. If the id you need isn't on an "
++            f"obvious predicate, try find_crosswalks({shortname!r}) (rdfs:seeAlso / "
++            "owl:sameAs / skos:exactMatch)."
+         )
+     if match and match.strip():
+         result = schema_view.match_schema(result, match)
++    result = schema_view.compact_reply(result, templates=bool(match))
+     return schema_view.fit_to_budget(result, shortname)
+ 
+ 
+diff --git a/tests/conftest.py b/tests/conftest.py
+new file mode 100644
+index 0000000..52d0407
+--- /dev/null
++++ b/tests/conftest.py
+@@ -0,0 +1,21 @@
++"""Shared test setup."""
++
++import pytest
++
++from mcp_okn import diagnose
++
++
++@pytest.fixture(autouse=True)
++def no_live_diagnosis(monkeypatch):
++    """Keep the zero-row diagnosis off the network.
++
++    ``sparql_query`` diagnoses every empty result by probing the endpoint. Tests
++    that stub ``run_sparql`` for the query itself would otherwise send those probes
++    for real. Each probe here fails, so the diagnosis comes back empty; tests of
++    the diagnosis patch ``diagnose.run_sparql`` themselves.
++    """
++
++    async def offline(*args, **kwargs):
++        raise RuntimeError("no network in tests")
++
++    monkeypatch.setattr(diagnose, "run_sparql", offline)
+diff --git a/tests/test_compact_output.py b/tests/test_compact_output.py
+new file mode 100644
+index 0000000..c1947cb
+--- /dev/null
++++ b/tests/test_compact_output.py
+@@ -0,0 +1,42 @@
++"""Tool replies reach the client as compact JSON, not FastMCP's indent=2."""
++
++import json
++
++from mcp.server.fastmcp.utilities import func_metadata
++
++from mcp_okn import compact_output
++from mcp_okn.server import mcp
++
++
++def _texts(result):
++    # FastMCP.call_tool returns content blocks, or (blocks, structured) on newer SDKs.
++    blocks = result[0] if isinstance(result, tuple) else result
++    return [b.text for b in blocks if getattr(b, "type", None) == "text"]
++
++
++def test_override_installed():
++    assert getattr(func_metadata._convert_to_content, "__wrapped__", None)
++    assert compact_output.install() is True  # idempotent
++
++
++def test_dict_serialized_compactly():
++    [block] = func_metadata._convert_to_content({"a": [1, 2], "b": {"c": "d"}})
++    assert block.text == '{"a":[1,2],"b":{"c":"d"}}'
++
++
++def test_strings_pass_through():
++    [block] = func_metadata._convert_to_content("line one\n  indented")
++    assert block.text == "line one\n  indented"
++
++
++def test_list_of_dicts_is_one_compact_block():
++    blocks = func_metadata._convert_to_content([{"a": 1}, {"b": 2}])
++    assert len(blocks) == 1
++    assert blocks[0].text == '[{"a":1},{"b":2}]'
++
++
++async def test_real_tool_reply_has_no_indentation():
++    result = await mcp.call_tool("get_join_strategy", {"kg_a": "prokn", "kg_b": "rdkg"})
++    [text] = _texts(result)
++    assert "\n  " not in text
++    assert json.loads(text)  # still valid JSON
+diff --git a/tests/test_contrasts.py b/tests/test_contrasts.py
+index 09e7e5f..2478e2f 100644
+--- a/tests/test_contrasts.py
++++ b/tests/test_contrasts.py
+@@ -181,3 +181,29 @@ async def test_tool_resolves_tissue_curie(monkeypatch):
+         "schema:INVESTIGATED_ASiA <http://purl.obolibrary.org/obo/UBERON_0002371>"
+         in captured["query"]
+     )
++
++
++async def test_unscoped_reply_fits_budget_with_tissue_tally(monkeypatch):
++    """Unscoped, the real reply was ~670K chars; over budget it slims each
++    contrast, tallies tissues, and cuts the list — counting what it cut."""
++    from mcp_okn.budget import REPLY_CHAR_BUDGET, reply_size
++
++    many = []
++    for i in range(3000):
++        row = dict(_fake_rows()["rows"][i % 2])
++        row["assay"] = f"https://example.org/spoke-genelab/assay/{i:05d}"
++        row["tissues"] = "UBERON_0002371" if i % 3 else "UBERON_0000955"
++        many.append(row)
++
++    async def fake(query: str, fmt: str = "json") -> dict[str, Any]:
++        return {"rows": many, "row_count": len(many)}
++
++    monkeypatch.setattr(contrasts_tools, "run_sparql", fake)
++    out = await contrasts_tools.get_valid_contrasts(include_confounded=True)
++    assert reply_size(out) <= REPLY_CHAR_BUDGET
++    assert out["detail"] == "slim"
++    assert out["clean_count"] + out["confounded_count"] == 3000
++    assert len(out["contrasts"]) + out.get("contrasts_omitted", 0) == 3000
++    assert sum(sum(t.values()) for t in out["by_tissue"].values()) == 3000
++    assert "factors_1" not in out["contrasts"][0]
++    assert "tissue=" in out["note"]
+diff --git a/tests/test_crosswalks.py b/tests/test_crosswalks.py
+index f01100a..38e8238 100644
+--- a/tests/test_crosswalks.py
++++ b/tests/test_crosswalks.py
+@@ -3,6 +3,7 @@ import json
+ import pytest
+ 
+ import mcp_okn.crosswalks as cw
++from mcp_okn.budget import REPLY_CHAR_BUDGET, reply_size
+ from mcp_okn.registry import load_snapshot
+ from mcp_okn.server import _complementary_note, get_join_strategy, list_crosswalks
+ 
+@@ -291,21 +292,30 @@ def test_taxon_hub_pair_orients_clade_to_request_order():
+ 
+ @pytest.mark.asyncio
+ async def test_list_crosswalks_examples_toggle():
+-    with_ex = await list_crosswalks()  # default include_examples=True
+-    assert all("example_question" in row for row in with_ex["crosswalks"])
+-    without_ex = await list_crosswalks(include_examples=False)
++    with_ex = cw.all_crosswalks(include_examples=True)
++    assert all("example_question" in row for row in with_ex)
++    without_ex = await list_crosswalks()  # default include_examples=False
+     assert all("example_question" not in row for row in without_ex["crosswalks"])
+     assert all("example_questions" not in row for row in without_ex["crosswalks"])
+ 
+ 
++@pytest.mark.asyncio
++async def test_list_crosswalks_fits_the_reply_budget():
++    """With examples the listing is ~180K chars, which clients spill; the tool
++    drops them again (and says so) rather than sending an undeliverable reply."""
++    out = await list_crosswalks(include_examples=True)
++    assert reply_size(out) <= REPLY_CHAR_BUDGET
++    assert "example_question" in out.get("note", "")
++    assert out["count"] == len(out["crosswalks"]) + out.get("rows_omitted", 0)
++
++
+ @pytest.mark.asyncio
+ async def test_every_crosswalk_carries_two_example_questions():
+     """EVERY row in the listing — including the taxonomy rows, which are rendered
+     from taxon_hub.pairwise rather than from a verified_crosswalks entry — exposes
+     two example questions: q1 the count/summary question, q2 the science question.
+     `example_question` stays pinned to q1 for back-compat."""
+-    out = await list_crosswalks()
+-    for row in out["crosswalks"]:
++    for row in cw.all_crosswalks(include_examples=True):
+         qs = row.get("example_questions")
+         assert isinstance(qs, list) and len(qs) == 2, (row["kgs"], row["shared_key"])
+         assert all(isinstance(q, str) and q.strip() for q in qs), row["kgs"]
+@@ -395,11 +405,28 @@ async def test_get_join_strategy_returns_skeleton_not_recipe():
+     assert "skeleton_query" in j and "COUNT(" in j["skeleton_query"]
+     assert "iri_normalization" not in j
+     # The single-KG listing form drops the recipe too.
+-    listing = await get_join_strategy("biobricks-aopwiki")
++    listing = await get_join_strategy("nde")
++    assert "detail" not in listing  # small enough to send whole
+     assert all("iri_normalization" not in e for e in listing["joins"])
+     assert any("skeleton_query" in e for e in listing["joins"])
+ 
+ 
++@pytest.mark.asyncio
++@pytest.mark.parametrize("hub", ["ubergraph", "spoke-okn", "prokn"])
++async def test_large_single_kg_listing_becomes_an_index(hub):
++    """A hub KG's full listing (up to ~235K chars) is spilled by clients; it comes
++    back as an index that keeps every join's partners, key and count."""
++    full = cw.verified_for(hub)
++    listing = await get_join_strategy(hub)
++    assert listing["detail"] == "index"
++    assert reply_size(listing) <= REPLY_CHAR_BUDGET
++    assert len(listing["joins"]) + listing.get("joins_omitted", 0) == len(full)
++    row = listing["joins"][0]
++    assert {"domain", "shared_key"} <= set(row)
++    assert "skeleton_query" not in row
++    assert "get_join_strategy(kg_a, kg_b)" in listing["note"]
++
++
+ def test_complementary_note_fires_only_for_two_tagged_linkages():
+     assert _complementary_note([]) is None
+     assert (
+diff --git a/tests/test_diagnose.py b/tests/test_diagnose.py
+new file mode 100644
+index 0000000..0dd37f5
+--- /dev/null
++++ b/tests/test_diagnose.py
+@@ -0,0 +1,147 @@
++"""The zero-row diagnosis: which part of a query lost the rows."""
++
++import re
++
++import pytest
++
++from mcp_okn import diagnose, session
++from mcp_okn.tools import query as query_mod
++from mcp_okn.tools.query import sparql_query
++
++OARD = "https://purl.org/okn/frink/kg/oard-kg"
++RDKG = "https://purl.org/okn/frink/kg/rdkg"
++SUBJ = "https://w3id.org/biolink/vocab/subject"
++MONDO = "http://purl.obolibrary.org/obo/MONDO_0007179"
++LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
++
++
++class Endpoint:
++    """Answers probes by regex; anything unmatched returns no rows."""
++
++    def __init__(self, *rules):
++        self.rules = rules
++        self.seen: list[str] = []
++
++    async def __call__(self, query, timeout=None, max_retries=0, **kw):
++        self.seen.append(query)
++        for pattern, rows in self.rules:
++            if re.search(pattern, query, re.S):
++                if isinstance(rows, Exception):
++                    raise rows
++                return {"vars": [], "rows": rows, "row_count": len(rows)}
++        return {"vars": [], "rows": [], "row_count": 0}
++
++
++@pytest.fixture
++def endpoint(monkeypatch):
++    def install(*rules):
++        ep = Endpoint(*rules)
++        monkeypatch.setattr(diagnose, "run_sparql", ep)
++        return ep
++
++    return install
++
++
++async def test_names_the_pattern_and_the_absent_iri(endpoint):
++    endpoint()  # nothing matches anywhere
++    q = (
++        f"SELECT ?a WHERE {{ VALUES ?d {{ <{MONDO}> }} "
++        f"GRAPH <{OARD}> {{ ?a <{SUBJ}> ?d }} }}"
++    )
++    notes = await diagnose.diagnose_empty(q)
++    assert notes[0] == f"No match in oard-kg for `?a <{SUBJ}> <{MONDO}>`."
++    assert f"<{MONDO}> occurs nowhere in oard-kg" in notes[1]
++
++
++async def test_says_where_a_present_iri_does_occur(endpoint):
++    endpoint(
++        (
++            r"GROUP BY \?p \?dir",
++            [{"p": "http://x/subclass_of", "dir": "object", "n": 12}],
++        ),
++        (r"SELECT \?s WHERE", [{"s": "x"}]),  # the predicate is used
++    )
++    q = f"SELECT ?h WHERE {{ GRAPH <{RDKG}> {{ <{MONDO}> <http://x/has_phenotype> ?h }} }}"
++    notes = await diagnose.diagnose_empty(q)
++    assert "does occur in rdkg, as object of <http://x/subclass_of> (12)" in notes[1]
++
++
++async def test_finds_the_stored_form_of_a_literal(endpoint):
++    endpoint(
++        (r"STR\(\?o\) AS \?text", [{"text": "Fabry disease", "lang": "en", "dt": ""}]),
++        (r"SELECT \?s WHERE", [{"s": "x"}]),
++    )
++    q = f'SELECT ?s WHERE {{ GRAPH <{OARD}> {{ ?s <{LABEL}> "Fabry disease" }} }}'
++    notes = await diagnose.diagnose_empty(q)
++    assert '"Fabry disease"@en is' in notes[-1]
++
++
++async def test_samples_both_sides_of_a_join_that_shares_no_value(endpoint):
++    ep = endpoint(
++        # every single pattern and each block matches...
++        (r"LIMIT 1$", [{"x": "1"}]),
++        (
++            r"DISTINCT \?gene .*digcfdekg",
++            [{"gene": "http://www.ncbi.nlm.nih.gov/gene/1"}],
++        ),
++        (r"DISTINCT \?gene .*rdkg", [{"gene": "http://identifiers.org/ncbigene/1"}]),
++    )
++    # ...but the joined probe (both GRAPH blocks) finds nothing
++    ep.rules = (
++        (r"GRAPH <[^>]*digcfdekg>.*GRAPH <[^>]*rdkg>.*LIMIT 1$", []),
++        *ep.rules,
++    )
++    q = (
++        "SELECT * WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> "
++        "{ ?st <http://x/object> <http://x/T> . ?st <http://x/subject> ?gene } "
++        f"GRAPH <{RDKG}> {{ ?gene <http://x/rel> ?d . ?d a <http://x/Disease> }} }}"
++    )
++    notes = await diagnose.diagnose_empty(q)
++    assert (
++        "ncbi.nlm.nih.gov/gene/1" in notes[0]
++        and "identifiers.org/ncbigene/1" in notes[0]
++    )
++    assert "share no value" in notes[1]
++
++
++async def test_a_failed_probe_is_never_reported_as_empty(endpoint):
++    endpoint((r".", RuntimeError("429")))
++    q = f"SELECT ?a WHERE {{ GRAPH <{OARD}> {{ ?a <{SUBJ}> <{MONDO}> }} }}"
++    assert await diagnose.diagnose_empty(q) == []
++
++
++async def test_untested_union_is_named(endpoint):
++    endpoint((r"LIMIT 1$", [{"x": "1"}]))
++    q = (
++        f"SELECT * WHERE {{ GRAPH <{RDKG}> {{ <{MONDO}> <http://x/p> ?d . "
++        "{ ?d <http://x/q> ?e } UNION { ?e <http://x/q> ?d } } }"
++    )
++    notes = await diagnose.diagnose_empty(q)
++    assert notes and "Not tested: UNION" in notes[-1]
++
++
++async def test_probes_are_capped(endpoint, monkeypatch):
++    ep = endpoint((r"LIMIT 1$", [{"x": "1"}]))
++    monkeypatch.setattr(diagnose, "MAX_PROBES", 3)
++    triples = " . ".join(f"<http://x/s{i}> <http://x/p> ?o{i}" for i in range(10))
++    await diagnose.diagnose_empty(
++        f"SELECT * WHERE {{ GRAPH <{RDKG}> {{ {triples} }} }}"
++    )
++    assert len(ep.seen) <= 3
++
++
++async def test_sparql_query_attaches_the_diagnosis(endpoint, monkeypatch):
++    session.reset()
++    endpoint()
++
++    async def fake(q, fmt="json", timeout=None, **kw):
++        return {"vars": ["a"], "rows": [], "row_count": 0}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query(
++        f"SELECT ?a WHERE {{ GRAPH <{OARD}> {{ ?a <{SUBJ}> <{MONDO}> }} }}"
++    )
++    assert out["count"] == 0
++    assert out["diagnosis"][0].startswith("No match in oard-kg")
++    assert "hint" in out
++    session.reset()
+diff --git a/tests/test_payloads.py b/tests/test_payloads.py
+index cf38280..67b9338 100644
+--- a/tests/test_payloads.py
++++ b/tests/test_payloads.py
+@@ -47,7 +47,10 @@ def test_payloads_for_and_kgs_with_payload_are_consistent():
+ 
+ 
+ async def test_list_kgs_carries_payload_field():
+-    kgs = await list_kgs()
++    out = await list_kgs()
++    kgs = [dict(zip(out["columns"], row, strict=True)) for row in out["data"]]
++    assert out["count"] == len(kgs) > 0
++    assert out["named_graph"].endswith("/kg/{shortname}")
+     assert all("payload" in k for k in kgs)
+     dig = next(k for k in kgs if k["shortname"] == "digcfdekg")
+     assert dig["payload"] == pay.payloads_for("digcfdekg")
+@@ -127,3 +130,17 @@ async def test_find_context_sources_without_join_key_lists_all_keys():
+     assert not out["payload_only"]  # no key filter -> nothing excluded
+     dig = next(s for s in out["sources"]["trait"] if s["kg"] == "digcfdekg")
+     assert {j["shared_key"] for j in dig["joins"]}  # every key it joins on
++
++
++async def test_find_context_sources_fits_budget_without_dropping_suppliers():
++    """With no join_key every supplier lists every key it joins on (up to ~433K
++    chars). Trimming shortens join lists but never drops a supplier."""
++    from mcp_okn.budget import REPLY_CHAR_BUDGET, reply_size
++    from mcp_okn.tools import joins as joins_mod
++
++    out = await joins_mod.find_context_sources()
++    assert reply_size(out) <= REPLY_CHAR_BUDGET
++    for ptype, suppliers in out["sources"].items():
++        expected = set(joins_mod.payload_table.kgs_with_payload(ptype))
++        assert {s["kg"] for s in suppliers} == expected, ptype
++    assert "join_key" in out["note"]
+diff --git a/tests/test_query.py b/tests/test_query.py
+index 2bd56f9..b481c28 100644
+--- a/tests/test_query.py
++++ b/tests/test_query.py
+@@ -197,6 +197,13 @@ async def test_sparql_query_csv_passthrough(monkeypatch):
+ # --- compact format ----------------------------------------------------------
+ 
+ 
++async def test_compact_is_the_default(monkeypatch):
++    fake, _ = _capturing({"vars": ["s"], "rows": [{"s": "x"}], "row_count": 1})
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query("SELECT ?s {}")
++    assert out == {"columns": ["s"], "data": [["x"]], "count": 1}
++
++
+ async def test_compact_reshapes_rows_into_positional_arrays(monkeypatch):
+     fake, _ = _capturing(
+         {
+@@ -220,7 +227,7 @@ async def test_compact_reshapes_rows_into_positional_arrays(monkeypatch):
+ async def test_compact_false_keeps_dict_rows(monkeypatch):
+     fake, _ = _capturing({"vars": ["s"], "rows": [{"s": "x"}], "row_count": 1})
+     monkeypatch.setattr(query_mod, "run_sparql", fake)
+-    out = await sparql_query("SELECT ?s {}")
++    out = await sparql_query("SELECT ?s {}", compact=False)
+     assert out["rows"] == [{"s": "x"}]
+     assert "columns" not in out
+ 
+@@ -260,3 +267,109 @@ async def test_compact_passes_csv_through_unchanged(monkeypatch):
+     monkeypatch.setattr(query_mod, "run_sparql", fake)
+     out = await sparql_query("SELECT ?s {}", format="csv", compact=True)
+     assert out == {"format": "csv", "text": "s\nx"}  # csv not reshaped
++
++
++# --- reply budget -------------------------------------------------------------
++
++
++async def test_large_result_is_capped_but_logged_whole(monkeypatch):
++    rows = [{"s": f"http://example.org/entity/{i:06d}", "n": i} for i in range(5000)]
++    fake, _ = _capturing({"vars": ["s", "n"], "rows": rows, "row_count": 5000})
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query("SELECT ?s ?n {}")
++    assert out["truncated"] is True
++    assert out["count"] == 5000
++    assert 0 < out["returned"] == len(out["data"]) < 5000
++    assert out["data"][0] == ["http://example.org/entity/000000", 0]  # order kept
++    assert "LIMIT" in out["hint"]
++    from mcp_okn.budget import REPLY_CHAR_BUDGET, reply_size
++
++    assert reply_size(out) <= REPLY_CHAR_BUDGET
++    [entry] = session.entries()
++    assert entry["row_count"] == 5000  # transcript keeps the full result
++
++
++async def test_small_result_is_not_marked_truncated(monkeypatch):
++    fake, _ = _capturing({"vars": ["s"], "rows": [{"s": "x"}], "row_count": 1})
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query("SELECT ?s {}")
++    assert "truncated" not in out
++
++
++async def test_large_csv_is_capped(monkeypatch):
++    text = "s\n" + "".join(f"http://example.org/{i:08d}\n" for i in range(5000))
++
++    async def fake(q, fmt="json", **kw):
++        return {"format": fmt, "text": text}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query("SELECT ?s {}", format="csv")
++    assert out["truncated"] is True and out["total_rows"] == 5000
++    assert out["text"].startswith("s\nhttp://example.org/00000000\n")
++
++
++# --- lookup_term --------------------------------------------------------------
++
++
++async def test_lookup_term_builds_exact_literal_lookup(monkeypatch):
++    from mcp_okn.tools.query import lookup_term
++
++    rows = [
++        {
++            "term": "http://purl.obolibrary.org/obo/MONDO_0004995",
++            "label": "cardiovascular disorder",
++            "matched_on": "exact_synonym",
++            "matched_text": "cardiovascular disease",
++        },
++        {
++            "term": "http://purl.obolibrary.org/obo/NCIT_C2931",
++            "label": "Cardiovascular Disorder",
++            "matched_on": "label",
++            "matched_text": "Cardiovascular Disease",
++        },
++    ]
++    fake, captured = _capturing(
++        {
++            "vars": ["term", "label", "matched_on", "matched_text"],
++            "rows": rows,
++            "row_count": 2,
++        }
++    )
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await lookup_term("Cardiovascular  disease", ontology="mondo")
++    q = captured["query"]
++    # exact literals (case variants, with/without @en) — never a FILTER scan on labels
++    assert '"cardiovascular disease"@en' in q and '"Cardiovascular disease"' in q
++    assert "CONTAINS" not in q and "LCASE" not in q
++    assert "oio:hasExactSynonym" in q and "kg/ubergraph" in q
++    assert 'obo/MONDO_"' in q
++    # label matches rank ahead of synonym matches
++    assert out["columns"] == ["term", "label", "matched_on", "matched_text"]
++    assert out["data"][0][2] == "label"
++    assert len(session.entries()) == 1  # logged, like expand_ontology_term
++
++
++async def test_lookup_term_one_row_per_term(monkeypatch):
++    from mcp_okn.tools.query import lookup_term
++
++    hp = "http://purl.obolibrary.org/obo/HP_0000707"
++    rows = [
++        {"term": hp, "label": "Abnormality", "matched_on": "exact_synonym"},
++        {"term": hp, "label": "Abnormality", "matched_on": "label"},
++    ]
++    fake, _ = _capturing(
++        {"vars": ["term", "label", "matched_on"], "rows": rows, "row_count": 2}
++    )
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await lookup_term("abnormality")
++    assert out["count"] == 1 and out["data"][0][2] == "label"
++
++
++async def test_lookup_term_empty_result_hints_without_scan(monkeypatch):
++    from mcp_okn.tools.query import lookup_term
++
++    fake, _ = _capturing({"vars": ["term"], "rows": [], "row_count": 0})
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await lookup_term("neurological involvement")
++    assert out["count"] == 0
++    assert "formal name" in out["hint"]
+diff --git a/tests/test_query_lint.py b/tests/test_query_lint.py
+new file mode 100644
+index 0000000..fcb2cde
+--- /dev/null
++++ b/tests/test_query_lint.py
+@@ -0,0 +1,287 @@
++"""The full-scan lint: which query shapes get the short time limit."""
++
++import pytest
++
++from mcp_okn import session
++from mcp_okn.query_lint import (
++    SCAN_TIMEOUT,
++    add_missing_prefixes,
++    check_query,
++    scan_problem,
++)
++from mcp_okn.sparql import SparqlError
++from mcp_okn.tools import query as query_mod
++from mcp_okn.tools.query import sparql_query
++
++UB = "<https://purl.org/okn/frink/kg/ubergraph>"
++GXA = "<https://purl.org/okn/frink/kg/gene-expression-atlas-okn>"
++RDFS = "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
++
++
++@pytest.mark.parametrize(
++    "query",
++    [
++        # benchmark timeouts, verbatim shapes
++        f"SELECT ?s ?p ?o WHERE {{ GRAPH {GXA} {{ ?s ?p ?o . "
++        f'FILTER(CONTAINS(STR(?s),"E-MTAB-5477")) }} }} LIMIT 50',
++        "SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> "
++        '{ ?s ?p ?o } FILTER(CONTAINS(LCASE(STR(?p)),"negat")) }',
++        RDFS + f"SELECT ?t ?label WHERE {{ GRAPH {UB} {{ ?t rdfs:label ?label . "
++        'FILTER(LCASE(STR(?label)) = "autoimmune disease") } }',
++        RDFS + "SELECT ?g ?d ?l WHERE { GRAPH ?g { ?d rdfs:label ?l . "
++        'FILTER(LCASE(STR(?l)) IN ("inborn error of metabolism")) } }',
++    ],
++)
++def test_flags_full_scan_shapes(query):
++    assert scan_problem(query)
++
++
++@pytest.mark.parametrize(
++    "query",
++    [
++        # subject anchored by a class
++        "PREFIX up: <http://purl.uniprot.org/core/>\n" + RDFS + "SELECT * WHERE "
++        "{ GRAPH <https://purl.org/okn/frink/kg/prokn> { ?d a up:Disease ; ?p ?o . "
++        '?d rdfs:label ?l FILTER(CONTAINS(LCASE(?l),"alzheimer")) } }',
++        # ubergraph label filter on a closure-bounded set
++        RDFS + f"SELECT * WHERE {{ GRAPH {UB} {{ ?t rdfs:subClassOf* "
++        "<http://purl.obolibrary.org/obo/MONDO_0004995> . ?t rdfs:label ?l "
++        'FILTER(CONTAINS(?l,"heart")) } }',
++        # exact literal binding — an index lookup
++        RDFS + f'SELECT ?t WHERE {{ GRAPH {UB} {{ ?t rdfs:label "asthma" }} }}',
++        # VALUES-bound
++        f"SELECT * WHERE {{ VALUES ?s {{ <http://x/1> }} GRAPH {GXA} {{ ?s ?p ?o "
++        'FILTER(CONTAINS(STR(?o),"x")) } }',
++        # no string filter at all
++        f"SELECT ?p (COUNT(*) AS ?n) WHERE {{ GRAPH {GXA} {{ ?s ?p ?o }} }} GROUP BY ?p",
++        # unparseable: the endpoint reports it
++        "SELECT WHERE {{{",
++    ],
++)
++def test_leaves_anchored_queries_alone(query):
++    assert scan_problem(query) is None
++
++
++SCAN = (
++    f"SELECT ?s WHERE {{ GRAPH {GXA} {{ ?s ?p ?o . "
++    'FILTER(CONTAINS(STR(?o),"E-MTAB-5477")) } } LIMIT 5'
++)
++
++
++@pytest.fixture(autouse=True)
++def clean_log():
++    session.reset()
++    yield
++    session.reset()
++
++
++async def test_flagged_query_runs_with_short_limit(monkeypatch):
++    seen = {}
++
++    async def fake(q, fmt="json", timeout=None, **kw):
++        seen["timeout"] = timeout
++        return {"vars": ["s"], "rows": [{"s": "x"}], "row_count": 1}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query(SCAN)
++    assert seen["timeout"] == SCAN_TIMEOUT
++    assert out["count"] == 1  # a fast scan still answers
++
++
++async def test_flagged_query_timeout_returns_rewrite(monkeypatch):
++    async def fake(q, fmt="json", timeout=None, **kw):
++        raise SparqlError(
++            "SPARQL query stopped by the endpoint after 15s (Operation timed out)."
++        )
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query(SCAN)
++    assert "stopped after 15s" in out["error"]
++    assert "get_schema" in out["error"] and "allow_scan=True" in out["error"]
++
++
++async def test_allow_scan_uses_normal_limit(monkeypatch):
++    seen = {}
++
++    async def fake(q, fmt="json", timeout=None, **kw):
++        seen["timeout"] = timeout
++        return {"vars": ["s"], "rows": [], "row_count": 0}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    await sparql_query(SCAN, allow_scan=True)
++    assert seen["timeout"] is None
++
++
++async def test_unflagged_query_uses_normal_limit(monkeypatch):
++    seen = {}
++
++    async def fake(q, fmt="json", timeout=None, **kw):
++        seen["timeout"] = timeout
++        return {"vars": ["s"], "rows": [], "row_count": 0}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    await sparql_query("SELECT ?s WHERE { ?s a <http://x/C> }")
++    assert seen["timeout"] is None
++
++
++# ── shapes that QLever evaluates in isolation ────────────────────────────────
++
++AOP = "<https://purl.org/okn/frink/kg/biobricks-aopwiki>"
++VALUES_U = "VALUES ?u { <https://identifiers.org/uniprot/P01023> }"
++
++
++@pytest.mark.parametrize(
++    "query",
++    [
++        # live: HTTP 500 "Tried to allocate 235.1 GB" in under 2 s
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {VALUES_U} "
++        "{ ?u ?p ?o } UNION { ?o ?p ?u } } }",
++        # the anchor is a class triple outside the union
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ ?u a <http://x/C> . "
++        "{ ?u ?p ?o } UNION { ?o ?p ?u } } }",
++        # live: times out
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {VALUES_U} ?u ?p ?o . "
++        "FILTER EXISTS { ?o ?q ?u } } }",
++        # GRAPH ?g with the anchor outside it
++        "SELECT * WHERE { VALUES ?d { <http://purl.obolibrary.org/obo/MONDO_1> } "
++        "GRAPH ?g { { ?d ?p ?o } UNION { ?s ?p ?d } } }",
++    ],
++)
++def test_blocks_anchor_outside_an_isolated_group(query):
++    assert check_query(query).blocked
++
++
++@pytest.mark.parametrize(
++    "query",
++    [
++        # the same with the anchor repeated inside each branch: 0.8 s live
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {{ {VALUES_U} ?u ?p ?o }} UNION "
++        f"{{ {VALUES_U} ?o ?p ?u }} }} }}",
++        # constants inside the branches
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {{ <http://a> ?p ?o }} UNION "
++        "{ ?o ?p <http://a> } } }",
++        # a self-contained branch is lazy under LIMIT (2.6 s live)
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {{ ?s ?p ?o }} UNION {{ ?s a ?t }} }} }} "
++        "LIMIT 5",
++        # NOT EXISTS anchored inside itself (0.5 s live)
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ ?u a <http://x/K> . FILTER NOT EXISTS "
++        "{ ?u ?p ?o . ?o a <http://x/S> } } }",
++        # a plain nested group and a subquery see the outer VALUES
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {VALUES_U} {{ ?u ?p ?o }} }} }}",
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ {VALUES_U} {{ SELECT ?u ?p ?o WHERE "
++        "{ ?u ?p ?o } } } }",
++    ],
++)
++def test_leaves_reachable_anchors_alone(query):
++    assert not check_query(query).blocked
++
++
++async def test_blocked_query_is_not_sent(monkeypatch):
++    async def fake(*a, **kw):
++        raise AssertionError("must not be sent")
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    q = f"SELECT * WHERE {{ GRAPH {AOP} {{ {VALUES_U} {{ ?u ?p ?o }} UNION {{ ?o ?p ?u }} }} }}"
++    out = await sparql_query(q)
++    assert out["error"].startswith("Not run")
++    assert "UNION branch" in out["error"] and "allow_scan=True" in out["error"]
++
++
++# ── scoping slips ────────────────────────────────────────────────────────────
++
++
++def test_warns_on_bind_that_cannot_see_its_variable():
++    q = (
++        f"SELECT ?x WHERE {{ GRAPH {AOP} {{ ?st <http://s> ?s ; <http://o> ?o . "
++        "{ BIND(?s AS ?x) } UNION { BIND(?o AS ?x) } } }"
++    )
++    warnings = check_query(q).warnings
++    assert warnings and "BIND(… AS ?x)" in warnings[0]
++
++
++def test_warns_on_filter_comparing_two_graph_blocks_from_inside_one():
++    # live: 0 rows; the same FILTER after both blocks returns the row
++    q = (
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ <http://e> <http://t> ?t }} "
++        f"GRAPH {AOP} {{ ?x <http://t> ?t2 FILTER(?t2 = ?t) }} }}"
++    )
++    warnings = check_query(q).warnings
++    assert warnings and "?t" in warnings[0] and "FILTER" in warnings[0]
++
++
++@pytest.mark.parametrize(
++    "query",
++    [
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ <http://e> <http://t> ?t }} "
++        f"GRAPH {AOP} {{ ?x <http://t> ?t2 }} FILTER(?t2 = ?t) }}",
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ ?s <http://p> ?o BIND(STR(?o) AS ?x) "
++        'BIND("in" AS ?d) } }',
++        f'SELECT * WHERE {{ GRAPH {AOP} {{ {{ ?a <http://p> ?b BIND("out" AS ?d) }} '
++        'UNION { ?b <http://p> ?a BIND("in" AS ?d) } } }',
++        # a FILTER directly in an OPTIONAL sees the outer row (LeftJoin filter)
++        f"SELECT * WHERE {{ GRAPH {AOP} {{ ?a <http://p> ?b OPTIONAL "
++        "{ ?b <http://q> ?c FILTER(?c != ?a) } } }",
++        # aggregates and SELECT expressions
++        f"SELECT ?s (COUNT(?o) AS ?n) (STR(?s) AS ?t) WHERE {{ GRAPH {AOP} "
++        "{ ?s <http://p> ?o } } GROUP BY ?s",
++    ],
++)
++def test_no_warning_for_correct_scoping(query):
++    assert check_query(query).warnings == []
++
++
++async def test_warnings_ride_along_with_the_result(monkeypatch):
++    async def fake(q, fmt="json", timeout=None, **kw):
++        return {"vars": ["x"], "rows": [{"x": "1"}], "row_count": 1}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    q = (
++        f"SELECT ?x WHERE {{ GRAPH {AOP} {{ ?st <http://s> ?s . "
++        "{ BIND(?s AS ?x) } UNION { BIND(1 AS ?x) } } }"
++    )
++    out = await sparql_query(q)
++    assert out["count"] == 1 and out["warnings"]
++
++
++# ── prefixes ─────────────────────────────────────────────────────────────────
++
++
++def test_adds_undeclared_standard_prefixes():
++    q, added = add_missing_prefixes(
++        "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
++        'SELECT ?x WHERE { ?x rdfs:label "a:b" ; <http://x#y> ?v . '
++        "FILTER(xsd:integer(?v) > 1) } # owl:Thing"
++    )
++    assert added == ["xsd"]  # not rdfs (declared), not a: or owl: (string/comment)
++    assert q.startswith("PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n")
++
++
++def test_leaves_ambiguous_and_unknown_prefixes_alone():
++    q = "SELECT ?x WHERE { ?x biolink:p ?y ; schema:name ?n ; foo:bar ?z }"
++    assert add_missing_prefixes(q) == (q, [])
++
++
++async def test_sparql_query_reports_added_prefixes(monkeypatch):
++    seen = {}
++
++    async def fake(q, fmt="json", timeout=None, **kw):
++        seen["q"] = q
++        return {"vars": ["x"], "rows": [{"x": "1"}], "row_count": 1}
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query("SELECT ?x WHERE { ?x rdf:type ?t }")
++    assert out["prefixes_added"] == ["rdf"]
++    assert seen["q"].startswith("PREFIX rdf: ")
++
++
++async def test_out_of_memory_error_gets_advice_without_the_echoed_query(monkeypatch):
++    async def fake(q, fmt="json", timeout=None, **kw):
++        raise SparqlError(
++            "SPARQL endpoint returned HTTP 500: Tried to allocate 235.1 GB, but only "
++            "30.7 GB were available\nQuery:\n" + q
++        )
++
++    monkeypatch.setattr(query_mod, "run_sparql", fake)
++    out = await sparql_query("SELECT ?s WHERE { ?s a <http://x/C> }")
++    assert "Query:" not in out["error"]
++    assert "UNION branch" in out["hint"]
+diff --git a/tests/test_schema_view.py b/tests/test_schema_view.py
+index f4e8821..93519a4 100644
+--- a/tests/test_schema_view.py
++++ b/tests/test_schema_view.py
+@@ -1,9 +1,11 @@
++import copy
+ import json
+ 
+ import mcp_okn.server as srv
+ from mcp_okn.schema import _generate_query_template
+ from mcp_okn.schema_view import (
+     compact_iris,
++    compact_reply,
+     fit_to_budget,
+     match_schema,
+     reply_size,
+@@ -195,3 +197,125 @@ async def test_tool_applies_match_and_budget(monkeypatch):
+     found = await srv.get_schema("demo", match="C1999")
+     rows = found["schema"]["classes"]["data"]
+     assert [r[0] for r in rows] == [f"{BIOLINK}C1999"]
++
++
++def test_match_short_term_is_whole_token():
++    reply = {
++        "schema": {
++            "classes": {
++                "columns": ["uri", "label", "instances"],
++                "data": [
++                    ["http://purl.obolibrary.org/obo/GO_0008150", "process", 5],
++                    ["http://example.org/Category", "category", 9],
++                    ["http://example.org/GOTerm", "GO term", 3],
++                ],
++                "count": 3,
++            },
++            "predicates": {"columns": ["uri", "label"], "data": [], "count": 0},
++        }
++    }
++    out = match_schema(reply, "GO")
++    labels = [row[1] for row in out["schema"]["classes"]["data"]]
++    assert labels == ["process", "GO term"]
++    # longer terms keep substring matching
++    out = match_schema(reply, "categ")
++    assert [row[1] for row in out["schema"]["classes"]["data"]] == ["category"]
++
++
++def test_compact_reply_is_lossless():
++    """Every IRI comes back exactly from `sparql_prefixes`; only constant or
++    repeated cells go; the input is untouched."""
++    reply = _reply()
++    out = compact_reply(reply)
++    assert reply_size(out) < reply_size(reply)
++    prefixes = dict(
++        line[len("PREFIX ") :].split(": ", 1)
++        for line in out["sparql_prefixes"].split("\n")
++    )
++    prefixes = {k: v.strip("<>") for k, v in prefixes.items()}
++
++    def expand(v):
++        name, _, local = v.partition(":")
++        return prefixes[name] + local if name in prefixes else v
++
++    for table in ("classes", "predicates"):
++        before = reply["schema"][table]
++        after = out["schema"][table]
++        assert "type" not in after["columns"]  # constant: Class / Predicate
++        assert len(after["data"]) == len(before["data"])
++        i = after["columns"].index("uri")
++        assert [expand(r[i]) for r in after["data"]] == [r[0] for r in before["data"]]
++    assert "has_edge_properties" not in out["schema"]["predicates"]["columns"]
++    entry = out["schema"]["edge_properties"]["p0"]
++    [uri] = entry["properties"]  # each property defined once, listed by IRI
++    defn = out["schema"]["edge_property_defs"][uri]
++    assert expand(uri) == f"{NS}state_abbr"
++    assert "type" not in defn
++    assert defn["label"] == "State Abbreviation"  # a real label is kept
++    # The relationship's own facts stay in its predicates row, not repeated here.
++    for key in ("label", "description", "source_class", "target_class"):
++        assert key not in entry
++    assert expand(entry["uri"]) == f"{NS}p0"
++    assert "type" in reply["schema"]["classes"]["columns"]  # input not modified
++
++
++def test_compact_reply_drops_label_that_repeats_local_name():
++    reply = _reply()
++    reply["schema"]["edge_properties"]["p0"]["properties"][0]["label"] = "state_abbr"
++    out = compact_reply(reply)
++    [uri] = out["schema"]["edge_properties"]["p0"]["properties"]
++    assert "label" not in out["schema"]["edge_property_defs"][uri]
++
++
++def test_compact_reply_keeps_edge_facts_that_differ_from_the_row():
++    reply = _reply()
++    reply["schema"]["edge_properties"]["p0"]["description"] = "something else"
++    out = compact_reply(reply)
++    assert out["schema"]["edge_properties"]["p0"]["description"] == "something else"
++
++
++def test_compact_reply_keeps_conflicting_property_definitions_inline():
++    reply = _reply()
++    edges = reply["schema"]["edge_properties"]
++    other = copy.deepcopy(edges["p0"])
++    other["uri"] = f"{NS}p1"
++    other["properties"][0]["description"] = "a different meaning"
++    edges["p1"] = other
++    out = compact_reply(reply)
++    first = out["schema"]["edge_properties"]["p0"]["properties"][0]
++    second = out["schema"]["edge_properties"]["p1"]["properties"][0]
++    assert isinstance(first, str)
++    assert second["description"] == "a different meaning"
++
++
++def test_unmatched_view_shares_one_statement_template():
++    reply = _reply()
++    reply["schema"]["edge_properties"]["p0"]["pattern"] = "direct;reified"
++    reply["schema"]["pattern_guidance"] = {
++        "direct;reified": {
++            "guidance": "use the relationship's edge_properties query_template "
++            "to read edge properties",
++            "count": 1,
++        }
++    }
++    out = compact_reply(reply, templates=False)
++    assert "query_template" not in out["schema"]["edge_properties"]["p0"]
++    guidance = out["schema"]["pattern_guidance"]["direct;reified"]
++    assert "statement_template" in guidance
++    assert "kg/demo>" in guidance["statement_template"]
++    assert "statement_template" in guidance["guidance"]
++    # match= views keep the per-relationship template
++    kept = compact_reply(reply, templates=True)
++    assert "query_template" in kept["schema"]["edge_properties"]["p0"]
++
++
++def test_generic_usage_line_is_dropped_but_a_specific_one_kept():
++    reply = _reply()
++    entry = reply["schema"]["edge_properties"]["p0"]
++    entry["usage"] = (
++        f"Also a direct triple: use `?s <{NS}p0> ?o` unless you need edge properties."
++    )
++    assert "usage" not in compact_reply(reply)["schema"]["edge_properties"]["p0"]
++    entry["usage"] = "The direct triple ALSO holds GO NOT annotations."
++    out = compact_reply(reply)["schema"]["edge_properties"]["p0"]
++    assert out["usage"] == "The direct triple ALSO holds GO NOT annotations."
+diff --git a/tests/test_sparql.py b/tests/test_sparql.py
+index 18ab543..63ef7ba 100644
+--- a/tests/test_sparql.py
++++ b/tests/test_sparql.py
+@@ -165,13 +165,46 @@ async def test_retries_transient_status_then_succeeds(no_real_sleep):
+ 
+ 
+ async def test_retries_are_bounded_and_report_the_attempts():
+-    """Retries stop at max_retries, and the error says how many times we tried — so
+-    "endpoint still overloaded" reads differently from "your query is wrong"."""
+-    client = _ScriptedClient(_Resp(503), _Resp(503), _Resp(503), _Resp(503))
++    """Retries stop at their budget, and the error says how many times we tried —
++    so "endpoint still overloaded" reads differently from "your query is wrong".
++    A quick gateway failure (an endpoint restart) gets the longer gateway budget."""
++    client = _ScriptedClient(*[_Resp(503)] * 8)
+     with pytest.raises(SparqlError) as excinfo:
+         await run_sparql("SELECT * WHERE { ?s ?p ?o }", client=client)
+-    assert client.calls == 3  # the initial attempt + 2 retries
+-    assert "after 3 attempts" in str(excinfo.value)
++    assert client.calls == 5  # the initial attempt + 4 gateway retries
++    assert "after 5 attempts" in str(excinfo.value)
++
++
++async def test_max_retries_zero_disables_gateway_retries():
++    client = _ScriptedClient(_Resp(503), _Resp(200))
++    with pytest.raises(SparqlError):
++        await run_sparql("SELECT * WHERE { ?s ?p ?o }", client=client, max_retries=0)
++    assert client.calls == 1
++
++
++async def test_gateway_html_is_reduced_to_its_title():
++    body = "<html><head><title>502 Bad Gateway</title></head><body>nginx</body></html>"
++    client = _ScriptedClient(*[_Resp(502, text=body)] * 8)
++    with pytest.raises(SparqlError) as excinfo:
++        await run_sparql("SELECT * WHERE { ?s ?p ?o }", client=client)
++    assert "502 Bad Gateway" in str(excinfo.value)
++    assert "<html>" not in str(excinfo.value)
++
++
++def test_error_summary_drops_the_echoed_query():
++    from mcp_okn.sparql import error_summary
++
++    exc = SparqlError("SPARQL endpoint returned HTTP 400: bad\nQuery:\nSELECT 1")
++    assert error_summary(exc) == "SPARQL endpoint returned HTTP 400: bad"
++
++
++def test_all_unbound_row_is_an_empty_row():
++    from mcp_okn.sparql import _flatten_bindings
++
++    payload = {
++        "results": {"bindings": [None, {"x": {"type": "literal", "value": "1"}}]}
++    }
++    assert _flatten_bindings(payload) == [{}, {"x": "1"}]
+ 
+ 
+ async def test_429_gets_a_single_retry_however_high_max_retries_is():
+@@ -186,7 +219,7 @@ async def test_429_gets_a_single_retry_however_high_max_retries_is():
+     gateway = _ScriptedClient(_Resp(502), _Resp(502), _Resp(502), _Resp(502))
+     with pytest.raises(SparqlError):
+         await run_sparql("SELECT * WHERE { ?s ?p ?o }", client=gateway, max_retries=3)
+-    assert gateway.calls == 4
++    assert gateway.calls == 5  # a quick gateway failure gets at least 4 retries
+ 
+ 
+ async def test_query_error_is_not_retried():
+@@ -208,7 +241,42 @@ async def test_timeout_is_not_retried():
+     with pytest.raises(SparqlError) as excinfo:
+         await run_sparql("SELECT * WHERE { ?s ?p ?o }", client=client, timeout=1.0)
+     assert client.calls == 1
+-    assert "narrow it with a sample/LIMIT" in str(excinfo.value)
++    assert "scanned too much" in str(excinfo.value)
++    assert "lookup_term" in str(excinfo.value)
++
++
++class _DataClient(_CaptureClient):
++    async def post(self, url, data=None, headers=None, timeout=None):
++        self.data, self.http_timeout = data, timeout
++        return _Resp()
++
++
++async def test_server_side_timeout_is_sent():
++    """QLever stops the scan itself when the request carries `timeout=<n>s`."""
++    client = _DataClient()
++    await run_sparql("SELECT * {}", client=client, timeout=42)
++    assert client.data["timeout"] == "42s"
++    assert client.http_timeout > 42  # the HTTP wait outlasts the server limit
++
++
++async def test_default_timeout_is_below_common_client_limits():
++    client = _DataClient()
++    await run_sparql("SELECT * {}", client=client)
++    assert client.data["timeout"] == f"{round(sparql_mod.DEFAULT_TIMEOUT)}s"
++    assert client.http_timeout < 120
++
++
++async def test_429_at_the_limit_is_not_retried(monkeypatch):
++    """A 429 arriving after the full limit is QLever enforcing OUR timeout; the
++    same query would hit it again, so fail fast with the rewrite advice."""
++    clock = iter([0.0, 50.0])
++    monkeypatch.setattr(sparql_mod, "_now", lambda: next(clock))
++    client = _ScriptedClient(_Resp(429), _Resp(200))
++    with pytest.raises(SparqlError) as excinfo:
++        await run_sparql("SELECT * {}", client=client, timeout=50)
++    assert client.calls == 1
++    assert "Operation timed out" in str(excinfo.value)
++    assert "scanned too much" in str(excinfo.value)
+ 
+ 
+ async def test_max_retries_zero_disables_retrying():
+diff --git a/uv.lock b/uv.lock
+index 7a40226..bee0a97 100644
+--- a/uv.lock
++++ b/uv.lock
+@@ -614,6 +614,7 @@ dependencies = [
+     { name = "markdown-it-py", extra = ["linkify"] },
+     { name = "mcp" },
+     { name = "pyyaml" },
++    { name = "rdflib" },
+     { name = "s2sphere" },
+     { name = "sparql-to-mermaid" },
+ ]
+@@ -638,6 +639,7 @@ requires-dist = [
+     { name = "mcp", specifier = ">=1.2.0" },
+     { name = "playwright", marker = "extra == 'pdf'", specifier = ">=1.40" },
+     { name = "pyyaml", specifier = ">=6.0" },
++    { name = "rdflib", specifier = ">=7.0" },
+     { name = "s2sphere", specifier = ">=0.2.5" },
+     { name = "sparql-to-mermaid", specifier = ">=0.5.1" },
+ ]

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 86.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins prokn records as \"involved in\" each one.\n\n| process_name | process_iri | protein_count |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Process list:** pankgraph links GCK to 37 GO terms. I kept the 22 that are biological processes, using the GO hierarchy in ubergraph.\n- **\"Involved in\" only:** I counted only prokn's direct \"involved in\" relation and ignored weaker links like \"acts upstream of or within.\"\n- **NOT records:** One protein (Q8IWU4) has only a NOT record for glucose homeostasis, so it's excluded and the count is 91 instead of 92. No other top-10 process was affected.\n- **Ties:** none affected the ordering or the 10th-place cutoff (26 vs 25).\n- **Isoforms:** I counted each distinct protein ID, so a protein isoform with its own ID (like P30613-2) counts separately from its parent protein.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

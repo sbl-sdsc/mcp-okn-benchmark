@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 159.2,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 diseases, which share their MONDO identifiers across both graphs. Von Hippel-Lindau disease is far ahead with 288 diagnostic biomarkers and 44 phenotypes. Maple syrup urine disease is 10th with 13. The cutoff falls cleanly: the next diseases have 12 biomarkers each, so no tie at 10th place.\n\nHow I counted:\n- **Diagnostic biomarkers:** distinct biomarkers in biomarkerkg linked to a disease by the `diagnostic_for` relation (`OBCI_1000002`). The graph's own labels confirm what this relation means. Twelve DOID-coded and four OMIM-coded diseases also have diagnostic biomarkers, but they can't match oard-kg, which uses MONDO, so they drop out.\n- **Phenotypes:** distinct HP terms that a disease is linked to in oard-kg. I counted both positive and negative correlations, with the disease always as the subject.\n- **Disease names:** taken from oard-kg's labels. They match biomarkerkg's labels for all ten.\n\nThree diseases have exactly one linked phenotype: rhizomelic chondrodysplasia punctata, chronic primary adrenal insufficiency and Reye syndrome (only the first two made the top 10). They qualify, but only just.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

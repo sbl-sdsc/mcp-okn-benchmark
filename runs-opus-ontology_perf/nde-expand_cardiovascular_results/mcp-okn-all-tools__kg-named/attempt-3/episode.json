@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 38.92,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 cardiovascular conditions that have both NDE research datasets and EHR-derived disease-to-phenotype associations in oard-kg. Cardiomyopathy leads with 384 datasets, followed by dilated cardiomyopathy (215) and preeclampsia (144).\n\n- **How I picked conditions:** \"Cardiovascular disease\" means the MONDO term for cardiovascular disorder plus everything classified under it. A condition counts only if it is the disease side of at least one disease-to-phenotype association in oard-kg. Matching it on either side of any oard-kg association instead gave the same top 15.\n- **Datasets and names:** the count is distinct NDE datasets tagged with that exact MONDO term, not its subtypes. Names come from the MONDO labels.\n- **Tie at 15th place:** angiosarcoma (MONDO_0016982) also has 33 datasets. It was cut by the IRI tie-break, so mucocutaneous lymph node syndrome (MONDO_0012727) takes the last spot.\n- **Odd entries:** Kaposi's sarcoma and adrenal cortex carcinoma appear because MONDO places them under cardiovascular disorder. They aren't what most people would call heart conditions.\n- **What's missing:** common conditions like hypertension, stroke and heart attack don't appear. They had no matching MONDO disease in oard-kg under either matching rule, so they never qualified.\n\nOf the 81 conditions that qualified, the file has the top 15.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 38.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the 10 chemicals found at the most distinct locations.\n\n| Chemical | InChIKey | Molecular weight | Locations |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n\n- **Detected chemicals:** these come from the \"Found In\" link between chemicals and locations in the SPOKE-OKN graph. The chemical names are SPOKE-OKN's own labels.\n- **Compound catalogue:** I used the Protein Knowledge Network (ProKN), whose compounds come from ChEMBL. Since the question didn't name a catalogue, this is my reading of \"matched by chemical structure\".\n- **Matching:** chemicals were joined on their InChIKey, which is the shared structure identifier in the second column. A curated note says 143 SPOKE-OKN chemicals match this way.\n- **Molecular weight:** this comes from ProKN.\n- **Location count:** this counts every kind of location together (cities, ZIP codes, counties, states and countries).\n\nI didn't add a wider identifier-mapping route that reaches about 278 SPOKE-OKN chemicals, because it matches through other ID types rather than structure.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

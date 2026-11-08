@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 30.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Eight diseases are recorded as a health condition of at least one dataset and are also treated by at least one compound.\n\n| disease | IRI | datasets | compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **Sources:** the dataset counts come from the NIAID Data Ecosystem graph. The treatment counts come from the \"compound treats disease\" links in SPOKE-OKN.\n- **Exact-term matching:** every treatment link uses a Disease Ontology (DOID) term. So a dataset counted only if it recorded that same DOID term, as you asked. Datasets filed under an equivalent term from another vocabulary, or under a subtype, were left out.\n- **Dataset type:** every matching record is typed as a dataset (schema.org `Dataset`), so nothing else was counted.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

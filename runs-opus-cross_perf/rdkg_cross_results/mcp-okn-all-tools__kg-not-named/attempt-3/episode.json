@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 63.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 rows (header row included).\n\n- **Seizure:** HP_0001250, sample size 459, log odds ratio INF\n- **Angiokeratoma corporis diffusum:** HP_0001071, 427, INF\n- **Fatigue:** HP_0012378, 328, 1.73496\n- **Hypertension:** HP_0000822, 328, 2.00853\n- **Vertigo:** HP_0002321, 298, 1.62189\n- **Arrhythmia:** HP_0011675, 297, 2.92615\n- **Hyperhidrosis:** HP_0000975, 295, 2.9345\n- **Anxiety:** HP_0000739, 283, 1.76205\n- **Nausea:** HP_0002018, 266, 1.31002\n- **Hearing impairment:** HP_0000365, 222, 2.02718\n\nAll IRIs are written in full, starting `http://purl.obolibrary.org/obo/`.\n\n- **Sources:** The curated features are the 93 phenotypes linked from Fabry disease (MONDO_0010526) in the Rare Disease Knowledge Graph. The sample sizes and log odds ratios come from the Fabry disease–phenotype associations in the rare-disease EHR graph (OARD). I only matched associations whose subject is Fabry disease itself. In total, 65 study results passed the filters, and these are the 10 largest.\n- **INF values:** The top two rows have a log odds ratio of INF (infinite). The graph stores this as a value, so I counted it as reported. If you'd rather drop infinite values, the next two rows would be Nausea and vomiting (180, 1.51482) and Stroke (173, 2.18261).\n- **Tie:** Fatigue and Hypertension both have 328 and are ordered alphabetically.\n- **Direction:** The rare-disease graph also has 69 links that point the other way, from phenotype to Fabry disease. I left these out because they aren't framed as features of the disease.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

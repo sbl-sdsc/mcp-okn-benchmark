@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 37.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. VIM is first with 37 assays, then ZEB1 (35), SNAI1 and TWIST1 (34 each), and CYP1B1 and FGFR1 (33 each). The table ends with S100A4 (31), MET and RHOB (28 each) and SLC22A3 (26).\n\n- **Genes:** The key event \"Epithelial Mesenchymal Transition\" (aop.events/1457) names 27 human genes. All 27 have an NCBI Gene ID, which I used to look them up in the spaceflight gene-expression graph. 24 of them had at least one qualifying assay.\n- **Assays counted:** An assay counts only if its first group is \"Space Flight\", its second group is \"Ground Control\", and it reports the human gene itself with an adjusted p-value of 0.05 or less. Assays that report only a mouse or other ortholog are not counted.\n- **Gene IRI:** I used the IRI from the spaceflight graph (`http://www.ncbi.nlm.nih.gov/gene/<id>`). The AOP graph stores the same genes as HGNC symbol IRIs (e.g. `https://identifiers.org/hgnc/VIM`), so say if you wanted that form instead.\n- **No extra filtering:** That graph's usage notes also recommend dropping assays whose spaceflight and ground arms differ in other ways, such as genotype, sex or tissue. You didn't ask for that, so I didn't apply it, and some of the counted assays may be confounded in that way.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

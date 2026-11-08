@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 56.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. INHBA is first, with a log2 fold change of 4.9.\n\n- **Study results:** E-MTAB-5477 has one comparison in the Gene Expression Atlas. I kept its results with an adjusted p-value of 0.05 or less.\n- **Separate source:** PanKgraph records each gene as \"Upregulated in T1D\" or \"Downregulated in T1D\" in pancreatic beta cells. I matched genes between the two sources on their Ensembl ID. 623 rows matched.\n- **Gene IRIs:** All 10 point at NCBI Gene pages (`https://www.ncbi.nlm.nih.gov/gene/...`), because that is the gene record the study's results are attached to.\n- **Ties:** The values are rounded to one decimal, so several genes share a fold change. These are broken alphabetically, as you asked. ONECUT2 and ZC3H12C share 3.1 and are the only genes at that value, so the cut at 10 doesn't split a tie.\n- **Direction can disagree:** The recorded beta-cell direction doesn't always match the study's own sign. PNN, RNF6 and MAML2 are up in this study but recorded as \"Downregulated in T1D\" in beta cells.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

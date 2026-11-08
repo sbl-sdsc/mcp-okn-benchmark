@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 31.39,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 cardiovascular conditions that have both NDE datasets and EHR phenotype associations in OARD-KG.\n\n- **Scope:** \"Cardiovascular disease\" means MONDO_0004995 and everything classified under it.\n- **Matching:** conditions were matched on MONDO IDs. A checking query that also allowed the condition on either side of any OARD-KG association gave the same top 25.\n- **Results:** 81 conditions qualified. Cardiomyopathy is first with 384 datasets and mucocutaneous lymph node syndrome is 15th with 33.\n- **Ties:** angiosarcoma also has 33 datasets but missed the cut, because ties are broken by condition IRI.\n- **Unexpected entries:** Kaposi's sarcoma and adrenal cortex carcinoma are in the list because the ontology files them under cardiovascular disease. Drop them if you only want heart and vessel conditions in the usual sense.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

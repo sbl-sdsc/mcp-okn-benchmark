@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 122.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 structures recorded in both sources.\n\n- **Matching:** the spaceflight repository (spoke-genelab) links its assays to structures only through UBERON terms. So I matched on UBERON IRIs and left out the expression collection's cell-type (CL) terms.\n- **Repository counts:** every distinct assay linked to the structure, whether flown or a ground, vivarium or basal control.\n- **Collection counts:** distinct assays only. Its studies carry the same structure attribute and were not counted.\n- **Overlap:** 27 structures appear in both sources. The cut-off at 10 is clear: the 10th has 126 collection assays and the 11th has 120, so there's no tie at the boundary.\n- **One entry to check:** the second row, UBERON_0000468, is \"multicellular organism\" (whole-body samples) rather than a specific organ or tissue. I kept it because both sources record it as a structure. If you only want specific organs and tissues, drop it and the next structure, UBERON_0002106 (spleen, 356 repository and 120 collection assays), moves into the top 10.\n\n| Structure IRI | Repository assays | Collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

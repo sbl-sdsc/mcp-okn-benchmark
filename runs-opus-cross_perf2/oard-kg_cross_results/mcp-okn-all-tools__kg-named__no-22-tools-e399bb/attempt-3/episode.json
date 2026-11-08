@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 48.36,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 diseases that have the most distinct diagnostic biomarkers. Each one also has electronic-health-record associations to phenotypic features.\n\n- **Biomarkers:** a biomarker counts only if biomarkerkg records it as `diagnostic_for` the disease. Prognostic, risk and monitoring links are left out.\n- **Phenotypes:** this is the number of distinct phenotypic features linked to the disease in oard-kg. Positive and negative correlations both count.\n- **Matching:** I joined the two graphs on MONDO disease IRIs. Disease names come from oard-kg.\n- **What was dropped:** biomarkerkg also links 12 DOID and 4 OMIM terms as diagnostic. oard-kg uses only MONDO IRIs, so those couldn't be matched and aren't in the ranking.\n- **Ties:** prostate cancer and plasma cell myeloma both have 29 biomarkers. Prostate cancer comes first because it has more phenotypes (1,218 vs. 853). The 10th disease has 13 biomarkers and the 11th has 12, so the cutoff is clear.\n\n| Disease | Biomarkers | Phenotypes |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1,218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1,486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nThe submitted CSV also has the full MONDO IRI for each disease.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

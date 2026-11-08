@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 40.17,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n| gene_symbol | gene_iri | assay_count |\n|---|---|---|\n| VIM | http://www.ncbi.nlm.nih.gov/gene/7431 | 37 |\n| ZEB1 | http://www.ncbi.nlm.nih.gov/gene/6935 | 35 |\n| SNAI1 | http://www.ncbi.nlm.nih.gov/gene/6615 | 34 |\n| TWIST1 | http://www.ncbi.nlm.nih.gov/gene/7291 | 34 |\n| CYP1B1 | http://www.ncbi.nlm.nih.gov/gene/1545 | 33 |\n| FGFR1 | http://www.ncbi.nlm.nih.gov/gene/2260 | 33 |\n| S100A4 | http://www.ncbi.nlm.nih.gov/gene/6275 | 31 |\n| MET | http://www.ncbi.nlm.nih.gov/gene/4233 | 28 |\n| RHOB | http://www.ncbi.nlm.nih.gov/gene/388 | 28 |\n| SLC22A3 | http://www.ncbi.nlm.nih.gov/gene/6581 | 26 |\n\n- **Gene IRIs:** these are the NCBI Gene IRIs that spoke-genelab uses. AOP-Wiki records the same genes as `https://identifiers.org/ncbigene/…`, and I converted those to match.\n- **Human genes only:** I matched each assay directly to the human gene's own ID, so mouse and other-species orthologs are not counted.\n- **Assay filter:** I applied only the rules you gave: spaceflight first, ground control second, adjusted p-value at or below 0.05. spoke-genelab also suggests dropping assays where the two groups differ in other ways, such as tissue, sex or genotype. I didn't apply that check, so some of these counts may include assays that aren't clean spaceflight comparisons.\n\nThe key event names 27 human genes, and 24 of them appear in at least one qualifying assay.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

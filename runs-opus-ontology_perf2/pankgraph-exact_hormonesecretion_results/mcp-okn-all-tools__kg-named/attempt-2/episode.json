@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 40.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only two islet genes pass the thresholds (absolute log2 fold change of at least 6 and adjusted p below 1e-20), so the table has 2 rows rather than 15:\n\n| gene_symbol | process_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Gene set:** I used only the exact term \"hormone secretion\" (GO_0046879), with no sub-processes. In pankgraph, just 5 genes are annotated directly to it, so the pool was small from the start.\n- **Contrasts:** The other three genes do have human contrasts in the Expression Atlas, but none meet both thresholds. Every contrast for all five genes comes from a human study.\n- **Matching genes across the two graphs:** I joined on the Ensembl ID, matched against the Expression Atlas's ID field rather than its gene addresses. The atlas files most fold-change results under the NCBI Gene form of each gene, so matching on the address alone would have missed most of the data.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

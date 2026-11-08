@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 33.08,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. VIM is first with 37 assays, then ZEB1 (35), SNAI1 and TWIST1 (34 each), CYP1B1 and FGFR1 (33), S100A4 (31), MET and RHOB (28) and SLC22A3 (26).\n\n- **Where the genes come from:** the key event is `https://identifiers.org/aop.events/1457` in the AOP-Wiki graph. It names 27 human genes, and I matched each to the gene-expression graph by its NCBI Gene number.\n- **Gene IRI format:** I used the gene-expression graph's own IRI form (`http://www.ncbi.nlm.nih.gov/gene/<id>`). AOP-Wiki writes the same genes as `https://identifiers.org/ncbigene/<id>`.\n- **Orthologs:** an assay counts only if it reports the human gene itself. Assays that report only a mouse or other ortholog are left out.\n- **What I filtered on:** only what you asked for: first group \"Space Flight\", second group \"Ground Control\", adjusted p-value of 0.05 or lower. The gene-expression graph's own guidance also says to drop assays whose two groups differ in something besides spaceflight, such as genotype, sex, dose or tissue. I didn't apply that, so some of the counted assays may be confounded comparisons.\n- **Coverage:** 24 of the 27 genes have at least one qualifying assay. The other three are left out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

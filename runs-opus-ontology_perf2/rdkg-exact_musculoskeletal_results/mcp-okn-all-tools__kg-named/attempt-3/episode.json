@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 48.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the top 15 musculoskeletal diseases. Each one has recorded phenotypic features in rdkg and at least one curated biomarker in biomarkerkg. The list runs from mucopolysaccharidosis type 1 (124 features) down to juvenile dermatomyositis (45). There were no ties at the 15th place, and the two ties inside the list (67 and 61) are ordered by IRI.\n\n- **How \"musculoskeletal disorders\" was matched:** rdkg has one term for this, \"musculoskeletal system disease\" (http://purl.obolibrary.org/obo/MONDO_0002081). I kept only diseases that rdkg itself directly records as a subclass of that term. I didn't expand it further through any outside disease hierarchy.\n- **That still pulls in a wide set:** 1,832 rdkg diseases are recorded directly under this term, which suggests rdkg's subclass links already include deeper levels. As a result the list contains conditions you might not call musculoskeletal, such as AL amyloidosis and polycythemia vera.\n- **Biomarker check:** a disease counted if biomarkerkg lists it under \"diagnostic for\" or \"indicates risk of developing\". 33 diseases passed both checks.\n- **Grouped diseases dropped out:** some rdkg diseases are grouped entries with non-standard IRIs. biomarkerkg can't match those, so none of them could make the list.\n- **Phenotype count:** this is the number of distinct phenotypic features rdkg links from the disease to the feature. rdkg also stores some links in the other direction, and for some diseases those give different counts. I used only the disease-to-feature links.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

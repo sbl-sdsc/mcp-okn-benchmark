@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 119.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the 10-disease table as CSV. Von Hippel-Lindau disease ranks first by a wide margin, with 288 diagnostic biomarkers and 44 phenotypic features. Maple syrup urine disease is tenth with 13 biomarkers. No tie-breaking was needed: the 10th and 11th places have different biomarker counts (13 vs. 12).\n\nHow the counts were built:\n- **Biomarker count:** distinct biomarkers linked to the disease by biomarkerkg's `diagnostic_for` relation.\n- **Phenotype count:** distinct phenotypes in oard-kg's disease-to-phenotypic-feature associations where the disease is the subject.\n- **Matching the two graphs:** diseases were matched on their shared MONDO IRIs. biomarkerkg also records 31 `diagnostic_for` links to 12 Disease Ontology (DOID) terms and 4 to OMIM entries. I left those out because the join was on MONDO only.\n- **Disease names:** taken from the labels, which are the same in both graphs.\n\nTwo diseases in the list, rhizomelic chondrodysplasia punctata and chronic primary adrenal insufficiency, have only one associated phenotypic feature each.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

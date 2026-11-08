@@ -1,0 +1,83 @@
+{
+  "calls": [
+    {
+      "name": "probe_namespaces",
+      "args": "{\"predicate\": \"schema:healthCondition\", \"shortname\": \"nde\"}",
+      "duration_s": 1.868,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"nde\",\"predicate\":\"http://schema.org/healthCondition\",\"namespaces\":[{\"namespace\":\"MONDO\",\"count\":207838},{\"namespace\":\"NCIT\",\"count\":32254},{\"namespace\":\"DOID\",\"count\":5426},{\"namespace\":\"HP\",\"count\":5093}],\"total\":250611,\"sampled\":null,\"note\":\"Objects span 4 identifier namespaces (MONDO, NCIT, DOID, HP). Entities are SPLIT across them, so joining on just one — or on only the direct ontology links — UNDERCOUNTS and looks like a complete answer. To capture them all, UNION the per-namespace joins, or bridge non-ontology ids to MONDO via ubergraph (oboInOwl:hasDbXref / skos:exactMatch).\"}",
+      "result_chars": 605,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX schema: <http://schema.org/>\\nSELECT ?c (SAMPLE(?l) AS ?label) (COUNT(DISTINCT ?d) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?c rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> . OPTIONAL { ?c rdfs:label ?l } }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?d schema:healthCondition ?c . ?d a schema:Dataset . }\\n} GROUP BY ?c ORDER BY DESC(?n) ?label ?c LIMIT 30\"}",
+      "duration_s": 1.326,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\"columns\":[\"c\",\"label\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0000745\",\"cardiac arrest\",1409],[\"http://purl.obolibrary.org/obo/MONDO_0004981\",\"atrial fibrillation\",1096],[\"http://purl.obolibrary.org/obo/MONDO_0005267\",\"heart disorder\",967],[\"http://purl.obolibrary.org/obo/MONDO_0005311\",\"atherosclerosis\",859],[\"http://purl.obolibrary.org/obo/MONDO_0005044\",\"hypertensive disorder\",793],[\"http://purl.obolibrary.org/obo/MONDO_0005252\",\"heart failure\",677],[\"http://purl.obolibrary.org/obo/MONDO_0005068\",\"myocardial infarction\",525],[\"http://purl.obolibrary.org/obo/MONDO_0005098\",\"stroke disorder\",520],[\"http://purl.obolibrary.org/obo/MONDO_0004995\",\"cardiovascular disorder\",447],[\"http://purl.obolibrary.org/obo/MONDO_0004994\",\"cardiomyopathy\",384],[\"http://purl.obolibrary.org/obo/MONDO_0005010\",\"coronary artery disorder\",382],[\"http://purl.obolibrary.org/obo/MONDO_0005053\",\"ischemic disease\",259],[\"http://purl.obolibrary.org/obo/MONDO_0005468\",\"hypotensive disorder\",219],[\"http://purl.obolibrary.org/obo/MONDO_0005021\",\"dilated cardiomyopathy\",215],[\"http://purl.obolibrary.org/obo/MONDO_0005149\",\"pulmonary hypertension\",162],[\"http://purl.obolibrary.org/obo/MONDO_0005081\",\"preeclampsia\",144],[\"http://purl.obolibrary.org/obo/MONDO_0017988\",\"multifocal atrial tachycardia\",143],[\"http://purl.obolibrary.org/obo/MONDO_0005055\",\"Kaposi's sarcoma\",123],[\"http://purl.obolibrary.org/obo/MONDO_0005299\",\"brain ischemia\",108],[\"http://purl.obolibrary.org/obo/MONDO_0010029\",\"situs inversus\",101],[\"http://purl.obolibrary.org/obo/MONDO_0015924\",\"pulmonary arterial hypertension\",100],[\"http://purl.obolibrary.org/obo/MONDO_0013792\",\"intracerebral hemorrhage\",98],[\"http://purl.obolibrary.org/obo/MONDO_0000831\",\"thrombotic disease\",98],[\"http://purl.obolibrary.org/obo/MONDO_0005045\",\"hypertrophic cardiomyopathy\",97],[\"http://purl.obolibrary.org/obo/MONDO_0005277\",\"migraine disorder\",95],[\"http://purl.obolibrary.org/obo/MONDO_0005478\",\"torsades de pointes\",91],[\"http://purl.obolibrary.org/obo/MONDO_0005453\",\"congenital heart disease\",88],[\"http://purl.obolibrary.org/obo/MONDO_0006857\",\"middle cerebral artery infarction\",88],[\"http://purl.obolibrary.org/obo/MONDO_0100234\",\"paroxysmal familial ventricular fibrillation\",88],[\"http://purl.obolibrary.org/obo/MONDO_0005160\",\"aortic aneurysm\",83]],\"count\":30}",
+      "result_chars": 2332,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\\nPREFIX schema: <http://schema.org/>\\nSELECT ?c (COUNT(DISTINCT ?d) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?c rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> . }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?d schema:healthCondition ?c . }\\n} GROUP BY ?c ORDER BY DESC(?n) LIMIT 22\"}",
+      "duration_s": 0.659,
+      "ok": true,
+      "error": null,
+      "row_count": 22,
+      "result": "{\"columns\":[\"c\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0000745\",1409],[\"http://purl.obolibrary.org/obo/MONDO_0004981\",1096],[\"http://purl.obolibrary.org/obo/MONDO_0005267\",967],[\"http://purl.obolibrary.org/obo/MONDO_0005311\",859],[\"http://purl.obolibrary.org/obo/MONDO_0005044\",793],[\"http://purl.obolibrary.org/obo/MONDO_0005252\",677],[\"http://purl.obolibrary.org/obo/MONDO_0005068\",525],[\"http://purl.obolibrary.org/obo/MONDO_0005098\",520],[\"http://purl.obolibrary.org/obo/MONDO_0004995\",447],[\"http://purl.obolibrary.org/obo/MONDO_0004994\",384],[\"http://purl.obolibrary.org/obo/MONDO_0005010\",382],[\"http://purl.obolibrary.org/obo/MONDO_0005053\",259],[\"http://purl.obolibrary.org/obo/MONDO_0005468\",219],[\"http://purl.obolibrary.org/obo/MONDO_0005021\",215],[\"http://purl.obolibrary.org/obo/MONDO_0005149\",162],[\"http://purl.obolibrary.org/obo/MONDO_0005081\",144],[\"http://purl.obolibrary.org/obo/MONDO_0017988\",143],[\"http://purl.obolibrary.org/obo/MONDO_0005055\",123],[\"http://purl.obolibrary.org/obo/MONDO_0005299\",108],[\"http://purl.obolibrary.org/obo/MONDO_0010029\",101],[\"http://purl.obolibrary.org/obo/MONDO_0015924\",100],[\"http://purl.obolibrary.org/obo/MONDO_0013792\",98]],\"count\":22}",
+      "result_chars": 1208,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "1403 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "probe_namespaces",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "probe_namespaces": 1,
+      "sparql_query": 2,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "probe_namespaces",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 4,
+    "queries_run": 2,
+    "queries_ok": 2,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 3.854,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

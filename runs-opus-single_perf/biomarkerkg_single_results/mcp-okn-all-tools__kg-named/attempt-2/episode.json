@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 47.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: 40 biomarker-and-specimen rows for biomarkers recorded as diagnostic for cirrhosis of the liver.\n\n- **Disease term:** I matched only the exact term \"cirrhosis of liver\" (MONDO_0005155). I left out related or narrower conditions, such as other liver disorders.\n- **Specimens left out:** Two pairs were dropped because their sample source has no name in the graph. Both point to `http://purl.obolibrary.org/obo/0000232`, one for BB2879-6 (raised ALT) and one for BB2891-2 (raised AST).\n- **Sort order:** The graph's own sort put \"Decreased [biomarker_term_in_review]\" ahead of \"Decreased Albumin to Globulin Ratio\" under blood serum, which isn't plain character order. I re-sorted by character code instead, so \"Albumin\" now comes before \"[\". This changes one spot in the blood serum group.\n- **Labels as stored:** Names appear exactly as recorded, including the \"[biomarker_term_in_review]\" tag and one biomarker (BB2728-3) whose name is just \"Decreased [biomarker_term_in_review]\".",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

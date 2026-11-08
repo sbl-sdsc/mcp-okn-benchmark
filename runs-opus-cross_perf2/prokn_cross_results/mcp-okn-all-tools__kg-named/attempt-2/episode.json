@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 37.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved and submitted the CSV with 10 rows. The columns are chemical name, InChIKey (the shared structure identifier), molecular weight in g/mol, and the number of distinct locations each chemical was detected at. They run from Toluene (5,059 locations) down to Chloroform (3,651).\n\n- **Where the data comes from:** Detections are spoke-okn's \"found in\" links between chemicals and locations. The catalogue is prokn's ChEMBL compound set. The two are matched exactly on InChIKey, which overlaps on 143 chemicals. The names come from spoke-okn and the molecular weights from prokn.\n- **Ties:** No two of the top 10 have the same count, so the tie-breaking order never came into play.\n- **Matching choice:** I used only the direct InChIKey match. A wider route through a separate identifier-mapping graph (babel) reaches about 278 shared compounds instead of 143. That route matches on other ID types, not strictly on structure, so I left it out. Using it could change the ranking.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

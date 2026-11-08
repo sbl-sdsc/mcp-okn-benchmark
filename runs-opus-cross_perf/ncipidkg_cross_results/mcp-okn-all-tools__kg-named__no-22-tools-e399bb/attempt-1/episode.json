@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 137.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. TP53 is far ahead with 1,363 variants. The rest run from INSR with 82 down to ATR with 21.\n\nHow the list was built:\n- **Ubiquitination relationships:** The signaling graph (ncipidkg) has 806 relationships annotated with protein ubiquitination. In 800 of them, both sides are proteins, and I used only those.\n- **Participants:** I took every protein on either side of those 800 relationships, using the accession the signaling graph gives it.\n- **Variants:** For each protein, I counted the distinct natural variants that the other graph (prokn) records against that exact accession. I didn't follow any accession alias, so a participant listed under a secondary or TrEMBL accession only gets the variants recorded under that accession. For the borderline proteins, the counts were the same with or without the check that a record is a natural variant.\n- **Symbols:** These are the labels from the signaling graph.\n\nATR and TGFBR1 tie at 21 for tenth place. Sorting alphabetically by symbol puts ATR in and leaves TGFBR1 out. The same rule puts IL2RG before TERT (36 each) and MTOR before WAS (31 each).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

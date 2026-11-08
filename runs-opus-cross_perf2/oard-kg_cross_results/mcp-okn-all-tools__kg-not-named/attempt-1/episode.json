@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 38.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases. Von Hippel-Lindau disease is far ahead with 288 diagnostic biomarkers; the next highest has 33.\n\nI matched diseases between the biomarker graph (BiomarkerKB) and the EHR graph (OARD) using the shared MONDO disease IRIs. In BiomarkerKB, a biomarker counts if it is linked to the disease by the \"diagnostic for\" relationship. In OARD, a phenotypic feature counts if a disease-to-phenotype association links it to the disease.\n\nThings that affect the result:\n- **Non-MONDO links left out:** 35 of the 2,500 diagnostic links in BiomarkerKB point to older DOID or OMIM disease IDs. I joined on MONDO only, so diseases recorded that way aren't counted.\n- **Negative associations included:** the phenotype counts include the 704 OARD associations marked as negatively correlated, not just the positive ones.\n- **Very low phenotype counts:** two of the ten (rhizomelic chondrodysplasia punctata and chronic primary adrenal insufficiency) have only one associated phenotype each.\n- **Ties:** prostate cancer and plasma cell myeloma both have 29 biomarkers; the phenotype count orders them. No other ties fell inside the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

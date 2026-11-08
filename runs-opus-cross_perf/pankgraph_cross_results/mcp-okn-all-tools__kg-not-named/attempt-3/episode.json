@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 45.94,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. Carbohydrate metabolic process comes first with 173 proteins, then glucose homeostasis (91) and cellular response to insulin stimulus (86).\n\nHow the counts were built:\n- **Processes:** GCK's GO annotations come from pankgraph, the pancreatic-islet graph. I kept only biological processes, checked against the GO term categories in ubergraph.\n- **Protein counts:** these come from prokn, the separate protein graph. I counted only the \"involved in\" relation (stored there as `actively_involved_in`), so \"acts upstream of or within\" and other links aren't counted.\n- **NOT annotations removed:** prokn also stores \"NOT involved\" records as ordinary links, so I removed those separately. For example, glucose homeostasis comes to 91 rather than 92 because SLC30A8 is recorded as not involved. That matches a previously checked count.\n- **Proteins only:** only entities typed as proteins were counted; this made no difference to any count.\n\nOne GCK process, GO_0141089, couldn't be checked: it has no category or name in ubergraph, so it was left out. It wouldn't change the top 10 unless more than 25 proteins are recorded for it, which seems unlikely for a term that new.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

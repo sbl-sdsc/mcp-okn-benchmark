@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 51.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 musculoskeletal disorders. Mucopolysaccharidosis type 1 is first with 124 distinct phenotypic features, and juvenile dermatomyositis is 15th with 45.\n\n- **How I picked the diseases:** I took \"musculoskeletal system disorder\" (http://purl.obolibrary.org/obo/MONDO_0002081). I kept only diseases that rdkg itself links to that term, and didn't expand it any further using the ontology hierarchy. rdkg links 1,832 diseases to the term, and some may be indirect subtypes in the source ontology. That is why blood cancers such as acquired polycythemia vera and AL amyloidosis show up.\n- **What counts as having both:** a disease qualified if it has at least one phenotypic feature in rdkg and at least one biomarker in biomarkerkg marked as diagnostic for it or as indicating risk of developing it. 33 diseases met both conditions.\n- **How phenotypes were counted:** rdkg records phenotype links in both directions. Counting both directions gave the same top 15 and the same counts as counting only disease-to-phenotype links.\n- **Ties:** two pairs are tied on count (67 and 61), and each pair is ordered by IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

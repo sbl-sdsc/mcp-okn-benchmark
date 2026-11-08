@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_single",
+  "wall_s": 44.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved and submitted the top 10 diseases as a CSV. Sixteen diseases met both conditions. \"Mitochondrial complex I deficiency\" ranks first with 254 phenotype terms and \"mitochondrial myopathy with diabetes\" is tenth with 51. There were no ties within the top 10.\n\nHow I read the question:\n- **Mitochondrial inheritance:** I used the graph's mode-of-inheritance link to the HPO term \"Mitochondrial inheritance\" (HP:0001427). 39 diseases have it. About 41 others list that term as a phenotype instead. I didn't count those as \"recorded as having\" it, so diseases tagged only that way are left out.\n- **Phenotype count:** this is the number of distinct terms linked from the disease through \"has phenotype\". Counting only formal phenotype terms gave the same numbers. Some phenotype links in the graph also run the other way, from phenotype to disease, and I didn't count those.\n\nOne row isn't a standard disease identifier: \"retinitis pigmentosa\" (176 terms) is a grouped disease record in the graph's own namespace (`https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4`). If you want only standard disease IDs, dropping it would bring in \"Kearns-Sayre syndrome\" (43) at tenth place.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

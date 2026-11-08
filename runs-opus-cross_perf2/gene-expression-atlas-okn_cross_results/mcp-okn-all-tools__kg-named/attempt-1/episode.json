@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 53.25,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 genes. INHBA ranks first with a log2 fold change of 4.9. Ten-place ties are broken by gene symbol, and the list ends at ZC3H12C (3.1). The next genes are at 3.0, so no tie crosses the cutoff.\n\n- **Study data:** E-MTAB-5477 has one assay (g2 vs g1). I kept its results with an adjusted p-value of 0.05 or less.\n- **Beta-cell direction:** pankgraph records each gene in beta cells as \"Upregulated in T1D\" or \"Downregulated in T1D\". I used those labels as given.\n- **Matching:** I matched genes on their Ensembl ID. The study's results point at NCBI Gene IRIs (`https://www.ncbi.nlm.nih.gov/gene/...`), so those are the IRIs in the file. 623 rows matched in total.\n- **Direction can disagree:** pankgraph's direction doesn't always match the sign of the study's fold change. For example, PNN, RNF6 and MAML2 have positive fold changes in the study but are recorded as down-regulated in beta cells.\n\nFiles are in the working directory:\n- top-10 result table (CSV, saved via `submit_csv`)",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

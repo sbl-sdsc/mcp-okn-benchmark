@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 62.16,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. VIM ranks first with 37 assays and SLC22A3 is tenth with 26. Some genes tie on count (SNAI1 and TWIST1 at 34, CYP1B1 and FGFR1 at 33, MET and RHOB at 28), and those are ordered alphabetically by symbol.\n\nHow I got there:\n- **Genes:** The key event \"Epithelial Mesenchymal Transition\" (KE 1457 in AOP-Wiki) names 27 human genes by symbol. I matched each symbol to the human gene record in spoke-genelab (NCBI Gene IRIs, human taxon only).\n- **Assays:** I counted only assays whose first group is \"Space Flight\" and whose second group is \"Ground Control\". Each of the 680 matching assays has exactly one value for each group, so the condition is clear-cut.\n- **Expression:** An assay counts only if its differential-expression result points directly at the human gene with an adjusted p-value of 0.05 or less. Results that point only at another species' version of the gene aren't counted.\n\nOf the 27 genes, 24 had at least one qualifying assay.\n\nThe counts are higher than I expected for human genes, since most GeneLab studies use mice. The data links these results straight to the human gene records, so they meet your rule, but I didn't check whether some came from mouse studies that were mapped onto human gene IDs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
