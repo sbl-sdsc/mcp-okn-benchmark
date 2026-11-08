@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 52.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. The gene-to-trait weights come from the CFDE gene-trait graph (`digcfdekg`), for the trait Retinitis pigmentosa (`Orphanet_791`). The disease counts come from the rare-disease graph (`rdkg`), matched on the NCBI Entrez gene ID.\n\n```\ngene_symbol,gene_iri,weight,n_diseases\nCNGB1,http://www.ncbi.nlm.nih.gov/gene/1258,13.1,1\nRP1,http://www.ncbi.nlm.nih.gov/gene/6101,13.1,1\nTULP1,http://www.ncbi.nlm.nih.gov/gene/7287,13.1,2\nRHO,http://www.ncbi.nlm.nih.gov/gene/6010,12.8,6\nPDE6B,http://www.ncbi.nlm.nih.gov/gene/5158,12.0,4\nRP1L1,http://www.ncbi.nlm.nih.gov/gene/94137,11.9,1\nPDE6A,http://www.ncbi.nlm.nih.gov/gene/5145,11.6,1\nABCA4,http://www.ncbi.nlm.nih.gov/gene/24,11.5,18\nCRX,http://www.ncbi.nlm.nih.gov/gene/1406,11.5,9\nPRPH2,http://www.ncbi.nlm.nih.gov/gene/5961,11.4,14\n```\n\n- **Disease count:** `n_diseases` counts distinct disease entries in `rdkg` that link to the gene in either direction, through any relationship. For these genes the only one used was a general \"related to\" link, recorded both ways.\n- **Ties:** CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5. These are ordered alphabetically by symbol, so the IRI tie-break never applied.\n- **Trait choice:** I used the trait labelled exactly \"Retinitis pigmentosa\". I left out two narrower traits: \"Retinitis punctata albescens\" and a retinal ciliopathy caused by mutations in the RP1 gene.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

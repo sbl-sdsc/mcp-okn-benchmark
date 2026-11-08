@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 34.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. It has 15 genes ranked by contrast count, with ties broken by gene symbol. IL6 and INHBA come first with 15 contrasts each, followed by IL1RN with 9 and EDN1 with 6.\n\nHow the results were built:\n- **Process term:** hormone secretion is http://purl.obolibrary.org/obo/GO_0046879. I counted genes annotated to this term or to any narrower term under it, which gave 21 terms and 71 islet genes in pankgraph. Only 5 genes are annotated to the term itself.\n- **Filter:** a contrast counts when the absolute log2 fold change is at least 6 and the adjusted p-value is below 1e-20.\n- **Human only:** I counted only contrasts from studies whose organism is recorded as \"Homo sapiens\" in the Expression Atlas.\n- **Gene matching:** genes were linked between the two graphs by their Ensembl IDs.\n\nSome of the listed genes are not classic islet hormone genes, such as IL6, INHBA and AQP1. They appear because their annotations fall under hormone secretion, and the contrasts come from any human study in the atlas, not only islet experiments. If you want only the genes annotated to the exact hormone secretion term, the list would come from just those 5 genes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 32.51,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 table with `submit_csv`, so there is no separate file in the working directory.\n\n| Symbol | Protein IRI | Variant count |\n|---|---|---|\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 1363 |\n| INSR | http://purl.uniprot.org/uniprot/P06213 | 82 |\n| PIK3CA | http://purl.uniprot.org/uniprot/P42336 | 51 |\n| IL2RG | http://purl.uniprot.org/uniprot/P31785 | 36 |\n| TERT | http://purl.uniprot.org/uniprot/O14746 | 36 |\n| CD40LG | http://purl.uniprot.org/uniprot/P29965 | 35 |\n| MTOR | http://purl.uniprot.org/uniprot/P42345 | 31 |\n| WAS | http://purl.uniprot.org/uniprot/P42768 | 31 |\n| INS | http://purl.uniprot.org/uniprot/P01308 | 27 |\n| ATR | http://purl.uniprot.org/uniprot/Q13535 | 21 |\n\n- **Which relationships count:** in ncipidkg, only the \"directly regulates\" relationship carries a biological-process tag. I used those tagged with protein ubiquitination (GO:0016567) and took proteins on either side.\n- **Which variants count:** each count is the distinct natural sequence variants prokn records against the protein's own signaling-graph accession. I did not follow any accession alias.\n- **Tie at the cutoff:** TGFBR1 (http://purl.uniprot.org/uniprot/P36897) also has 21 variants, the same as ATR. It falls to 11th only because the alphabetical tie-break puts ATR first.\n- **Protein-to-protein check:** requiring both sides to be typed as proteins gave the same rows as not requiring it.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

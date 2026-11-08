@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 113.16,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 proteins. IL6 is first, appearing in 52 distinct adverse outcome pathways, followed by BCL2 with 46 and TP53 with 45.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\n- **Tie at the cutoff:** STAT3 and THBD also appear in 2 pathways. SREBF1 took the tenth place only because it comes first alphabetically.\n- **Biomarker filter:** I kept a protein only if biomarkerkg has it in a diagnostic biomarker with a \"diagnostic for\" link to a disease. That includes biomarkers that are also labelled prognostic or risk, as long as they are diagnostic for a disease.\n- **Protein link:** a protein counted whether its level was recorded as above normal, below normal, present or absent. This uses more link types than the standard join recipe, which only uses \"above normal level\".\n- **Pathway count:** I counted distinct pathways that list a key event targeting the protein's gene. Dropping the biomarker-type check or the extra pathway links gave the same counts for the top 12.\n- **Output format:** gene symbols come from the AOP-Wiki gene records. Accessions are plain UniProt IDs rather than full IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

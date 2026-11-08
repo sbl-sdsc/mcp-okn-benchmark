@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 54.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 diseases. Mucopolysaccharidosis type 1 leads with 124 phenotypic features, and juvenile dermatomyositis is 15th with 45. In all, 34 musculoskeletal diseases have both recorded phenotypes and at least one curated biomarker.\n\nHow I got there:\n- **Musculoskeletal diseases:** every disease that falls under \"musculoskeletal system disorder\" (MONDO_0002081) in rdkg's own disease hierarchy. That covers 2,555 diseases.\n- **Biomarker:** the disease is the target of at least one biomarker in biomarkerkg that is diagnostic for it, prognostic for it, used to monitor it, or indicates risk of developing it. The two graphs were joined directly on the shared MONDO disease IRIs.\n- **Phenotype count:** distinct phenotypic features linked to the disease in rdkg, ordered by count and then by IRI. That breaks the two ties at 67 and 61.\n\nThree things you should know:\n- **Unexpected members:** because the list follows the disease hierarchy, it includes conditions you might not file under musculoskeletal, such as AL amyloidosis and acquired polycythemia vera. Leukemias also appear lower down, outside the top 15.\n- **Phenotype link direction:** I counted only phenotype links that run from disease to feature. rdkg also stores some links the other way, from feature to disease. For polymyositis there are 36 of those against 61 forward. The two sets may overlap, and I didn't check how much. Counting both directions could raise some counts and change the order.\n- **Join check skipped:** the standard check that the two graphs join correctly timed out, so I didn't run it. The final query does the join itself and returned results.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

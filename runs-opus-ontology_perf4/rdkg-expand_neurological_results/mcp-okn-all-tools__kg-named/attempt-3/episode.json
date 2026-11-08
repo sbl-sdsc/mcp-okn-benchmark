@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 52.89,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 ranks first with 68 contrasts. Next come DYSF with 53, LDLR with 49 and ACVRL1 with 41.\n\n- **Causal genes:** I counted a gene only when a variant in the rare disease graph (rdkg) is linked to a disease as causing it, through the variant's gene. Genes only listed as \"associated with\" or \"contributing to\" a disease were left out.\n- **Neurological involvement:** a disease qualifies if it has at least one feature under the HPO term \"Abnormality of the nervous system\" (HP:0000707), including all terms below it. Feature and disease counts include only those neurological diseases and features. 78 genes across 101 such diseases pass this step.\n- **Expression:** a contrast counts if the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10, in a Gene Expression Atlas study of *Homo sapiens*. I linked genes between the two graphs by their NCBI Gene ID.\n- **Ties:** ADA, BRCA1 and MYO7A all have 32 contrasts, and FBN1 and RUNX1 both have 27. Each tie is ordered by symbol.\n\nThe 15th place has a tie at 26 contrasts. GATM is in the list, but HNF4A and OTOF also have 26 and were cut only because they come later alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 42.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV. Only two islet genes annotated to hormone secretion meet your cutoffs in human expression experiments, so the list has 2 rows, not 15.\n\n| gene_symbol | process_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Process term:** \"hormone secretion\" is GO_0046879. I used only that exact term, with no sub-processes. Only 5 genes in pankgraph are annotated to it directly: LTBP4, GHRHR, GLP1R, CREB1 and FFAR4.\n- **Matching genes across the two graphs:** I joined on the gene's Ensembl ID rather than its web address (IRI). The Expression Atlas records most fold-change results under its NCBI-style gene entries, so a join on the address would have missed most of the data.\n- **Filters:** A result counts if its absolute log2 fold change is at least 6 and its adjusted p-value is below 1e-20, in a study tagged as human. I counted each contrast once per gene. LTBP4, GHRHR and CREB1 had no contrasts that pass.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

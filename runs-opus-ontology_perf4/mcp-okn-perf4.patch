@@ -1,0 +1,270 @@
+diff --git a/README.md b/README.md
+index 52c9f99..f2ec3ab 100644
+--- a/README.md
++++ b/README.md
+@@ -172,6 +172,10 @@ universal access):
+ 
+ Verify with `/mcp` — you should see `mcp-okn-dev` listed as connected.
+ 
++Claude Code defers MCP tools behind its tool search. `sparql_query`, `get_schema` and
++`get_join_strategy` are marked `anthropic/alwaysLoad`, so they load with the session (Claude
++Code 2.1.285 or later); the rest load on demand.
++
+ ### ChatGPT
+ 
+ Supported in the ChatGPT web app at <https://chatgpt.com>.
+diff --git a/src/mcp_okn/app.py b/src/mcp_okn/app.py
+index 8fbd73d..a614b32 100644
+--- a/src/mcp_okn/app.py
++++ b/src/mcp_okn/app.py
+@@ -215,6 +215,13 @@ INSTRUCTIONS += (
+ 
+ mcp = FastMCP("mcp-okn", instructions=INSTRUCTIONS)
+ 
++#: ``_meta`` for the tools nearly every question needs. Claude Code (v2.1.285+)
++#: otherwise defers MCP tools behind ToolSearch: the agent spends a turn loading
++#: them, and their definitions land mid-conversation, so every session writes
++#: them to the prompt cache again. Marked tools load with the system prompt,
++#: which sessions share. Other clients ignore the key.
++ALWAYS_LOAD = {"anthropic/alwaysLoad": True}
++
+ # Dict replies go out as compact JSON, not FastMCP's indent=2 (see compact_output).
+ compact_output.install()
+ 
+diff --git a/src/mcp_okn/schema_view.py b/src/mcp_okn/schema_view.py
+index 1a6d1b3..b0e0b21 100644
+--- a/src/mcp_okn/schema_view.py
++++ b/src/mcp_okn/schema_view.py
+@@ -337,9 +337,78 @@ def compact_reply(reply: dict[str, Any], templates: bool = True) -> dict[str, An
+     _hoist_edge_property_defs(schema)
+     if not templates:
+         _share_statement_template(schema, reply.get("shortname", "{kg}"))
++    else:
++        _compact_templates(schema, prefixes)
+     return reply
+ 
+ 
++_TEMPLATE_PREFIX = re.compile(r"^PREFIX\s+([\w.\-]*):\s*<([^>]+)>\s*\n", re.M)
++_BRACKETED = re.compile(r"<([^<>\s]+)>")
++
++
++def _compact_templates(schema: dict[str, Any], prefixes: dict[str, str]) -> None:
++    """Write each ``query_template`` in the reply's own prefixes.
++
++    A template declared its own names (``schema:`` for the graph's namespace,
++    which ``sparql_prefixes`` calls ``kg:`` and SPARQL users read as schema.org)
++    and spelled other IRIs in full. Its PREFIX lines go when the reply's
++    ``sparql_prefixes`` or a standard prefix covers the namespace (sparql_query
++    declares both if left out), names follow the reply, and ``<iri>`` becomes
++    ``prefix:local`` under the same rule as the rest of the reply. GRAPH IRIs and
++    namespaces nothing covers stay as written.
++    """
++    from .query_lint import STANDARD_PREFIXES
++
++    # A standard name the reply binds to another namespace would change meaning
++    # once the agent pastes sparql_prefixes beside the template: skip it.
++    by_ns: dict[str, str] = {}
++    for n, ns in STANDARD_PREFIXES.items():
++        if n not in prefixes:
++            by_ns.setdefault(ns, n)  # the first name: dcterms, not its alias dct
++    by_ns.update({ns: name for name, ns in prefixes.items()})
++
++    def short(m: re.Match[str]) -> str:
++        parts = _split(m.group(1))
++        if parts and parts[0] in by_ns and not _KG_GRAPH.match(m.group(1)):
++            return f"{by_ns[parts[0]]}:{parts[1]}"
++        return m.group(0)
++
++    for entry in (schema.get("edge_properties") or {}).values():
++        text = entry.get("query_template") if isinstance(entry, dict) else None
++        if not isinstance(text, str):
++            continue
++        renames: dict[str, str] = {}
++        kept: list[str] = []
++        for name, ns in _TEMPLATE_PREFIX.findall(text):
++            if ns in by_ns:
++                renames[name] = by_ns[ns]
++                continue
++            # The graph's own namespace, too rare here to be in sparql_prefixes:
++            # still call it kg:, as every other reply does.
++            if (
++                _KG_NS.match(ns)
++                and "kg" not in prefixes
++                and "kg" not in renames.values()
++            ):
++                renames[name] = "kg"
++            kept.append(f"PREFIX {renames.get(name, name)}: <{ns}>\n")
++        body = _TEMPLATE_PREFIX.sub("", text).lstrip("\n")
++        for old, new in renames.items():
++            if old and old != new:
++                body = re.sub(rf"(?<![\w?$:/#.\-]){re.escape(old)}:", f"{new}:", body)
++        body = _BRACKETED.sub(short, body)
++        kept = [
++            line
++            for line in kept
++            if re.search(rf"(?<![\w?$:/#.\-]){re.escape(line.split()[1])}", body)
++        ]
++        entry["query_template"] = "".join(kept) + ("\n" if kept else "") + body
++
++
++#: A federation graph IRI, kept in full inside templates (``GRAPH <...>``).
++_KG_GRAPH = re.compile(r"^https?://purl\.org/okn/frink/kg/[A-Za-z0-9_.\-]+$")
++
++
+ #: One reified-statement query for every direct;reified relationship, replacing
+ #: the per-relationship ``query_template`` in the unmatched view. The templates
+ #: differed only in the predicate and the property list (13 KB of pankgraph's
+diff --git a/src/mcp_okn/tools/joins.py b/src/mcp_okn/tools/joins.py
+index d5fa953..46a6b14 100644
+--- a/src/mcp_okn/tools/joins.py
++++ b/src/mcp_okn/tools/joins.py
+@@ -11,7 +11,7 @@ from typing import Any
+ from .. import crosswalks as crosswalk_table
+ from .. import payloads as payload_table
+ from .. import taxon as taxon_hub
+-from ..app import mcp
++from ..app import ALWAYS_LOAD, mcp
+ from ..budget import REPLY_CHAR_BUDGET, cap_items, reply_size
+ from ..taxon import TAXON_HUB_KGS
+ 
+@@ -92,7 +92,7 @@ def _join_index(full: dict[str, Any]) -> dict[str, Any]:
+     return out
+ 
+ 
+-@mcp.tool()
++@mcp.tool(meta=ALWAYS_LOAD)
+ async def get_join_strategy(kg_a: str, kg_b: str | None = None) -> dict[str, Any]:
+     """Look up a PRECOMPUTED, verified recipe for joining two KGs.
+ 
+diff --git a/src/mcp_okn/tools/query.py b/src/mcp_okn/tools/query.py
+index 34b0f5f..684220d 100644
+--- a/src/mcp_okn/tools/query.py
++++ b/src/mcp_okn/tools/query.py
+@@ -7,7 +7,7 @@ import re
+ from typing import Any
+ 
+ from .. import schema, schema_view, session
+-from ..app import mcp
++from ..app import ALWAYS_LOAD, mcp
+ from ..budget import fit_sparql_result
+ from ..diagnose import diagnose_empty
+ from ..query_lint import (
+@@ -89,7 +89,7 @@ def _compact(result: dict[str, Any]) -> dict[str, Any]:
+     return out
+ 
+ 
+-@mcp.tool()
++@mcp.tool(meta=ALWAYS_LOAD)
+ async def sparql_query(
+     query: str,
+     format: str = "json",
+diff --git a/src/mcp_okn/tools/schema_tools.py b/src/mcp_okn/tools/schema_tools.py
+index fae97a5..d2977dd 100644
+--- a/src/mcp_okn/tools/schema_tools.py
++++ b/src/mcp_okn/tools/schema_tools.py
+@@ -5,10 +5,10 @@ from __future__ import annotations
+ from typing import Any
+ 
+ from .. import schema, schema_view, session
+-from ..app import mcp
++from ..app import ALWAYS_LOAD, mcp
+ 
+ 
+-@mcp.tool()
++@mcp.tool(meta=ALWAYS_LOAD)
+ async def get_schema(
+     shortname: str, compact: bool = True, match: str | None = None
+ ) -> dict[str, Any]:
+diff --git a/tests/test_schema_view.py b/tests/test_schema_view.py
+index 2b3ee1a..87305be 100644
+--- a/tests/test_schema_view.py
++++ b/tests/test_schema_view.py
+@@ -348,3 +348,88 @@ def test_labels_that_restate_the_local_name_are_blanked():
+     out = compact_reply(reply)["schema"]
+     assert [r[1] for r in out["predicates"]["data"]] == [None, "causally related to"]
+     assert "label" not in out["classes"]["columns"]  # every label echoed
++
++
++def _template_reply(prefixes_extra=None):
++    """A matched reply whose one relationship carries a generated template."""
++    props = [
++        {"uri": f"{NS}weight", "type": "EdgeProperty"},
++        {"uri": "http://purl.org/dc/terms/source", "type": "EdgeProperty"},
++        {"uri": "http://example.org/odd/ns#flag", "type": "EdgeProperty"},
++    ]
++    tmpl = _generate_query_template(
++        "demo",
++        "TREATS",
++        f"{BIOLINK}Drug",
++        f"{BIOLINK}Disease",
++        props,
++        f"{BIOLINK}treats",
++    )
++    schema = {
++        "classes": {
++            "columns": ["uri", "label"],
++            "data": [[f"{BIOLINK}C{i}", f"c {i}"] for i in range(3)]
++            + [[f"{NS}K{i}", f"k {i}"] for i in range(3)]
++            + (prefixes_extra or []),
++        },
++        "predicates": {"columns": ["uri"], "data": []},
++        "edge_properties": {
++            "TREATS": {
++                "uri": f"{BIOLINK}treats",
++                "properties": props,
++                "query_template": tmpl,
++            }
++        },
++    }
++    return {"shortname": "demo", "schema": schema}
++
++
++def test_match_view_templates_use_the_reply_prefixes():
++    out = compact_reply(_template_reply(), templates=True)
++    tmpl = out["schema"]["edge_properties"]["TREATS"]["query_template"]
++    assert (
++        "PREFIX" not in tmpl
++    )  # kg:, biolink: are in sparql_prefixes; rdf: is standard
++    assert "schema:" not in tmpl
++    assert "kg:weight" in tmpl and "rdf:predicate biolink:treats" in tmpl
++    assert "dcterms:source" in tmpl
++    assert "<http://example.org/odd/ns#flag>" in tmpl  # no prefix covers it
++    assert "GRAPH <https://purl.org/okn/frink/kg/demo>" in tmpl
++    assert f"PREFIX kg: <{NS}>" in out["sparql_prefixes"]
++
++
++def test_template_keeps_its_own_kg_prefix_when_the_reply_has_none():
++    reply = _template_reply()
++    reply["schema"]["classes"]["data"] = reply["schema"]["classes"]["data"][:3]
++    out = compact_reply(reply, templates=True)
++    tmpl = out["schema"]["edge_properties"]["TREATS"]["query_template"]
++    assert tmpl.startswith(f"PREFIX kg: <{NS}>\n")
++    assert "kg:weight" in tmpl and "schema:" not in tmpl
++
++
++def test_template_never_borrows_a_standard_name_the_reply_rebinds():
++    # The reply calls some other namespace dcterms:, so the template must not
++    # write http://purl.org/dc/terms/source as dcterms:source (dct: is safe).
++    other = "http://other.example/terms/"
++    extra = [[f"{other}T{i}", None] for i in range(3)]
++    reply = _template_reply(extra)
++    from mcp_okn import schema_view
++
++    original = schema_view.KNOWN_PREFIXES.get(other)
++    schema_view.KNOWN_PREFIXES[other] = "dcterms"
++    try:
++        out = compact_reply(reply, templates=True)
++    finally:
++        if original is None:
++            schema_view.KNOWN_PREFIXES.pop(other)
++        else:
++            schema_view.KNOWN_PREFIXES[other] = original
++    assert f"PREFIX dcterms: <{other}>" in out["sparql_prefixes"]
++    tmpl = out["schema"]["edge_properties"]["TREATS"]["query_template"]
++    assert "dcterms:source" not in tmpl and "dct:source" in tmpl
++
++
++async def test_core_tools_load_upfront_in_claude_code():
++    tools = {t.name: t for t in await srv.mcp.list_tools()}
++    marked = {n for n, t in tools.items() if (t.meta or {}).get("anthropic/alwaysLoad")}
++    assert marked == {"sparql_query", "get_schema", "get_join_strategy"}

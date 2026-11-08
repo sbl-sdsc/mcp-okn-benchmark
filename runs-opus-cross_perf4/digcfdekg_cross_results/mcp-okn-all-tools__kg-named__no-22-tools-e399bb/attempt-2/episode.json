@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 146.83,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes. Each has one gene-to-trait score for retinitis pigmentosa and at least one disease link in the rare-disease graph (rdkg).\n\n| Gene | Gene IRI | Weight | Disease entries |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Trait:** retinitis pigmentosa is the Orphanet entry `Orphanet_791` in digcfdekg. The weight is its \"PIGEAN combined score.\"\n- **Joining the graphs:** the two graphs write gene IRIs differently, so I rewrote `ncbi.nlm.nih.gov/gene/N` as `identifiers.org/ncbigene/N` to match them.\n- **Disease count:** this is the number of distinct disease entries rdkg links to each gene through its `related_to` predicate. Some of those entries are rdkg's grouped disease records, not single MONDO diseases, so the count would be lower if only MONDO terms count. rdkg's other gene-disease predicate, `genetic_association`, links none of these 10 genes.\n- **Ties:** CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5. Each tie is ordered by gene symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

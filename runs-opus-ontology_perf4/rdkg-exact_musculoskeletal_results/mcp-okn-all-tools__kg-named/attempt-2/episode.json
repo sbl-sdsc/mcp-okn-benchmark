@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 45.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 musculoskeletal diseases that have both recorded phenotypic features and at least one curated biomarker, ranked by phenotype count.\n\n- **How I picked the diseases:** I took every disease that rdkg links directly to \"musculoskeletal system disease\" (http://purl.obolibrary.org/obo/MONDO_0002081). I didn't add any extra subtypes from another ontology. That term has no phenotypes of its own, so on its own it would have given an empty result. Note that rdkg's link already reaches well beyond direct children (about 1,800 diseases).\n- **Phenotype count:** this is the number of distinct phenotypic features rdkg records for each disease.\n- **Biomarker requirement:** a disease counts if biomarkerkg names it in at least one diagnostic, risk, prognostic or monitoring biomarker.\n- **Results:** 33 diseases meet both conditions, and the file holds the top 15, from mucopolysaccharidosis type 1 (124 features) down to juvenile dermatomyositis (45).\n- **Ties:** there are two at 67 and two at 61, broken by the disease's IRI.\n- **Unexpected entries:** some on the list are blood diseases rather than classic musculoskeletal ones, such as AL amyloidosis and acquired polycythemia vera. They're there because rdkg files them under musculoskeletal system disease.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

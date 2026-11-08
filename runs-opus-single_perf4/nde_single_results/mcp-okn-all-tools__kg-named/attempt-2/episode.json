@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 23.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV of the top 20 cardiovascular conditions by number of tagged datasets. Cardiac arrest is first with 1,409 datasets, then atrial fibrillation (1,096) and heart disorder (967). Twenty-five rows were checked and there were no ties at the cutoff: number 20, situs inversus, has 101 datasets, and the next one has 100.\n\n- **How it was built:** I started from cardiovascular disease (MONDO_0004995) and took every condition below it at any depth, using the subclass hierarchy in ubergraph. Each condition was then matched to dataset records in nde that list it as a studied health condition. Condition names are the ubergraph labels.\n- **Disease IDs:** only conditions tagged with MONDO disease IDs are counted. Datasets tagged with the same condition under another ontology's ID were not mapped across, so some counts may be undercounts.\n- **Parent terms count separately:** each record is counted under the exact term it's tagged with, and is not added to parent terms. So the general \"cardiovascular disorder\" entry (447) only counts records tagged with that exact term.\n- **Unexpected entries:** Kaposi's sarcoma (a cancer) and situs inversus (a condition where organs are mirror-reversed) appear because the disease ontology places them under cardiovascular disease.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

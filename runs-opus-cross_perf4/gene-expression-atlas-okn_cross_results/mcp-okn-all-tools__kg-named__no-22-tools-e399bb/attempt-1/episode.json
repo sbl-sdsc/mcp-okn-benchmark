@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 94.42,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n| Symbol | log2 fold change | Direction in beta cells (type 1 diabetes, T1D) |\n|---|---|---|\n| INHBA | 4.9 | Upregulated |\n| JADE1 | 3.4 | Upregulated |\n| ZNF608 | 3.4 | Upregulated |\n| HIVEP1 | 3.3 | Upregulated |\n| PNN | 3.3 | Downregulated |\n| RNF6 | 3.3 | Downregulated |\n| CTTNBP2NL | 3.2 | Upregulated |\n| MAML2 | 3.2 | Downregulated |\n| ONECUT2 | 3.1 | Upregulated |\n| ZC3H12C | 3.1 | Upregulated |\n\nThe CSV also has each gene's full NCBI Gene IRI and adjusted p-value. All 10 adjusted p-values are far below 0.05.\n\n- **Study:** E-MTAB-5477 has one comparison in this graph, P-bodies versus the pre-sorted fraction in HEK293 cells. The genes come from that comparison's results.\n- **Matching across graphs:** the study's results point at NCBI Gene IRIs, while pankgraph uses Ensembl IRIs. I matched them through the Ensembl ID that the expression graph stores on each gene.\n- **Beta cells:** I used the pankgraph records tagged with the pancreatic beta cell term (CL_0000169).\n- **Ties:** ties at the same fold change are broken alphabetically by symbol. After the cut-off, 623 rows matched in total.\n- **Duplicate rows:** some genes appear more than once because they carry two symbols, such as RESF1 and KIAA1551. None of these are in the top 10, so they don't affect the result.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

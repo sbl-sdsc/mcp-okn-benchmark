@@ -35,9 +35,9 @@ ran, and once with `claude-opus-5-5`, which `--model opus` resolves to now — s
 model can be read apart. 360 further episodes, in `runs-opus5-*_v030/` and `runs-opus-*_v030/`.
 A fifth, [**mcp-okn v0.3.0 against the perf rounds**](results-opus-v030-perf/SUMMARY.md)
 ([read it](https://sbl-sdsc.github.io/mcp-okn-benchmark/results-opus-v030-perf/SUMMARY.html)), holds
-`claude-opus-5-5` fixed and reruns all three corpora on three rounds of mcp-okn's token- and
-time-efficiency work, released as 0.4.0 and 0.5.0: 540 further episodes, in `runs-opus-*_perf/`,
-`runs-opus-*_perf2/` and `runs-opus-*_perf3/`.
+`claude-opus-5-5` fixed and reruns all three corpora on four rounds of mcp-okn's token- and
+time-efficiency work, released as 0.4.0, 0.5.0 and 0.6.0: 720 further episodes, in
+`runs-opus-*_perf/`, `runs-opus-*_perf2/`, `runs-opus-*_perf3/` and `runs-opus-*_perf4/`.
 
 **The floor comes first because it is what makes the other two readable.** Opus answers 35 of 36
 single-graph attempts, so an Opus failure recorded in the other two studies is a failure at joining

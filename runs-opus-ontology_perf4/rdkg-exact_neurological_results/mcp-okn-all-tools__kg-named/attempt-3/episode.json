@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 64.28,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row: no gene meets all your conditions.\n\n- **Phenotype term:** \"Neurological involvement\" isn't a label in rdkg. The term it maps to is the HPO term \"Abnormality of the nervous system\" (HP_0000707), used exactly as you asked, with no subtypes. 183 rare diseases have this phenotype in one direction of the link and 125 in the other.\n- **Causal genes:** rdkg has about 200 diseases where a variant is recorded as causing the disease and is tied to a gene. 167 of these have at least one phenotype recorded, covering 2,365 different phenotypes.\n- **Overlap:** None of those causal-variant diseases carries HP_0000707 itself, so there are no causal genes to check against the expression data. Because of that, I never ran the gene-expression filter (|log2FC| ≥ 2 and adjusted p < 1e-10).\n\nThe result depends on matching the term exactly. If you allow the more specific nervous-system terms under HP_0000707, you would probably get genes back.\n\nColumns in the submitted file: gene_symbol, n_neurological_features, n_diseases, n_contrasts, max_abs_log2fc.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 101.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 Fabry disease phenotypes that have the largest total sample sizes.\n\n| Phenotype | Total sample size | Log odds ratio |\n|---|---|---|\n| Seizure | 459 | INF |\n| Angiokeratoma corporis diffusum | 427 | INF |\n| Fatigue | 328 | 1.73496 |\n| Hypertension | 328 | 2.00853 |\n| Vertigo | 298 | 1.62189 |\n| Arrhythmia | 297 | 2.92615 |\n| Hyperhidrosis | 295 | 2.9345 |\n| Anxiety | 283 | 1.76205 |\n| Nausea | 266 | 1.31002 |\n| Hearing impairment | 222 | 2.02718 |\n\n- **Infinite values:** Seizure and Angiokeratoma corporis diffusum have a log odds ratio stored as \"INF\" (infinite) in the source. I passed that value through unchanged.\n- **Tie:** Fatigue and Hypertension both have a sample size of 328, so they are ordered alphabetically.\n- **How the list was built:** I started with the phenotypes rdkg lists as features of Fabry disease. I kept those that oard-kg links directly to Fabry disease in a co-occurrence association, where the study result has both a sample size and a log odds ratio. That gave 65 study results; the table is the top 10.\n- **Repeated phenotypes:** Some phenotypes have more than one study result, such as Fatigue with 328 and 67. Each result is its own row, but no phenotype repeats within the top 10.\n- **Direction:** All matching associations had Fabry disease as the subject. I also checked for ones with Fabry disease as the object, and none matched.\n\nThe submitted CSV also has a column with each phenotype's full IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

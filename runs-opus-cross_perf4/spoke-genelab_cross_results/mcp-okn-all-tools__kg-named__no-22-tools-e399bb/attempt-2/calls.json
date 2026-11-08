@@ -1,0 +1,124 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s ?p ?o . ?s a ?t } } GROUP BY ?p ?t ORDER BY ?t\"}",
+      "duration_s": 75.105,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"SPARQL request timed out after 60s. The query scanned too much. Common causes and fixes: (1) an all-variable triple `?s ?p ?o` constrained only by a string FILTER (CONTAINS/REGEX/LCASE(STR(..))) reads the whole graph, so bind the value exactly instead, e.g. `?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"autoimmune disease\\\"@en`; (2) looking up an ontology term by label in <redacted>: use `lookup_term(label)`; (3) hunting for a predicate by name: use `get_schema(kg, match='term')`, which reads metadata instantly; (4) a COUNT/GROUP BY over a whole large graph: scope it to one class or add a LIMIT in a subquery.\"}",
+      "result_chars": 625,
+      "redacted": [
+        "ubergraph"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?t WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s a ?t } }\"}",
+      "duration_s": 5.215,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"t\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBI_0000070\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/MetaNode\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/MethylationRegion\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/Mission\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/Organism\"],[\"https://w3id.org/biolink/vocab/AnatomicalEntity\"],[\"https://w3id.org/biolink/vocab/Cell\"],[\"https://w3id.org/biolink/vocab/Gene\"],[\"https://w3id.org/biolink/vocab/Study\"]],\"count\":10}",
+      "result_chars": 578,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?t WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?s a ?t } }\"}",
+      "duration_s": 5.005,
+      "ok": true,
+      "error": null,
+      "row_count": 16,
+      "result": "{\"columns\":[\"t\"],\"data\":[[\"https://w3id.org/biolink/vocab/AnatomicalEntity\"],[\"https://w3id.org/biolink/vocab/Assay\"],[\"https://w3id.org/biolink/vocab/Association\"],[\"https://w3id.org/biolink/vocab/Attribute\"],[\"https://w3id.org/biolink/vocab/BiologicalSex\"],[\"https://w3id.org/biolink/vocab/Cell\"],[\"https://w3id.org/biolink/vocab/Disease\"],[\"https://w3id.org/biolink/vocab/Gene\"],[\"https://w3id.org/biolink/vocab/GeneExpressionMixin\"],[\"https://w3id.org/biolink/vocab/LifeStage\"],[\"https://w3id.org/biolink/vocab/OntologyClass\"],[\"https://w3id.org/biolink/vocab/OrganismTaxon\"],[\"https://w3id.org/biolink/vocab/Pathway\"],[\"https://w3id.org/biolink/vocab/PopulationOfIndividualOrganisms\"],[\"https://w3id.org/biolink/vocab/ProteinDomain\"],[\"https://w3id.org/biolink/vocab/Study\"]],\"count\":16}",
+      "result_chars": 792,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?s a <http://purl.obolibrary.org/obo/OBI_0000070> . ?s ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 4.592,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"p\",\"n\",\"ex\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",13146,\"http://purl.obolibrary.org/obo/OBI_0000070\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",13146,\"OSD-295_transcription-profiling_rna-sequencing-(rna-seq)\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/differential_analysis_method\",13146,\"DESeq2\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/factor_space_1\",4191,\"Space Flight\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/factor_space_2\",4601,\"Space Flight\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/factors_1\",41352,\"On Earth\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/factors_2\",43104,\"Vivarium Control\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA\",7214,\"http://purl.obolibrary.org/obo/UBERON_0000178\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiCT\",1240,\"http://purl.obolibrary.org/obo/CL_0000000\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_1\",10058,\"Cells\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_2\",10058,\"Whole Organism\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_id_1\",8346,\"http://purl.obolibrary.org/obo/UBERON_0004538\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_id_2\",8346,\"http://purl.obolibrary.org/obo/CL_0000000\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_name_1\",8346,\"liver\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/material_name_2\",8346,\"blood cell\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/MEASURED_DIFFERENTIAL_ABUNDANCE_ASmO\",193,\"https://purl.org/okn/frink/kg/spoke-genelab/node/1847725\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/MEASURED_DIFFERENTIAL_EXPRESSION_ASmMG\",50208066,\"http://www.ncbi.nlm.nih.gov/gene/226040\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/MEASURED_DIFFERENTIAL_METHYLATION_ASmMR\",27454,\"https://purl.org/okn/frink/kg/spoke-genelab/schema/chromosome/17/40155986-40155986\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/measurement\",13146,\"transcription profiling\"],[\"https://purl.org/okn/frink/kg/spoke-genelab/schema/technology\",13146,\"RNA Sequencing (RNA-Seq)\"]],\"count\":20}",
+      "result_chars": 2227,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?s a <https://w3id.org/biolink/vocab/Assay> . ?s ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.394,
+      "ok": true,
+      "error": null,
+      "row_count": 6,
+      "result": "{\"columns\":[\"p\",\"n\",\"ex\"],\"data\":[[\"http://purl.org/okn/wobd/array_design\",10693,\"A-AFFY-43\"],[\"http://purl.org/okn/wobd/contrast_id\",14850,\"g9_g3\"],[\"http://purl.org/okn/wobd/technology\",14850,\"DNA microarray\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",14850,\"https://w3id.org/biolink/vocab/Assay\"],[\"https://w3id.org/biolink/vocab/has_attribute\",16536,\"http://purl.obolibrary.org/obo/CL_0002322\"],[\"https://w3id.org/biolink/vocab/name\",14850,\"'indole-3-acetic acid; 1 hour' vs 'indole-3-acetic acid; 0.5 hour' in 'C24'\"]],\"count\":6}",
+      "result_chars": 543,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?a (COUNT(DISTINCT ?sa) AS ?spokeN) ?gxaN WHERE {\\n { SELECT ?a (COUNT(DISTINCT ?ga) AS ?gxaN) WHERE { GRAPH <https://purl.org/okn/frink/kg/gene-expression-atlas-okn> { ?ga a <https://w3id.org/biolink/vocab/Assay> ; <https://w3id.org/biolink/vocab/has_attribute> ?a . FILTER(STRSTARTS(STR(?a),\\\"http://purl.obolibrary.org/obo/UBERON_\\\")) } } GROUP BY ?a }\\n GRAPH <https://purl.org/okn/frink/kg/spoke-genelab> { ?sa a <http://purl.obolibrary.org/obo/OBI_0000070> ; <https://purl.org/okn/frink/kg/spoke-genelab/schema/INVESTIGATED_ASiA> ?a . }\\n} GROUP BY ?a ?gxaN ORDER BY DESC(?gxaN) ?a\"}",
+      "duration_s": 0.631,
+      "ok": true,
+      "error": null,
+      "row_count": 27,
+      "result": "{\"columns\":[\"a\",\"spokeN\",\"gxaN\"],\"data\":[[\"http://purl.obolibrary.org/obo/UBERON_0000178\",1216,674],[\"http://purl.obolibrary.org/obo/UBERON_0000468\",1242,640],[\"http://purl.obolibrary.org/obo/UBERON_0002107\",494,597],[\"http://purl.obolibrary.org/obo/UBERON_0002048\",72,483],[\"http://purl.obolibrary.org/obo/UBERON_0002371\",68,301],[\"http://purl.obolibrary.org/obo/UBERON_0000955\",58,234],[\"http://purl.obolibrary.org/obo/UBERON_0001155\",56,183],[\"http://purl.obolibrary.org/obo/UBERON_0000948\",16,147],[\"http://purl.obolibrary.org/obo/UBERON_0000922\",12,144],[\"http://purl.obolibrary.org/obo/UBERON_0001911\",194,126],[\"http://purl.obolibrary.org/obo/UBERON_0002106\",356,120],[\"http://purl.obolibrary.org/obo/UBERON_0002037\",6,55],[\"http://purl.obolibrary.org/obo/UBERON_0000966\",162,50],[\"http://purl.obolibrary.org/obo/UBERON_0002370\",72,47],[\"http://purl.obolibrary.org/obo/UBERON_0000033\",86,26],[\"http://purl.obolibrary.org/obo/UBERON_0001388\",8,21],[\"http://purl.obolibrary.org/obo/UBERON_0001379\",40,13],[\"http://purl.obolibrary.org/obo/UBERON_0001003\",340,12],[\"http://purl.obolibrary.org/obo/UBERON_0001158\",30,12],[\"http://purl.obolibrary.org/obo/UBERON_0002369\",26,10],[\"http://purl.obolibrary.org/obo/UBERON_0001389\",94,8],[\"http://purl.obolibrary.org/obo/UBERON_0002080\",330,8],[\"http://purl.obolibrary.org/obo/UBERON_0000970\",6,7],[\"http://purl.obolibrary.org/obo/UBERON_0001377\",170,7],[\"http://purl.obolibrary.org/obo/UBERON_0001385\",12,6],[\"http://purl.obolibrary.org/obo/UBERON_0002168\",36,5],[\"http://purl.obolibrary.org/obo/UBERON_0001133\",2,4]],\"count\":27}",
+      "result_chars": 1576,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "592 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 6,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 6,
+    "queries_ok": 6,
+    "queries_errored": 0,
+    "queries_introspective": 5,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 1
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 90.943,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

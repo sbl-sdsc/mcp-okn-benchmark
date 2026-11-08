@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 29.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 cardiovascular conditions that have both research datasets in NDE and EHR-derived associations to phenotypic features in OARD. It lists each condition's name, full IRI and number of distinct datasets.\n\n- **Top results:** cardiomyopathy has 384 datasets, dilated cardiomyopathy 215 and preeclampsia 144. The list ends with mucocutaneous lymph node syndrome at 33.\n- **Tie at the cutoff:** mucocutaneous lymph node syndrome and angiosarcoma both have 33 datasets. Mucocutaneous lymph node syndrome made the list because its IRI sorts first.\n- **How \"cardovascular\" was defined:** a condition counts if it falls under \"cardiovascular disease\" (MONDO_0004995) in the MONDO disease hierarchy. That check used ubergraph, which you didn't list. Without it, nde and oard-kg alone can't tell which conditions are cardiovascular.\n- **Entries worth checking:** the hierarchy puts Kaposi's sarcoma and adrenal cortex carcinoma under cardiovascular disease, so they appear even though they may not be what you had in mind. Multifocal atrial tachycardia has 143 datasets, which is much higher than I'd expect for that condition. It may reflect how NDE has tagged its datasets, and I didn't look into it.\n- **What counts as EHR evidence:** a condition qualifies if OARD records it as the disease side of at least one disease-to-phenotypic-feature association. Names are taken from OARD's labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 78.43,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top-10 table and submitted it as a CSV with columns process_name, process_iri and protein_count.\n\n| Process | Protein count |\n|---|---|\n| carbohydrate metabolic process (GO_0005975) | 173 |\n| glucose homeostasis (GO_0042593) | 91 |\n| cellular response to insulin stimulus (GO_0032869) | 86 |\n| response to glucose (GO_0009749) | 46 |\n| positive regulation of insulin secretion (GO_0032024) | 45 |\n| glucose metabolic process (GO_0006006) | 44 |\n| regulation of insulin secretion (GO_0050796) | 42 |\n| glycolytic process (GO_0006096) | 41 |\n| intracellular glucose homeostasis (GO_0001678) | 26 |\n| carbohydrate phosphorylation (GO_0046835) | 25 |\n\nHow the counts were built:\n- **GCK's processes:** pankgraph links GCK to GO terms. I kept only the terms that prokn classes as biological processes, which left 22.\n- **\"Involved in\":** prokn records \"involved in\" as `biolink:actively_involved_in`. I counted only that relation and left out others such as \"acts upstream of or within\" and \"contributes to\".\n- **NOT annotations:** prokn marks these as negative assertions. A protein with a NOT annotation for a process is not counted for that process.\n- **Distinct proteins:** I counted distinct UniProt IRIs, so protein isoforms (for example P30613-2) count separately from the main entry.\n\nThere were no ties in the top 10, so the alphabetical tie-break was never applied.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

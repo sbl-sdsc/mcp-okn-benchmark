@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 27.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: 8 diseases are both a dataset's recorded health condition and treated by at least one compound.\n\ndisease_name,disease_iri,dataset_count,compound_count\nskin cancer,http://purl.obolibrary.org/obo/DOID_4159,129,2\nbreast cancer,http://purl.obolibrary.org/obo/DOID_1612,79,8\nacne,http://purl.obolibrary.org/obo/DOID_6543,7,4\nbrain cancer,http://purl.obolibrary.org/obo/DOID_1319,6,2\nbipolar disorder,http://purl.obolibrary.org/obo/DOID_3312,2,4\ncervical cancer,http://purl.obolibrary.org/obo/DOID_4362,1,2\nschizophrenia,http://purl.obolibrary.org/obo/DOID_5419,1,2\nurinary bladder cancer,http://purl.obolibrary.org/obo/DOID_11054,1,2\n\n- **Which data I used:** the question doesn't name the graphs. I took the dataset catalogue to be the NIAID Data Ecosystem (`nde`), and the treatment side to be `spoke-okn`, whose \"Compound treats Disease\" link matches your wording. Another graph (`rdkg`) also has a \"treats\" link, but from drugs to rare diseases under different disease terms (MONDO), so using it would give a different list.\n- **How diseases were matched:** a disease counts only where the dataset records exactly the same disease term the treatment side uses. Every match is a Disease Ontology (DOID) term. I didn't map to equivalent terms or include subtypes.\n- **Names and counts:** names come from the treatment graph's labels. Counts are distinct datasets and distinct compounds per disease, sorted as you asked.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

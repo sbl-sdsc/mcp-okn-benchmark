@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 52.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 ranks first with 68 expression contrasts, followed by DYSF (53) and LDLR (49).\n\nHow the table was built:\n- **Causal genes:** I counted only genes where a variant is recorded in rdkg as causing the disease. Genes listed only as associated with a disease or contributing to it were left out.\n- **Neurological involvement:** a disease counts if it has at least one feature that falls under \"Abnormality of the nervous system\" (HP:0000707) in the phenotype ontology, from ubergraph. The neurological-feature count is the number of distinct such features across all the diseases a gene causes.\n- **Expression contrasts:** I matched genes to the expression atlas by their NCBI Gene ID. A contrast counts if it comes from a human study and the gene has an absolute log2 fold change of at least 2 with an adjusted p-value below 1e-10.\n- **Ordering:** genes are sorted by contrast count, with ties broken alphabetically by symbol. ADA, BRCA1 and MYO7A are tied at 32, and FBN1 and RUNX1 at 27.\n\nA few things to keep in mind when reading it:\n- In total, 75 causal genes passed both filters. Several classic neurological genes rank low because they appear in few strong contrasts: SCN1A has 185 neurological features but only 19 contrasts, and MECP2 has just one.\n- Several genes in the top 15 (LDLR, ITGB3, ADA, BRCA1/2) are not mainly neurological. They qualify because at least one disease they cause has a recorded nervous-system feature.\n- The neurological-feature count includes every nervous-system feature on those diseases, not just the main symptoms.\n- About 40 of the roughly 4,670 expression studies have no organism recorded. The human-only filter would have dropped any of those.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

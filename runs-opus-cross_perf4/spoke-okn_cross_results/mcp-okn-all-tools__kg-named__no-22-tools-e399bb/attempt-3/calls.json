@@ -1,0 +1,120 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?d rdfs:label ?l . FILTER(?l IN (\\\"cardiomyopathy\\\",\\\"Cardiomyopathy\\\",\\\"cardiomyopathy\\\"@en)) } }\"}",
+      "duration_s": 0.504,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"d\",\"l\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_0050700\",\"cardiomyopathy\"]],\"count\":1,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 131,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { { ?s ?p <http://purl.obolibrary.org/obo/DOID_0050700> } UNION { <http://purl.obolibrary.org/obo/DOID_0050700> ?p ?s } } } GROUP BY ?p\"}",
+      "duration_s": 0.193,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://purl.org/dc/terms/source\",1],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",200],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",1],[\"http://www.w3.org/2000/01/rdf-schema#label\",1],[\"http://www.w3.org/2000/01/rdf-schema#seeAlso\",1],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/ASSOCIATES_DaG\",607],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/mesh_list\",1],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/PREVALENCE_DpL\",200]],\"count\":8}",
+      "result_chars": 494,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?s ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.563,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://purl.org/dc/terms/source\",29999697],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",29999697],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",29999697],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",29999697],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",60329442],[\"http://www.w3.org/2000/01/rdf-schema#label\",330044],[\"http://www.w3.org/ns/prov#wasGeneratedBy\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",11921693],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToFactor\",9030717],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneSetToTrait\",937470],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToFactor\",6683676],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\",1268467],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/originalLabel\",10],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",29999697],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/traitToFactor\",36711],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",29999697]],\"count\":17}",
+      "result_chars": 1158,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?gl WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { <http://purl.obolibrary.org/obo/DOID_0050700> <https://purl.org/okn/frink/kg/spoke-okn/schema/ASSOCIATES_DaG> ?g . OPTIONAL { ?g rdfs:label ?gl } } } LIMIT 5\"}",
+      "duration_s": 0.139,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"g\",\"gl\"],\"data\":[[\"http://www.ncbi.nlm.nih.gov/gene/1000\",\"CDH2\"],[\"http://www.ncbi.nlm.nih.gov/gene/100131801\",\"PET100\"],[\"http://www.ncbi.nlm.nih.gov/gene/10020\",\"GNE\"],[\"http://www.ncbi.nlm.nih.gov/gene/10021\",\"HCN4\"],[\"http://www.ncbi.nlm.nih.gov/gene/10060\",\"ABCC9\"]],\"count\":5,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 322,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT * WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?s <https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait> ?o . ?st rdf:subject ?s ; rdf:predicate <https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait> ; rdf:object ?o ; <https://purl.org/okn/frink/kg/digcfdekg/schema/weight> ?w . OPTIONAL { ?s rdfs:label ?sl } OPTIONAL { ?o rdfs:label ?ol } } } LIMIT 5\"}",
+      "duration_s": 3.096,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"s\",\"o\",\"st\",\"w\",\"sl\",\"ol\"],\"data\":[[\"http://www.ncbi.nlm.nih.gov/gene/116461\",\"http://purl.obolibrary.org/obo/CHEBI_13705\",\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/c503380b6c01548297da\",1.05,\"TSEN15\",\"Acetoacetate\"],[\"http://www.ncbi.nlm.nih.gov/gene/10045\",\"http://purl.obolibrary.org/obo/CHEBI_13705\",\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/7e75e3b96ebb2e1c7a7c\",1.08,\"SH2D3A\",\"Acetoacetate\"],[\"http://www.ncbi.nlm.nih.gov/gene/1755\",\"http://purl.obolibrary.org/obo/CHEBI_13705\",\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/10958771d0e54cf40f50\",1.37,\"DMBT1\",\"Acetoacetate\"],[\"http://www.ncbi.nlm.nih.gov/gene/155006\",\"http://purl.obolibrary.org/obo/CHEBI_13705\",\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/20559ad6e7aaeae7dae7\",1.48,\"TMEM213\",\"Acetoacetate\"],[\"http://www.ncbi.nlm.nih.gov/gene/200728\",\"http://purl.obolibrary.org/obo/CHEBI_13705\",\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/e948d10647e81672abd4\",1.45,\"TMEM17\",\"Acetoacetate\"]],\"count\":5,\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 1128,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?sym ?trait (MAX(?w) AS ?weight) (COUNT(?st) AS ?n) WHERE {\\n { SELECT DISTINCT ?g WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { <http://purl.obolibrary.org/obo/DOID_0050700> <https://purl.org/okn/frink/kg/spoke-okn/schema/ASSOCIATES_DaG> ?g } } }\\n GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?st rdf:subject ?g ; rdf:predicate <https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait> ; rdf:object ?o ; <https://purl.org/okn/frink/kg/digcfdekg/schema/weight> ?w . ?o rdfs:label ?trait . ?g rdfs:label ?sym }\\n} GROUP BY ?sym ?trait ORDER BY DESC(?weight) ?sym ?trait LIMIT 20\"}",
+      "duration_s": 0.793,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"sym\",\"trait\",\"weight\",\"n\"],\"data\":[[\"DMD\",\"Genetic neuromuscular disease\",13.8,1],[\"DES\",\"Genetic neuromuscular disease\",13.7,1],[\"RYR2\",\"Rare cardiac disease\",13.4,1],[\"RYR2\",\"Rare genetic cardiac disease\",13.2,1],[\"DES\",\"Neuromuscular disease\",13.1,1],[\"MKS1\",\"Renal ciliopathy\",13.1,1],[\"DMD\",\"Neuromuscular disease\",12.9,1],[\"NDUFS7\",\"Metabolic myopathy\",12.9,1],[\"SCN5A\",\"Rare cardiac disease\",12.9,1],[\"DES\",\"Qualitative or quantitative protein defects in neuromuscular diseases\",12.8,1],[\"DMD\",\"Qualitative or quantitative protein defects in neuromuscular diseases\",12.7,1],[\"RYR2\",\"Genetic cardiac rhythm disease\",12.7,1],[\"RYR2\",\"Rare cardiac rhythm disease\",12.7,1],[\"BBS4\",\"Ciliopathy\",12.6,1],[\"MKS1\",\"Genetic cystic renal disease\",12.6,1],[\"ARL6\",\"Ciliopathy\",12.5,1],[\"BBS4\",\"Inherited retinal disorder\",12.5,1],[\"BBS4\",\"Rare disorder of the posterior segment of the eye\",12.5,1],[\"BBS4\",\"Rare genetic disorder of the posterior segment of the eye\",12.5,1],[\"BBS4\",\"Rare genetic retinal disorder\",12.5,1]],\"count\":20,\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 1075,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "409 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 6,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 6,
+    "queries_ok": 6,
+    "queries_errored": 0,
+    "queries_introspective": 2,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 5.289,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

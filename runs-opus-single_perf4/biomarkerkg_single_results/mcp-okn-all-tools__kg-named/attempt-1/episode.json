@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 37.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 40 biomarker-and-specimen pairs, one per row, ordered by specimen name, then biomarker name, then IRI.\n\n- **Disease:** cirrhosis of the liver is `http://purl.obolibrary.org/obo/MONDO_0005155` in biomarkerkg.\n- **Diagnostic only:** I kept biomarkers linked to that disease by the \"diagnostic for\" relationship. That leaves out the separate risk, prognosis and monitoring relationships.\n- **Named specimens only:** each row needs a recorded sample source that has a label, so unnamed sources are excluded. The specimens include blood plasma, blood serum, urine, pleural fluid and amniotic fluid, among others.\n\nMany biomarker names still carry the graph's \"[biomarker_term_in_review]\" tag. One is just \"Decreased [biomarker_term_in_review]\" (`BB2728-3`), so the graph doesn't say what is measured for it.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

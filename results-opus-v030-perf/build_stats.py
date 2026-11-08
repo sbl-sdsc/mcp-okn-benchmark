@@ -7,9 +7,9 @@ Nothing here re-runs an agent or touches an endpoint: it reads the recorded
 ``calls.json`` that the harness already wrote, and prints them as the markdown
 tables the summary quotes.
 
-Four runs per corpus, one model (``claude-opus-5-5``, effort high): mcp-okn
+Five runs per corpus, one model (``claude-opus-5-5``, effort high): mcp-okn
 v0.3.0, then two rounds of the ``perf/benchmark-efficiency`` branch and the
-``perf/round-3`` branch. Each perf
+``perf/round-3`` and ``perf/round-4`` branches. Each perf
 root carries the exact build it ran as ``mcp-okn-base-commit*.txt`` plus
 ``mcp-okn-perf*.patch``.
 """
@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import statistics
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,7 @@ RUNS = (
     ("perf round 1", "runs-opus-{c}_perf"),
     ("perf round 2", "runs-opus-{c}_perf2"),
     ("perf round 3", "runs-opus-{c}_perf3"),
+    ("perf round 4", "runs-opus-{c}_perf4"),
 )
 
 ARM_NAMED = "mcp-okn-all-tools__kg-named"
@@ -382,6 +384,9 @@ def outcome_of(c: dict[str, Any]) -> str:
     if c.get("row_count") is not None:
         return "zero rows" if c["row_count"] == 0 else "rows"
     text = ((c.get("result") or "") + (c.get("error") or "")).lower()
+    # A reply's `prefixes_added` list names prefixes mcp-okn declared, not a
+    # failure; left in, any HTTP 400 beside it would read as an undeclared prefix.
+    text = re.sub(r'"prefixes_added":\[[^\]]*\]', "", text)
     if "not run:" in text:
         return "refused before running"
     if "stopped after 15s" in text:
