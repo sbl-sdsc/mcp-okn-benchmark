@@ -1,0 +1,4289 @@
+{
+  "meta": {
+    "condition": "mcp-okn-all-tools__kg-named",
+    "corpus": {
+      "source": "benchmarks-ontology",
+      "root": "/Users/peter/GitRepositories/mcp-okn-benchmark/benchmarks-ontology",
+      "ref": null
+    },
+    "tier": null,
+    "excluded": [],
+    "repeat": 3,
+    "level": "C",
+    "disabled_tools": [],
+    "leak_guard": {
+      "active": false,
+      "exempt": []
+    },
+    "strict_upstream_errors": false,
+    "kg_hint": "tags",
+    "server": "mcp-okn",
+    "profile": {
+      "name": "mcp-okn",
+      "transport": "stdio",
+      "path": "/private/tmp/claude-501/-Users-peter-GitRepositories-mcp-okn/746aba27-a571-4086-bf67-bac640843d42/scratchpad/mcp-okn.perf3.toml",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/private/tmp/claude-501/-Users-peter-GitRepositories-mcp-okn/746aba27-a571-4086-bf67-bac640843d42/scratchpad/mcp-okn-run3",
+        "mcp-okn"
+      ],
+      "cwd": null
+    },
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "model_resolved": "claude-opus-5-5",
+    "claude_version": "2.1.319 (Claude Code)",
+    "reference": {
+      "endpoint": "https://apps.okn.us/federation/sparql",
+      "engine": "QLever"
+    },
+    "scoring": {
+      "precision_digits": 6,
+      "numeric_rel_tol": 0.0005
+    },
+    "level_a_preamble": null,
+    "graphs_digest": "1d5b7c638b80",
+    "serial": true
+  },
+  "summary": {
+    "n": 12,
+    "runs_per_question": 3,
+    "exact": 10,
+    "ever_exact": 12,
+    "flaky": 2,
+    "blocked_episodes": 0,
+    "blocked_out": 0,
+    "exact_rate": 0.9167,
+    "ordered_exact": 10,
+    "mean_f1": 0.9685,
+    "submitted": 12,
+    "strict_exact": 10,
+    "right_rows_wrong_field": 1,
+    "queries_run": 50.3,
+    "queries_errored": 0.0,
+    "queries_introspective": 5.7,
+    "tool_calls": {
+      "get_join_strategy": 12.3,
+      "get_schema": 21.7,
+      "lookup_term": 10.0,
+      "probe_namespaces": 0.3,
+      "sparql_query": 50.3,
+      "submit_csv": 12.0
+    },
+    "distinct_tools": [
+      "get_join_strategy",
+      "get_schema",
+      "lookup_term",
+      "probe_namespaces",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "wall_s": 594.8,
+    "server_s": 103.0,
+    "agent_s": 491.8
+  },
+  "questions": [
+    {
+      "id": "nde-exact_autoimmune",
+      "tier": "autoimmune",
+      "tags": [
+        "nde",
+        "oard-kg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 2.3,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 1.0,
+        "lookup_term": 1.0,
+        "sparql_query": 2.3,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 0,
+        "candidate_rows": 0,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "lookup_term": 1,
+          "get_schema": 1,
+          "sparql_query": 3,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "lookup_term",
+          "get_schema",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 7,
+        "queries_run": 3,
+        "queries_ok": 3,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 6.595,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 53.0,
+        "server_s": 21.24,
+        "agent_s": 31.76,
+        "reference_s": 0.54
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 7,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 6.595,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 39.49,
+            "server_s": 6.595,
+            "agent_s": 32.9
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 7,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 53.854,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 88.0,
+            "server_s": 53.854,
+            "agent_s": 34.15
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 1,
+              "sparql_query": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 5,
+            "queries_run": 1,
+            "queries_ok": 1,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.285,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 31.52,
+            "server_s": 3.285,
+            "agent_s": 28.23
+          }
+        }
+      ]
+    },
+    {
+      "id": "nde-exact_cardiovascular",
+      "tier": "cardiovascular",
+      "tags": [
+        "nde",
+        "oard-kg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 3.0,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 1.3,
+        "lookup_term": 1.0,
+        "sparql_query": 3.0,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 0,
+        "candidate_rows": 0,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 1,
+          "lookup_term": 1,
+          "sparql_query": 4,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 8,
+        "queries_run": 4,
+        "queries_ok": 4,
+        "queries_errored": 0,
+        "queries_introspective": 2,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 50.322,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 51.45,
+        "server_s": 19.3,
+        "agent_s": 32.15,
+        "reference_s": 0.43
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 1,
+              "lookup_term": 1,
+              "sparql_query": 4,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 4,
+            "queries_ok": 4,
+            "queries_errored": 0,
+            "queries_introspective": 2,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 50.322,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 87.25,
+            "server_s": 50.322,
+            "agent_s": 36.93
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 2,
+              "sparql_query": 2,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 7,
+            "queries_run": 2,
+            "queries_ok": 2,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.123,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 37.22,
+            "server_s": 3.123,
+            "agent_s": 34.1
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 7,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 4.452,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 29.87,
+            "server_s": 4.452,
+            "agent_s": 25.42
+          }
+        }
+      ]
+    },
+    {
+      "id": "nde-expand_autoimmune",
+      "tier": "autoimmune",
+      "tags": [
+        "nde",
+        "oard-kg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 1.3,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 1.7,
+        "lookup_term": 1.0,
+        "sparql_query": 1.3,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 1,
+          "lookup_term": 1,
+          "sparql_query": 1,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 5,
+        "queries_run": 1,
+        "queries_ok": 1,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 2.85,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 34.4,
+        "server_s": 2.46,
+        "agent_s": 31.93,
+        "reference_s": 0.82
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 1,
+              "lookup_term": 1,
+              "sparql_query": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 5,
+            "queries_run": 1,
+            "queries_ok": 1,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 2.85,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 32.84,
+            "server_s": 2.85,
+            "agent_s": 29.99
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 6,
+            "queries_run": 1,
+            "queries_ok": 1,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 2.141,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 33.96,
+            "server_s": 2.141,
+            "agent_s": 31.82
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 2,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 7,
+            "queries_run": 2,
+            "queries_ok": 2,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 2.398,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 36.39,
+            "server_s": 2.398,
+            "agent_s": 33.99
+          }
+        }
+      ]
+    },
+    {
+      "id": "nde-expand_cardiovascular",
+      "tier": "cardiovascular",
+      "tags": [
+        "nde",
+        "oard-kg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 1.7,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 1.7,
+        "sparql_query": 1.7,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 2,
+          "sparql_query": 2,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "get_schema",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 6,
+        "queries_run": 2,
+        "queries_ok": 2,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 1.766,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 34.46,
+        "server_s": 2.23,
+        "agent_s": 32.23,
+        "reference_s": 0.76
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "sparql_query": 2,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 6,
+            "queries_run": 2,
+            "queries_ok": 2,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 1.766,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 36.01,
+            "server_s": 1.766,
+            "agent_s": 34.24
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "sparql_query": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 5,
+            "queries_run": 1,
+            "queries_ok": 1,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 1.088,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 32.24,
+            "server_s": 1.088,
+            "agent_s": 31.15
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 1,
+              "sparql_query": 2,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 5,
+            "queries_run": 2,
+            "queries_ok": 2,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.834,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 35.13,
+            "server_s": 3.834,
+            "agent_s": 31.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "oard-kg-exact_metabolic",
+      "tier": "metabolic",
+      "tags": [
+        "oard-kg",
+        "rdkg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 4.0,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 4.0,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 0,
+        "candidate_rows": 0,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 2,
+          "lookup_term": 1,
+          "sparql_query": 3,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 8,
+        "queries_run": 3,
+        "queries_ok": 3,
+        "queries_errored": 0,
+        "queries_introspective": 1,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 1.408,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 34.1,
+        "server_s": 2.41,
+        "agent_s": 31.68,
+        "reference_s": 0.62
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 1,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 1.408,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 30.48,
+            "server_s": 1.408,
+            "agent_s": 29.07
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_schema",
+              "get_join_strategy",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 2.199,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 29.57,
+            "server_s": 2.199,
+            "agent_s": 27.37
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 6,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 11,
+            "queries_run": 6,
+            "queries_ok": 6,
+            "queries_errored": 0,
+            "queries_introspective": 4,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {
+              "sparql_query": 1
+            },
+            "server_time_s": 3.629,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 42.24,
+            "server_s": 3.629,
+            "agent_s": 38.61
+          }
+        }
+      ]
+    },
+    {
+      "id": "oard-kg-expand_metabolic",
+      "tier": "metabolic",
+      "tags": [
+        "oard-kg",
+        "rdkg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": "3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3",
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 1,
+      "exact_rate": 0.3333,
+      "flaky": true,
+      "f1": 0.9556,
+      "ordered_exact": false,
+      "mean_queries": 4.0,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 4.0,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "get_join_strategy": 1,
+          "lookup_term": 1,
+          "sparql_query": 4,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_schema",
+          "get_join_strategy",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 9,
+        "queries_run": 4,
+        "queries_ok": 4,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 3.272,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 44.67,
+        "server_s": 3.54,
+        "agent_s": 41.13,
+        "reference_s": 0.77
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "sparql_query": 4,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_schema",
+              "get_join_strategy",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 9,
+            "queries_run": 4,
+            "queries_ok": 4,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.272,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 42.82,
+            "server_s": 3.272,
+            "agent_s": 39.55
+          }
+        },
+        {
+          "index": 2,
+          "exact": false,
+          "ordered_exact": false,
+          "f1": 0.9333,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": "3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3",
+          "comparison": {
+            "strict": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.875,
+              "precision": 0.9333,
+              "recall": 0.9333,
+              "f1": 0.9333
+            },
+            "normalized": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.875,
+              "precision": 0.9333,
+              "recall": 0.9333,
+              "f1": 0.9333
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": {
+              "reference_columns": 4,
+              "candidate_columns": 4,
+              "aligned": 3,
+              "unaligned": [
+                "curatedPhenotypeCount"
+              ],
+              "named_in_candidate": [],
+              "exact_on_aligned": true,
+              "summary": "3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3"
+            },
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "sparql_query": 4,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_schema",
+              "get_join_strategy",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 9,
+            "queries_run": 4,
+            "queries_ok": 4,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.4,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 45.82,
+            "server_s": 3.4,
+            "agent_s": 42.42
+          }
+        },
+        {
+          "index": 3,
+          "exact": false,
+          "ordered_exact": false,
+          "f1": 0.9333,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": "3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3",
+          "comparison": {
+            "strict": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.875,
+              "precision": 0.9333,
+              "recall": 0.9333,
+              "f1": 0.9333
+            },
+            "normalized": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.875,
+              "precision": 0.9333,
+              "recall": 0.9333,
+              "f1": 0.9333
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": {
+              "reference_columns": 4,
+              "candidate_columns": 4,
+              "aligned": 3,
+              "unaligned": [
+                "curatedPhenotypeCount"
+              ],
+              "named_in_candidate": [],
+              "exact_on_aligned": true,
+              "summary": "3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3"
+            },
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 4,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 9,
+            "queries_run": 4,
+            "queries_ok": 4,
+            "queries_errored": 0,
+            "queries_introspective": 1,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.946,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 45.36,
+            "server_s": 3.946,
+            "agent_s": 41.41
+          }
+        }
+      ]
+    },
+    {
+      "id": "pankgraph-exact_hormonesecretion",
+      "tier": "hormonesecretion",
+      "tags": [
+        "pankgraph",
+        "gene-expression-atlas-okn"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 3.3,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 3.3,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 2,
+        "candidate_rows": 2,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "lookup_term": 1,
+          "get_schema": 2,
+          "sparql_query": 3,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "lookup_term",
+          "get_schema",
+          "get_schema",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 8,
+        "queries_run": 3,
+        "queries_ok": 3,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 18.973,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 44.67,
+        "server_s": 11.63,
+        "agent_s": 33.04,
+        "reference_s": 5.94
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 2,
+            "candidate_rows": 2,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 2,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 18.973,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 50.5,
+            "server_s": 18.973,
+            "agent_s": 31.53
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 2,
+            "candidate_rows": 2,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 4,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 9,
+            "queries_run": 4,
+            "queries_ok": 4,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 12.136,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 49.57,
+            "server_s": 12.136,
+            "agent_s": 37.43
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 2,
+            "candidate_rows": 2,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "get_schema": 2,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "lookup_term",
+              "get_schema",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.772,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 33.93,
+            "server_s": 3.772,
+            "agent_s": 30.16
+          }
+        }
+      ]
+    },
+    {
+      "id": "pankgraph-expand_hormonesecretion",
+      "tier": "hormonesecretion",
+      "tags": [
+        "pankgraph",
+        "gene-expression-atlas-okn"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 3.3,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 3.3,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 2,
+          "lookup_term": 1,
+          "sparql_query": 3,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 8,
+        "queries_run": 3,
+        "queries_ok": 3,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 2.93,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 43.42,
+        "server_s": 2.82,
+        "agent_s": 40.61,
+        "reference_s": 0.72
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 2.93,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 44.13,
+            "server_s": 2.93,
+            "agent_s": 41.2
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 4,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 9,
+            "queries_run": 4,
+            "queries_ok": 4,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.175,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 42.82,
+            "server_s": 3.175,
+            "agent_s": 39.65
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 2.341,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 43.31,
+            "server_s": 2.341,
+            "agent_s": 40.97
+          }
+        }
+      ]
+    },
+    {
+      "id": "rdkg-exact_musculoskeletal",
+      "tier": "musculoskeletal",
+      "tags": [
+        "rdkg",
+        "biomarkerkg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 2,
+      "exact_rate": 0.6667,
+      "flaky": true,
+      "f1": 0.6667,
+      "ordered_exact": false,
+      "mean_queries": 3.0,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 3.0,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 0,
+        "candidate_rows": 0,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 2,
+          "lookup_term": 1,
+          "sparql_query": 3,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 8,
+        "queries_run": 3,
+        "queries_ok": 3,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {
+          "sparql_query": 1
+        },
+        "server_time_s": 6.343,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 44.31,
+        "server_s": 4.56,
+        "agent_s": 39.75,
+        "reference_s": 0.72
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {
+              "sparql_query": 1
+            },
+            "server_time_s": 6.343,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 42.44,
+            "server_s": 6.343,
+            "agent_s": 36.1
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 4.64,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 44.84,
+            "server_s": 4.64,
+            "agent_s": 40.2
+          }
+        },
+        {
+          "index": 3,
+          "exact": false,
+          "ordered_exact": false,
+          "f1": 0.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "normalized": {
+              "exact": false,
+              "ordered_exact": false,
+              "jaccard": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 1,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {
+              "sparql_query": 1
+            },
+            "server_time_s": 2.697,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 45.65,
+            "server_s": 2.697,
+            "agent_s": 42.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "rdkg-exact_neurological",
+      "tier": "neurological",
+      "tags": [
+        "rdkg",
+        "gene-expression-atlas-okn"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 12.7,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.3,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 12.7,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 0,
+        "candidate_rows": 0,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "get_join_strategy": 1,
+          "sparql_query": 11,
+          "lookup_term": 1,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_join_strategy",
+          "get_schema",
+          "sparql_query",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 16,
+        "queries_run": 11,
+        "queries_ok": 11,
+        "queries_errored": 0,
+        "queries_introspective": 2,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 34.198,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 97.12,
+        "server_s": 19.07,
+        "agent_s": 78.05,
+        "reference_s": 4.75
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "sparql_query": 11,
+              "lookup_term": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 16,
+            "queries_run": 11,
+            "queries_ok": 11,
+            "queries_errored": 0,
+            "queries_introspective": 2,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 34.198,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 111.77,
+            "server_s": 34.198,
+            "agent_s": 77.57
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "sparql_query": 13,
+              "lookup_term": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_schema",
+              "get_join_strategy",
+              "sparql_query",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 18,
+            "queries_run": 13,
+            "queries_ok": 13,
+            "queries_errored": 0,
+            "queries_introspective": 4,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 12.419,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 93.04,
+            "server_s": 12.419,
+            "agent_s": 80.62
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 0,
+            "candidate_rows": 0,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 2,
+              "sparql_query": 14,
+              "lookup_term": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_schema",
+              "get_join_strategy",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "get_join_strategy",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 20,
+            "queries_run": 14,
+            "queries_ok": 14,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 10.589,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 86.54,
+            "server_s": 10.589,
+            "agent_s": 75.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "rdkg-expand_musculoskeletal",
+      "tier": "musculoskeletal",
+      "tags": [
+        "rdkg",
+        "biomarkerkg"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 3.0,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "lookup_term": 1.0,
+        "sparql_query": 3.0,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_join_strategy": 1,
+          "get_schema": 2,
+          "lookup_term": 1,
+          "sparql_query": 5,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_join_strategy",
+          "get_schema",
+          "get_schema",
+          "lookup_term",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 10,
+        "queries_run": 5,
+        "queries_ok": 5,
+        "queries_errored": 0,
+        "queries_introspective": 1,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 8.812,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 43.15,
+        "server_s": 5.29,
+        "agent_s": 37.86,
+        "reference_s": 1.0
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 5,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 10,
+            "queries_run": 5,
+            "queries_ok": 5,
+            "queries_errored": 0,
+            "queries_introspective": 1,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 8.812,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 52.18,
+            "server_s": 8.812,
+            "agent_s": 43.37
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 6,
+            "queries_run": 1,
+            "queries_ok": 1,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.4,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 36.48,
+            "server_s": 3.4,
+            "agent_s": 33.08
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_join_strategy": 1,
+              "get_schema": 2,
+              "lookup_term": 1,
+              "sparql_query": 3,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_join_strategy",
+              "get_schema",
+              "get_schema",
+              "lookup_term",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 8,
+            "queries_run": 3,
+            "queries_ok": 3,
+            "queries_errored": 0,
+            "queries_introspective": 1,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 3.657,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 40.79,
+            "server_s": 3.657,
+            "agent_s": 37.13
+          }
+        }
+      ]
+    },
+    {
+      "id": "rdkg-expand_neurological",
+      "tier": "neurological",
+      "tags": [
+        "rdkg",
+        "gene-expression-atlas-okn"
+      ],
+      "skipped": false,
+      "error": null,
+      "diagnosis": null,
+      "runs": 3,
+      "attempted": 3,
+      "blocked": 0,
+      "blocked_reason": null,
+      "exact_count": 3,
+      "exact_rate": 1.0,
+      "flaky": false,
+      "f1": 1.0,
+      "ordered_exact": true,
+      "mean_queries": 8.7,
+      "mean_tool_calls": {
+        "get_join_strategy": 1.0,
+        "get_schema": 2.0,
+        "probe_namespaces": 0.3,
+        "sparql_query": 8.7,
+        "submit_csv": 1.0
+      },
+      "comparison": {
+        "strict": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "exact": true,
+          "ordered_exact": true,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "iri_normalized": true,
+        "reference_rows": 15,
+        "candidate_rows": 15,
+        "precision_digits": 6,
+        "numeric_rel_tol": 0.0005,
+        "numeric_snapped": true,
+        "cells_snapped": 0,
+        "columns": null,
+        "control": null
+      },
+      "metrics": {
+        "tools_used": [
+          "get_join_strategy",
+          "get_schema",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "tool_calls": {
+          "get_schema": 2,
+          "get_join_strategy": 1,
+          "sparql_query": 10,
+          "submit_csv": 1
+        },
+        "tool_sequence": [
+          "get_schema",
+          "get_join_strategy",
+          "get_schema",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "sparql_query",
+          "submit_csv"
+        ],
+        "total_calls": 14,
+        "queries_run": 10,
+        "queries_ok": 10,
+        "queries_errored": 0,
+        "queries_introspective": 0,
+        "withheld_attempts": {},
+        "leaks_blocked": {},
+        "upstream_soft_errors": {},
+        "server_time_s": 7.119,
+        "submitted": true,
+        "blocked": false,
+        "startup_error": null,
+        "lost_upstream": null
+      },
+      "timing": {
+        "wall_s": 70.06,
+        "server_s": 8.49,
+        "agent_s": 61.57,
+        "reference_s": 1.21
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "sparql_query": 10,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 14,
+            "queries_run": 10,
+            "queries_ok": 10,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 7.119,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 69.02,
+            "server_s": 7.119,
+            "agent_s": 61.9
+          }
+        },
+        {
+          "index": 2,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "sparql_query": 8,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 12,
+            "queries_run": 8,
+            "queries_ok": 8,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {},
+            "server_time_s": 15.338,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 78.4,
+            "server_s": 15.338,
+            "agent_s": 63.06
+          }
+        },
+        {
+          "index": 3,
+          "exact": true,
+          "ordered_exact": true,
+          "f1": 1.0,
+          "blocked": false,
+          "blocked_reason": null,
+          "error": null,
+          "diagnosis": null,
+          "comparison": {
+            "strict": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "normalized": {
+              "exact": true,
+              "ordered_exact": true,
+              "jaccard": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "iri_normalized": true,
+            "reference_rows": 15,
+            "candidate_rows": 15,
+            "precision_digits": 6,
+            "numeric_rel_tol": 0.0005,
+            "numeric_snapped": true,
+            "cells_snapped": 0,
+            "columns": null,
+            "control": null
+          },
+          "metrics": {
+            "tools_used": [
+              "get_join_strategy",
+              "get_schema",
+              "probe_namespaces",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "tool_calls": {
+              "get_schema": 2,
+              "get_join_strategy": 1,
+              "sparql_query": 8,
+              "probe_namespaces": 1,
+              "submit_csv": 1
+            },
+            "tool_sequence": [
+              "get_schema",
+              "get_join_strategy",
+              "get_schema",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "probe_namespaces",
+              "sparql_query",
+              "sparql_query",
+              "sparql_query",
+              "submit_csv"
+            ],
+            "total_calls": 13,
+            "queries_run": 8,
+            "queries_ok": 8,
+            "queries_errored": 0,
+            "queries_introspective": 0,
+            "withheld_attempts": {},
+            "leaks_blocked": {},
+            "upstream_soft_errors": {
+              "probe_namespaces": 1
+            },
+            "server_time_s": 3.027,
+            "submitted": true,
+            "blocked": false,
+            "startup_error": null,
+            "lost_upstream": null
+          },
+          "timing": {
+            "wall_s": 62.77,
+            "server_s": 3.027,
+            "agent_s": 59.74
+          }
+        }
+      ]
+    }
+  ]
+}

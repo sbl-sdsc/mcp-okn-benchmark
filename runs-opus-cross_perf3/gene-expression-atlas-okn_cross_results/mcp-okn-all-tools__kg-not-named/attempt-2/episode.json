@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 47.74,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes, starting with INHBA (log2 fold change 4.9). The other nine have fold changes from 3.4 down to 3.1, and three of the ten are recorded as down-regulated in beta cells.\n\n- **How it was built:** I took the significant results (adjusted p-value at or below 0.05) from the Gene Expression Atlas study E-MTAB-5477. I matched them by Ensembl ID to PanKgraph, which records whether a gene is up- or down-regulated in type 1 diabetes in beta cells. 623 rows matched, all from the study's one comparison (`E-MTAB-5477-g2_g1`). That comparison's name doesn't say which group is which, so I can't tell you what a positive fold change compares against.\n- **Gene IRIs:** these are NCBI Gene IRIs, because the study's results point at NCBI gene nodes rather than the Ensembl ones.\n- **Ties:** the sort works out cleanly. The 10th-place fold change (3.1) is shared only by ONECUT2 and ZC3H12C, and the next gene is at 3.0.\n- **Direction can disagree:** PNN, RNF6 and MAML2 are recorded as down-regulated in beta cells but have positive fold changes in this study. I reported both values as given and did not try to reconcile them.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

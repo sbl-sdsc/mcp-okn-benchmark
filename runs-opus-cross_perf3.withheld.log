@@ -1,0 +1,63 @@
+=== 2026-11-08 02:19:39 start withheld
+warning: `VIRTUAL_ENV=/Users/peter/GitRepositories/mcp-okn-benchmark/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Processing request of type ListToolsRequest
+condition: mcp-okn-all-tools__kg-named__no-22-tools-e399bb   model=claude-opus-5-5 effort=high
+  12 questions x3, serial, -> runs-opus-cross_perf3
+  withheld: create_chat_transcript, create_reproducibility_record, describe_kg, find_context_sources, find_crosswalks, get_join_strategy, get_kg_version, get_query_log, get_schema, get_server_info, get_skipped_queries, get_valid_contrasts, list_crosswalks, list_kgs, lookup_term, point_to_s2, probe_namespaces, reset_query_log, sparql_to_mermaid, spatial_bridge, taxon_overlap, visualize_schema
+  leak guard: on (graph names the agent has not used are cut)
+
+    ok   run 1/3   f1=1.00 queries=8 wall=68s
+    ok   run 2/3   f1=1.00 queries=8 wall=53s
+    ok   run 3/3   f1=1.00 queries=10 wall=142s
+  ok   biobricks-aopwiki_cross            3/3 exact tools=2 queries=8 wall=88s (server 34s)
+    ok   run 1/3   f1=1.00 queries=13 wall=190s
+    ok   run 2/3   f1=1.00 queries=14 wall=96s
+    ok   run 3/3   f1=1.00 queries=15 wall=93s
+  ok   biomarkerkg_cross                  3/3 exact tools=2 queries=13 wall=126s (server 57s)
+    ok   run 1/3   f1=1.00 queries=7 wall=111s
+    ok   run 2/3   f1=1.00 queries=11 wall=141s
+    ok   run 3/3   f1=1.00 queries=12 wall=106s
+  ok   digcfdekg_cross                    3/3 exact tools=2 queries=7 wall=119s (server 68s)
+    ok   run 1/3   f1=1.00 queries=8 wall=80s
+    ok   run 2/3   f1=1.00 queries=10 wall=61s
+    ok   run 3/3   f1=1.00 queries=9 wall=54s
+  ok   gene-expression-atlas-okn_cross    3/3 exact tools=2 queries=8 wall=65s (server 14s)
+    ok   run 1/3   f1=1.00 queries=10 wall=105s
+    ok   run 2/3   f1=1.00 queries=14 wall=74s
+    ~    run 3/3   f1=0.70 queries=19 wall=190s
+  ~    ncipidkg_cross                     2/3 exact tools=2 queries=10 wall=123s (server 45s)  [FLAKY]
+       2/3 columns align; no counterpart for variantCount; rows match on the remaining 2
+    ok   run 1/3   f1=1.00 queries=9 wall=125s
+    ok   run 2/3   f1=1.00 queries=7 wall=80s
+    ok   run 3/3   f1=1.00 queries=8 wall=105s
+  ok   nde_cross                          3/3 exact tools=2 queries=9 wall=103s (server 58s)
+    ok   run 1/3   f1=1.00 queries=7 wall=148s
+    ok   run 2/3   f1=1.00 queries=5 wall=75s
+    ok   run 3/3   f1=1.00 queries=7 wall=90s
+  ok   oard-kg_cross                      3/3 exact tools=2 queries=7 wall=104s (server 64s)
+    ok   run 1/3   f1=1.00 queries=13 wall=93s
+    ok   run 2/3   f1=1.00 queries=12 wall=83s
+    ok   run 3/3   f1=1.00 queries=14 wall=96s
+  ok   pankgraph_cross                    3/3 exact tools=2 queries=13 wall=91s (server 22s)
+    ~    run 1/3   f1=0.40 queries=6 wall=57s
+    ok   run 2/3   f1=1.00 queries=7 wall=97s
+    FAIL run 3/3   f1=0.00 queries=8 wall=114s
+  ~    prokn_cross                        1/3 exact tools=2 queries=6 wall=89s (server 45s)  [FLAKY]
+       0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on the remaining 0
+    ok   run 1/3   f1=1.00 queries=4 wall=55s
+    ok   run 2/3   f1=1.00 queries=5 wall=41s
+    ok   run 3/3   f1=1.00 queries=4 wall=37s
+  ok   rdkg_cross                         3/3 exact tools=2 queries=4 wall=45s (server 10s)
+    ok   run 1/3   f1=1.00 queries=9 wall=118s
+    ok   run 2/3   f1=1.00 queries=7 wall=104s
+    ok   run 3/3   f1=1.00 queries=5 wall=113s
+  ok   spoke-genelab_cross                3/3 exact tools=2 queries=9 wall=112s (server 71s)
+    ok   run 1/3   f1=1.00 queries=10 wall=244s
+    ok   run 2/3   f1=1.00 queries=5 wall=94s
+    ok   run 3/3   f1=1.00 queries=6 wall=76s
+  ok   spoke-okn_cross                    3/3 exact tools=2 queries=10 wall=138s (server 98s)
+
+  always exact 10/12   mean rate 92%   mean F1 0.95   ever exact 12/12   flaky 2
+  wrote runs-opus-cross_perf3/conditions/mcp-okn-all-tools__kg-named__no-22-tools-e399bb.json
+  (3608.9s total)
+=== 2026-11-08 03:19:48 exit=0

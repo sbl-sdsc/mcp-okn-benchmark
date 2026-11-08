@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 42.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. IL6 and INHBA lead, each appearing in 15 human contrasts (largest absolute log2 fold changes of 13.4 and 12.5).\n\nHow I built it:\n- **Process term:** hormone secretion is `http://purl.obolibrary.org/obo/GO_0046879`. I included genes annotated to it or to any of its more specific child terms, such as insulin secretion and its regulation. Every row reports the parent term's IRI, as you asked.\n- **Gene source:** genes come from pankgraph's GO annotations. I matched them to the expression atlas by Ensembl ID, which also reaches the gene records that hold most of the fold-change data.\n- **Filters:** a contrast counts if the absolute log2 fold change is at least 6 and the adjusted p-value is below 1e-20. Only studies whose organism is \"Homo sapiens\" are included.\n- **Ranking:** sorted by number of distinct contrasts, then by gene symbol.\n\n28 genes passed the filters, so 13 were cut by the top-15 limit. The last rows are a 3-way tie at 3 contrasts (GAL, GATA3, TBX3), and the next gene down has 2.\n\nBeing annotated to hormone secretion doesn't make a gene islet-specific. IL6, INHBA and IL1RN rank high but are mainly inflammatory or growth-factor genes, and the contrasts weren't limited to islet or pancreas studies.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

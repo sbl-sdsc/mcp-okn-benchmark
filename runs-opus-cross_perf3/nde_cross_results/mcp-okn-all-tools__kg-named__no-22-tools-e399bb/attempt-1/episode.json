@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 125.23,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV: 8 diseases are both a recorded health condition of at least one NDE dataset and treated by at least one compound in spoke-okn.\n\n| Disease | Disease IRI | Datasets | Treating compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **Treatment side:** spoke-okn's \"treats\" relation links 41 compounds to 65 diseases. All of those diseases are Disease Ontology (DOID) terms.\n- **Matching:** a dataset counts only when its recorded health condition is exactly the same DOID term. Datasets that record the disease under a MONDO, HP or NCIT term, or under a narrower subtype, are not counted, as you asked.\n- **Checks:** every matched dataset is typed as a schema.org Dataset. The counts are the same whether the health-condition property is written with `http://` or `https://`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

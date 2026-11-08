@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 65.98,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 proteins as a CSV (gene symbol, protein accession, pathway count). IL6 leads with 52 adverse outcome pathways, then BCL2 (46), TP53 (45) and CXCL8 (21). SREBF1 takes the 10th spot because STAT3 and THBD tie it at 2 pathways and come later alphabetically.\n\n- **Diagnostic proteins:** these come from the BiomarkerKB graph. I kept a protein only if its biomarker uses the \"diagnostic for\" link to a disease. Biomarkers linked only by risk, prognosis or status-monitoring were left out.\n- **Pathway targets:** these come from the AOP-Wiki graph. I matched proteins by UniProt accession to the genes attached to key events. The gene symbol is the HGNC symbol from that graph, because BiomarkerKB stores protein names rather than symbols.\n- **Pathway count:** this is the number of distinct pathways containing such a key event. Counting by key event, starting event, adverse outcome, or the event's \"part of\" link gave the same numbers.\n\nAccessions are written as full `http://purl.uniprot.org/uniprot/...` IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

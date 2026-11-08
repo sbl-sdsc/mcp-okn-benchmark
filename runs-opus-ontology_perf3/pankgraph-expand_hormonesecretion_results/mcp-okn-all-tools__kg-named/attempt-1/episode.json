@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 44.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved and submitted the CSV with the top 15 genes (columns: gene symbol, process IRI, contrast count, max |log2FC|). IL6 and INHBA lead with 15 contrasts each; the 15th row (TBX3, 3 contrasts) is followed by genes with only 2, so no tie crosses the cutoff.\n\n- **Process term:** \"hormone secretion\" is `http://purl.obolibrary.org/obo/GO_0046879`. I counted genes annotated to it or to any of its more specific sub-terms (via the Gene Ontology hierarchy), and every row shows the parent IRI you asked about.\n- **Matching the two graphs:** genes were linked from pankgraph to the Expression Atlas by Ensembl ID. 28 genes met your thresholds (|log2FC| ≥ 6 and adjusted p < 1e-20).\n- **Contrast count:** each contrast is one distinct comparison in the Expression Atlas.\n- **\"Human\" and \"published\":** all 55 qualifying contrasts come from Homo sapiens studies. I didn't require a linked PubMed paper, since I read \"published\" as meaning experiments in the Atlas. Requiring a PubMed ID could shorten the list.\n- **\"Islet genes\":** I took this to mean genes in pankgraph, the pancreas graph. I didn't filter further by islet expression, which is why inflammatory genes like IL6 and IL1RN appear.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

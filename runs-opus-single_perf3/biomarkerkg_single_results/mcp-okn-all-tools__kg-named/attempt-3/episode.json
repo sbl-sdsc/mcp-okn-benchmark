@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 39.83,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. It has 40 biomarker-and-specimen pairs, sorted by specimen name, then biomarker name, then IRI.\n\n- **What counts as diagnostic:** I used only biomarkers linked to cirrhosis of liver (MONDO_0005155) by the graph's \"diagnostic for\" relation. That leaves out the risk, prognosis and monitoring relations.\n- **Unnamed sample source:** I dropped two pairs, BB2879-6 (ALT) and BB2891-2 (AST). Both list `http://purl.obolibrary.org/obo/0000232` as the sample source, and the graph gives it no name.\n- **Narrower diseases:** I didn't add biomarkers recorded against more specific forms of cirrhosis. None show up under a cirrhosis name in the graph's diagnostic links.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

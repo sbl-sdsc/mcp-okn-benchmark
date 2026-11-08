@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 41.49,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 20 conditions. Cardiac arrest is first with 1,409 datasets and situs inversus is 20th with 101.\n\n- **Starting term:** I used MONDO's \"cardiovascular disorder\" (MONDO_0004995), plus every term below it at any depth in ubergraph. This term is itself tagged on 447 datasets, which puts it 9th.\n- **Other vocabularies not counted:** NDE also tags conditions with DOID, NCIT and HP terms. I tried the Disease Ontology's \"cardiovascular system disease\" (DOID_1287), but nothing linked up through ubergraph, so I couldn't include it. I didn't try NCIT or HP. Datasets tagged only with those terms are missing from the counts.\n- **Dataset filter:** Requiring the record to be a `schema:Dataset` gave the same counts as not requiring it.\n- **Odd members:** Kaposi's sarcoma (18th) and situs inversus (20th) appear because MONDO files them under cardiovascular disorder.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

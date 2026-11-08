@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 36.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. Carbohydrate metabolic process ranks first with 173 proteins, then glucose homeostasis with 91 and cellular response to insulin stimulus with 86.\n\n- **GCK's processes:** pankgraph links GCK to 37 GO terms. I kept the 22 that prokn labels as biological processes and that also have at least one protein in prokn.\n- **\"Involved in\" only:** I counted proteins linked by prokn's `actively_involved_in` relation alone. I'm reading that relation as GO's \"involved in\"; \"acts upstream of or within\" and the other weaker links weren't counted.\n- **NOT annotations removed:** prokn stores \"NOT involved\" records as ordinary positive links too, so I filtered those out. Glucose homeostasis would be 92 without the filter, because SLC30A8 is recorded as NOT involved; 91 matches the figure documented for this data.\n- **Cut-off:** no ties affected the ranking. The 10th process has 25 proteins and the 11th, carbohydrate derivative metabolic process, has 21.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

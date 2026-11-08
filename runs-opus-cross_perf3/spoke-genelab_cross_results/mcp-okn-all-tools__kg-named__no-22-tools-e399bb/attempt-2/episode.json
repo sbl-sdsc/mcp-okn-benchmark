@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 103.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 shared structures as a CSV with the submit tool.\n\n| structure | repository_assay_count | collection_assay_count |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Spaceflight repository (spoke-genelab):** I counted every assay linked to an anatomical entity, with no filter on flown versus control. Cell types are stored as a separate class there, so they were left out.\n- **Expression collection (gene-expression-atlas-okn):** I counted only records typed as assays, so the studies carrying the same attribute were not counted.\n- **Overlap:** I matched the two sources on identical UBERON identifiers, and 27 structures appear in both. A structure recorded under a different identifier in one source would be missed, but I didn't check for that.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

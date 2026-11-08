@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 37.1,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the top 10 genes:\n\n```\ngene_symbol,gene_iri,assay_count\nVIM,http://www.ncbi.nlm.nih.gov/gene/7431,37\nZEB1,http://www.ncbi.nlm.nih.gov/gene/6935,35\nSNAI1,http://www.ncbi.nlm.nih.gov/gene/6615,34\nTWIST1,http://www.ncbi.nlm.nih.gov/gene/7291,34\nCYP1B1,http://www.ncbi.nlm.nih.gov/gene/1545,33\nFGFR1,http://www.ncbi.nlm.nih.gov/gene/2260,33\nS100A4,http://www.ncbi.nlm.nih.gov/gene/6275,31\nMET,http://www.ncbi.nlm.nih.gov/gene/4233,28\nRHOB,http://www.ncbi.nlm.nih.gov/gene/388,28\nSLC22A3,http://www.ncbi.nlm.nih.gov/gene/6581,26\n```\n\n- **Gene IRI:** I used the NCBI gene IRI from the spaceflight graph. The key event's own gene links use a different form, e.g. `https://identifiers.org/hgnc/VIM`. Tell me if you want that one instead.\n- **Assays counted:** any assay with spaceflight as the first group and ground control as the second. I didn't also drop assays where the two groups differ in other ways (e.g. sex, time point or genotype), since you didn't ask for that. Adding that filter could lower the counts.\n- **Orthologs:** an assay counts only if it reports the human gene ID itself, so mouse and other orthologs are left out.\n- **Coverage:** the key event (event 1457) names 27 human genes, and 24 of them have at least one qualifying assay.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

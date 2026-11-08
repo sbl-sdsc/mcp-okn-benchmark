@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 63.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. IL6 is first with 52 distinct adverse outcome pathways, followed by BCL2 (46) and TP53 (45). The list drops off quickly after CXCL8 (21).\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\nHow I got there:\n- **Diagnostic biomarkers:** I took proteins measured by any biomarker that has a \"diagnostic for\" link to a disease in BiomarkerKB. That leaves out biomarkers recorded only for risk, prognosis or monitoring. Filtering on the \"diagnostic biomarker\" type instead finds about 85 proteins. I didn't check whether that would change this top 10.\n- **Pathway targets:** I matched UniProt accessions to AOP-Wiki key-event target genes, then counted the distinct pathways that contain those key events. Two ways of linking key events to pathways gave the same counts.\n- **Gene symbols:** these are the HGNC symbols from AOP-Wiki; each accession had exactly one.\n- **Ties:** three proteins have 2 pathways: SREBF1, STAT3 and THBD. SREBF1 takes 10th place only because it comes first alphabetically.\n- **Accession format:** I gave plain accession strings rather than full UniProt IRIs (`http://purl.uniprot.org/uniprot/{accession}`), since an accession isn't an IRI.\n\nIn total, 20 proteins met both conditions.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 42.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 diseases. Columns: disease name, full IRI, health-record phenotype count and curated phenotype count.\n\nHow I counted:\n- **Inborn errors of metabolism:** \"inborn errors of metabolism\" (MONDO_0019052) plus every disease classed under it.\n- **Health-record count:** distinct phenotypic features linked to each disease by disease-to-phenotype associations in oard-kg.\n- **Curated count:** distinct features linked to the disease by rdkg's `has_phenotype`.\n\nThings that affect the numbers:\n- **Ties:** none of the top 15 share a health-record count, so ordering by IRI never came into play.\n- **Reversed rows not counted:** rdkg also has about 151,000 `has_phenotype` rows written the other way round, from a phenotype to a disease. I counted only rows running from disease to phenotype. Including the reversed rows could change the curated counts.\n- **Inheritance terms included:** rdkg's curated lists include inheritance-pattern terms such as \"autosomal dominant\", and I counted them as features. Leaving them out would lower the curated counts slightly.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

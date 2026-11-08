@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 29.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the 10-row CSV.\n\nIt joins two knowledge graphs on the shared disease ID (MONDO). The biomarker count is the number of distinct BiomarkerKB biomarkers linked to a disease by the \"diagnostic for\" relation. The phenotype count is the number of distinct phenotypic features linked to that disease in the OARD rare-disease graph, which is built from electronic health records.\n\n| Disease | Biomarkers | Phenotypes |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nThe 2nd and 4th diseases with the most diagnostic biomarkers (MONDO_0005240 with 194 and MONDO_0007254 with 38) aren't listed. Neither has any phenotype associations in the health-record graph, so they fail the \"both\" condition. The CSV also has the full disease IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

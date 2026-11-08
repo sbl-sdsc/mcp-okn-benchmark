@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 69.02,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 ranks first with 68 contrasts, then DYSF (53) and LDLR (49). Three genes tie at 26 contrasts for 15th place, and the gene-symbol tie-break puts GATM ahead of HNF4A and OTOF.\n\nHow I built it:\n- **Causal genes:** a gene counts only if rdkg has a variant on record that causes the disease and is linked to that gene. Genes rdkg lists as merely associated or contributing are left out.\n- **Neurological involvement:** a disease qualifies if at least one of its recorded phenotypes falls under \"Abnormality of the nervous system\" (HP:0000707) in the HPO hierarchy. The feature and disease counts include only these phenotypes and diseases.\n- **Expression data:** a gene's results are counted only when the absolute log2 fold change is at least 2 and the adjusted p-value is below 1e-10. Each expression comparison counts as one contrast.\n- **Human only:** only studies with the organism recorded as Homo sapiens are counted. Genes were matched between the two graphs by NCBI Gene ID.\n\nrdkg also records the phenotype link in the reverse direction. Using it would add 7 disease–phenotype links not already in the forward direction. I used only the forward direction, so a few feature counts could be slightly low.\n\nThe neurological feature counts vary a lot, which you may want to keep in mind. Some genes high on the list, such as ANO5 and RUNX1, have only one neurological feature recorded. SCN1A has 185 features but only 19 contrasts, so it falls outside the top 15.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

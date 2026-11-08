@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 93.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top-10 table. Carbohydrate metabolic process has the most proteins (173), then glucose homeostasis (91) and cellular response to insulin stimulus (86). Tenth place is carbohydrate phosphorylation (25), with no tie at the cutoff.\n\nHow the counts were built:\n- **GCK's processes:** pankgraph links GCK to 37 GO terms. 22 of them are biological processes, which I identified using ubergraph's GO namespace field (the same source supplied the process names).\n- **What counts as \"involved in\":** in prokn I counted only records using biolink's `actively_involved_in` relation, which is how this source stores GO \"involved in\". \"Acts upstream of or within\" and its variants were left out.\n- **Proteins:** I counted distinct UniProt IDs. Isoform IDs such as P30613-2 count as separate proteins.\n- **NOT records:** prokn marks these with an extra \"negative\" type. Only one turned up across the 22 processes: Q8IWU4 is recorded as NOT involved in glucose homeostasis. It had no positive record for that process, so it isn't in the 91.\n\nThe final query was saved to the transcript; the earlier exploratory probes were not.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

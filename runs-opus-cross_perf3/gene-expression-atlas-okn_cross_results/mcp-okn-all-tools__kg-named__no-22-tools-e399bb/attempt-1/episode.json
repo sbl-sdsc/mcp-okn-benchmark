@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 79.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 10 rows.\n\nColumns: gene_symbol, gene_iri, log2_fold_change, adjusted_p_value, beta_cell_t1d_direction\n\n| Gene | log2 fold change | Beta-cell T1D direction |\n|---|---|---|\n| INHBA | 4.9 | Upregulated |\n| JADE1 | 3.4 | Upregulated |\n| ZNF608 | 3.4 | Upregulated |\n| HIVEP1 | 3.3 | Upregulated |\n| PNN | 3.3 | Downregulated |\n| RNF6 | 3.3 | Downregulated |\n| CTTNBP2NL | 3.2 | Upregulated |\n| MAML2 | 3.2 | Downregulated |\n| ONECUT2 | 3.1 | Upregulated |\n| ZC3H12C | 3.1 | Upregulated |\n\n- **Study results:** E-MTAB-5477 (P-body RNA-Seq in HEK293 cells) has one comparison, `E-MTAB-5477-g2_g1`. I kept its results with adjusted p-value ≤ 0.05.\n- **Joining the two graphs:** the study's gene IRIs are NCBI Gene IRIs (e.g. `https://www.ncbi.nlm.nih.gov/gene/3624`), and those are what the CSV reports. pankgraph uses Ensembl IRIs instead, so I matched them through each gene's Ensembl ID from the expression atlas.\n- **Direction in beta cells:** taken from pankgraph's up/down-regulation records for pancreatic beta cells (CL_0000169).\n- **Ties:** fold changes are rounded to one decimal, so ties are common. The alphabetical tie-break settles them, and the cut-off at 3.1 falls between two genes, so it isn't ambiguous.\n- **One record per gene:** none of the top 10 had more than one beta-cell record, so there were no conflicting directions to resolve.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

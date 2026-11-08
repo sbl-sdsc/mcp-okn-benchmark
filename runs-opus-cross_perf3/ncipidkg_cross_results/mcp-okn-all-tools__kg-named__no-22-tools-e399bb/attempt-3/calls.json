@@ -1,0 +1,293 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 0.535,
+      "ok": true,
+      "error": null,
+      "row_count": 21,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"https://www.ndexbio.org/vocab/ncipid/inPathway\",169104],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",86518],[\"https://www.ndexbio.org/vocab/ncipid/evidenceUrl\",83704],[\"https://www.ndexbio.org/vocab/ncipid/evidenceCount\",83704],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",83704],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",83704],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",83704],[\"http://purl.obolibrary.org/obo/RO_0002629\",24369],[\"http://purl.obolibrary.org/obo/RO_0002436\",18509],[\"http://purl.obolibrary.org/obo/RO_0002630\",15353],[\"http://www.w3.org/2002/07/owl#sameAs\",11760],[\"https://www.ndexbio.org/vocab/ncipid/processType\",10662],[\"http://purl.obolibrary.org/obo/RO_0002578\",8596],[\"http://purl.obolibrary.org/obo/RO_0000056\",8055],[\"http://www.w3.org/2000/01/rdf-schema#label\",2815],[\"http://purl.obolibrary.org/obo/RO_0002211\",376],[\"http://purl.obolibrary.org/obo/RO_0002351\",64],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",39],[\"http://www.w3.org/2000/01/rdf-schema#range\",1],[\"http://www.w3.org/2002/07/owl#equivalentClass\",1],[\"http://www.w3.org/2000/01/rdf-schema#domain\",1]],\"count\":21}",
+      "result_chars": 1181,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX n: <https://www.ndexbio.org/vocab/ncipid/>\\nSELECT ?pt (COUNT(*) AS ?n) (SAMPLE(?s) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { ?s n:processType ?pt } } GROUP BY ?pt ORDER BY DESC(?n)\"}",
+      "duration_s": 0.17,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"pt\",\"n\",\"ex\"],\"data\":[[\"http://purl.obolibrary.org/obo/GO_0006468\",7497,\"https://www.ndexbio.org/identifiers/statement_0_3\"],[\"http://purl.obolibrary.org/obo/GO_0006470\",1402,\"https://www.ndexbio.org/identifiers/statement_10001_2\"],[\"http://purl.obolibrary.org/obo/GO_0016567\",806,\"https://www.ndexbio.org/identifiers/statement_10029_1\"],[\"http://purl.obolibrary.org/obo/GO_0006473\",405,\"https://www.ndexbio.org/identifiers/statement_10342_6\"],[\"http://purl.obolibrary.org/obo/GO_0016579\",173,\"https://www.ndexbio.org/identifiers/statement_11241_7\"],[\"http://purl.obolibrary.org/obo/GO_0016575\",135,\"https://www.ndexbio.org/identifiers/statement_11455_3\"],[\"http://purl.obolibrary.org/obo/GO_0006479\",101,\"https://www.ndexbio.org/identifiers/statement_10351_7\"],[\"http://purl.obolibrary.org/obo/GO_0016925\",90,\"https://www.ndexbio.org/identifiers/statement_10_5\"],[\"http://purl.obolibrary.org/obo/GO_0006482\",45,\"https://www.ndexbio.org/identifiers/statement_11003_5\"],[\"http://purl.obolibrary.org/obo/GO_0016926\",8,\"https://www.ndexbio.org/identifiers/statement_11591_0\"]],\"count\":10}",
+      "result_chars": 1098,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { VALUES ?s {<https://www.ndexbio.org/identifiers/statement_10029_1>} ?s ?p ?o } }\"}",
+      "duration_s": 0.311,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"s\",\"p\",\"o\"],\"data\":[[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\"http://purl.uniprot.org/uniprot/O14676\"],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\"http://purl.obolibrary.org/obo/RO_0002578\"],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\"http://purl.uniprot.org/uniprot/B4DRK7\"],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"https://www.ndexbio.org/vocab/ncipid/evidenceCount\",2],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"https://www.ndexbio.org/vocab/ncipid/evidenceUrl\",\"https://db.indra.bio/statements/from_agents?subject=EGF&object=CASP8&type=Ubiquitination&format=html&expand_all=true\"],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"https://www.ndexbio.org/vocab/ncipid/inPathway\",\"https://www.ndexbio.org/identifiers/pathway/Ceramide-signaling-pathway-v2-0\"],[\"https://www.ndexbio.org/identifiers/statement_10029_1\",\"https://www.ndexbio.org/vocab/ncipid/processType\",\"http://purl.obolibrary.org/obo/GO_0016567\"]],\"count\":8}",
+      "result_chars": 1346,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?ts ?to (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?s ; rdf:object ?o . OPTIONAL {?s a ?ts} OPTIONAL {?o a ?to} } } GROUP BY ?ts ?to\"}",
+      "duration_s": 0.264,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\"columns\":[\"ts\",\"to\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/CHEBI_23367\",\"http://semanticscience.org/resource/SIO_010043\",5],[\"http://semanticscience.org/resource/SIO_010043\",\"http://semanticscience.org/resource/SIO_010043\",800],[\"https://w3id.org/biolink/vocab/GeneFamily\",\"http://semanticscience.org/resource/SIO_010043\",1]],\"count\":3,\"prefixes_added\":[\"rdf\"]}",
+      "result_chars": 370,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { <http://purl.uniprot.org/uniprot/O14676> ?p ?o } } LIMIT 50\"}",
+      "duration_s": 0.432,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No match in prokn for `<http://purl.uniprot.org/uniprot/O14676> ?p ?o`.\",\"<http://purl.uniprot.org/uniprot/O14676> occurs nowhere in prokn: that graph may write this id in another namespace or form (see get_join_strategy's iri_normalization, or probe_namespaces).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 544,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { VALUES ?o {\\\"O14676\\\" \\\"uniprot:O14676\\\" \\\"UniProtKB:O14676\\\"} ?s ?p ?o } } LIMIT 20\"}",
+      "duration_s": 0.703,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"s\",\"p\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No match in prokn for `?s ?p ?o` with ?o from its VALUES list (3).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 347,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?c (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?s a ?c } } GROUP BY ?c ORDER BY DESC(?n)\"}",
+      "duration_s": 4.488,
+      "ok": true,
+      "error": null,
+      "row_count": 41,
+      "result": "{\"columns\":[\"c\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",10992510],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/GTExEXP\",1573380],[\"http://purl.obolibrary.org/obo/NCIT_C43366\",633583],[\"http://purl.uniprot.org/core/Site_Annotation\",295694],[\"http://purl.uniprot.org/core/PTM_Annotation\",220229],[\"http://purl.uniprot.org/core/Protein\",114778],[\"http://purl.obolibrary.org/obo/SO_0001147\",90157],[\"http://purl.uniprot.org/core/Natural_Variant_Annotation\",89904],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\",38739],[\"http://purl.uniprot.org/core/Gene\",38372],[\"http://www.ebi.ac.uk/efo/EFO_0000651\",27488],[\"http://purl.obolibrary.org/obo/NCIT_C19398\",18263],[\"https://w3id.org/reproduceme#Image\",12854],[\"http://purl.obolibrary.org/obo/NCIT_C48182\",9990],[\"http://purl.uniprot.org/core/Disease\",8596],[\"http://purl.obolibrary.org/obo/NCIT_C61154\",8326],[\"http://schema.org/Drug\",7235],[\"http://www.bioassayontology.org/bao#BAO_0002646\",5579],[\"http://purl.obolibrary.org/obo/NCIT_C178092\",4806],[\"http://purl.uniprot.org/core/Pathway\",4677],[\"http://purl.uniprot.org/core/domain\",3095],[\"https://w3id.org/reproduceme#Experiment\",2605],[\"http://purl.uniprot.org/core/citation\",2199],[\"http://schema.org/MolecularEntity\",1925],[\"http://purl.uniprot.org/core/annotation\",1834],[\"https://www.w3.org/2002/07/owl#Class\",1436],[\"http://purl.obolibrary.org/obo/XCO_0000000\",1416],[\"https://www.w3.org/2002/07/owl#NegativePropertyAssertion\",1370],[\"https://w3id.org/evorao/Antibody\",465],[\"http://snomed.info/id/276239002\",433],[\"http://purl.obolibrary.org/obo/NCIT_C20130\",323],[\"http://purl.obolibrary.org/obo/UBERON_0001062\",284],[\"http://purl.obolibrary.org/obo/SEPIO_0000001\",127],[\"http://www.bioassayontology.org/bao#BAO_0003059\",119],[\"http://purl.obolibrary.org/obo/NCIT_C73619\",43],[\"http://purl.obolibrary.org/obo/FBcv_0003016\",42],[\"http://purl.uniprot.org/core/Subcellular_Location\",31],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Property\",15],[\"http://purl.obolibrary.org/obo/NCIT_C231\",7],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Class\",2],[\"https://biolink.github.io/biolink-model/CellLine\",1]],\"count\":41}",
+      "result_chars": 2170,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?v ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { { SELECT ?v WHERE { ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> } LIMIT 1 } ?v ?p ?o } }\"}",
+      "duration_s": 0.336,
+      "ok": true,
+      "error": null,
+      "row_count": 9,
+      "result": "{\"columns\":[\"v\",\"p\",\"o\"],\"data\":[[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://edamontology.org/topic_3120\",\"p.Gln223Arg\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://purl.obolibrary.org/obo/GENO_0000382\",\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://purl.obolibrary.org/obo/has_dbxref\",\"http://purl.obolibrary.org/obo/VariO_0052\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://purl.obolibrary.org/obo/NCIT_C173544\",\"Effect on protein abundance\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://purl.org/dc/terms/source\",\"eMIND\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://purl.uniprot.org/core/variO_term\",\"Effect on protein abundance\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://schema.org/description\",\"p.Gln223Arg\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Natural_Variant_Annotation\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"P49768_Q223R\"]],\"count\":9}",
+      "result_chars": 1125,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { { SELECT ?pr WHERE { ?pr a <http://purl.uniprot.org/core/Protein> } LIMIT 1 } ?pr ?p ?o } } LIMIT 40\"}",
+      "duration_s": 0.433,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[[\"http://purl.obolibrary.org/obo/NCIT_C25402\",\"PR:000000019\"],[\"http://purl.org/dc/terms/source\",\"iPTMnet\"],[\"http://purl.uniprot.org/core/organism\",\"Homo sapiens (Human)\"],[\"http://www.bioassayontology.org/bao#BAO_0002646\",false],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"PR:000000019\"],[\"https://biolink.github.io/biolink-model/catalyzes\",\"https://research.bioinformatics.udel.edu/ProKN/rdf/PTMSite_PHOSPHORYLATION_P03372-1_S118\"]],\"count\":7}",
+      "result_chars": 569,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { { <https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R> ?p ?o BIND(<https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R> AS ?s) } UNION { ?s ?p <https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R> } } } LIMIT 50\"}",
+      "duration_s": 0.449,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\"columns\":[\"s\",\"p\",\"o\"],\"data\":[[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://edamontology.org/data_1756\",\"Q\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://purl.obolibrary.org/obo/NCIT_C173544\",\"substitution\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://purl.org/dc/terms/source\",\"eMIND\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://purl.uniprot.org/core/Alternative_Sequence_Annotation\",\"R\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://purl.uniprot.org/core/position\",223],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://purl.uniprot.org/core/Site_Annotation\",\"https://research.bioinformatics.udel.edu/ProKN/rdf/Site_P49768_Q223\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/SO_0001147\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"P49768_Q223R\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P49768_Q223R\",\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"http://purl.uniprot.org/uniprot/P49768\"],[\"http://purl.obolibrary.org/obo/VariO_0052\",\"http://purl.obolibrary.org/obo/GENO_0000382\",null],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/stmt_714f6b94-f5dc-5c82-bd40-5f057c595f28\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",null],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/stmt_ed280d84-f7a8-526e-ab41-490496acfabd\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",null]],\"count\":12}",
+      "result_chars": 1786,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?v) AS ?sv) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . ?v ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.671,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"p\",\"n\",\"sv\",\"so\"],\"data\":[[\"http://edamontology.org/topic_3120\",63,\"http://purl.obolibrary.org/obo/VariO_0109\",\"p.Phe388Leu\"],[\"http://purl.obolibrary.org/obo/GENO_0000382\",90004,\"http://purl.uniprot.org/uniprot/VAR_013502\",\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P07954_G282V\"],[\"http://purl.obolibrary.org/obo/GO_0005694\",133,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_NUCLEAR_EXPRESSION\",6],[\"http://purl.obolibrary.org/obo/has_dbxref\",195,\"http://purl.obolibrary.org/obo/VariO_0107\",\"http://purl.obolibrary.org/obo/VariO_0107\"],[\"http://purl.obolibrary.org/obo/MI_0118\",55,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_P04626_G309A\",\"G309A\"],[\"http://purl.obolibrary.org/obo/NCIT_C173544\",89713,\"http://purl.uniprot.org/uniprot/VAR_015014\",\"VARIANT\"],[\"http://purl.obolibrary.org/obo/RO_0002410\",273,\"http://purl.uniprot.org/uniprot/VAR_014215\",\"http://purl.obolibrary.org/obo/DOID_1307\"],[\"http://purl.org/dc/terms/date\",146,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_N-TERMINAL_FRAME_SHIFT\",\"2024-09-17 01:52:51 UTC\"],[\"http://purl.org/dc/terms/source\",89904,\"http://purl.uniprot.org/uniprot/VAR_023326\",\"UniProtKB\"],[\"http://purl.uniprot.org/core/variO_term\",13,\"http://purl.obolibrary.org/obo/VariO_0109\",\"Effect on protein processing\"],[\"http://schema.org/category\",121,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_Loss\",\"Gene\"],[\"http://schema.org/description\",88644,\"http://purl.uniprot.org/uniprot/VAR_017398\",\"in dbSNP:rs10838525\"],[\"http://schema.org/identifier\",551,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_P42336_G1049R\",376053],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",89904,\"http://purl.uniprot.org/uniprot/VAR_021765\",\"http://purl.uniprot.org/core/Natural_Variant_Annotation\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",90255,\"http://purl.uniprot.org/uniprot/VAR_000272\",\"P05166_S106R\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",529,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_Exon_18_Overexpression\",\"https://civicdb.org/links/features/19\"],[\"https://biolink.github.io/biolink-model/associated_with\",6,\"http://purl.uniprot.org/uniprot/VAR_012618\",\"http://purl.obolibrary.org/obo/DOID_10652\"],[\"https://biolink.github.io/biolink-model/id\",163,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_J3QLU9_L866M\",496],[\"https://biolink.github.io/biolink-model/start_coordinate\",138,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_P15056_G596C\",140453149],[\"https://w3id.org/reproduceme#reference\",80,\"https://research.bioinformatics.udel.edu/ProKN/rdf/Variant_M1043V\",\"A\"]],\"count\":20}",
+      "result_chars": 2676,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?prot (SAMPLE(?lab) AS ?symbol) (COUNT(DISTINCT ?v) AS ?nvar) WHERE {\\n  { SELECT DISTINCT ?prot WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {\\n     ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?s ; rdf:object ?o .\\n     ?s a <http://semanticscience.org/resource/SIO_010043> . ?o a <http://semanticscience.org/resource/SIO_010043> .\\n     { BIND(?s AS ?prot) } UNION { BIND(?o AS ?prot) } } } }\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> { ?site skos:exactMatch ?prot . ?v <http://purl.obolibrary.org/obo/GENO_0000382> ?site . ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . }\\n  OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { ?prot rdfs:label ?lab } }\\n} GROUP BY ?prot ORDER BY DESC(?nvar) ?symbol ?prot LIMIT 30\"}",
+      "duration_s": 1.66,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\"columns\":[\"prot\",\"symbol\",\"nvar\"],\"data\":[[\"http://purl.uniprot.org/uniprot/P00519\",null,32],[\"http://purl.uniprot.org/uniprot/P40337\",null,24],[\"http://purl.uniprot.org/uniprot/P00533\",\"EGFR\",15],[\"http://purl.uniprot.org/uniprot/P04626\",null,9],[\"http://purl.uniprot.org/uniprot/P40692\",null,9],[\"http://purl.uniprot.org/uniprot/P10636\",\"MAPT\",9],[\"http://purl.uniprot.org/uniprot/P10721\",null,8],[\"http://purl.uniprot.org/uniprot/P49768\",null,8],[\"http://purl.uniprot.org/uniprot/P05067\",null,7],[\"http://purl.uniprot.org/uniprot/P42336\",\"PIK3CA\",7],[\"http://purl.uniprot.org/uniprot/J3QLU9\",null,6],[\"http://purl.uniprot.org/uniprot/P15056\",null,6],[\"http://purl.uniprot.org/uniprot/P16234\",null,6],[\"http://purl.uniprot.org/uniprot/Q9UM73\",null,6],[\"http://purl.uniprot.org/uniprot/P01116\",null,5],[\"http://purl.uniprot.org/uniprot/P08922\",null,4],[\"http://purl.uniprot.org/uniprot/Q13315\",null,4],[\"http://purl.uniprot.org/uniprot/P03372\",\"ESR1\",4],[\"http://purl.uniprot.org/uniprot/Q5H8Y1\",null,3],[\"http://purl.uniprot.org/uniprot/P11597\",null,2],[\"http://purl.uniprot.org/uniprot/P42898\",null,2],[\"http://purl.uniprot.org/uniprot/P49810\",null,2],[\"http://purl.uniprot.org/uniprot/P49902\",null,2],[\"http://purl.uniprot.org/uniprot/P51587\",null,2],[\"http://purl.uniprot.org/uniprot/P52701\",null,2],[\"http://purl.uniprot.org/uniprot/P60484\",null,2],[\"http://purl.uniprot.org/uniprot/Q01196\",null,2],[\"http://purl.uniprot.org/uniprot/Q504U8\",null,2],[\"http://purl.uniprot.org/uniprot/Q02750\",\"MAP2K1\",2],[\"http://purl.uniprot.org/uniprot/P46531\",\"NOTCH1\",2]],\"count\":30,\"warnings\":[\"`BIND(… AS ?prot)` uses ?s, which is bound only outside the group the BIND sits in (its { }, GRAPH block, UNION branch or OPTIONAL). A BIND sees only its own group, so ?s is unbound there and ?prot comes out unbound or wrong (e.g. `{ BIND(?s AS ?x) } UNION { BIND(?o AS ?x) }` binds nothing, and the query then matches far too much). Move the BIND to where ?s is bound, or bind inside each branch, e.g. `{ ?st rdf:subject ?x } UNION { ?st rdf:object ?x }`.\",\"`BIND(… AS ?prot)` uses ?o, which is bound only outside the group the BIND sits in (its { }, GRAPH block, UNION branch or OPTIONAL). A BIND sees only its own group, so ?o is unbound there and ?prot comes out unbound or wrong (e.g. `{ BIND(?s AS ?x) } UNION { BIND(?o AS ?x) }` binds nothing, and the query then matches far too much). Move the BIND to where ?o is bound, or bind inside each branch, e.g. `{ ?st rdf:subject ?x } UNION { ?st rdf:object ?x }`.\"],\"prefixes_added\":[\"rdf\",\"skos\",\"rdfs\"]}",
+      "result_chars": 2547,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?prot (COUNT(DISTINCT ?v) AS ?nvar) WHERE {\\n  { SELECT DISTINCT ?prot WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {\\n     { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?prot ; rdf:object ?o .\\n       ?prot a <http://semanticscience.org/resource/SIO_010043> . ?o a <http://semanticscience.org/resource/SIO_010043> . }\\n     UNION\\n     { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?s ; rdf:object ?prot .\\n       ?prot a <http://semanticscience.org/resource/SIO_010043> . ?s a <http://semanticscience.org/resource/SIO_010043> . } } } }\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> { ?site skos:exactMatch ?prot . ?v <http://purl.obolibrary.org/obo/GENO_0000382> ?site . ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . }\\n} GROUP BY ?prot ORDER BY DESC(?nvar) ?prot LIMIT 30\"}",
+      "duration_s": 0.483,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"prot\",\"nvar\"],\"data\":[[\"http://purl.uniprot.org/uniprot/P42336\",7],[\"http://purl.uniprot.org/uniprot/P03372\",4],[\"http://purl.uniprot.org/uniprot/P46531\",2],[\"http://purl.uniprot.org/uniprot/P01111\",1],[\"http://purl.uniprot.org/uniprot/P04637\",1],[\"http://purl.uniprot.org/uniprot/P07339\",1],[\"http://purl.uniprot.org/uniprot/P42345\",1]],\"count\":7,\"prefixes_added\":[\"rdf\",\"skos\"]}",
+      "result_chars": 393,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?m (COUNT(DISTINCT ?site) AS ?ns) (COUNT(DISTINCT ?v) AS ?nv) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?v <http://purl.obolibrary.org/obo/GENO_0000382> ?site . ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . OPTIONAL { ?site skos:exactMatch ?m } FILTER(STRSTARTS(STR(?site), \\\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_P04637_\\\")) } } GROUP BY ?m\"}",
+      "duration_s": 1.193,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\"columns\":[\"m\",\"ns\",\"nv\"],\"data\":[[null,1363,1363],[\"http://purl.uniprot.org/uniprot/P04637\",1,1]],\"count\":2,\"prefixes_added\":[\"skos\"]}",
+      "result_chars": 136,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?site ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { { SELECT ?site WHERE { ?v <http://purl.obolibrary.org/obo/GENO_0000382> ?site . ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . FILTER NOT EXISTS { ?site skos:exactMatch ?m } } LIMIT 1 } ?site ?p ?o } }\"}",
+      "duration_s": 10.553,
+      "ok": true,
+      "error": null,
+      "row_count": 11,
+      "result": "{\"columns\":[\"site\",\"p\",\"o\"],\"data\":[[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://edamontology.org/data_1756\",\"A\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://purl.org/dc/terms/source\",\"UniProtKB\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://purl.uniprot.org/core/Alternative_Sequence_Annotation\",\"VHMPY\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://purl.uniprot.org/core/Molecule\",\"http://purl.uniprot.org/uniprot/A0A087X1C5\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://purl.uniprot.org/core/position\",369],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://purl.uniprot.org/core/Site_Annotation\",\"https://research.bioinformatics.udel.edu/ProKN/rdf/Site_A0A087X1C5_A369\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://schema.org/category\",\"VARIANTS\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://schema.org/identifier\",\"VAR_072635\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://schema.org/identifier\",\"VARIANTSITE_A0A087X1C5_A369VHMPY\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/SO_0001147\"],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/VariantSite_A0A087X1C5_A369VHMPY\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"A0A087X1C5_A369VHMPY\"]],\"count\":11,\"prefixes_added\":[\"skos\"]}",
+      "result_chars": 1761,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?prot (COUNT(DISTINCT ?v) AS ?nvar) WHERE {\\n  { SELECT DISTINCT ?prot WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {\\n     { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?prot ; rdf:object ?o .\\n       ?prot a <http://semanticscience.org/resource/SIO_010043> . ?o a <http://semanticscience.org/resource/SIO_010043> . }\\n     UNION\\n     { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?s ; rdf:object ?prot .\\n       ?prot a <http://semanticscience.org/resource/SIO_010043> . ?s a <http://semanticscience.org/resource/SIO_010043> . } } } }\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> { { ?site <http://purl.uniprot.org/core/Molecule> ?prot } UNION { ?site skos:exactMatch ?prot } ?v <http://purl.obolibrary.org/obo/GENO_0000382> ?site . ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . }\\n} GROUP BY ?prot ORDER BY DESC(?nvar) ?prot LIMIT 30\"}",
+      "duration_s": 0.731,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\"columns\":[\"prot\",\"nvar\"],\"data\":[[\"http://purl.uniprot.org/uniprot/P04637\",1364],[\"http://purl.uniprot.org/uniprot/P06213\",82],[\"http://purl.uniprot.org/uniprot/P42336\",58],[\"http://purl.uniprot.org/uniprot/O14746\",36],[\"http://purl.uniprot.org/uniprot/P31785\",36],[\"http://purl.uniprot.org/uniprot/P29965\",35],[\"http://purl.uniprot.org/uniprot/P42345\",32],[\"http://purl.uniprot.org/uniprot/P42768\",31],[\"http://purl.uniprot.org/uniprot/P01308\",27],[\"http://purl.uniprot.org/uniprot/P36897\",21],[\"http://purl.uniprot.org/uniprot/Q13535\",21],[\"http://purl.uniprot.org/uniprot/O95999\",20],[\"http://purl.uniprot.org/uniprot/P54132\",17],[\"http://purl.uniprot.org/uniprot/Q15796\",17],[\"http://purl.uniprot.org/uniprot/P12755\",16],[\"http://purl.uniprot.org/uniprot/P29597\",14],[\"http://purl.uniprot.org/uniprot/P03372\",12],[\"http://purl.uniprot.org/uniprot/O15297\",11],[\"http://purl.uniprot.org/uniprot/P35568\",11],[\"http://purl.uniprot.org/uniprot/P01111\",10],[\"http://purl.uniprot.org/uniprot/P09936\",10],[\"http://purl.uniprot.org/uniprot/O15287\",9],[\"http://purl.uniprot.org/uniprot/P25490\",9],[\"http://purl.uniprot.org/uniprot/P29322\",9],[\"http://purl.uniprot.org/uniprot/P01588\",8],[\"http://purl.uniprot.org/uniprot/P04628\",8],[\"http://purl.uniprot.org/uniprot/P13611\",8],[\"http://purl.uniprot.org/uniprot/P46531\",8],[\"http://purl.uniprot.org/uniprot/P53350\",8],[\"http://purl.uniprot.org/uniprot/Q13233\",8]],\"count\":30,\"prefixes_added\":[\"rdf\",\"skos\"]}",
+      "result_chars": 1452,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?prot ?g ?p ?lab WHERE { VALUES ?prot { <http://purl.uniprot.org/uniprot/P04637> <http://purl.uniprot.org/uniprot/P06213> <http://purl.uniprot.org/uniprot/P42336> <http://purl.uniprot.org/uniprot/O14746> <http://purl.uniprot.org/uniprot/P31785> <http://purl.uniprot.org/uniprot/P29965> <http://purl.uniprot.org/uniprot/P42345> <http://purl.uniprot.org/uniprot/P42768> <http://purl.uniprot.org/uniprot/P01308> <http://purl.uniprot.org/uniprot/P36897> <http://purl.uniprot.org/uniprot/Q13535> }\\n GRAPH ?g { ?prot ?p ?lab FILTER(isLiteral(?lab)) } FILTER(?g IN (<https://purl.org/okn/frink/kg/ncipidkg>, <https://purl.org/okn/frink/kg/prokn>)) }\"}",
+      "duration_s": 60.384,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"SPARQL query stopped by the endpoint after 60s (Operation timed out). The query scanned too much. Common causes and fixes: (1) an all-variable triple `?s ?p ?o` constrained only by a string FILTER (CONTAINS/REGEX/LCASE(STR(..))) reads the whole graph, so bind the value exactly instead, e.g. `?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"autoimmune disease\\\"@en`; (2) looking up an ontology term by label in <redacted>: use `lookup_term(label)`; (3) hunting for a predicate by name: use `get_schema(kg, match='term')`, which reads metadata instantly; (4) a COUNT/GROUP BY over a whole large graph: scope it to one class or add a LIMIT in a subquery.\"}",
+      "result_chars": 659,
+      "redacted": [
+        "ubergraph"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?prot ?p ?lab WHERE { VALUES ?prot { <http://purl.uniprot.org/uniprot/P04637> <http://purl.uniprot.org/uniprot/P06213> <http://purl.uniprot.org/uniprot/P42336> <http://purl.uniprot.org/uniprot/O14746> <http://purl.uniprot.org/uniprot/P31785> <http://purl.uniprot.org/uniprot/P29965> <http://purl.uniprot.org/uniprot/P42345> <http://purl.uniprot.org/uniprot/P42768> <http://purl.uniprot.org/uniprot/P01308> <http://purl.uniprot.org/uniprot/P36897> <http://purl.uniprot.org/uniprot/Q13535> }\\n GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { ?prot ?p ?lab } }\"}",
+      "duration_s": 0.562,
+      "ok": true,
+      "error": null,
+      "row_count": 304,
+      "result": "{\"columns\":[\"prot\",\"p\",\"lab\"],\"data\":[[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/HIF-1-alpha-transcription-factor-network-v2-0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/IL2-signaling-events-mediated-by-PI3K-v2-0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/Regulation-of-nuclear-beta-catenin-signaling-and-target-gene-transcription-v2-0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/Regulation-of-Telomerase-v2-0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/Validated-targets-of-C-MYC-transcriptional-activation-v2-0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A1KYY9\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A3KFJ3\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A6NL14\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A7XP29\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K1N0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K3X5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K4B6\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K500\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K6S1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K7D0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A8K8Z9\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/A9UL17\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B2R626\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B2R6V8\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B2RAM5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B2RD59\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B2RPL7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B3W5Q7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B4DQN4\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B4DVZ6\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B5BU22\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/B7Z874\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/C9JHD5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/D3DVB7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/D3DXB0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/D6W4Z5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/E4Z9M7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/F5BSB3\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/O00688\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/O15158\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/O95018\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/O95756\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/P03372\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/P05305\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/P19338\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/P42345\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/Q01094\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/Q13547\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002436\",\"http://purl.uniprot.org/uniprot/Q562H5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002578\",\"http://purl.uniprot.org/uniprot/A8K4E2\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002578\",\"http://purl.uniprot.org/uniprot/B4DVZ6\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002578\",\"http://purl.uniprot.org/uniprot/P05412\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A5X2G7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A6NH73\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A7XP29\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8CZ58\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8K1L7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8K1U7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8K4E2\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8K4W1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8K4W6\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8K6S1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/A8WFE7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R4L8\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R626\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R6P6\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R6U1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R7V9\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R8S4\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2R9B1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B2RNX5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B3KTC7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B4DQJ2\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B4DRK7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/B4E3C7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/C0LZJ3\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/C9JHD5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/D3DXB0\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/D6W5J2\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/E4Z9M7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/E7EUT4\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/O00688\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/O15158\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P01588\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P03126\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P03372\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P04637\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P05412\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P24385\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P35226\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P42345\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/P54132\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/Q01094\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/Q04206\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://purl.uniprot.org/uniprot/Q3MJ88\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002629\",\"http://rdf.ncbi.nlm.nih.gov/pubchem/compound/CID6013\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A1KYY9\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A2SUH6\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A5X2G7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A7XP29\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A8K1U7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A8K4W1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A8K792\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/A8WFE7\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/B2R9B1\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/B2RNX5\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/C0LZJ3\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/O00688\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/O15158\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/O95018\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/P04637\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/P42345\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://purl.uniprot.org/uniprot/Q01094\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://purl.obolibrary.org/obo/RO_0002630\",\"http://rdf.ncbi.nlm.nih.gov/pubchem/compound/CID6013\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://semanticscience.org/resource/SIO_010043\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"TERT\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/2002/07/owl#sameAs\",\"http://purl.uniprot.org/uniprot/O14783\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/2002/07/owl#sameAs\",\"http://purl.uniprot.org/uniprot/Q2XS35\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/2002/07/owl#sameAs\",\"http://purl.uniprot.org/uniprot/Q8N6C3\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/2002/07/owl#sameAs\",\"http://purl.uniprot.org/uniprot/Q8NG38\"],[\"http://purl.uniprot.org/uniprot/O14746\",\"http://www.w3.org/2002/07/owl#sameAs\",\"http://purl.uniprot.org/uniprot/Q8NG46\"],[\"http://purl.uniprot.org/uniprot/P01308\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/Arf6-trafficking-events-v2-0\"],[\"http://purl.uniprot.org/uniprot/P01308\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/ATF-2-transcription-factor-network-v2-0\"],[\"http://purl.uniprot.org/uniprot/P01308\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/FOXA1-transcription-factor-network-v2-0\"],[\"http://purl.uniprot.org/uniprot/P01308\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/FOXA2-and-FOXA3-transcription-factor-networks-v2-0\"],[\"http://purl.uniprot.org/uniprot/P01308\",\"http://purl.obolibrary.org/obo/RO_0000056\",\"https://www.ndexbio.org/identifiers/pathway/Insulin-mediated-gluc...",
+      "result_chars": 39941,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?symbol ?prot ?nvar WHERE {\\n { SELECT ?prot (COUNT(DISTINCT ?v) AS ?nvar) WHERE {\\n  { SELECT DISTINCT ?prot WHERE { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> {\\n     { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?prot ; rdf:object ?o .\\n       ?prot a <http://semanticscience.org/resource/SIO_010043> . ?o a <http://semanticscience.org/resource/SIO_010043> . }\\n     UNION\\n     { ?st <https://www.ndexbio.org/vocab/ncipid/processType> <http://purl.obolibrary.org/obo/GO_0016567> ; rdf:subject ?s ; rdf:object ?prot .\\n       ?prot a <http://semanticscience.org/resource/SIO_010043> . ?s a <http://semanticscience.org/resource/SIO_010043> . } } } }\\n  GRAPH <https://purl.org/okn/frink/kg/prokn> { { ?site <http://purl.uniprot.org/core/Molecule> ?prot } UNION { ?site skos:exactMatch ?prot } ?v <http://purl.obolibrary.org/obo/GENO_0000382> ?site . ?v a <http://purl.uniprot.org/core/Natural_Variant_Annotation> . }\\n } GROUP BY ?prot }\\n OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/ncipidkg> { ?prot rdfs:label ?symbol } }\\n} ORDER BY DESC(?nvar) ?symbol ?prot LIMIT 15\"}",
+      "duration_s": 1.203,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\"columns\":[\"symbol\",\"prot\",\"nvar\"],\"data\":[[\"TP53\",\"http://purl.uniprot.org/uniprot/P04637\",1364],[\"INSR\",\"http://purl.uniprot.org/uniprot/P06213\",82],[\"PIK3CA\",\"http://purl.uniprot.org/uniprot/P42336\",58],[\"IL2RG\",\"http://purl.uniprot.org/uniprot/P31785\",36],[\"TERT\",\"http://purl.uniprot.org/uniprot/O14746\",36],[\"CD40LG\",\"http://purl.uniprot.org/uniprot/P29965\",35],[\"MTOR\",\"http://purl.uniprot.org/uniprot/P42345\",32],[\"WAS\",\"http://purl.uniprot.org/uniprot/P42768\",31],[\"INS\",\"http://purl.uniprot.org/uniprot/P01308\",27],[\"ATR\",\"http://purl.uniprot.org/uniprot/Q13535\",21],[\"TGFBR1\",\"http://purl.uniprot.org/uniprot/P36897\",21],[\"BCL10\",\"http://purl.uniprot.org/uniprot/O95999\",20],[\"BLM\",\"http://purl.uniprot.org/uniprot/P54132\",17],[\"SMAD2\",\"http://purl.uniprot.org/uniprot/Q15796\",17],[\"SKI\",\"http://purl.uniprot.org/uniprot/P12755\",16]],\"count\":15,\"prefixes_added\":[\"rdf\",\"skos\",\"rdfs\"]}",
+      "result_chars": 896,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "515 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 19,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 20,
+    "queries_run": 19,
+    "queries_ok": 19,
+    "queries_errored": 0,
+    "queries_introspective": 4,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 1
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 85.562,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

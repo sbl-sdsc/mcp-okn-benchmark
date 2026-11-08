@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 99.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes. INHBA is first, with a log2 fold change of 4.9.\n\n- **Study results:** E-MTAB-5477 has one contrast (g2_g1). Of its results, 623 genes have an adjusted p-value at or below 0.05 and also have a recorded type 1 diabetes direction in beta cells.\n- **Beta cell direction:** this comes from pankgraph's expression records for CL_0000169 (type B pancreatic cell, i.e. the beta cell).\n- **Matching genes:** I matched the two graphs on Ensembl ID. The gene IRIs in the CSV are the NCBI Gene IRIs that the study's own results point at.\n- **Ties:** where fold changes are equal (3.4, 3.3, 3.2 and 3.1), rows are ordered alphabetically by symbol. The 3.1 group has only ONECUT2 and ZC3H12C, so nothing at that value was cut off at row 10.\n\nThe direction column holds pankgraph's own values: \"Upregulated in T1D\" or \"Downregulated in T1D\". It doesn't always agree with the sign of the study's fold change. For example, PNN, RNF6 and MAML2 have positive fold changes in the study but are recorded as down-regulated in beta cells.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

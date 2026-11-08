@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 49.57,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only two genes meet your thresholds, so the table has two rows rather than 15:\n\n| gene_symbol | go_term | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **The process term:** I used hormone secretion (GO_0046879) exactly as you gave it, with no sub-processes or related terms.\n- **Genes annotated to it:** In pankgraph, only five genes carry this annotation: LTBP4, GHRHR, GLP1R, CREB1 and FFAR4. LTBP4, GHRHR and CREB1 had no contrasts with |log2FC| ≥ 6 and adjusted p < 1e-20.\n- **Human only:** I counted only contrasts from Expression Atlas studies whose organism is Homo sapiens. Both genes' hits came from human studies, so this filter removed nothing.\n- **Matching genes:** pankgraph and the Expression Atlas were joined on the Ensembl ID. That join reaches both forms of gene record the Atlas uses, including the NCBI-style ones that hold the expression data for named genes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

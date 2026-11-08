@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 33.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV, and it has only two genes rather than 15 because only two passed your cutoffs:\n\n| gene_symbol | process_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Starting set:** In pankgraph, only five genes are annotated directly to hormone secretion (GO_0046879): LTBP4, GHRHR, GLP1R, CREB1 and FFAR4. As you asked, I used that term alone, with no sub-processes, which is why the list is so short.\n- **Filter:** I matched these genes to Expression Atlas experiments by Ensembl ID. I kept only contrasts with an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20. Each gene's count is the number of separate contrasts that passed.\n- **Human only:** Every contrast that passed came from a Homo sapiens study, so no non-human results had to be dropped.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

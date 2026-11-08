@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 65.73,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows: phenotype name, phenotype IRI, total sample size and log odds ratio.\n\nThe top 10 run from Seizure (sample size 459) down to Hearing impairment (222). Fatigue and Hypertension both have 328, so they're ordered alphabetically.\n\n**Infinite log odds ratios:** The top two rows, Seizure and Angiokeratoma corporis diffusum, have a log odds ratio of `INF`. That is the value stored in the source data, so I kept these rows and wrote the value as-is. If you only want finite ratios, dropping them would bring in Stroke (173) and Nausea and vomiting (180) at the bottom of the list.\n\n**How I matched the data:**\n- Fabry disease is `http://purl.obolibrary.org/obo/MONDO_0010526` in rdkg. I took its curated features from rdkg (the `has_phenotype` links) and matched them to oard-kg's health-record associations where Fabry disease itself is one side.\n- 65 study results met all the criteria. Some phenotypes have more than one study result, but none of the repeats reached the top 10.\n- Every match had Fabry disease as the subject. I also checked associations with Fabry disease as the object, and none of those linked to its curated phenotypes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

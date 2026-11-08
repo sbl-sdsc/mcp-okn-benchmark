@@ -1,0 +1,133 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?c (COUNT(?s) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?s a ?c } } GROUP BY ?c ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 0.249,
+      "ok": true,
+      "error": null,
+      "row_count": 41,
+      "result": "{\"columns\":[\"c\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",10992510],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/GTExEXP\",1573380],[\"http://purl.obolibrary.org/obo/NCIT_C43366\",633583],[\"http://purl.uniprot.org/core/Site_Annotation\",295694],[\"http://purl.uniprot.org/core/PTM_Annotation\",220229],[\"http://purl.uniprot.org/core/Protein\",114778],[\"http://purl.obolibrary.org/obo/SO_0001147\",90157],[\"http://purl.uniprot.org/core/Natural_Variant_Annotation\",89904],[\"https://research.bioinformatics.udel.edu/ProKN/rdf/GOTerm\",38739],[\"http://purl.uniprot.org/core/Gene\",38372],[\"http://www.ebi.ac.uk/efo/EFO_0000651\",27488],[\"http://purl.obolibrary.org/obo/NCIT_C19398\",18263],[\"https://w3id.org/reproduceme#Image\",12854],[\"http://purl.obolibrary.org/obo/NCIT_C48182\",9990],[\"http://purl.uniprot.org/core/Disease\",8596],[\"http://purl.obolibrary.org/obo/NCIT_C61154\",8326],[\"http://schema.org/Drug\",7235],[\"http://www.bioassayontology.org/bao#BAO_0002646\",5579],[\"http://purl.obolibrary.org/obo/NCIT_C178092\",4806],[\"http://purl.uniprot.org/core/Pathway\",4677],[\"http://purl.uniprot.org/core/domain\",3095],[\"https://w3id.org/reproduceme#Experiment\",2605],[\"http://purl.uniprot.org/core/citation\",2199],[\"http://schema.org/MolecularEntity\",1925],[\"http://purl.uniprot.org/core/annotation\",1834],[\"https://www.w3.org/2002/07/owl#Class\",1436],[\"http://purl.obolibrary.org/obo/XCO_0000000\",1416],[\"https://www.w3.org/2002/07/owl#NegativePropertyAssertion\",1370],[\"https://w3id.org/evorao/Antibody\",465],[\"http://snomed.info/id/276239002\",433],[\"http://purl.obolibrary.org/obo/NCIT_C20130\",323],[\"http://purl.obolibrary.org/obo/UBERON_0001062\",284],[\"http://purl.obolibrary.org/obo/SEPIO_0000001\",127],[\"http://www.bioassayontology.org/bao#BAO_0003059\",119],[\"http://purl.obolibrary.org/obo/NCIT_C73619\",43],[\"http://purl.obolibrary.org/obo/FBcv_0003016\",42],[\"http://purl.uniprot.org/core/Subcellular_Location\",31],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Property\",15],[\"http://purl.obolibrary.org/obo/NCIT_C231\",7],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Class\",2],[\"https://biolink.github.io/biolink-model/CellLine\",1]],\"count\":41}",
+      "result_chars": 2170,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?c (COUNT(?s) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s a ?c } } GROUP BY ?c ORDER BY DESC(?n) LIMIT 50\"}",
+      "duration_s": 0.148,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"c\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",4307034],[\"https://w3id.org/biolink/vocab/OrganismTaxon\",321442],[\"https://schema.org/AdministrativeArea\",113882],[\"https://w3id.org/biolink/vocab/Gene\",16346],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/SDoH\",1426],[\"https://w3id.org/biolink/vocab/ChemicalEntity\",798],[\"https://w3id.org/biolink/vocab/Disease\",180],[\"https://w3id.org/biolink/vocab/EnvironmentalFeature\",2]],\"count\":8}",
+      "result_chars": 476,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s a <https://w3id.org/biolink/vocab/ChemicalEntity> ; ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.351,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\"columns\":[\"p\",\"n\",\"ex\"],\"data\":[[\"http://purl.org/dc/terms/source\",3336,\"DrugBank\"],[\"http://www.geneontology.org/formats/oboInOwl#hasDbXref\",3825,\"http://identifiers.org/chembl.compound/CHEMBL16\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",798,\"https://w3id.org/biolink/vocab/ChemicalEntity\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",798,\"2-Butanol\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/CONTRAINDICATES_CcD\",51,\"http://purl.obolibrary.org/obo/DOID_409\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/DOWNREGULATES_CdG\",2161,\"http://www.ncbi.nlm.nih.gov/gene/7485\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL\",563803,\"https://purl.org/okn/frink/kg/spoke-okn/location/12043\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/HASROLE_ChC\",34,\"http://purl.obolibrary.org/obo/CHEBI_63490\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/INTERACTS_CiC\",1,\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/GHASVSINZRGABV-UHFFFAOYSA-N\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/ISA_CiC\",56,\"http://purl.obolibrary.org/obo/CHEBI_60004\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/max_phase\",97,4.0],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/PARTOF_CpC\",18,\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/PWHULOQIROXLJO-UHFFFAOYSA-N\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/smiles\",762,\"CCSC(=O)N(CC(C)C)CC(C)C\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/standardized_smiles\",650,\"ClCC1CO1\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/synonyms\",11501,\"2BM\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD\",163,\"http://purl.obolibrary.org/obo/DOID_9538\"],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/UPREGULATES_CuG\",2117,\"http://www.ncbi.nlm.nih.gov/gene/3693\"]],\"count\":17}",
+      "result_chars": 1771,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?s a <http://schema.org/MolecularEntity> ; ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.33,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\"columns\":[\"p\",\"n\",\"ex\"],\"data\":[[\"http://purl.obolibrary.org/obo/NCIT_C41095\",926,\"GLY719, G719X\"],[\"http://purl.obolibrary.org/obo/NCIT_C42581\",257,\"The BRAF G469E mutation has a markedly reduced kinase activity and thus activates the MEK pathway through CRAF binding.\"],[\"http://purl.obolibrary.org/obo/NCIT_C48662\",1925,false],[\"http://purl.obolibrary.org/obo/SEPIO_0000001\",138,146],[\"http://purl.obolibrary.org/obo/SO_0001685\",1925,20.0],[\"http://purl.org/dc/terms/date\",1925,\"2024-04-16 22:42:51 UTC\"],[\"http://purl.org/dc/terms/source\",1925,\"CIViC\"],[\"http://schema.org/identifier\",1925,1222],[\"http://semanticscience.org/resource/SIO_000202\",335,\"http://purl.uniprot.org/uniprot/VAR_018628\"],[\"http://www.geneontology.org/formats/oboInOwl#evidence\",1919,852],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",1925,\"http://schema.org/MolecularEntity\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",1925,\"EGFR D770delinsGY OR EGFR D770_N771insY OR EGFR N771_P772insT OR EGFR H773_V774insGNPH OR EGFR A767_S768insTLA OR EGFR S768_V769insLDS OR EGFR V769_D770insCV OR EGFR V769_D770insGA OR EGFR V769_D770insGVASV OR EGFR D770delinsAS\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",3982,\"https://civicdb.org/links/variants/2219\"]],\"count\":13}",
+      "result_chars": 1254,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/prokn> { ?s a <http://schema.org/Drug> ; ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.4,
+      "ok": true,
+      "error": null,
+      "row_count": 25,
+      "result": "{\"columns\":[\"p\",\"n\",\"ex\"],\"data\":[[\"http://purl.obolibrary.org/obo/MAXO_0001495\",4883,false],[\"http://purl.obolibrary.org/obo/MI_2025\",4460,776.37],[\"http://purl.obolibrary.org/obo/NCIT_C13344\",4883,false],[\"http://purl.obolibrary.org/obo/NCIT_C25425\",3226,1987.0],[\"http://purl.obolibrary.org/obo/NCIT_C41184\",37971,\"https://www.ncbi.nlm.nih.gov/mesh/?term=D015459\"],[\"http://purl.obolibrary.org/obo/RO_0002434\",15973,\"http://purl.uniprot.org/uniprot/P35354\"],[\"http://purl.org/dc/terms/source\",7235,\"DrugCentral\"],[\"http://purl.org/dc/terms/type\",4883,\"Small molecule\"],[\"http://schema.org/identifier\",2352,1836],[\"http://schema.org/smiles\",4311,\"Clc1ccccc1C(c1ccccc1)(c1ccccc1)n1ccnc1\"],[\"http://schema.org/status\",2352,\"OK\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",12118,\"http://schema.org/Drug\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",17001,\"DRUG_CHEMBL1190\"],[\"http://www.w3.org/2000/01/rdf-schema#subClassOf\",4883,\"https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1200574\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",17109,\"https://pubchem.ncbi.nlm.nih.gov/substance/144204977\"],[\"https://biolink.github.io/biolink-model/black_box_warning\",4883,0],[\"https://biolink.github.io/biolink-model/chembl_availability_type\",3428,-2.0],[\"https://biolink.github.io/biolink-model/chembl_natural_product\",4883,false],[\"https://biolink.github.io/biolink-model/DrugDeliveryEnum#oral\",4883,true],[\"https://biolink.github.io/biolink-model/structure_type\",4617,\"MOL\"],[\"https://biolink.github.io/biolink-model/therapeutic_response\",4883,false],[\"https://chemkg.github.io/chemrof/inchi_key_string\",4311,\"RXPRRQLKFXBCSJ-GIVPXCGWSA-N\"],[\"https://chemkg.github.io/chemrof/inchi_string\",4311,\"InChI=1S/C3H7NO3/c4-2(1-5)3(6)7/h2,5H,1,4H2,(H,6,7)/t2-/m0/s1\"],[\"https://w3id.org/biolink/vocab/directly_physically_interacts_with\",2930,\"https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL2095158\"],[\"https://w3id.org/reproduceme#Phase\",9766,4.0]],\"count\":25}",
+      "result_chars": 1967,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?chem ?name ?ik (SAMPLE(?mw) AS ?molwt) (COUNT(DISTINCT ?loc) AS ?n) WHERE {\\n GRAPH <https://purl.org/okn/frink/kg/prokn> { ?d <https://chemkg.github.io/chemrof/inchi_key_string> ?ik . OPTIONAL { ?d <http://purl.obolibrary.org/obo/MI_2025> ?mw } }\\n BIND(IRI(CONCAT(\\\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/\\\", STR(?ik))) AS ?chem)\\n GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?chem <https://purl.org/okn/frink/kg/spoke-okn/schema/FOUNDIN_CfL> ?loc ; rdfs:label ?name }\\n} GROUP BY ?chem ?name ?ik ORDER BY DESC(?n) ?name ?ik LIMIT 20\"}",
+      "duration_s": 55.989,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"chem\",\"name\",\"ik\",\"molwt\",\"n\"],\"data\":[[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/YXFVVABEGXRONW-UHFFFAOYSA-N\",\"Toluene\",\"YXFVVABEGXRONW-UHFFFAOYSA-N\",92.14,5059],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/QGZKDVFQNNGYKY-UHFFFAOYSA-N\",\"Ammonia\",\"QGZKDVFQNNGYKY-UHFFFAOYSA-N\",17.03,4763],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/UFWIBTONFRDIAS-UHFFFAOYSA-N\",\"Naphthalene\",\"UFWIBTONFRDIAS-UHFFFAOYSA-N\",128.17,4256],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/XSTXAVWGXDQKEL-UHFFFAOYSA-N\",\"Trichloroethylene\",\"XSTXAVWGXDQKEL-UHFFFAOYSA-N\",131.39,3987],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CYTYCFOTNPOANT-UHFFFAOYSA-N\",\"Tetrachloroethylene\",\"CYTYCFOTNPOANT-UHFFFAOYSA-N\",165.83,3935],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/LYCAIKOWRPUZTN-UHFFFAOYSA-N\",\"Ethylene Glycol\",\"LYCAIKOWRPUZTN-UHFFFAOYSA-N\",62.07,3904],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ISWSIDIOOBJBQZ-UHFFFAOYSA-N\",\"Phenol\",\"ISWSIDIOOBJBQZ-UHFFFAOYSA-N\",94.11,3796],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/WSFSSNUMVMOOMR-UHFFFAOYSA-N\",\"Formaldehyde\",\"WSFSSNUMVMOOMR-UHFFFAOYSA-N\",30.03,3774],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BZHJMEDXRYGGRV-UHFFFAOYSA-N\",\"Vinyl Chloride\",\"BZHJMEDXRYGGRV-UHFFFAOYSA-N\",62.5,3682],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/HEDRZPFGACZZDS-UHFFFAOYSA-N\",\"Chloroform\",\"HEDRZPFGACZZDS-UHFFFAOYSA-N\",119.38,3651],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/FMMWHPNWAFZXNH-UHFFFAOYSA-N\",\"Benzo[a]pyrene\",\"FMMWHPNWAFZXNH-UHFFFAOYSA-N\",252.32,3626],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/IKHGUXGNUITLKF-UHFFFAOYSA-N\",\"Acetaldehyde\",\"IKHGUXGNUITLKF-UHFFFAOYSA-N\",44.05,3581],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/UOCLXMDMGBRAIB-UHFFFAOYSA-N\",\"1,1,1-Trichloroethane\",\"UOCLXMDMGBRAIB-UHFFFAOYSA-N\",133.41,3529],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/LELOWRISYMNNSU-UHFFFAOYSA-N\",\"Hydrogen Cyanide\",\"LELOWRISYMNNSU-UHFFFAOYSA-N\",27.03,3501],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/YNPNZTXNASCQKK-UHFFFAOYSA-N\",\"Phenanthrene\",\"YNPNZTXNASCQKK-UHFFFAOYSA-N\",178.23,3489],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/LHRCREOYAASXPZ-UHFFFAOYSA-N\",\"Dibenz[a,h]anthracene\",\"LHRCREOYAASXPZ-UHFFFAOYSA-N\",278.35,3459],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/WHXSMMKQMYFTQS-UHFFFAOYSA-N\",\"Lithium\",\"WHXSMMKQMYFTQS-UHFFFAOYSA-N\",6.94,3447],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BUGBHKTXTAQXES-UHFFFAOYSA-N\",\"Selenium\",\"BUGBHKTXTAQXES-UHFFFAOYSA-N\",78.96,3435],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BBEAQIROQSPTKN-UHFFFAOYSA-N\",\"Pyrene\",\"BBEAQIROQSPTKN-UHFFFAOYSA-N\",202.26,3431],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/DOIRQSBPFJWKBE-UHFFFAOYSA-N\",\"Dibutyl Phthalate\",\"DOIRQSBPFJWKBE-UHFFFAOYSA-N\",278.35,3370]],\"count\":20,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 2770,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?ik (COUNT(DISTINCT ?mw) AS ?k) (GROUP_CONCAT(DISTINCT STR(?mw)) AS ?mws) WHERE {\\n VALUES ?ik { \\\"YXFVVABEGXRONW-UHFFFAOYSA-N\\\" \\\"QGZKDVFQNNGYKY-UHFFFAOYSA-N\\\" \\\"UFWIBTONFRDIAS-UHFFFAOYSA-N\\\" \\\"XSTXAVWGXDQKEL-UHFFFAOYSA-N\\\" \\\"CYTYCFOTNPOANT-UHFFFAOYSA-N\\\" \\\"LYCAIKOWRPUZTN-UHFFFAOYSA-N\\\" \\\"ISWSIDIOOBJBQZ-UHFFFAOYSA-N\\\" \\\"WSFSSNUMVMOOMR-UHFFFAOYSA-N\\\" \\\"BZHJMEDXRYGGRV-UHFFFAOYSA-N\\\" \\\"HEDRZPFGACZZDS-UHFFFAOYSA-N\\\" }\\n GRAPH <https://purl.org/okn/frink/kg/prokn> { ?d <https://chemkg.github.io/chemrof/inchi_key_string> ?ik . OPTIONAL { ?d <http://purl.obolibrary.org/obo/MI_2025> ?mw } }\\n} GROUP BY ?ik\"}",
+      "duration_s": 0.31,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"ik\",\"k\",\"mws\"],\"data\":[[\"BZHJMEDXRYGGRV-UHFFFAOYSA-N\",1,\"62.5\"],[\"CYTYCFOTNPOANT-UHFFFAOYSA-N\",1,\"165.83\"],[\"HEDRZPFGACZZDS-UHFFFAOYSA-N\",1,\"119.38\"],[\"ISWSIDIOOBJBQZ-UHFFFAOYSA-N\",1,\"94.11\"],[\"LYCAIKOWRPUZTN-UHFFFAOYSA-N\",1,\"62.07\"],[\"QGZKDVFQNNGYKY-UHFFFAOYSA-N\",1,\"17.03\"],[\"UFWIBTONFRDIAS-UHFFFAOYSA-N\",1,\"128.17\"],[\"WSFSSNUMVMOOMR-UHFFFAOYSA-N\",1,\"30.03\"],[\"XSTXAVWGXDQKEL-UHFFFAOYSA-N\",1,\"131.39\"],[\"YXFVVABEGXRONW-UHFFFAOYSA-N\",1,\"92.14\"]],\"count\":10}",
+      "result_chars": 471,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "576 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 7,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 7,
+    "queries_ok": 7,
+    "queries_errored": 0,
+    "queries_introspective": 5,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 57.778,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

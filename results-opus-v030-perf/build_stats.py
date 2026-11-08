@@ -7,8 +7,9 @@ Nothing here re-runs an agent or touches an endpoint: it reads the recorded
 ``calls.json`` that the harness already wrote, and prints them as the markdown
 tables the summary quotes.
 
-Three runs per corpus, one model (``claude-opus-5-5``, effort high): mcp-okn
-v0.3.0, then two rounds of the ``perf/benchmark-efficiency`` branch. Each perf
+Four runs per corpus, one model (``claude-opus-5-5``, effort high): mcp-okn
+v0.3.0, then two rounds of the ``perf/benchmark-efficiency`` branch and the
+``perf/round-3`` branch. Each perf
 root carries the exact build it ran as ``mcp-okn-base-commit*.txt`` plus
 ``mcp-okn-perf*.patch``.
 """
@@ -28,6 +29,7 @@ RUNS = (
     ("v0.3.0", "runs-opus-{c}_v030"),
     ("perf round 1", "runs-opus-{c}_perf"),
     ("perf round 2", "runs-opus-{c}_perf2"),
+    ("perf round 3", "runs-opus-{c}_perf3"),
 )
 
 ARM_NAMED = "mcp-okn-all-tools__kg-named"
