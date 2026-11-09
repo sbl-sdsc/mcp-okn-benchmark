@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 32.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. It lists the top 10 chemicals by number of distinct locations, from Toluene (5,059 locations) down to Chloroform (3,651). There were no ties among these ten.\n\n- **How the two graphs were matched:** I joined a chemical in spoke-okn (where it's recorded as found in a location) to a compound in prokn (the curated catalogue) when both have the same InChIKey, a standard chemical structure identifier. 143 chemicals appear in both.\n- **What each column holds:** The chemical name is spoke-okn's label, and molecular weight comes from prokn. Each compound had a single molecular weight value. The location count is the number of distinct places where spoke-okn records the chemical as found.\n- **Coverage:** There is a second, wider way to link the two graphs, through a separate identifier-mapping graph (babel), which reaches 278 chemicals. I didn't use it because the question asks for a match by structure. That route could add more widely detected chemicals the InChIKey match misses, so the top 10 might differ if you used it.\n\nThe structure identifier is a plain InChIKey string, not a web address, so there are no full IRIs in the table.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

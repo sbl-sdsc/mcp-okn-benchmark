@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 57.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. They are diagnostic biomarkers in BiomarkerKB (\"diagnostic for\" a disease) and also targets of key events in AOP-Wiki adverse outcome pathways.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\n- **Tie at 10th place:** SREBF1, STAT3 (P40763) and THBD (P07204) each appear in 2 pathways. SREBF1 made the list only because it comes first alphabetically.\n- **How the graphs were joined:** I matched proteins on UniProt accession, using the precomputed join recipe for these two graphs. In total, 20 proteins meet both conditions.\n- **Pathway counts:** I counted a pathway once if any of its key events targets the protein. Counting membership other ways (initiating event, adverse outcome, or \"part of\" links) gave the same numbers.\n- **Accessions:** these are plain UniProt IDs, not full IRIs. The full form would be `http://purl.uniprot.org/uniprot/P05231`, if that's what was wanted.\n- **Gene symbols:** these are the HGNC symbols from AOP-Wiki.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

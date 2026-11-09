@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 112.9,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 10 rows plus a header row, sorted by descending log2 fold change, with ties broken by gene symbol and then gene IRI.\n\n- **Study results:** E-MTAB-5477 (Gene Expression Atlas) has one comparison, P-bodies vs. the pre-sorted fraction. I kept the results with an adjusted p-value of 0.05 or less.\n- **Beta-cell direction:** the separate source is PanKgraph. I used its \"Upregulated in T1D\" / \"Downregulated in T1D\" labels for beta cells (CL_0000169).\n- **Matching genes:** I matched the two graphs on the bare Ensembl ID. The study's results hang off NCBI Gene IRIs (`https://www.ncbi.nlm.nih.gov/gene/...`), so those are the gene IRIs in the file.\n\n623 gene rows matched, and the top 10 runs from INHBA (log2FC 4.9) down to ONECUT2 and ZC3H12C (both 3.1). There's no tie at the cutoff, because the next genes are at 3.0.\n\nSome genes have more than one symbol in the study data and show up twice under the same IRI (for example RESF1 and KIAA1551). None of those fall in the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

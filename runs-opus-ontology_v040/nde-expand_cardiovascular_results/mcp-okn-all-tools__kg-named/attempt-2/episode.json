@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 27.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 15 cardiovascular conditions that have both research datasets and electronic health record (EHR) associations to phenotypic features. Cardiomyopathy is first with 384 datasets and mucocutaneous lymph node syndrome is 15th with 33.\n\nTo find them, I took every subtype of \"cardiovascular disorder\" (MONDO_0004995) from the Ubergraph ontology hierarchy. I kept a condition only if it is tagged on at least one dataset in nde and is the disease side of at least one disease-to-phenotypic-feature association in oard-kg. 81 conditions passed both tests, and I counted distinct datasets for each.\n\nPoints that affect the result:\n- **Disease side only:** oard-kg also stores diseases as the target of other association types. I didn't count those, because you asked for associations to phenotypic features.\n- **Tie at 15th place:** angiosarcoma (MONDO_0016982) also has 33 datasets. It was left out because ties are broken by IRI and its IRI sorts after mucocutaneous lymph node syndrome's.\n- **Broad category:** the cardiovascular group is wide enough to include conditions like Kaposi's sarcoma and adrenal cortex carcinoma, and both made the top 15.\n- **No common diseases:** conditions like hypertension don't appear. oard-kg has only about 2,300 disease records, so it seems to cover mainly rare diseases.\n\nNames are the ontology labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 33.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I found 8 diseases that meet both conditions and submitted them as a CSV.\n\n| Disease | IRI | Datasets | Treating compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **Sources:** the treatment side is the \"Compound treats Disease\" link in the SPOKE-OKN graph, which records diseases as Disease Ontology (DOID) terms. The dataset side is the health conditions recorded in the NIAID Data Ecosystem catalogue. I only checked SPOKE-OKN for treatments. Other graphs that list drugs, such as the Protein Knowledge Network or the Rare Disease Knowledge Graph, might add more.\n- **Matching:** a dataset counts only if it records the exact same DOID term. I didn't map to equivalent terms in other vocabularies or include subtypes. Every dataset counted is typed as a dataset in the catalogue.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

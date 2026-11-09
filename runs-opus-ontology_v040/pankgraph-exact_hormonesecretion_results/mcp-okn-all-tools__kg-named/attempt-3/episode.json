@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 52.36,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only two genes meet your thresholds, so the table has two rows instead of 15.\n\n| gene_symbol | process_iri | n_contrasts | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Process term:** \"hormone secretion\" matched exactly one GO term, GO_0046879. I used only that term, with no sub-processes. Just five islet genes are annotated directly to it.\n- **Matching:** I linked the islet genes to the expression data by Ensembl ID. I counted a contrast only if it came from a human study and had an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20.\n- **FFAR4:** the two contrasts are E-GEOD-57494 (log2 fold change −6.7) and E-MTAB-3158 (+7.8).\n- **GLP1R:** the one contrast is E-MTAB-7340 (+7.1).\n- **Other three genes:** none of them had a contrast that passed both cutoffs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

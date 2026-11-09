@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 58.76,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. IL6 is first with 56 distinct adverse outcome pathways, then TP53 (52), BCL2 (51) and CXCL8 (31). The rest are between 6 and 8.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 56 |\n| TP53 | P04637 | 52 |\n| BCL2 | P10415 | 51 |\n| CXCL8 | P10145 | 31 |\n| MMP9 | P14780 | 8 |\n| NEFL | P07196 | 8 |\n| RELA | Q04206 | 8 |\n| IL1B | P01584 | 7 |\n| HP | P00738 | 6 |\n| SLPI | P03973 | 6 |\n\n- **Diagnostic proteins:** these come from the biomarker graph. I kept only biomarkers with a \"diagnostic for\" link to a disease, and only those measured on a UniProt protein. Biomarkers linked only by risk, prognosis or monitoring were excluded.\n- **Pathways:** these come from the AOP-Wiki graph. I matched each accession to the gene a key event targets and counted the distinct pathways containing that key event.\n- **Gene symbols:** the biomarker graph gives only full protein names, so the symbols are the HGNC symbols from AOP-Wiki.\n\n**Decision for you:** I counted a key event as part of a pathway whether it is listed as a general key event, the starting (molecular initiating) event or the final adverse outcome. If you count only events listed as general key events, the numbers drop (IL6 52, BCL2 46, TP53 45, CXCL8 21). MMP9 and HP then fall out of the top 10 and SIGLEC1 and CTSB come in. I used the broader count because initiating events and adverse outcomes are key events too.\n\nAt the cut-off, HP and SLPI tie at 6 with STAT3. STAT3 is left out only by the alphabetical tie-break.\n\nThe three request parameters weren't IRIs, so the instruction to write IRIs in full didn't apply.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 27.03,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Eight diseases appear both as a health condition on catalogued datasets and as something a compound treats.\n\n| Disease | Datasets | Treating compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **Sources:** The datasets come from the NIAID Data Ecosystem catalogue. The treatment side is the \"compound treats disease\" relation in the SPOKE knowledge graph.\n- **Vocabulary:** The treatment side records diseases as Disease Ontology (DOID) terms. A dataset counted only where the catalogue tags it with that same term. I didn't map across to other vocabularies or include subtypes.\n- **Your choice:** A rare-disease graph in the federation also has a \"drug treats disease\", using a different vocabulary (MONDO). I used the SPOKE relation because it is the one explicitly about compounds. If you meant drugs more broadly, the list would be different.\n- **Check:** Every counted record is typed as a dataset in the catalogue.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

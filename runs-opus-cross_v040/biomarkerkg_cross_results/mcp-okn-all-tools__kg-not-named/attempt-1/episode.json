@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 46.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins: IL6 (P05231, 52 pathways), BCL2 (46), TP53 (45), CXCL8 (21), NEFL (7), SLPI (5), IL1B and SIGLEC1 (4 each), CTSB (3) and SREBF1 (2).\n\n- **Tie at the cutoff:** SREBF1, STAT3 and THBD all have 2 pathways. Sorting alphabetically by gene symbol put SREBF1 in 10th place, so STAT3 and THBD are left out.\n- **What counted as diagnostic:** a protein qualified if a biomarker record links it to a disease with the \"diagnostic for\" relationship. The protein could be measured as above normal, below normal, present or absent. Only 20 proteins met this and were also linked to adverse outcome pathways.\n- **How pathways were counted:** I counted distinct pathways that include a key event targeting the protein. Counting every way a pathway can contain a key event (starting event, outcome event, or listed as part of it) gave exactly the same numbers.\n- **Columns:** gene symbols come from the HGNC identifiers in the pathway data. Accessions are plain UniProt IDs (e.g. P05231), not full web addresses.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

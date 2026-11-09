@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 54.95,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 15 causal genes as a CSV. TRANK1 leads with 68 contrasts, then DYSF (53) and LDLR (49).\n\n1. **Causal genes:** A gene counts only if the rare disease knowledge graph (rdkg) has a variant linked to it that is recorded as causing a disease. Genes linked only as \"associated\" or \"contributing\" were left out.\n2. **Neurological involvement:** A disease qualifies if it has at least one phenotype that is a subtype of \"Abnormality of the nervous system\" (HP:0000707) in the Human Phenotype Ontology. The two count columns are the distinct neurological features and the qualifying diseases per gene.\n3. **Expression:** I joined these genes to the Gene Expression Atlas by NCBI Gene ID. I kept only Homo sapiens studies and expression results with |log2FC| ≥ 2 and adjusted p < 1e-10. Each assay in the Atlas counts as one contrast.\n\nOf the 78 causal genes with neurological diseases, 75 had at least one qualifying contrast.\n\n**Tie at the cutoff:** GATM is 15th only because of the alphabetical tie-break. HNF4A and OTOF also have 26 contrasts and fall just outside the list.\n\n**Symbols:** These are the rdkg gene labels. I didn't check them against another source.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

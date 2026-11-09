@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 24.56,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 87 protein-to-protein pairs in ncipidkg annotated with protein SUMOylation (GO_0016925). Counts range from 21 for PIAS1 → MYC down to 1.\n\n- **How I chose the records:** I took every relationship record whose process type is GO_0016925. I kept only those where both the source and the target are proteins, and named each protein by its label.\n- **Repeated pairs:** Three pairs have two records each: CDKN2A → TP53, CDKN2A → MDM2 and CDKN2A → TP63. In each case both records carry the same evidence count, so each pair appears once with that count, not added together.\n- **Check:** All 90 SUMOylation records in the graph are accounted for (87 pairs plus the 3 repeats). Desumoylation is a separate process type and is not included.\n\nThe table is sorted by evidence count (highest first), then source symbol, then target symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

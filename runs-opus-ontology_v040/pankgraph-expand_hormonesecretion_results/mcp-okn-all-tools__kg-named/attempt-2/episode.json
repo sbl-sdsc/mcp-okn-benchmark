@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 54.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. IL6 and INHBA lead, each in 15 contrasts that pass the cutoff, with largest absolute log2 fold changes of 13.4 and 12.5.\n\nHow I got there:\n- **Process term:** \"hormone secretion\" is GO_0046879, and that full IRI is what appears in the process column for every row.\n- **Islet genes:** I took the islet graph (pankgraph) genes annotated to hormone secretion or any narrower term under it, such as insulin secretion. That gave 21 terms and 71 genes. Genes annotated only to a narrower term are still listed under GO_0046879.\n- **Linking to the expression data:** I matched genes to Expression Atlas records by Ensembl ID, then kept results with an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20.\n- **Human only:** I kept only human studies. Filtering by taxon or by organism name gave the same list.\n- **Contrast count:** this is the number of distinct contrasts per gene that pass the cutoff. Ties are broken alphabetically by symbol.\n\n28 genes passed in total. The cut at 15 falls cleanly, because the 16th gene, CPLX1, appears in only 2 contrasts.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

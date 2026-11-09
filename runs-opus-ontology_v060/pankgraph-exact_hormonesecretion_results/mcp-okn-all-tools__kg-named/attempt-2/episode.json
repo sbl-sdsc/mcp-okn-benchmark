@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 67.07,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Only two genes meet your cutoffs, so the table has two rows instead of 15:\n\ngene_symbol,go_term,contrast_count,max_abs_log2fc\nFFAR4,http://purl.obolibrary.org/obo/GO_0046879,2,7.8\nGLP1R,http://purl.obolibrary.org/obo/GO_0046879,1,7.1\n\nChoices to check:\n- **\"Published\":** I counted every human study in the Gene Expression Atlas. If you only want studies that list a PubMed ID, the result shrinks to FFAR4 alone: 1 contrast, largest absolute log2 fold change 6.7. Neither of GLP1R's or FFAR4's 7+ fold-change contrasts comes from a study with a PubMed ID.\n- **Term:** I used only the exact hormone secretion term (GO_0046879), as you asked, with no sub-processes. In pankgraph, just 5 genes are annotated to it: LTBP4, GHRHR, GLP1R, CREB1 and FFAR4. The other three had no contrasts meeting your thresholds.\n- **\"Islet genes\":** I treated every gene in pankgraph as an islet gene.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

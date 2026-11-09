@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 35.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 processes. There were no ties in the top 10, so the tie-breaking rules weren't needed.\n\n- **Where the data came from:** GCK's process annotations are from pankgraph, the pancreatic-islet graph (gene ENSG00000106633). Of its 37 GO terms, 22 are biological processes; the others are functions and cell locations, which I left out using the GO namespace recorded in ubergraph.\n- **How proteins were counted:** the protein counts are from ProKN. Only the \"involved in\" relation (`biolink:actively_involved_in`) was counted. I read it from the stored annotation records rather than the plain links, because ProKN also stores its \"NOT involved in\" annotations as ordinary links. I dropped those NOT annotations.\n- **Check:** the glucose homeostasis count of 91 matches the figure documented for this join, which says the count is 92 if the NOT annotations aren't removed.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

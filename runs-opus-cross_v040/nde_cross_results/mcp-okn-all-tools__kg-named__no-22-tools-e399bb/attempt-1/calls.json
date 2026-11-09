@@ -1,0 +1,124 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o . FILTER(CONTAINS(STR(?p),\\\"TREAT\\\")) } } GROUP BY ?p\"}",
+      "duration_s": 60.477,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"SPARQL query stopped by the endpoint after 60s (Operation timed out). The query scanned too much. Common causes and fixes: (1) an all-variable triple `?s ?p ?o` constrained only by a string FILTER (CONTAINS/REGEX/LCASE(STR(..))) reads the whole graph, so bind the value exactly instead, e.g. `?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"autoimmune disease\\\"@en`; (2) looking up an ontology term by label in <redacted>: use `lookup_term(label)`; (3) hunting for a predicate by name: use `get_schema(kg, match='term')`, which reads metadata instantly; (4) a COUNT/GROUP BY over a whole large graph: scope it to one class or add a LIMIT in a subquery.\"}",
+      "result_chars": 659,
+      "redacted": [
+        "ubergraph"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?o } } LIMIT 5\"}",
+      "duration_s": 0.376,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"s\",\"o\"],\"data\":[[\"http://identifiers.org/chembl.compound/CHEMBL2108232\",\"http://purl.obolibrary.org/obo/DOID_8741\"],[\"http://identifiers.org/chembl.compound/CHEMBL2108232\",\"http://purl.obolibrary.org/obo/DOID_8893\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BASFCYQUMIYNBI-UHFFFAOYSA-N\",\"http://purl.obolibrary.org/obo/DOID_1612\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BASFCYQUMIYNBI-UHFFFAOYSA-N\",\"http://purl.obolibrary.org/obo/DOID_3459\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BASFCYQUMIYNBI-UHFFFAOYSA-N\",\"http://purl.obolibrary.org/obo/DOID_5041\"]],\"count\":5}",
+      "result_chars": 600,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?ns (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?o } BIND(REPLACE(STR(?o),\\\"[0-9]+$\\\",\\\"\\\") AS ?ns) } GROUP BY ?ns\"}",
+      "duration_s": 0.428,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"ns\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_\",163]],\"count\":1}",
+      "result_chars": 86,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX schema: <http://schema.org/>\\nSELECT ?ns (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s schema:healthCondition ?o } BIND(IF(isIRI(?o),REPLACE(STR(?o),\\\"[0-9]+$\\\",\\\"\\\"),\\\"literal\\\") AS ?ns) } GROUP BY ?ns\"}",
+      "duration_s": 1.126,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\"columns\":[\"ns\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_\",5426],[\"http://purl.obolibrary.org/obo/HP_\",5093],[\"http://purl.obolibrary.org/obo/MONDO_\",207838],[\"http://purl.obolibrary.org/obo/NCIT_C\",32254]],\"count\":4}",
+      "result_chars": 228,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX schema: <http://schema.org/>\\nSELECT ?t (COUNT(DISTINCT ?s) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?s schema:healthCondition ?o . FILTER(STRSTARTS(STR(?o),\\\"http://purl.obolibrary.org/obo/DOID_\\\")) ?s a ?t } } GROUP BY ?t\"}",
+      "duration_s": 0.646,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"t\",\"n\"],\"data\":[[\"http://schema.org/Dataset\",5315]],\"count\":1}",
+      "result_chars": 75,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX schema: <http://schema.org/>\\nSELECT ?disease (SAMPLE(?lbl) AS ?name) (COUNT(DISTINCT ?ds) AS ?datasets) (COUNT(DISTINCT ?c) AS ?compounds) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?disease . OPTIONAL { ?disease rdfs:label ?lbl } }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds schema:healthCondition ?disease . ?ds a schema:Dataset }\\n} GROUP BY ?disease ORDER BY DESC(?datasets) DESC(?compounds) ?name\"}",
+      "duration_s": 1.086,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"disease\",\"name\",\"datasets\",\"compounds\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_4159\",\"skin cancer\",129,2],[\"http://purl.obolibrary.org/obo/DOID_1612\",\"breast cancer\",79,8],[\"http://purl.obolibrary.org/obo/DOID_6543\",\"acne\",7,4],[\"http://purl.obolibrary.org/obo/DOID_1319\",\"brain cancer\",6,2],[\"http://purl.obolibrary.org/obo/DOID_3312\",\"bipolar disorder\",2,4],[\"http://purl.obolibrary.org/obo/DOID_4362\",\"cervical cancer\",1,2],[\"http://purl.obolibrary.org/obo/DOID_5419\",\"schizophrenia\",1,2],[\"http://purl.obolibrary.org/obo/DOID_11054\",\"urinary bladder cancer\",1,2]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 624,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "532 chars of CSV",
+      "duration_s": 0.002,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 6,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 6,
+    "queries_ok": 6,
+    "queries_errored": 0,
+    "queries_introspective": 2,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 1
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 64.141,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 35.37,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with 40 rows, one per biomarker-and-specimen pair, sorted by specimen name, then biomarker name, then biomarker IRI.\n\nIn biomarkerkg, I matched biomarkers linked by the \"diagnostic for\" relationship to \"cirrhosis of liver\" (MONDO_0005155). I kept only those with a named anatomical sample source; that relationship excludes the risk, prognosis and ongoing-status ones. I used the exact cirrhosis term only, so related conditions like general liver disorder are not included.\n\n- **Specimens:** blood serum and blood plasma account for most rows. The rest are amniotic, ascitic, cerebrospinal, peritoneal, pleural and synovial fluid, plus urine, semen and a generic \"bodily fluid\".\n- **Biomarker names:** many come from the graph with a \"[biomarker_term_in_review]\" tag, and I left them as they appear. One, BB2728-3, is named only \"Decreased [biomarker_term_in_review]\", so its name doesn't say what is measured.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 35.23,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene leads with 5,059 distinct locations, then ammonia (4,763) and naphthalene (4,256). The rest of the list is trichloroethylene, tetrachloroethylene, ethylene glycol, phenol, formaldehyde, vinyl chloride and chloroform (3,651). There were no ties in location count, so the name and identifier tie-breakers weren't needed.\n\n- **Sources:** detections and location counts come from SPOKE-OKN, a biomedical and environmental health graph that records where each chemical was found. The compound catalogue is ProKN's ChEMBL compound set, which also supplies the molecular weights.\n- **Structure match:** the two are joined on InChIKey, a standard hashed chemical-structure identifier, and that is the identifier column in the file. 143 SPOKE-OKN chemicals have a matching InChIKey in ProKN, and the top 10 come from that set.\n- **Coverage:** a broader matching route goes through a separate cross-reference graph (Babel) and reaches 278 chemicals. I didn't use it, because it matches on other database IDs as well as structure. Chemicals that only link that way aren't ranked here.\n- **Locations:** these are counted as distinct places of any kind (cities, ZIP codes, counties, states and so on), without separating them by level.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 42.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top-10 table. TP53 (P04637) is far ahead with 1,363 distinct variants; the next is INSR (P06213) with 82, and the list ends with ATR at 21.\n\n**How it was built:**\n- **Signaling relationships:** I took statements in the NCI-PID signaling graph tagged with protein ubiquitination (GO:0016567) where both ends are proteins. Every protein on either side counts as a participant.\n- **Variants:** I counted distinct natural sequence variants in the ProKN protein graph, recorded only against the participant's own accession. I didn't follow aliases to other accessions.\n\n**Things you should know:**\n- **Tie at the cutoff:** ATR and TGFBR1 both have 21 variants. ATR takes the 10th spot only because the alphabetical tie-break puts it first, so TGFBR1 is left out.\n- **Proteins left out by design:** many participants are recorded under secondary or TrEMBL accessions and have no variants under that accession, even where their canonical entry has many. For example, SHC1 and PTK2 appear only under TrEMBL accessions, and their canonical entries never appear in the graph. They are excluded, as you asked.\n- **Discarded first attempt:** my first query was scoped wrongly and counted proteins from all signaling statements, not just ubiquitination ones. I re-ran it correctly, and the submitted table comes from the corrected query.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

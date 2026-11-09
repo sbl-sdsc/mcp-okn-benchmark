@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 40.55,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row, because no condition meets both requirements.\n\n- **Research datasets (nde):** \"cardiovascular disease\" maps exactly to http://purl.obolibrary.org/obo/MONDO_0004995 (\"cardiovascular disorder\"). nde has 447 distinct datasets tagged with it.\n- **EHR associations (oard-kg):** that IRI doesn't appear anywhere in oard-kg, either as subject or as object. oard-kg writes MONDO IRIs in the same form, so this is a real absence, not a formatting mismatch. Its condition records cover specific diseases, not the broad cardiovascular category.\n\nI left out the HP term \"Abnormality of the cardiovascular system\" (HP_0001626). It only matches your wording as a related synonym, and it's a phenotype rather than a condition. You get rows only if you allow cardiovascular subtypes, which you asked me not to do.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

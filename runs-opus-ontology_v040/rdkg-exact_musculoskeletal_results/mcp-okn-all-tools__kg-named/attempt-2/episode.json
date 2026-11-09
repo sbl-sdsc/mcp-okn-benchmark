@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 58.33,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 15 diseases: mucopolysaccharidosis type 1 is first with 124 distinct phenotypic features, and juvenile dermatomyositis is 15th with 45. Overall, 33 musculoskeletal disorders have both recorded phenotypes and at least one curated biomarker.\n\nHow the list was built:\n- **Musculoskeletal disorder:** I used MONDO's \"musculoskeletal system disease\" term (http://purl.obolibrary.org/obo/MONDO_0002081). A disease counts if the rare-disease graph (rdkg) itself records it as a subclass of that term. I didn't add any subtypes or related terms.\n- **This still reaches deeper descendants:** rdkg already stores every ancestor of a disease, not just its direct parent. So \"exactly as given\" still picks up diseases several levels down, such as mucopolysaccharidosis type 1. It also brings in diseases you might not think of as musculoskeletal, like acquired polycythemia vera (13th) and AL amyloidosis (12th), because MONDO files them under that branch. Limiting the list to direct children would need a different source and would give a different list.\n- **Phenotype count:** this is the number of distinct phenotypic features rdkg links from each disease. Mode of inheritance and age of onset are recorded separately and aren't included.\n- **Biomarker:** a disease qualifies if the biomarker graph (biomarkerkg) has at least one biomarker that is diagnostic for it, prognostic for it, indicates risk of developing it, or monitors its status. The two graphs were matched on the MONDO disease IDs.\n- **Ties:** there were two, at 67 and at 61 features. In each pair, the disease with the lower IRI comes first, as you asked.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

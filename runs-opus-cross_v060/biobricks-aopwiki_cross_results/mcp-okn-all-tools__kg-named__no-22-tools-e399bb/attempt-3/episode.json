@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 114.8,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. VIM is first with 37 assays, followed by ZEB1 (35) and SNAI1 and TWIST1 (34 each).\n\n- **Genes:** the key event \"Epithelial Mesenchymal Transition\" (key event 1457) names 27 human genes, and 24 of them have at least one qualifying assay. ATL1 also matched a plant (Arabidopsis) gene with the same symbol; I kept only the human one.\n- **Assays:** an assay counts if its first group is listed as \"Space Flight\" and its second as \"Ground Control\" (plus 2 smaller groups). Assays can list more than one value for each group, so this condition only needs the value to be present, not to be the sole value.\n- **\"Ground control\" spelling:** I also tried allowing the lower-case variant. It added no assays for these genes.\n- **Orthologs:** only assays that report the human gene itself are counted. Assays reporting only a mouse or other ortholog are excluded.\n- **P-value:** the adjusted p-value had to be 0.05 or lower.\n\nTies (SNAI1/TWIST1, CYP1B1/FGFR1, MET/RHOB) are broken alphabetically. The genes just below the cut are EPHB2 with 25, then ATL1 and FOXC2 with 24 each.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

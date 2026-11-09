@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 30.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. TP53 leads with 1,363 variants, far ahead of INSR (82) and PIK3CA (51).\n\n- **How I picked the proteins:** I took the curated \"directly regulates\" relationships in the signaling graph that are tagged with protein ubiquitination. Each protein appearing on either side counts.\n- **How I counted variants:** I counted the distinct natural sequence variants recorded in prokn under the protein's own accession only. I did not follow accession aliases, so a protein whose variants sit under a different, canonical accession gets nothing for them.\n- **Narrow vs. broad reading of \"protein-to-protein\":** I first required both sides of the relationship to be proteins. Letting the other side be anything gave the same top 10 with the same counts, so that choice doesn't affect the answer.\n- **Tie at 10th place:** ATR and TGFBR1 both have 21 variants. ATR made the list because it comes first alphabetically; TGFBR1 is 11th.\n\n| Protein | Variants |\n|---|---|\n| TP53 | 1,363 |\n| INSR | 82 |\n| PIK3CA | 51 |\n| IL2RG | 36 |\n| TERT | 36 |\n| CD40LG | 35 |\n| MTOR | 31 |\n| WAS | 31 |\n| INS | 27 |\n| ATR | 21 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

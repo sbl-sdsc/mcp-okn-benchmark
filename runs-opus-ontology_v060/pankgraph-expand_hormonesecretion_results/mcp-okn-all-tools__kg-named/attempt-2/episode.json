@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 53.24,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. IL6 and INHBA come first, each in 15 contrasts that pass the cutoffs, with largest absolute log2 fold changes of 13.4 and 12.5.\n\n- **Process term:** hormone secretion, http://purl.obolibrary.org/obo/GO_0046879. I counted genes annotated to it in pankgraph and to any of its more specific child terms, such as insulin secretion (GO:0030073). That gave 71 genes. Only 5 annotations in pankgraph use hormone secretion itself, so leaving out the child terms would have missed most of them.\n- **Matching the two graphs:** I matched pankgraph's Ensembl gene IDs to the gene IDs in the Expression Atlas. This picks up both forms of the Atlas gene records. Most of the fold-change data sits on the NCBI-ID form, which a direct match would miss.\n- **Filters:** absolute log2 fold change of at least 6, adjusted p-value below 1e-20, and only studies tagged as human. Removing the human-only filter gives exactly the same results.\n- **\"Published\":** I didn't require a PubMed ID, so studies without one are included.\n- **Counting and ties:** a contrast is one comparison within a study, counted once per gene. Ties are broken alphabetically by gene symbol. Four genes tie at 3 contrasts (GAL, GATA3, HNF1A, TBX3), and they end the list exactly at position 15. 28 genes passed the filters in total.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 22.1,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 shared structures.\n\n| Structure IRI | Repository assay count | Collection assay count |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Repository (spoke-genelab):** I counted every assay linked to the structure through its \"assay investigated anatomy\" link. I didn't filter on flown versus control, so ground, vivarium and basal control assays are included. Cell types are left out because they sit on a separate link.\n- **Collection (gene-expression-atlas-okn):** I counted only records typed as assays and carrying the structure as an attribute, so studies with the same attribute are excluded.\n\nThe two sources share 27 structures, which matches the precomputed count for this join. There was no tie at the cut-off (144 for 10th place against 126 for 11th), so the tie-break rule wasn't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

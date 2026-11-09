@@ -1,0 +1,124 @@
+{
+  "calls": [
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"rdkg\"}",
+      "duration_s": 0.047,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"rdkg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"label\",\"description\",\"instances\"],\"data\":[[\"owl:ObjectProperty\",\"ObjectProperty\",\"The class of object properties. (source: OWL)\",7],[\"owl:Ontology\",\"Ontology\",\"The class of ontologies. (source: OWL)\",1],[\"biolink:AnatomicalEntity\",\"Anatomical Entity\",\"An anatomical structure or body part.\",96],[\"biolink:BiologicalProcess\",\"Biological Process\",\"A biological process.\",153],[\"biolink:ChemicalEntity\",\"Chemical Entity\",\"A chemical substance or entity.\",21],[\"biolink:ChemicalExposure\",\"Chemical Exposure\",\"An exposure to a chemical, represented as a risk or contributing factor for disease.\",474],[\"biolink:Disease\",\"Disease\",\"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",26106],[\"biolink:Drug\",\"Drug\",\"A drug or pharmaceutical agent used to treat disease.\",16875],[\"biolink:ExposureEvent\",\"Exposure Event\",\"An exposure event associated with disease.\",14],[\"biolink:Gene\",\"Gene\",\"A gene associated with disease, identified by its NCBI Gene identifier.\",9326],[\"biolink:PhenotypicFeature\",\"Phenotypic Feature\",\"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",11709],[\"biolink:SequenceVariant\",\"Sequence Variant\",\"A genomic sequence variant.\",7367],[\"biolink:Treatment\",\"Treatment\",\"A treatment or therapeutic intervention.\",227]],\"count\":13},\"predicates\":{\"columns\":[\"uri\",\"label\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#comment\",\"comment\",\"A descriptive comment or definition for an entity.\",\"owl:ObjectProperty\",\"xsd:string\",false,\"direct\",8,\"Ontology → string (1)\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"label\",\"A human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65009,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +8 more\"],[\"owl:versionInfo\",\"versionInfo\",\"Version information for the knowledge graph.\",\"owl:Ontology\",\"xsd:string\",false,\"direct\",1,\"\"],[\"http://www.w3.org/2004/02/skos/core#prefLabel\",\"prefLabel\",\"The preferred human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65001,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +6 more\"],[\"biolink:category\",\"category\",\"The Biolink category assigned to an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:id\",\"id\",\"The compact identifier (CURIE) of an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:contributes_to\",\"Contributes To\",\"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\"biolink:ChemicalExposure\",\"biolink:Disease\",false,\"direct\",4622,\"Disease → ChemicalExposure (2,304); Disease → Gene (14)\"],[\"biolink:associated_with\",\"Associated With\",\"A general association between a disease and a related entity such as a treatment.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",14,\"\"],[\"biolink:contraindicated_for\",\"Contraindicated For\",\"Indicates a drug or treatment that is contraindicated for a disease.\",\"biolink:Disease\",\"biolink:Drug\",false,\"direct\",61351,\"Drug → Disease (30,674); Treatment → Disease (3)\"],[\"biolink:disease_has_location\",\"Disease Has Location\",\"Relates a disease to the anatomical structure or biological process where it manifests.\",\"biolink:Disease\",\"biolink:AnatomicalEntity\",false,\"direct\",67,\"Disease → BiologicalProcess (2)\"],[\"biolink:gene_associated_with_condition\",\"Gene Associated With Condition\",\"Relates a gene to a disease condition.\",\"biolink:Disease\",\"biolink:BiologicalProcess\",false,\"direct\",32,\"Disease → Gene (14); Disease → AnatomicalEntity (3); Disease → ChemicalEntity (1)\"],[\"biolink:genetic_association\",\"Genetic Association\",\"A genetic association between a disease and a gene.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",546,\"\"],[\"biolink:has_mode_of_inheritance\",\"Has Mode Of Inheritance\",\"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",5216,\"\"],[\"biolink:has_onset\",\"Has Onset\",\"Relates a disease to its age or type of onset.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",11548,\"\"],[\"biolink:has_phenotype\",\"Has Phenotype\",\"Relates a disease to its associated phenotypes.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",480109,\"PhenotypicFeature → Disease (151,304); Disease → Disease (52)\"],[\"biolink:prevented_by\",\"Prevented By\",\"Relates a disease to a treatment that prevents it.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",74,\"\"],[\"biolink:related_to\",\"Related To\",\"A general association between entities.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",225579,\"Gene → Disease (80,335); Disease → Disease (64,584); Disease → BiologicalProcess (150); +3 more\"],[\"biolink:subclass_of\",\"Subclass Of\",\"Indicates a hierarchical relationship between diseases.\",\"biolink:Disease\",\"biolink:Disease\",false,\"direct\",142047,\"\"],[\"biolink:treats\",\"Treats\",\"Relates a drug to the disease it treats.\",\"biolink:Drug\",\"biolink:Disease\",false,\"direct\",39043,\"Treatment → Disease (455)\"],[\"biolink:causes_condition\",\"Causes Condition\",\"Relates a variant to the disease it causes.\",\"biolink:SequenceVariant\",\"biolink:Disease\",false,\"direct\",7971,\"\"],[\"biolink:has_gene\",\"Has Gene\",\"Relates a variant to its gene.\",\"biolink:SequenceVariant\",\"biolink:Gene\",false,\"direct\",7397,\"\"]],\"count\":21},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"label\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('rdkg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('rdkg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\"}",
+      "result_chars": 6380,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?l ?id WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?p a biolink:PhenotypicFeature ; rdfs:label ?l . OPTIONAL{?p biolink:id ?id} FILTER(LCASE(STR(?l)) IN (\\\"mitochondrial inheritance\\\",\\\"sensorineural hearing impairment\\\")) } }\"}",
+      "duration_s": 1.369,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\"columns\":[\"p\",\"l\",\"id\"],\"data\":[[\"http://purl.obolibrary.org/obo/HP_0000407\",\"Sensorineural hearing impairment\",\"HP:0000407\"],[\"http://purl.obolibrary.org/obo/HP_0001427\",\"Mitochondrial inheritance\",\"HP:0001427\"]],\"count\":2,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 262,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?pred ?dir (COUNT(DISTINCT ?d) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { VALUES ?t {<http://purl.obolibrary.org/obo/HP_0001427> <http://purl.obolibrary.org/obo/HP_0000407>} { ?d ?pred ?t . BIND(\\\"fwd\\\" AS ?dir) } UNION { ?t ?pred ?d . ?d a biolink:Disease . BIND(\\\"rev\\\" AS ?dir) } } } GROUP BY ?pred ?dir\"}",
+      "duration_s": 0.018,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"Not run: QLever evaluates each UNION branch on its own before joining it to the rest of the query, so what binds ?t outside it does not reach inside, and `?d ?pred ?t` there would read every triple in the store (QLever fails with \\\"Tried to allocate 235 GB\\\", times out, or takes minutes). Repeat the anchor inside the UNION branch: `{ VALUES ?u {…} ?u ?p ?o } UNION { VALUES ?u {…} ?o ?p ?u }`, or `{ ?u a <Class> . ?u ?p ?o } UNION { ?u a <Class> . ?o ?p ?u }`; or run each direction as its own query. (`allow_scan=True` sends it anyway.)\"}",
+      "result_chars": 552,
+      "redacted": [],
+      "soft_error": "Not run: QLever evaluates each UNION branch on its own before joining it to the rest of the query, so what binds ?t outside it does not reach inside, and `?d ?pred ?t` there would read every triple in the store (QLever fails with \\\"Tried to allocate 235 GB\\\", times out, or takes minutes). Repeat the anchor inside the UNION branch: `{ VALUES ?u {…} ?u ?p ?o } UNION { VALUES ?u {…} ?o ?p ?u }`, or `{ ?u a <Class> . ?u ?p ?o } UNION { ?u a <Class> . ?o ?p ?u }`; or run each direction as its own query. (`allow_scan=True` sends it anyway.)"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?t ?pred ?dir (COUNT(DISTINCT ?d) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { { VALUES ?t {<http://purl.obolibrary.org/obo/HP_0001427> <http://purl.obolibrary.org/obo/HP_0000407>} ?d ?pred ?t . BIND(\\\"fwd\\\" AS ?dir) } UNION { VALUES ?t {<http://purl.obolibrary.org/obo/HP_0001427> <http://purl.obolibrary.org/obo/HP_0000407>} ?t ?pred ?d . ?d a biolink:Disease . BIND(\\\"rev\\\" AS ?dir) } } } GROUP BY ?t ?pred ?dir\"}",
+      "duration_s": 0.841,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\"columns\":[\"t\",\"pred\",\"dir\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/HP_0001427\",\"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",\"fwd\",39],[\"http://purl.obolibrary.org/obo/HP_0000407\",\"https://w3id.org/biolink/vocab/has_phenotype\",\"fwd\",846],[\"http://purl.obolibrary.org/obo/HP_0001427\",\"https://w3id.org/biolink/vocab/has_phenotype\",\"fwd\",41],[\"http://purl.obolibrary.org/obo/HP_0001427\",\"https://w3id.org/biolink/vocab/has_phenotype\",\"rev\",26]],\"count\":4,\"prefixes_added\":[\"biolink\"]}",
+      "result_chars": 501,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?name (COUNT(DISTINCT ?p) AS ?n) (SAMPLE(?viaMoi) AS ?moi) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { \\n ?d a biolink:Disease ; biolink:has_phenotype <http://purl.obolibrary.org/obo/HP_0000407> .\\n { ?d biolink:has_mode_of_inheritance <http://purl.obolibrary.org/obo/HP_0001427> . BIND(1 AS ?viaMoi) } UNION { ?d biolink:has_phenotype <http://purl.obolibrary.org/obo/HP_0001427> . FILTER NOT EXISTS { ?d biolink:has_mode_of_inheritance <http://purl.obolibrary.org/obo/HP_0001427> } BIND(0 AS ?viaMoi) }\\n ?d rdfs:label ?name ; biolink:has_phenotype ?p . ?p a biolink:PhenotypicFeature .\\n} } GROUP BY ?d ?name ORDER BY DESC(?n) ?name ?d\"}",
+      "duration_s": 0.42,
+      "ok": true,
+      "error": null,
+      "row_count": 22,
+      "result": "{\"columns\":[\"d\",\"name\",\"n\",\"moi\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0100133\",\"mitochondrial complex I deficiency\",254,1],[\"http://purl.obolibrary.org/obo/MONDO_0015448\",\"mitochondrial complex III deficiency\",203,1],[\"http://purl.obolibrary.org/obo/MONDO_0009068\",\"cytochrome-c oxidase deficiency disease\",201,1],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\",\"retinitis pigmentosa\",176,1],[\"http://purl.obolibrary.org/obo/MONDO_0015470\",\"familial isolated dilated cardiomyopathy\",123,1],[\"http://purl.obolibrary.org/obo/MONDO_0009723\",\"Leigh syndrome\",117,1],[\"http://purl.obolibrary.org/obo/MONDO_0010789\",\"MELAS syndrome\",103,1],[\"https://rdaccelerate.org/resource/MONDO_GROUPED_11502_9101_18105\",\"Wolfram syndrome\",72,0],[\"http://purl.obolibrary.org/obo/MONDO_0100224\",\"mitochondrial complex I deficiency, nuclear type 1\",68,0],[\"http://purl.obolibrary.org/obo/MONDO_0012791\",\"mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria\",59,1],[\"http://purl.obolibrary.org/obo/MONDO_0016814\",\"maternally-inherited Leigh syndrome\",57,1],[\"http://purl.obolibrary.org/obo/MONDO_0010773\",\"mitochondrial myopathy with diabetes\",51,1],[\"http://purl.obolibrary.org/obo/MONDO_0700250\",\"mitochondrial complex IV deficiency, nuclear type 1\",44,0],[\"http://purl.obolibrary.org/obo/MONDO_0010787\",\"Kearns-Sayre syndrome\",43,1],[\"http://purl.obolibrary.org/obo/MONDO_0011038\",\"cerebellar ataxia-areflexia-pes cavus-optic atrophy-sensorineural hearing loss syndrome\",42,1],[\"http://purl.obolibrary.org/obo/MONDO_0010785\",\"maternally-inherited diabetes and deafness\",31,0],[\"http://purl.obolibrary.org/obo/MONDO_0015283\",\"maternally-inherited cardiomyopathy and hearing loss\",30,1],[\"http://purl.obolibrary.org/obo/MONDO_0010790\",\"MERRF syndrome\",18,1],[\"http://purl.obolibrary.org/obo/MONDO_0010800\",\"Wolfram syndrome, mitochondrial form\",18,0],[\"http://purl.obolibrary.org/obo/MONDO_0010779\",\"mitochondrial non-syndromic sensorineural hearing loss\",12,1],[\"http://purl.obolibrary.org/obo/MONDO_0007852\",\"palmoplantar keratoderma-deafness syndrome\",6,1],[\"http://purl.obolibrary.org/obo/MONDO_0009090\",\"hearing loss, sensorineural, autosomal-mitochondrial type\",5,0]],\"count\":22,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 2274,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?name (COUNT(DISTINCT ?p) AS ?phenotype_count) ?d WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { \\n ?d a biolink:Disease ; biolink:has_mode_of_inheritance <http://purl.obolibrary.org/obo/HP_0001427> ; biolink:has_phenotype <http://purl.obolibrary.org/obo/HP_0000407> .\\n ?d rdfs:label ?name ; biolink:has_phenotype ?p . ?p a biolink:PhenotypicFeature .\\n} } GROUP BY ?d ?name ORDER BY DESC(?phenotype_count) ?name ?d LIMIT 10\"}",
+      "duration_s": 0.29,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"name\",\"phenotype_count\",\"d\"],\"data\":[[\"mitochondrial complex I deficiency\",254,\"http://purl.obolibrary.org/obo/MONDO_0100133\"],[\"mitochondrial complex III deficiency\",203,\"http://purl.obolibrary.org/obo/MONDO_0015448\"],[\"cytochrome-c oxidase deficiency disease\",201,\"http://purl.obolibrary.org/obo/MONDO_0009068\"],[\"retinitis pigmentosa\",176,\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\"],[\"familial isolated dilated cardiomyopathy\",123,\"http://purl.obolibrary.org/obo/MONDO_0015470\"],[\"Leigh syndrome\",117,\"http://purl.obolibrary.org/obo/MONDO_0009723\"],[\"MELAS syndrome\",103,\"http://purl.obolibrary.org/obo/MONDO_0010789\"],[\"mitochondrial DNA depletion syndrome, encephalomyopathic form with methylmalonic aciduria\",59,\"http://purl.obolibrary.org/obo/MONDO_0012791\"],[\"maternally-inherited Leigh syndrome\",57,\"http://purl.obolibrary.org/obo/MONDO_0016814\"],[\"mitochondrial myopathy with diabetes\",51,\"http://purl.obolibrary.org/obo/MONDO_0010773\"]],\"count\":10,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 1038,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "923 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_schema": 1,
+      "sparql_query": 5,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 5,
+    "queries_ok": 5,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 1
+    },
+    "server_time_s": 2.986,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

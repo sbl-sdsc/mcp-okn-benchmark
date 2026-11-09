@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 63.16,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. INHBA ranks first with a log2 fold change of 4.9. Ties are broken alphabetically by symbol and then by gene IRI, and there's no tie at the cutoff: the next genes down are at 3.0.\n\nHow I matched the two sources:\n- **Study results:** E-MTAB-5477 has one comparison in the expression atlas, P-bodies versus the pre-sorted fraction in HEK293 cells. I kept its results with an adjusted p-value of 0.05 or lower. Each result points at an NCBI gene IRI, which is the IRI given in the CSV.\n- **Beta-cell direction:** pankgraph records \"Upregulated in T1D\" or \"Downregulated in T1D\" on genes expressed in type B pancreatic cells (CL_0000169). I joined the two graphs on the Ensembl ID that the atlas stores for each gene, not on the gene symbol.\n\nIn total, 623 matched rows met the cutoff and had a recorded direction.\n\n- **Mismatched label on a gene record:** NCBI gene 152926 carries the symbol PPM1K in the atlas, and pankgraph agrees. It isn't in the top 10, so the CSV isn't affected.\n- **Repeated rows lower down:** some genes have more than one symbol (for example KIAA1551 and RESF1), so they appear twice below the top 10. None of the top 10 genes had this.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

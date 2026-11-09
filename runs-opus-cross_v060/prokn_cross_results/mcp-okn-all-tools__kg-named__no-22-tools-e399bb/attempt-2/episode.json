@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 126.39,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV of the top 10 chemicals; the most widely detected is Toluene, at 5,059 locations.\n\n- **Detections:** these come from the spoke-okn graph, which records chemicals found at locations. Its chemicals are identified by InChIKey, a standard code derived from a chemical's structure.\n- **Catalogue:** this is the ChEMBL compound set in the prokn graph. I matched chemicals on the same InChIKey, which is the shared identifier in the output.\n- **Molecular weight:** this comes from the prokn property `http://purl.obolibrary.org/obo/MI_2025`. I took that property to be molecular weight because its values fit (17.03 for ammonia, 92.14 for toluene), but the graph doesn't label it that way.\n- **Not in the top 10:** Manganese, Lead and Nickel were detected at more locations than Toluene. Most metals in the catalogue did match (Lithium and Selenium rank just outside the top 10), but these three didn't.\n\nThe 10 chemicals are Toluene, Ammonia, Naphthalene, Trichloroethylene, Tetrachloroethylene, Ethylene Glycol, Phenol, Formaldehyde, Vinyl Chloride and Chloroform.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 87.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. INHBA is first by a wide margin (log2 fold change 4.9). Next come JADE1 and ZNF608 (3.4), then HIVEP1, PNN and RNF6 (3.3), CTTNBP2NL and MAML2 (3.2), and ONECUT2 and ZC3H12C (3.1). Seven of the ten are recorded as upregulated in type 1 diabetes in beta cells. PNN, RNF6 and MAML2 are recorded as downregulated.\n\nHow I got there:\n- **The study:** E-MTAB-5477 is an RNA-seq study of P-bodies purified from HEK293 cells. It has one comparison, sorted P-bodies against the unsorted fraction. The fold changes describe enrichment in P-bodies, not diabetes. The diabetes link comes only from pankgraph.\n- **The beta-cell direction:** this comes from pankgraph's gene-expression records for pancreatic beta cells (CL_0000169), where each gene is marked \"Upregulated in T1D\" or \"Downregulated in T1D\".\n- **The join:** genes were matched on their Ensembl ID. The gene IRI in the output is the one the study's results point at, which here is always an NCBI Gene IRI.\n- **Size of the match:** 623 study results had an adjusted p-value at or below 0.05 and a beta-cell direction in pankgraph.\n- **Ties:** the 10th-place cut falls cleanly. Both genes at 3.1 are in, and the next value is 3.0.\n\nSome genes in the wider list appear twice under old and new symbols that share one IRI, such as KIAA1551 and RESF1. None of those reach the top 10, so I didn't remove the duplicates.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

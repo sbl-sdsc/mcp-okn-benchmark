@@ -1,0 +1,137 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"oard-kg\"}",
+      "duration_s": 0.012,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"status\":\"verified\",\"verified_on\":\"2026-11-04\",\"joins\":[{\"id\":\"A4-mondo\",\"left_kg\":\"nde\",\"left_predicate\":\"http://schema.org/healthCondition\",\"left_role\":\"object\",\"right_kg\":\"oard-kg\",\"right_predicate\":\"https://w3id.org/biolink/vocab/object\",\"right_role\":\"object\",\"shared_key\":\"MONDO\",\"key_namespace\":\"http://purl.obolibrary.org/obo/MONDO_\",\"bridge_kg\":null,\"verified_count\":889,\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\"skeleton_verified\":true,\"methodology_note\":\"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 713, now 889).\",\"domain\":\"Disease & phenotype\"}]}",
+      "result_chars": 1148,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "lookup_term",
+      "args": "{\"label\": \"cardiovascular disease\"}",
+      "duration_s": 0.626,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"columns\":[\"term\",\"label\",\"matched_on\",\"matched_text\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0004995\",\"cardiovascular disorder\",\"exact_synonym\",\"cardiovascular disease\"],[\"http://purl.obolibrary.org/obo/NCIT_C2931\",\"Cardiovascular Disorder\",\"exact_synonym\",\"Cardiovascular Disease\"],[\"http://purl.obolibrary.org/obo/HP_0001626\",\"Abnormality of the cardiovascular system\",\"related_synonym\",\"Cardiovascular disease\"]],\"count\":3}",
+      "result_chars": 436,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?cond (SAMPLE(?lbl) AS ?name) (COUNT(DISTINCT ?s) AS ?n_datasets) WHERE {\\n  VALUES ?cond { <http://purl.obolibrary.org/obo/MONDO_0004995> }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?cond . OPTIONAL { ?cond <http://schema.org/name> ?nn } }\\n  FILTER EXISTS { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?cond } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?cond } } }\\n  OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?cond rdfs:label ?l2 } }\\n  BIND(COALESCE(?l2, ?nn) AS ?lbl)\\n} GROUP BY ?cond\"}",
+      "duration_s": 2.176,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"cond\",\"name\",\"n_datasets\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No branch of the UNION matches in oard-kg: `?x <https://w3id.org/biolink/vocab/object> <http://purl.obolibrary.org/obo/MONDO_0004995>` / `?xs <https://w3id.org/biolink/vocab/subject> <http://purl.obolibrary.org/obo/MONDO_0004995>`.\",\"<http://purl.obolibrary.org/obo/MONDO_0004995> occurs nowhere in oard-kg: that graph may write this id in another namespace or form (see get_join_strategy's iri_normalization, or probe_namespaces).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\",\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 757,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> <http://purl.obolibrary.org/obo/MONDO_0004995> . }\\n}\"}",
+      "duration_s": 0.11,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"n\"],\"data\":[[447]],\"count\":1}",
+      "result_chars": 42,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { <http://purl.obolibrary.org/obo/MONDO_0004995> ?p ?o } UNION { ?o ?p \\\"MONDO:0004995\\\" } }\\n} LIMIT 10\"}",
+      "duration_s": 0.802,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No branch of the UNION matches in oard-kg: `<http://purl.obolibrary.org/obo/MONDO_0004995> ?p ?o` / `?o ?p \\\"MONDO:0004995\\\"`.\",\"<http://purl.obolibrary.org/obo/MONDO_0004995> occurs nowhere in oard-kg: that graph may write this id in another namespace or form (see get_join_strategy's iri_normalization, or probe_namespaces).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 607,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?x <https://w3id.org/biolink/vocab/object> ?o . FILTER(CONTAINS(STR(?o),\\\"0004995\\\")) }\\n} LIMIT 5\"}",
+      "duration_s": 3.504,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"o\"],\"data\":[],\"count\":0,\"diagnosis\":[\"Without the FILTERs every pattern matches, so a FILTER (or NOT EXISTS / MINUS / HAVING) removes the rows: check its value forms and that it sits where its variables are bound.\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 452,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?o WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?x <https://w3id.org/biolink/vocab/subject> ?o . FILTER(CONTAINS(STR(?o),\\\"0004995\\\")) }\\n} LIMIT 5\"}",
+      "duration_s": 3.523,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"o\"],\"data\":[],\"count\":0,\"diagnosis\":[\"Without the FILTERs every pattern matches, so a FILTER (or NOT EXISTS / MINUS / HAVING) removes the rows: check its value forms and that it sits where its variables are bound.\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 452,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "40 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "lookup_term",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "lookup_term": 1,
+      "sparql_query": 5,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "lookup_term",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 5,
+    "queries_ok": 5,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 10.754,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

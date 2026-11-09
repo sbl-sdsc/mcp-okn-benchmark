@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 34.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK. Carbohydrate metabolic process leads with 173 proteins, followed by glucose homeostasis (91) and cellular response to insulin stimulus (86). There were no ties to break.\n\n- **Processes:** GCK's GO annotations come from the pancreatic-islet graph (pankgraph). I kept only the ones the Gene Ontology lists as biological processes, which left 22 processes; the file has the top 10.\n- **Protein counts:** these come from ProKN, the separate protein source. I counted only its \"involved in\" annotations and left out \"acts upstream of or within\" and other weaker links.\n- **\"NOT involved\" records:** ProKN also stores these as ordinary positive links, so I removed them explicitly. Without that step, glucose homeostasis would come out at 92 instead of 91, because SLC30A8 is recorded as NOT involved in it.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

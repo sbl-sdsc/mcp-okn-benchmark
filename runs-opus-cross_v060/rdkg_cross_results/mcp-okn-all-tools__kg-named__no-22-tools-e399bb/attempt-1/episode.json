@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 86.62,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 Fabry disease phenotypes (MONDO_0010526) that have the largest total sample size.\n\n| Phenotype | Total sample size | Log odds ratio |\n|---|---|---|\n| Seizure | 459 | INF |\n| Angiokeratoma corporis diffusum | 427 | INF |\n| Fatigue | 328 | 1.73496 |\n| Hypertension | 328 | 2.00853 |\n| Vertigo | 298 | 1.62189 |\n| Arrhythmia | 297 | 2.92615 |\n| Hyperhidrosis | 295 | 2.9345 |\n| Anxiety | 283 | 1.76205 |\n| Nausea | 266 | 1.31002 |\n| Hearing impairment | 222 | 2.02718 |\n\n- **How I matched them:** I took the phenotypes rdkg lists as features of Fabry disease. I kept only those where oard-kg has a health-record co-occurrence association with Fabry disease itself as the subject. Each association's study result also had to report both a total sample size and a log odds ratio. 65 study results passed; the table shows the top 10.\n- **Infinite log odds:** Seizure and Angiokeratoma corporis diffusum have a log odds ratio stored as \"INF\" (infinite). I left that value exactly as stored rather than dropping these rows.\n- **Ties:** Fatigue and Hypertension both have 328, so they are ordered by name. The 10th row (222) is well above the 11th (180), so the cutoff didn't depend on tie-breaking.\n- **One row per study result:** Some phenotypes have more than one study result, such as Fatigue with 328 and 67. Only the larger result for each phenotype made the top 10, so no phenotype appears twice.\n\nThe submitted file also includes the full phenotype IRI for each row.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

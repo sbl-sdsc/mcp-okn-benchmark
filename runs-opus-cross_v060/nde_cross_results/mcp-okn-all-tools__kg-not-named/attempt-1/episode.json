@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 27.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with 8 diseases. Skin cancer has the most datasets (129, with 2 treating compounds), followed by breast cancer (79 datasets, 8 compounds).\n\nI took the treatment side to be the SPOKE knowledge graph's \"compound treats disease\" links, which use Disease Ontology (DOID) terms. The datasets come from the NIAID Data Ecosystem catalogue, and only datasets that record the exact same DOID term count. I didn't map to equivalent terms in other vocabularies or include subtypes.\n\nOne judgement call: the federation also has a rare-disease graph (`rdkg`) with drug-treats-disease links keyed on a different disease vocabulary (MONDO). I didn't use it because the question says \"compound\", which matches SPOKE's wording. Using it would give a different, likely much larger, list.\n\nAll the matched records are typed as datasets.\n\n| Disease | IRI | Datasets | Compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

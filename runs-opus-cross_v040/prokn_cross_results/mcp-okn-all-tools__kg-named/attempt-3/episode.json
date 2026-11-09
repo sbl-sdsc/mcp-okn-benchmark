@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 35.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a 10-row CSV listing the chemicals detected at the most distinct locations that also appear in the compound catalogue, matched by structure (InChIKey).\n\n| Chemical | InChIKey | Molecular weight (g/mol) | Locations |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n\n- **Detections:** I counted distinct locations from spoke-okn's \"Found In (Compound in Location)\" records.\n- **Catalogue match:** a chemical counts only if its InChIKey exactly matches a compound in prokn's ChEMBL catalogue. This direct match covers 143 chemicals. A wider route through another graph (babel) reaches 278 chemicals, but it doesn't share a structure identifier, so I didn't use it.\n- **Names and weights:** names are spoke-okn's labels and molecular weights are prokn's values. Where one InChIKey matched more than one prokn compound, I took one weight from among them.\n- **Ties:** none of the counts in the top 10 are tied, so the alphabetical tie-breakers didn't come into play.\n- **IRIs:** the structure identifier column holds the bare InChIKey, not a full IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

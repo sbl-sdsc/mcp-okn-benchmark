@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 38.28,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 15 autoimmune conditions as a CSV with the name, full IRI and number of distinct datasets for each.\n\n- **Top results:** systemic lupus erythematosus leads with 594 datasets, followed by systemic sclerosis (167) and Sjogren syndrome (61). The 15th entry, discoid lupus erythematosus, has 11.\n- **What counts as autoimmune:** I took autoimmune disease (MONDO_0007179) and all its subtypes from the MONDO disease hierarchy. This uses ubergraph, a third graph, to look up the hierarchy. nde and oard-kg supplied the data itself.\n- **Selection:** a condition is included if nde has at least one research dataset tagged with it and oard-kg links it as a disease to phenotypic features. 32 conditions met both conditions. Allowing the condition anywhere in oard-kg, not just as the disease in a disease-to-phenotype link, gives the same top 15.\n- **Ties:** Sjogren syndrome and scleroderma (61), autoimmune hepatitis and localized scleroderma (20), MASS syndrome and autoimmune enteropathy (15), and cutaneous lupus and autoimmune thrombocytopenic purpura (12) are each ordered by IRI.\n- **Notable absences:** rheumatoid arthritis, type 1 diabetes and multiple sclerosis aren't in the list. That's because they didn't satisfy both conditions under this subtype lookup; it doesn't mean they lack data.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

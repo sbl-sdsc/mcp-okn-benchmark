@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 111.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 chemicals: Toluene ranks first at 5,059 distinct locations and Chloroform is tenth at 3,651. There were no ties, so the name and structure-ID tie-breaks were not needed.\n\n| Chemical | InChIKey | Molecular weight | Locations |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5,059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4,763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4,256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3,987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3,935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3,904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3,796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3,774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3,682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3,651 |\n\n- **Detections:** these come from spoke-okn's \"found in location\" records, counting distinct locations per chemical.\n- **Matching:** each chemical was joined to the ChEMBL compound catalogue in prokn by InChIKey, a standard structure fingerprint. I treated that as the shared structure identifier, so the structure-ID column holds the InChIKey text, not a full IRI.\n- **Molecular weight:** this is ChEMBL's value. Each of the 10 chemicals matched exactly one catalogue entry, so there is one weight each.\n- **Coverage:** 762 of the 798 detected chemicals have an InChIKey-based ID and could be matched. The other 36 use ChEBI or ChEMBL IDs and were left out, so a chemical among them could be missing from the ranking.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

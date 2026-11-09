@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 36.71,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 10 rows, sorted by total sample size from largest to smallest. Seizure is first (459) and Hearing impairment is last (222).\n\n- **Curated features:** These come from the rare-disease graph's \"has phenotype\" links from Fabry disease (MONDO_0010526). That gives 94 phenotypes. 69 of them are also linked in the opposite direction, but those are all already among the 94.\n- **Health-record match:** I kept only results where Fabry disease is the subject and the phenotype is the object. Each row is one study result that reports both a total sample size and a log odds ratio.\n- **Infinite values:** The top two rows, Seizure and Angiokeratoma corporis diffusum, have a log odds ratio stored as \"INF\". I kept them because the value is reported, but it isn't a usable number.\n- **Ties:** Fatigue and Hypertension both have 328 and are ordered alphabetically. Some phenotypes, such as Fatigue and Vertigo, have more than one study result, but their second results are too small to make the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

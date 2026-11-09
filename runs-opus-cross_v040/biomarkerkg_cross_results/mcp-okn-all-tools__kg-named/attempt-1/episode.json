@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 51.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. IL6 is first with 52 distinct adverse outcome pathways, followed by BCL2 (46), TP53 (45) and CXCL8 (21). The rest have 7 or fewer.\n\n- **Diagnostic biomarker:** a protein counts if biomarkerkg has a biomarker that is \"diagnostic for\" a disease and is measured on that protein. The measurement can be a raised or lowered level, or the protein being present or absent. Counting biomarkers by their diagnostic class instead gave the same top 10.\n- **Pathway count:** in AOP-Wiki, I counted the distinct pathways that include a key event targeting the protein. Also counting molecular initiating events, adverse outcomes and \"part of\" links gave the same numbers.\n- **Matching:** I matched proteins on their UniProt accession. The gene symbol is AOP-Wiki's HGNC gene that the matching key event points to.\n- **Tie at the cutoff:** SREBF1, STAT3 and THBD all have 2 pathways. SREBF1 takes the tenth slot because it comes first alphabetically, so STAT3 and THBD are left out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

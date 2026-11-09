@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 124.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene comes first at 5,059 locations, and Chloroform is 10th at 3,651. No ties needed breaking, and none of these ten has more than one molecular weight value.\n\n- **Detected chemicals:** these come from spoke-okn, from chemicals linked to locations by the \"found in\" relation. Location count is the number of distinct locations per chemical.\n- **Curated compound catalogue:** I took this to be prokn's ChEMBL compound records. I matched them to the detected chemicals on InChIKey, which serves as the shared structure identifier.\n- **Coverage:** 762 of the 798 detected chemicals have an InChIKey, so only those could be matched. The other 36 are identified by ontology terms or a ChEMBL ID and are left out.\n- **Molecular weight:** this comes from a prokn property coded `MI_2025`. I took it to be molecular weight because cetirizine's value there is 388.9, which matches its known weight.\n- **Identifier format:** the structure identifier column holds the plain InChIKey string, not an IRI. The full PubChem IRI form is `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/<key>`, if you'd rather have that.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

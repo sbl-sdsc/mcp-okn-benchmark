@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 43.71,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases. Von Hippel-Lindau disease ranks first by a wide margin, with 288 diagnostic biomarkers and 44 phenotypic features.\n\n- **How the graphs were joined:** diseases were matched on their MONDO IRIs, following the recipe the server already had for joining these two graphs. The recipe's own test query was refused as too broad, so I ran the full query instead.\n- **Diagnostic biomarkers:** a biomarker counts if biomarkerkg links it to the disease with the \"diagnostic for\" relation.\n- **Phenotypic features:** these are counted from oard-kg's disease-to-phenotype associations where the disease is the subject.\n- **Disease names:** these are the labels oard-kg gives each disease.\n\n156 diseases met both conditions. Prostate cancer and plasma cell myeloma both have 29 biomarkers, so the phenotype count decides their order. A few of the top 10 have only one associated phenotypic feature: rhizomelic chondrodysplasia punctata and chronic primary adrenal insufficiency.\n\nThe \"diagnostic for\" relation also has 2 links from biomarkers classed as prognostic rather than diagnostic. I included them, which may change a count slightly.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

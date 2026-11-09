@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 41.8,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV.\n\n| chemical_name | inchikey | molecular_weight | location_count |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n\nDetections come from spoke-okn, and the compound catalogue is prokn's ChEMBL compounds. The two are matched on InChIKey (a standard chemical structure code), which is the identifier column. Molecular weights come from prokn, and each matched compound has exactly one.\n\n- **Names:** I used spoke-okn's chemical names. prokn's labels are often ChEMBL codes (e.g. \"CHEMBL9113\") or uppercase variants instead.\n- **Ties:** No two chemicals in the top 10 have the same location count, so the tie-break rules weren't needed.\n- **Coverage:** I used the direct InChIKey match. There's also a broader route through a separate identifier-mapping graph (babel) that matches about twice as many spoke-okn chemicals, but it doesn't match on structure directly, so I left it out.\n- **IRIs:** The identifier column holds bare InChIKeys, not full IRIs. In spoke-okn the full form would be `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` followed by the key.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

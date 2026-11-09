@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 49.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 inborn errors of metabolism that have phenotype data in both graphs, ranked by the health-record count.\n\n- **Scope:** I counted the \"inborn errors of metabolism\" category itself (MONDO_0019052) and every disease under it in the ontology.\n- **Health-record count:** the number of distinct phenotypes linked to each disease in oard-kg.\n- **Curated count:** the number of distinct phenotypes listed for the disease in rdkg. One link that points to another disease rather than a phenotype was left out, so Fabry disease shows 93, not 94. The 69 links in rdkg that run from phenotype to disease are all already counted, so they add nothing.\n- **Dropped diseases:** some diseases with high health-record counts are missing because rdkg has no curated phenotypes for them. Examples are inborn mitochondrial myopathy (1213), galactosemia (972), retinitis pigmentosa (844), GM1 gangliosidosis (641) and maturity-onset diabetes of the young (549).\n- **Ties:** there were no ties in the top 15, so the IRI tie-break never applied.\n\nThe columns are disease name, full IRI, health-record count and curated count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

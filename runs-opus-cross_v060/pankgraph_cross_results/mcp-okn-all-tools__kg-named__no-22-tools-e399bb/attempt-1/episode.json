@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 97.8,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. Carbohydrate metabolic process ranks first with 173 proteins, followed by glucose homeostasis (91) and cellular response to insulin stimulus (86).\n\n- **GCK's processes:** pankgraph links GCK (ENSG00000106633) to 37 GO terms. 22 of them are biological processes; the rest are molecular functions or cellular components. I used prokn's labels to tell them apart.\n- **\"Involved in\":** I counted only prokn annotations of the `actively_involved_in` type. \"Acts upstream of or within\" and \"precedes\" links were left out.\n- **NOT annotations:** prokn marks these as `owl:NegativePropertyAssertion`. Any protein with one for a process was left out of that process's count.\n- **Isoforms:** proteins are counted by distinct UniProt identifier, so an isoform such as P30613-2 counts separately from its parent entry.\n- **Ties:** none occur in the top 10, so the tie-breaking rules didn't change the order.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

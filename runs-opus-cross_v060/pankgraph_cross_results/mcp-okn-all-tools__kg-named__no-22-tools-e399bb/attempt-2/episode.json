@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 53.77,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins prokn records as involved in each one.\n\n| Process | Protein count |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\nNone of the counts in the top 10 are tied, so the alphabetical tie-break wasn't needed. The CSV also has each process's full GO IRI.\n\nHow the counts were built:\n- **GCK's processes:** pankgraph links GCK to GO terms of all kinds, including molecular functions and cellular locations. I kept only the 22 terms that prokn labels \"Biological Process\"; the list above is the top 10 of those.\n- **\"Involved in\" only:** I counted proteins linked by prokn's version of that relation (`actively_involved_in`). Other links such as \"acts upstream of or within\" were not counted.\n- **NOT annotations:** prokn marks a negated record with a \"negative assertion\" type. I dropped any protein that has such a record for the process, even if it also has a positive one.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

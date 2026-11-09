@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 49.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the 10 Fabry disease phenotypes that have the largest total sample sizes.\n\n1. **Curated phenotypes:** In rdkg, Fabry disease is `http://purl.obolibrary.org/obo/MONDO_0010526`. I used the 94 phenotypes it lists as its own features.\n2. **Health-record associations:** In oard-kg, I kept only associations where Fabry disease is the subject and the curated phenotype is the object. Each association had to have a supporting study whose result reports both a total sample size and a log odds ratio. That gave 65 study results.\n3. **Ranking:** The 10 largest range from Seizure (459) to Hearing impairment (222). Fatigue and Hypertension tie at 328 and are in alphabetical order.\n\nThe top two rows, Seizure and Angiokeratoma corporis diffusum, have a log odds ratio of `INF` (infinite). I kept them because the study does report a value, but they would drop out if only finite odds ratios count. The next two results in line are Nephropathy and Developmental regression (both 128).\n\nSome phenotypes, such as Fatigue and Vertigo, have more than one study result. Only one result for each made the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

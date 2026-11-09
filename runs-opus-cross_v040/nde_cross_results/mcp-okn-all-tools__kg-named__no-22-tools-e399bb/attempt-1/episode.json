@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 99.34,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I found 8 diseases that are both a recorded health condition of at least one dataset and treated by at least one compound; the CSV has been submitted.\n\n| Disease | Datasets | Treating compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **Treatment side:** in spoke-okn, all 163 compound-treats-disease links use Disease Ontology (DOID) terms.\n- **Dataset side:** the nde catalogue records health conditions under DOID, MONDO, HP and NCIT. As you asked, I matched only on the exact same DOID term, with no cross-vocabulary mapping and no subtypes. So a dataset that records, say, breast cancer only under a MONDO term isn't counted.\n- **Counting:** only items typed as datasets were counted, and disease names are the labels attached to the DOID terms.\n\nRows are ordered by dataset count, then compound count, then name.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

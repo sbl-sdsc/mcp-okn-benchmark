@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 40.19,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 genes as a CSV.\n\n- **How the genes were picked:** I took E-MTAB-5477's single contrast (g2_g1) and kept results with adjusted p-value ≤ 0.05. Of those, I kept genes that pankgraph records as up- or down-regulated in type 1 diabetes in pancreatic beta cells (`CL_0000169`). 623 gene–symbol rows passed both filters, and the CSV holds the 10 with the highest log2 fold change.\n- **Matching across the two graphs:** genes were matched on their Ensembl accession, not the gene IRI. The study's results point at NCBI Gene IRIs (`https://www.ncbi.nlm.nih.gov/gene/...`), so matching on IRIs would have missed nearly all of them. Those NCBI IRIs are what the gene column shows.\n- **Ties:** JADE1/ZNF608, HIVEP1/PNN/RNF6, CTTNBP2NL/MAML2 and ONECUT2/ZC3H12C have equal fold changes and are ordered alphabetically by symbol. The tenth and eleventh genes are both 3.1 and ATXN1 is 3.0, so the cutoff falls cleanly.\n- **Mixed directions:** 7 of the 10 are marked upregulated in beta cells. PNN, RNF6 and MAML2 are marked downregulated, even though all ten have positive fold changes in this study.\n- **Duplicate symbols:** some NCBI genes carry two symbols (for example KIAA1551 and RESF1), which would give two rows for one gene. None of these fall in the top 10.\n\nColumns: `symbol, gene, log2fc, adj_p_value, beta_cell_regulation`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

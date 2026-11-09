@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 92.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with only the header row: no genes meet all your conditions when the phenotype term is used exactly.\n\n- **The term:** rdkg has no phenotype called \"neurological involvement\". The closest exact HPO (Human Phenotype Ontology) term is \"Abnormality of the nervous system\" (http://purl.obolibrary.org/obo/HP_0000707), so I used that, with no subtypes.\n- **Diseases with that term:** 183 diseases link to it in one direction and 125 in the other.\n- **Causal genes:** none of those diseases has a variant on record as causing it, so there are no causal genes to check in the expression data. The 1,283 to 1,359 linked genes are only listed as associated with or related to the diseases, which your question excludes.\n- **Not an ID mismatch:** both sides use the same disease identifier formats (mostly MONDO), and they simply don't overlap. Only about 210 diseases in rdkg have a causal variant at all.\n\nBecause nothing passed the disease step, the GXA (Gene Expression Atlas) filter (|log2 fold change| ≥ 2, adjusted p < 1e-10, human studies) was never applied to any gene. To get a non-empty table, the options are to include the more specific nervous-system phenotypes under this term, or to count associated genes as well as causal ones.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

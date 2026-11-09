@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 67.78,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I found and submitted 8 diseases that are both the recorded health condition of at least one dataset and treated by at least one compound.\n\n| Disease | Datasets | Treating compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **Treatment side:** in spoke-okn, 65 distinct diseases have at least one compound linked by the \"treats\" relation. All of them are Disease Ontology (DOID) terms.\n- **Dataset side:** I counted an nde dataset only where its health condition is exactly the same DOID term. I didn't map across to other disease vocabularies or include subtypes.\n- **Check:** the matches all come through the health-condition field, and every matched record is a Dataset.\n\nThe CSV has the full disease IRIs (`http://purl.obolibrary.org/obo/DOID_...`) and is in the order you asked for.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

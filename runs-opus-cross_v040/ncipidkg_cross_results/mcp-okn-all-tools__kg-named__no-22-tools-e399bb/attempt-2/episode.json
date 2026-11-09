@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 126.83,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 table. The set of 10 proteins is clear, but the counts for PIK3CA and MTOR depend on how variants are counted (explained below).\n\n| Symbol | Protein IRI | Variants |\n|---|---|---|\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 1364 |\n| INSR | http://purl.uniprot.org/uniprot/P06213 | 82 |\n| PIK3CA | http://purl.uniprot.org/uniprot/P42336 | 63 |\n| IL2RG | http://purl.uniprot.org/uniprot/P31785 | 36 |\n| TERT | http://purl.uniprot.org/uniprot/O14746 | 36 |\n| CD40LG | http://purl.uniprot.org/uniprot/P29965 | 35 |\n| MTOR | http://purl.uniprot.org/uniprot/P42345 | 35 |\n| WAS | http://purl.uniprot.org/uniprot/P42768 | 31 |\n| INS | http://purl.uniprot.org/uniprot/P01308 | 27 |\n| ATR | http://purl.uniprot.org/uniprot/Q13535 | 21 |\n\n**How it was built:**\n- **Proteins:** I took every protein on either side of an ncipidkg signaling statement tagged with protein ubiquitination (GO_0016567), keeping only statements where both sides are proteins.\n- **Variants:** In prokn I counted distinct natural variant sites recorded against that exact accession. No accession aliases were followed.\n- **Two link types:** prokn links variants to proteins in two ways, depending on the source. UniProt records use one link and a second variant source (eMIND) uses another. I counted both, because using only the UniProt link misses most of the variants.\n- **Tie at 10th place:** ATR and TGFBR1 both have 21. ATR takes the spot because it comes first alphabetically.\n\n**Counting choice that changes two numbers:** The order of the list stays the same whichever way you count. Only these two counts move:\n- **Variant annotations instead of sites:** PIK3CA drops to 58 and MTOR to 32. I counted sites because prokn groups several eMIND variants under one shared annotation, so annotations aren't distinct variants.\n- **UniProt records only:** PIK3CA drops to 51 and MTOR to 31. MTOR then ties with WAS and stays ahead of it alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

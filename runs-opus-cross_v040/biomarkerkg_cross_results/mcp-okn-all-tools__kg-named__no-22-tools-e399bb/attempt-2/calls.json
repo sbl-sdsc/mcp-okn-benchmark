@@ -1,0 +1,241 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 0.551,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#label\",205131],[\"http://purl.org/dc/terms/source\",202884],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",202846],[\"http://purl.obolibrary.org/obo/OBCI_1000011\",202827],[\"http://purl.obolibrary.org/obo/OBCI_1000008\",197681],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",196073],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",3451],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",2500],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",718],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",691],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",158],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",96],[\"http://purl.obolibrary.org/obo/OBCI_1000017\",1]],\"count\":13}",
+      "result_chars": 725,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p ?t (COUNT(*) AS ?n) (SAMPLE(?s) AS ?ss) (SAMPLE(?o) AS ?os) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o . ?s a ?t } FILTER(?p != rdf:type && ?p != rdfs:label)} GROUP BY ?p ?t\"}",
+      "duration_s": 75.044,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"SPARQL request timed out after 60s. The query scanned too much. Common causes and fixes: (1) an all-variable triple `?s ?p ?o` constrained only by a string FILTER (CONTAINS/REGEX/LCASE(STR(..))) reads the whole graph, so bind the value exactly instead, e.g. `?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"autoimmune disease\\\"@en`; (2) looking up an ontology term by label in <redacted>: use `lookup_term(label)`; (3) hunting for a predicate by name: use `get_schema(kg, match='term')`, which reads metadata instantly; (4) a COUNT/GROUP BY over a whole large graph: scope it to one class or add a LIMIT in a subquery.\",\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 657,
+      "redacted": [
+        "ubergraph"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s a ?t } } GROUP BY ?t\"}",
+      "duration_s": 0.265,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"t\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_0000002\",2497],[\"http://purl.obolibrary.org/obo/OBCI_0000003\",92],[\"http://purl.obolibrary.org/obo/OBCI_0000004\",1],[\"http://purl.obolibrary.org/obo/OBCI_0000005\",26],[\"http://purl.obolibrary.org/obo/OBCI_0000006\",672],[\"http://purl.obolibrary.org/obo/OBCI_0000008\",199314],[\"http://purl.uniprot.org/core/Protein\",244]],\"count\":7}",
+      "result_chars": 397,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT * WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s <http://purl.obolibrary.org/obo/OBCI_1000011> ?o } } LIMIT 3\"}",
+      "duration_s": 0.399,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\"columns\":[\"s\",\"o\"],\"data\":[[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.obolibrary.org/obo/OBCI_0000006\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4560-1\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"]],\"count\":3}",
+      "result_chars": 319,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT * WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { VALUES ?s {<https://biomarkerkb.org/biomarker/AN4559-1> <https://biomarkerkb.org/biomarker/AN4559-2>} ?s ?p ?o } }\"}",
+      "duration_s": 0.552,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"s\",\"p\",\"o\"],\"data\":[[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0007254\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"http://purl.obolibrary.org/obo/OBCI_0000006\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.org/dc/terms/source\",\"civic\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000006\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Presence of bmkb_I::I1145I sequence variation in gene ABCB1/NCBI:5243\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.obolibrary.org/obo/OBCI_1000008\",\"http://purl.obolibrary.org/obo/MONDO_0005233\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.org/dc/terms/source\",\"civic\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Presence of bmkb_I::I1145I sequence variation in gene ABCB1/NCBI:5243\"]],\"count\":10}",
+      "result_chars": 1395,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { VALUES ?s {<http://purl.obolibrary.org/obo/OBCI_0000002> <http://purl.obolibrary.org/obo/OBCI_0000003> <http://purl.obolibrary.org/obo/OBCI_0000004> <http://purl.obolibrary.org/obo/OBCI_0000005> <http://purl.obolibrary.org/obo/OBCI_0000006> <http://purl.obolibrary.org/obo/OBCI_0000008> <http://purl.obolibrary.org/obo/OBCI_1000002> <http://purl.obolibrary.org/obo/OBCI_1000003> <http://purl.obolibrary.org/obo/OBCI_1000006> <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000009> <http://purl.obolibrary.org/obo/OBCI_1000011> <http://purl.obolibrary.org/obo/OBCI_1000015> <http://purl.obolibrary.org/obo/OBCI_1000016> <http://purl.obolibrary.org/obo/OBCI_1000017> <http://purl.obolibrary.org/obo/OBCI_1000018>} ?s rdfs:label ?l } }\"}",
+      "duration_s": 0.152,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\"columns\":[\"s\",\"l\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_0000002\",\"diagnostic biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000003\",\"monitoring biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000004\",\"pharmacodynamic/response biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000005\",\"predictive biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000006\",\"prognostic biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000008\",\"susceptibility/risk biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"diagnostic_for\"],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",\"monitors_status_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"prognostic_for\"],[\"http://purl.obolibrary.org/obo/OBCI_1000008\",\"indicates_risk_of_developing\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"indicated_by_above_normal_level_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"has_BEST_classification\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"indicated_by_below_normal_level_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"indicated_by_presence_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"determined_using_sample_from\"]],\"count\":15,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 1192,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s <http://purl.obolibrary.org/obo/OBCI_1000002> ?d . ?s ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.586,
+      "ok": true,
+      "error": null,
+      "row_count": 11,
+      "result": "{\"columns\":[\"p\",\"n\",\"so\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_1000002\",2500,\"http://purl.obolibrary.org/obo/MONDO_0008667\"],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",35,\"http://purl.obolibrary.org/obo/MONDO_0018874\"],[\"http://purl.obolibrary.org/obo/OBCI_1000008\",45,\"http://purl.obolibrary.org/obo/MONDO_0011934\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",197,\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID1669\"],[\"http://purl.obolibrary.org/obo/OBCI_1000011\",2580,\"http://purl.obolibrary.org/obo/OBCI_0000002\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",29,\"https://www.mirbase.org/hairpin/MI0003142\"],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",7,\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID22795\"],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",2406,\"http://purl.obolibrary.org/obo/UBERON_0000178\"],[\"http://purl.org/dc/terms/source\",2499,\"civic\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",2499,\"http://purl.obolibrary.org/obo/OBCI_0000002\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",2499,\"Presence of bmkb_I::RCSD1::ABL1 sequence variation in gene ABL1/NCBI:25\"]],\"count\":11}",
+      "result_chars": 1132,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s a <http://purl.uniprot.org/core/Protein> . ?s ?p ?o } } LIMIT 10\"}",
+      "duration_s": 0.369,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"Myosin-binding protein H-like\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"Adenosine 5'-monophosphoramidase HINT1\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"26S proteasome non-ATPase regulatory subunit 11\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"Tumor necrosis factor receptor superfamily member 11B\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"Insulin-like growth factor 2 mRNA-binding protein 3\"]],\"count\":10}",
+      "result_chars": 964,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?ns (COUNT(DISTINCT ?o) AS ?n) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s <http://purl.obolibrary.org/obo/OBCI_1000002> ?d . VALUES ?p {<http://purl.obolibrary.org/obo/OBCI_1000009> <http://purl.obolibrary.org/obo/OBCI_1000015> <http://purl.obolibrary.org/obo/OBCI_1000016>} ?s ?p ?o . OPTIONAL {?o a ?t} } BIND(REPLACE(STR(?o),\\\"[^/]*$\\\",\\\"\\\") AS ?ns) } GROUP BY ?p ?ns\"}",
+      "duration_s": 5.221,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\"columns\":[\"p\",\"ns\",\"n\",\"so\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/\",8,\"http://purl.obolibrary.org/obo/CL_0000576\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.obolibrary.org/obo/\",6,\"http://purl.obolibrary.org/obo/CL_0000624\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.uniprot.org/uniprot/\",78,\"http://purl.uniprot.org/uniprot/P51654\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.uniprot.org/uniprot/\",7,\"http://purl.uniprot.org/uniprot/P59052\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://glytoucan.org/Structures/Glycans/\",10,\"https://glytoucan.org/Structures/Glycans/G80966KZ\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"https://glytoucan.org/Structures/Glycans/\",5,\"https://glytoucan.org/Structures/Glycans/G41793DV\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://pubchem.ncbi.nlm.nih.gov/compound/\",40,\"https://pubchem.ncbi.nlm.nih.gov/compound/71464474\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"https://pubchem.ncbi.nlm.nih.gov/compound/\",3,\"https://pubchem.ncbi.nlm.nih.gov/compound/586\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/\",42,\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID343472\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/\",4,\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID496\"],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/\",7,\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID22795\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://rnacentral.org/rna/URS0000759B00/\",1,\"https://rnacentral.org/rna/URS0000759B00/9606\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://rnacentral.org/rna/URS00008B9C5E/\",1,\"https://rnacentral.org/rna/URS00008B9C5E/9606\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://www.mirbase.org/hairpin/\",7,\"https://www.mirbase.org/hairpin/MIMAT0003885\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"https://www.mirbase.org/hairpin/\",4,\"https://www.mirbase.org/hairpin/MI0003135\"]],\"count\":15}",
+      "result_chars": 2164,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?s a ?t } } GROUP BY ?t ORDER BY DESC(?n)\"}",
+      "duration_s": 4.848,
+      "ok": true,
+      "error": null,
+      "row_count": 26,
+      "result": "{\"columns\":[\"t\",\"n\"],\"data\":[[\"http://edamontology.org/data_1025\",12500],[\"http://edamontology.org/data_2291\",7883],[\"http://aopkb.org/aop_ontology#KeyEventRelationship\",2060],[\"http://edamontology.org/data_2298\",1621],[\"http://edamontology.org/data_1027\",1518],[\"http://edamontology.org/data_1033\",1478],[\"http://aopkb.org/aop_ontology#KeyEvent\",1469],[\"http://semanticscience.org/resource/CHEMINF_000407\",799],[\"http://purl.obolibrary.org/obo/NCIT_C54571\",658],[\"http://purl.obolibrary.org/obo/GO_0008150\",504],[\"http://aopkb.org/aop_ontology#AdverseOutcomePathway\",493],[\"http://semanticscience.org/resource/CHEMINF_000408\",408],[\"http://semanticscience.org/resource/CHEMINF_000405\",406],[\"http://semanticscience.org/resource/CHEMINF_000140\",403],[\"http://semanticscience.org/resource/CHEMINF_000567\",402],[\"http://semanticscience.org/resource/CHEMINF_000446\",391],[\"http://semanticscience.org/resource/CHEMINF_000000\",391],[\"http://semanticscience.org/resource/CHEMINF_000412\",333],[\"http://semanticscience.org/resource/CHEMINF_000409\",302],[\"http://semanticscience.org/resource/CHEMINF_000406\",210],[\"http://purl.obolibrary.org/obo/NCBITaxon_131567\",166],[\"http://aopkb.org/aop_ontology#OrganContext\",83],[\"http://aopkb.org/aop_ontology#CellTypeContext\",69],[\"http://semanticscience.org/resource/CHEMINF_000564\",34],[\"http://rdfs.org/ns/void#Dataset\",4],[\"http://rdfs.org/ns/void#Linkset\",2]],\"count\":26}",
+      "result_chars": 1409,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?s a <http://aopkb.org/aop_ontology#KeyEvent> . ?s ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.561,
+      "ok": true,
+      "error": null,
+      "row_count": 21,
+      "result": "{\"columns\":[\"p\",\"n\",\"so\"],\"data\":[[\"http://aopkb.org/aop_ontology#CellTypeContext\",407,\"http://purl.obolibrary.org/obo/CL_0000255\"],[\"http://aopkb.org/aop_ontology#LifeStageContext\",446,\"Development\"],[\"http://aopkb.org/aop_ontology#OrganContext\",288,\"http://purl.obolibrary.org/obo/UBERON_0000065\"],[\"http://edamontology.org/data_1025\",2067,\"https://identifiers.org/hgnc/EFNA5\"],[\"http://purl.obolibrary.org/obo/GO_0008150\",848,\"http://purl.obolibrary.org/obo/MP_0001577\"],[\"http://purl.obolibrary.org/obo/MMO_0000000\",513,\"Locomotor activity is a measurement of distance per unit of time. Experiment design should take into account the normal seasonal and daily variation of locomotor activity.\\n\\nTo measure locomotor activity, animals can be placed individually in a water-filled aquarium (newts) marked with parallel lines to define sectors. Quantification of total number of lines crossed during a certain amount of time is then measured (Lowry et al., 2001; Moore et al., 1984). &nbsp;\\n\\nBirds can be put in a soundproof box with a telemetry system implanted to calculate their total distance during the experiment ( or in a&nbsp;box with wire-mesh floor and ceilings and photobeams activated when the animal break the beam (Levens et al., 2001; Tsutsui et al., 2008).&nbsp;\\n\"],[\"http://purl.obolibrary.org/obo/NCBITaxon_131567\",1199,\"http://purl.obolibrary.org/obo/NCBITaxon_10090\"],[\"http://purl.obolibrary.org/obo/NCIT_C25664\",1469,\"Cellular\"],[\"http://purl.obolibrary.org/obo/PATO_0000001\",883,\"WIKI:1\"],[\"http://purl.obolibrary.org/obo/PATO_0000047\",423,\"Male\"],[\"http://purl.obolibrary.org/obo/PATO_0001241\",705,\"http://purl.obolibrary.org/obo/PR_000013428\"],[\"http://purl.org/dc/elements/1.1/description\",547,\"Endothelial cell migration refers to the movement of endothelial cells, which are the cells lining the inner surface of blood vessels, across tissues. This dynamic process is essential for various physiological functions, including vascular development, tissue repair, and angiogenesis (Michaelis, Fonseca)..\\n\\n&nbsp;\\n\\nDuring migration, endothelial cells undergo a series of coordinated steps, including sensing chemotactic signals, altering their cytoskeleton to form protrusions (Extension of finger-like projections (filopodia) at the leading edge of the cell to sense the environment), adhering to the extracellular matrix through molecules such as integrins,contraction (pulling the cell forward using actin) and finally detachment for movement (Michaelis, Fonseca). These movements are crucial for the remodeling and maintenance of blood vessels. This is regulated by chemical signs (VEGG, integrins) and physical cues (Michaelis, Fonseca, Norton).\\n\\n&nbsp;\\n\\nThe role of endothelial cell migration is in (Michaelis, Fonseca).: \\n\\n\\n\\tAngiogenesis: One of the primary roles of endothelial cell migration is in angiogenesis, the formation of new blood vessels. In response to signals from growth factors like vascular endothelial growth factor (VEGF), endothelial cells migrate towards the site of angiogenesis, contributing to the expansion of the vascular network (Michaelis, Lamalis).\\n\\tTissue Repair: Endothelial cell migration is crucial for repairing damaged blood vessels. In response to injury or inflammation, endothelial cells migrate to the site of damage, facilitating the restoration of vascular integrity (Michaelis).\\n\\tVascular Development: During embryonic development, endothelial cell migration is essential for the formation and remodeling of blood vessels (Scarpa). This process helps establish the intricate vascular network required for organ development.\\n\\tImmune Response: Endothelial cells play a role in immune responses by facilitating the migration of immune cells across blood vessel walls to sites of infection or injury (Sturtzel).\\n\\tLymphangiogenesis: Endothelial cell migration is involved in lymphangiogenesis, the formation of new lymphatic vessels. This process is crucial for fluid drainage, immune surveillance, and can also play a role in cancer metastasis (Pengchung).\\n\\tWound Healing:Endothelial cells contribute to wound healing by migrating to the site of injury and participating in the formation of new blood vessels, a process known as neovascularization (Lamalis, Amersfoort).\\n\\tCancer Metastasis: In cancer, endothelial cell migration is hijacked by tumors to support their growth and metastasis. Tumor cells release angiogenic factors, inducing the migration of endothelial cells to form new blood vessels that supply nutrients to the growing tumor (Lamalis).\\n\\n\"],[\"http://purl.org/dc/elements/1.1/identifier\",1469,\"https://identifiers.org/aop.events/1252\"],[\"http://purl.org/dc/elements/1.1/source\",1469,\"AOPWiki\"],[\"http://purl.org/dc/elements/1.1/title\",1469,\"Reduced, fatty acid beta oxidation\"],[\"http://purl.org/dc/terms/alternative\",1469,\"Increased, Proliferation (Endothelial cells) \"],[\"http://purl.org/dc/terms/isPartOf\",3103,\"https://identifiers.org/aop/383\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",1469,\"http://aopkb.org/aop_ontology#KeyEvent\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",1469,\"KE 1364\"],[\"http://www.w3.org/2000/01/rdf-schema#seeAlso\",1469,\"https://identifiers.org/aop.events/1494\"],[\"http://xmlns.com/foaf/0.1/page\",1469,\"https://identifiers.org/aop.events/1461\"]],\"count\":21}",
+      "result_chars": 5315,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?s a <http://edamontology.org/data_1025> . ?s ?p ?o } } GROUP BY ?p\"}",
+      "duration_s": 0.438,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"p\",\"n\",\"so\"],\"data\":[[\"http://edamontology.org/data_1027\",1518,\"84168\"],[\"http://edamontology.org/data_1033\",1478,\"ENSG00000183625\"],[\"http://edamontology.org/data_2291\",7883,\"A0A024QY88\"],[\"http://edamontology.org/data_2298\",1621,\"7961\"],[\"http://purl.org/dc/elements/1.1/identifier\",12500,\"hgnc:ARNT\"],[\"http://purl.org/dc/elements/1.1/source\",12500,\"Ensembl\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",25000,\"http://edamontology.org/data_1025\"],[\"http://www.w3.org/2000/01/rdf-schema#seeAlso\",526,\"http://purl.uniprot.org/uniprot/A0A0R4IVV0\"],[\"http://www.w3.org/2002/07/owl#sameAs\",526,\"http://purl.uniprot.org/uniprot/A0A0R4IVV0\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",10395,\"https://identifiers.org/ensembl/ENSG00000197919\"]],\"count\":10}",
+      "result_chars": 777,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { <https://identifiers.org/hgnc/EFNA5> ?p ?o } }\"}",
+      "duration_s": 0.395,
+      "ok": true,
+      "error": null,
+      "row_count": 9,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[[\"http://edamontology.org/data_2298\",\"EFNA5\"],[\"http://purl.org/dc/elements/1.1/identifier\",\"hgnc:EFNA5\"],[\"http://purl.org/dc/elements/1.1/source\",\"HGNC\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://edamontology.org/data_1025\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://edamontology.org/data_2298\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/ensembl/ENSG00000184349\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/ncbigene/1946\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/uniprot/D6RDV5\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/uniprot/P52803\"]],\"count\":9}",
+      "result_chars": 748,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?sym ?prot (COUNT(DISTINCT ?aop) AS ?n) WHERE {\\n { SELECT DISTINCT ?prot WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?b <http://purl.obolibrary.org/obo/OBCI_1000002> ?d . ?b ?p ?prot . FILTER(STRSTARTS(STR(?prot),\\\"http://purl.uniprot.org/uniprot/\\\")) } } }\\n BIND(IRI(REPLACE(STR(?prot),\\\"http://purl.uniprot.org/uniprot/\\\",\\\"https://identifiers.org/uniprot/\\\")) AS ?up)\\n GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?g <http://www.w3.org/2004/02/skos/core#exactMatch> ?up . ?ke <http://edamontology.org/data_1025> ?g ; <http://purl.org/dc/terms/isPartOf> ?aop . ?ke a <http://aopkb.org/aop_ontology#KeyEvent> . OPTIONAL { ?g <http://edamontology.org/data_2298> ?sym } }\\n} GROUP BY ?sym ?prot ORDER BY DESC(?n) ?sym ?prot\"}",
+      "duration_s": 0.988,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"sym\",\"prot\",\"n\"],\"data\":[[\"IL6\",\"http://purl.uniprot.org/uniprot/P05231\",52],[\"BCL2\",\"http://purl.uniprot.org/uniprot/P10415\",46],[\"TP53\",\"http://purl.uniprot.org/uniprot/P04637\",45],[\"CXCL8\",\"http://purl.uniprot.org/uniprot/P10145\",21],[\"NEFL\",\"http://purl.uniprot.org/uniprot/P07196\",7],[\"SLPI\",\"http://purl.uniprot.org/uniprot/P03973\",5],[\"IL1B\",\"http://purl.uniprot.org/uniprot/P01584\",4],[\"SIGLEC1\",\"http://purl.uniprot.org/uniprot/Q9BZZ2\",4],[\"CTSB\",\"http://purl.uniprot.org/uniprot/P07858\",3],[\"SREBF1\",\"http://purl.uniprot.org/uniprot/P36956\",2],[\"STAT3\",\"http://purl.uniprot.org/uniprot/P40763\",2],[\"THBD\",\"http://purl.uniprot.org/uniprot/P07204\",2],[\"CSF1\",\"http://purl.uniprot.org/uniprot/P09603\",1],[\"DKK1\",\"http://purl.uniprot.org/uniprot/O94907\",1],[\"F3\",\"http://purl.uniprot.org/uniprot/P13726\",1],[\"HIF1AN\",\"http://purl.uniprot.org/uniprot/Q9NWT6\",1],[\"HP\",\"http://purl.uniprot.org/uniprot/P00738\",1],[\"IFNG\",\"http://purl.uniprot.org/uniprot/P01579\",1],[\"RELA\",\"http://purl.uniprot.org/uniprot/Q04206\",1],[\"SLC3A2\",\"http://purl.uniprot.org/uniprot/P08195\",1]],\"count\":20}",
+      "result_chars": 1100,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?prot (COUNT(DISTINCT ?aop) AS ?n) WHERE {\\n { SELECT DISTINCT ?prot WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?b <http://purl.obolibrary.org/obo/OBCI_1000002> ?d . ?b ?p ?prot . FILTER(STRSTARTS(STR(?prot),\\\"http://purl.uniprot.org/uniprot/\\\")) } } }\\n GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?g ?q ?prot . ?ke ?r ?g . ?ke <http://purl.org/dc/terms/isPartOf> ?aop . }\\n} GROUP BY ?prot ORDER BY DESC(?n)\"}",
+      "duration_s": 5.471,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"prot\",\"n\"],\"data\":[],\"count\":0,\"diagnosis\":[\"Where the GRAPH blocks meet, ?prot in biomarkerkg: ACVR1 Gain-of-Function [biomarker_term_in_review], Alpha Lipoprotein [biomarker_term_in_review]; ?prot in biobricks-aopwiki: \\n, \\n\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\t[Evidence Assessment]\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\t1. Support for Biological Plausibility of KERs\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tMIE =&gt; KE1: KER2056: Binding to ACE2 leads to SARS-CoV-2 cell entry\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the MIE =&gt; KE1 is high.\\n\\t\\t\\tRationale: Binding of SARS-CoV-2 to ACE2 cell-surface receptor initiates infection of SARS-CoV-2 where SARS-CoV-2 cell entry is essential (Zhou P et al., 2020, Benton DJ et al., 2020).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE1 =&gt; KE2: KER2496: SARS-CoV-2 cell entry leads to IFN-I response, antagonized\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the KE1 =&gt; KE2 is moderate.\\n\\t\\t\\tRationale: The expression of type I interferons (IFN-I) is antagonized by SARS-CoV-2 (Benton DJ et al., 2020). Individual viral proteins interact with and block host proteins in the IFN-I pathway or IFN-I stimulated genes.\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE2 =&gt; KE3: KER2497: IFN-I response, antagonized leads to SARS-CoV-2 production\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the KE2 =&gt; KE3 is moderate.\\n\\t\\t\\tRationale: Inhibition of IFN-I response induces SARS-CoV-2 production. \\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE3 =&gt; KE4: KER2358: SARS-CoV-2 production leads to Diminished Protective Response to ROS\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the KE3 =&gt; KE4 is moderate.\\n\\t\\t\\tRationale: The fixation of SARS-CoV-2 in ACE2 receptor results in excessive production of pro-inflammatory and pro-oxidant agents (Ramdani and Bachari, 2020).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE4 =&gt; KE5: KER2359: Diminished Protective Response to ROS leads to Coagulation\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the KE4 =&gt; KE5 is moderate.\\n\\t\\t\\tRationale: The ROS results in lung injury and coagulopathy (Barrett CD et al., 2018).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE5 =&gt; KE4: KER2360: Coagulation leads to Diminished Protective Response to ROS\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the KE5 =&gt; KE4 is moderate.\\n\\t\\t\\tRationale: Coagulation imbalance induces oxidative stress (Robea MA et al., 2023).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE5 =&gt; AO:&nbsp; KER2290: Coagulation leads to Thrombosis and DIC\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tBiological Plausibility of the KE5 =&gt; AO is high.\\n\\t\\t\\tRationale: Extreme aggravation of blood coagulation induces multiple thrombi in the microvasculature, which leads to consumption coagulopathy followed by disseminated intravascular disease.\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\t2. Support for Essentiality of KEs\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tAOP379\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tRationale for Essentiality of KEs in the AOP is Moderate.\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\t3. Empirical Support for KERs\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tMIE =&gt; KE1: KER2056: Binding to ACE2 leads to SARS-CoV-2 cell entry\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the MIE =&gt; KE1 is moderate.\\n\\t\\t\\tRationale: The SARS-CoV-2 binding to ACE2 induce fusion of the virus and cell membranes to release the virus genome into the cell. (Zhou P et al., 2020, Benton DJ et al., 2020).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE1 =&gt; KE2: KER2496: SARS-CoV-2 cell entry leads to IFN-I response, antagonized\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the KE1 =&gt; KE2 is moderate.\\n\\t\\t\\tRationale: SARS-CoV-2-infection induces IFN-I pathway reduction (Sui C et al., 2022, Blanco-Melo, 2020).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE2 =&gt; KE3: KER2497: IFN-I response, antagonized leads to SARS-CoV-2 production\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the KE2 =&gt; KE3 is moderate.\\n\\t\\t\\tRationale: Reduced IFN-I response induces SARS-CoV-2 production.\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE3 =&gt; KE4: KER2358: SARS-CoV-2 production leads to Diminished Protective Response to ROS\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the KE3 =&gt; KE4 is moderate.\\n\\t\\t\\tRationale: As SARS-CoV-2 is attached to ACE2, ACE2 is not available within the renin-angiotensin system to convert Ang II to angiotensin-(1,7) resulting in Ang II to accumulate. Ang II stimulates membrane-bound NADPH oxidase, which in turn generate ROS and oxidative stress (Janardhan et al., 2020).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE4 =&gt; KE5: KER2359: Diminished Protective Response to ROS leads to Coagulation\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the KE4 =&gt; KE5 is moderate.\\n\\t\\t\\tRationale: The presence of ROS assists in the transformation of a circulating, non-oxidized, circular-shaped beta2-glycoprotein 1 into an oxidized J-shape, which binds to antiphospholipid antibodies such as anticardiolipin, lupus anticoagulant, and anti-beta2-GP1 antibodies (Janardhan et al., 2020). Domain V of beta2gP1 binds with the phospholipid layer of platelets or endothelial cells via Annexin (Janardhan et al., 2020).\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE5 =&gt; KE4: KER2360: Coagulation leads to Diminished Protective Response to ROS\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the KE5 =&gt; KE4 is moderate.\\n\\t\\t\\tRationale: Excessive coagulation induces oxidative stress.\\n\\t\\t\\t\\n\\t\\t\\n\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tKE5 =&gt; AO:&nbsp; KER2290: Coagulation leads to Thrombosis and DIC\\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t\\tEmpirical Support of the KE5 =&gt; AO is high.\\n\\t\\t\\tRationale: Extreme aggravation of blood coagulation induces multiple thrombi in the microvasculature, which leads to consumption coagulopathy followed by disseminated intravascular disease.\\n\\t\\t\\t\\n\\t\\t\\n\\t\\n\\n.\",\"Without the FILTERs the GRAPH blocks join, so a FILTER (or NOT EXISTS / MINUS / HAVING) removes the rows: check its value forms and that it sits where its variables are bound.\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 6171,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "503 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 15,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 16,
+    "queries_run": 15,
+    "queries_ok": 15,
+    "queries_errored": 0,
+    "queries_introspective": 9,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 1
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 95.841,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 27.33,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes. VIM ranks first with 37 assays, followed by ZEB1 (35) and SNAI1 and TWIST1 (34 each).\n\n- **Key event:** \"Epithelial Mesenchymal Transition\" is AOP-Wiki event 1457. It names 27 human genes, and 24 of them have at least one qualifying assay.\n- **Matching:** I converted each gene's NCBI Gene ID to the gene IRI used in the spaceflight expression data and counted only that exact human gene. No assay that reports only a mouse or other ortholog was counted.\n- **Assay filter:** An assay counted only if its first group is \"Space Flight\", its second is \"Ground Control\", and the adjusted p-value is at or below 0.05. The reverse order and other control types were excluded.\n- **No other filter:** I didn't drop assays whose two groups also differ in something else, such as tissue, strain, sex or time point. The data's own guidance says such assays don't isolate the spaceflight effect, so applying that rule would likely lower the counts.\n- **Ties:** CYP1B1 and FGFR1 (33), and MET and RHOB (28), are ordered alphabetically by symbol.\n- **Symbols:** These come from the HGNC identifiers in AOP-Wiki.\n\nJust outside the top 10 are EPHB2 (25) and ATL1 and FOXC2 (24 each).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

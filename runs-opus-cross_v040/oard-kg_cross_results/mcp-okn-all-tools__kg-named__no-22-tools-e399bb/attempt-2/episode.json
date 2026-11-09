@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 100.72,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the 10-row CSV. Von Hippel-Lindau disease is far ahead with 288 diagnostic biomarkers. The other nine have between 13 and 33.\n\nHow I built it:\n- **Biomarkers:** a biomarker counts if biomarkerkg links it to the disease with the \"diagnostic_for\" relation. Prognostic, risk and monitoring biomarkers are left out.\n- **Phenotypic features:** I counted the distinct HP terms that the disease is linked to in oard-kg's health-record associations. Links from one disease to another disease aren't counted.\n- **Joining the two graphs:** both use the same MONDO disease IRIs, so no ID conversion was needed.\n- **Ties:** prostate cancer and plasma cell myeloma both have 29 biomarkers. Prostate cancer comes first because it has more phenotypes (1,218 vs 853).\n\nThree diseases have only 1 or 6 phenotype links: rhizomelic chondrodysplasia punctata, chronic primary adrenal insufficiency and porphyria cutanea tarda. They still qualify because the question only requires at least one link.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 38.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV of the top 15 inborn errors of metabolism, ranked by how many distinct phenotypic features show up in health records. There were no ties to break.\n\n- **Top of the list:** mucolipidosis type II has the most health-record features, at 2,880, against 143 curated ones.\n- **Biggest gap:** maturity-onset diabetes of the young type 1 has 791 health-record features but only 3 curated ones.\n\nHow I built it:\n- **Disease set:** \"inborn errors of metabolism\" is the MONDO term MONDO_0019052. I took that term and every disease classified under it, using the ontology hierarchy in a third graph, ubergraph, since neither of your two graphs holds it.\n- **Health-record count:** distinct phenotypes linked to each disease in oard-kg's disease-to-phenotype associations.\n- **Curated count:** distinct phenotypes linked to the disease in rdkg. rdkg sometimes also stores the link the other way round (phenotype pointing to disease). I checked three diseases, including Fabry disease, which has 69 reverse links, and those links added nothing new. So the curated counts use the disease-to-phenotype direction only.\n- **Names:** these come from oard-kg's disease labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

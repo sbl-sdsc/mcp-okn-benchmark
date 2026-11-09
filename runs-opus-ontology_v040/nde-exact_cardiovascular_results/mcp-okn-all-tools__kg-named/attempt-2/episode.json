@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 80.37,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row (`condition_name,condition_iri,dataset_count`), because no condition met both conditions.\n\n- **Research datasets (nde):** \"cardiovascular disease\" maps to `http://purl.obolibrary.org/obo/MONDO_0004995` (\"cardiovascular disorder\"), which 447 datasets list as a health condition.\n- **EHR evidence (oard-kg):** that IRI doesn't appear anywhere in oard-kg, so it has no EHR-derived links to phenotypic features.\n\nA lookup for \"cardiovascular disease\" also returned two near-matches, which I left out:\n- **`http://purl.obolibrary.org/obo/HP_0001626` (\"Abnormality of the cardiovascular system\"):** it is in both graphs (68 nde datasets). In oard-kg it only appears on the receiving end of an association, as a feature, not as a condition. It only matched as a related synonym, not an exact one.\n- **`http://purl.obolibrary.org/obo/NCIT_C2931`:** it has no datasets in nde.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

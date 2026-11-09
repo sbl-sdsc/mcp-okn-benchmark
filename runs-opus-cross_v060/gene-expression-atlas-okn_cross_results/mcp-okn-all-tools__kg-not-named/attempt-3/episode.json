@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 44.76,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes, ranked by descending log2 fold change with ties broken alphabetically by symbol, then by gene IRI.\n\n| Gene | Gene IRI | log2FC | Adjusted p | Direction in beta cells |\n|---|---|---|---|---|\n| INHBA | https://www.ncbi.nlm.nih.gov/gene/3624 | 4.9 | 4.19e-14 | Upregulated in T1D |\n| JADE1 | https://www.ncbi.nlm.nih.gov/gene/79960 | 3.4 | 3.32e-57 | Upregulated in T1D |\n| ZNF608 | https://www.ncbi.nlm.nih.gov/gene/57507 | 3.4 | 8.22e-65 | Upregulated in T1D |\n| HIVEP1 | https://www.ncbi.nlm.nih.gov/gene/3096 | 3.3 | 5.99e-32 | Upregulated in T1D |\n| PNN | https://www.ncbi.nlm.nih.gov/gene/5411 | 3.3 | 7.65e-24 | Downregulated in T1D |\n| RNF6 | https://www.ncbi.nlm.nih.gov/gene/6049 | 3.3 | 5.43e-27 | Downregulated in T1D |\n| CTTNBP2NL | https://www.ncbi.nlm.nih.gov/gene/55917 | 3.2 | 1.90e-40 | Upregulated in T1D |\n| MAML2 | https://www.ncbi.nlm.nih.gov/gene/84441 | 3.2 | 3.27e-37 | Downregulated in T1D |\n| ONECUT2 | https://www.ncbi.nlm.nih.gov/gene/9480 | 3.1 | 7.83e-30 | Upregulated in T1D |\n| ZC3H12C | https://www.ncbi.nlm.nih.gov/gene/85463 | 3.1 | 9.09e-47 | Upregulated in T1D |\n\nP-values are rounded here; the CSV has the full values.\n\n- **Study:** E-MTAB-5477 has one comparison in the Gene Expression Atlas graph, \"P-bodies (cytosolic RNP granules)\" vs \"pre-sorted fraction\". All results come from it.\n- **Separate source:** the up/down calls in beta cells come from the PanKbase graph (PanKgraph).\n- **Gene matching:** the two graphs were linked on Ensembl gene IDs. The gene IRIs in the table are the NCBI Gene IRIs that the study's results point to.\n- **Overall result:** 623 rows passed the adjusted p-value ≤ 0.05 filter and had a beta-cell direction.\n- **Duplicate symbols:** a few genes appear twice under different symbols, such as KIAA1551/RESF1. None of these fall in the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

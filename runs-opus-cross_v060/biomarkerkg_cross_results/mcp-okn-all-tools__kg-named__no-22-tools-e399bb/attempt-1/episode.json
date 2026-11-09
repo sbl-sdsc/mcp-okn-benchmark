@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 188.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 proteins. IL6 leads with 52 adverse outcome pathways, followed by BCL2 (46) and TP53 (45).\n\n- **The diagnostic split rests on my reading of the codes.** biomarkerkg records each biomarker's role with numeric ontology codes, and no names for those codes were available, so I matched them from the data. I treated `OBCI_1000002` as \"diagnostic for\". The other codes looked like risk (`OBCI_1000003`), prognosis (`OBCI_1000006`) and ongoing status (`OBCI_1000008`), so I left them out. If that mapping is wrong, the protein set changes.\n- **Protein links:** a biomarker counted if it pointed to a protein through either of two links (`OBCI_1000009` or `OBCI_1000015`). The second link added 7 proteins, but none of them is in the AOP-Wiki gene table, so they don't affect the result.\n- **Matching to AOP-Wiki:** I went from key event to gene, then to the gene's UniProt accession, and counted the distinct pathways that contain those key events. Gene symbols come from AOP-Wiki.\n- **Tie at the cutoff:** SREBF1, STAT3 and THBD each appear in 2 pathways. Only SREBF1 made the top 10, because the tie is broken alphabetically.\n\nIn total, 20 proteins met both conditions; the other 10 appear in 1 or 2 pathways each.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 84.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes.\n\n| Process | Protein count |\n|---|---|\n| carbohydrate metabolic process (GO_0005975) | 173 |\n| glucose homeostasis (GO_0042593) | 91 |\n| cellular response to insulin stimulus (GO_0032869) | 86 |\n| response to glucose (GO_0009749) | 46 |\n| positive regulation of insulin secretion (GO_0032024) | 45 |\n| glucose metabolic process (GO_0006006) | 44 |\n| regulation of insulin secretion (GO_0050796) | 42 |\n| glycolytic process (GO_0006096) | 41 |\n| intracellular glucose homeostasis (GO_0001678) | 26 |\n| carbohydrate phosphorylation (GO_0046835) | 25 |\n\nHow I got there:\n- **GCK's processes:** pankgraph links GCK (ENSG00000106633) to 55 GO terms. I kept only the 22 that ubergraph (the GO ontology source) lists as biological processes; the rest are molecular functions or cell locations.\n- **Protein counts:** These come from prokn. I counted distinct proteins with an \"actively involved in\" link to each process, which is how prokn stores GO's \"involved in\". \"Acts upstream of or within\" links were not counted.\n- **NOT records:** prokn marks these as negative assertions, and I dropped any protein that has one for that process.\n\nTwo things you may want to check:\n- **Isoforms:** I counted each subject ID as one protein, so an isoform (for example P30613-2) counts separately from its main entry. I didn't check whether every subject is actually a protein.\n- **One process not checked:** ubergraph had no matching process entry for GO_0141089, so it was left out of the list. It has no \"involved in\" proteins in prokn either, so the top 10 doesn't change.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

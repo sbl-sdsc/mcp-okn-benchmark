@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 73.74,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "No genes meet your criteria, so I submitted a CSV containing only the header row (`gene_symbol, neurological_feature_count, disease_count, contrast_count, max_abs_log2fc`). Because no gene got through the rare-disease side, I never ran the expression filters.\n\n- **Phenotype term:** I used HP:0000707, \"Abnormality of the nervous system\". It is the formal HPO term for \"neurological involvement\", and nothing in rdkg carries that exact phrase. As you asked, I used this term alone, without its subtypes.\n- **Diseases with the term:** rdkg links 183 diseases to HP:0000707 in one direction of its phenotype link and 125 in the other.\n- **Causal variants:** None of those diseases has a variant on record as causing it. A handful carry genes only as associated or contributing factors, which you excluded.\n\nThis result depends on not expanding the term. In this graph, diseases with causal variants are tagged with more specific nervous-system phenotypes instead of the top-level term. Including its descendants would almost certainly produce a gene list. It would also give meaning to the \"distinct neurological features\" count, which can't be more than 1 when only one term is used.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

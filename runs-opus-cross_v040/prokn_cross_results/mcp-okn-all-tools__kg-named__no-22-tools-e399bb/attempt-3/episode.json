@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 59.2,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Ammonia comes first at 4,763 distinct locations and Carbon Dioxide is tenth at 3,192.\n\n1. **How I matched the two graphs:** I took chemicals from spoke-okn that are linked to locations by its \"found in\" relation. I matched them to prokn's DrugCentral drug records using the InChIKey, a standard code that identifies a chemical structure. I picked DrugCentral as the \"curated compound catalogue\" because it's the prokn source that stores InChIKeys.\n2. **Molecular weight is my best guess at the field:** I took it from the `MI_2025` property on the prokn drug records. The values look like molecular weights (17.03 for ammonia, 119.38 for chloroform).\n3. **The identifier is a plain InChIKey string, not an IRI:** prokn stores it as a string, so that's what I put in the file. In spoke-okn it appears as part of the chemical's IRI (`http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/<key>`).\n4. **Tie at the cutoff:** Carbon Monoxide and Nitrous Oxide also have 3,192 locations. They're left out only because the alphabetical tie-break puts Carbon Dioxide ahead of them.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

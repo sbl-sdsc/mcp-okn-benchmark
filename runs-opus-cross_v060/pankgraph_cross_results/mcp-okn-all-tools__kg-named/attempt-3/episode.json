@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 33.63,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with GCK's top 10 biological processes. The largest is carbohydrate metabolic process with 173 proteins. The tenth is carbohydrate phosphorylation with 25. There were no ties in the top 10, so the tie-break rules weren't needed.\n\n- **GCK's processes (pankgraph):** GCK has 37 functional annotations. 22 of them are biological processes; the rest are molecular functions or cell locations. All 22 also appear in prokn, which I used to sort them into those three groups.\n- **\"Involved in\" only:** I counted only proteins that prokn links to the process with its \"actively involved in\" relation, which is how prokn stores GO's \"involved in\". \"Acts upstream of or within\" and other weaker links were left out.\n- **NOT annotations removed:** prokn also stores annotations saying a protein is NOT involved in a process as ordinary links. I dropped any protein marked NOT for a process from that process's count, even if another record lists it as involved. For example, glucose homeostasis counts 91 rather than 92.\n\nThe other 12 processes each have 21 or fewer proteins, down to glucose catabolic process with 5.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

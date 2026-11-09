@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 48.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n| gene_symbol | gene_iri | weight | disease_count |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Weights:** these come from the CFDE gene-to-trait graph (digcfdekg), for the trait \"Retinitis pigmentosa\" (`http://www.orpha.net/ORDO/Orphanet_791`). I left out two related traits whose names also mention retinitis: \"Retinitis punctata albescens\" and the retinal ciliopathy linked to the RP1 gene.\n- **Disease counts:** these come from the rare-disease graph (rdkg), matched on the NCBI gene ID. Each count is the number of distinct disease entries joined to the gene by any relationship, in either direction.\n- **Catalogue filter:** it removed no top genes. Every gene with a weight of 7.5 or more (62 genes) links to at least one rdkg disease.\n- **Ties:** CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5. Both are ordered alphabetically by symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

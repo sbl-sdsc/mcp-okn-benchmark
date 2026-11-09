@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 35.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 15 conditions as a CSV with columns condition_name, condition_iri and dataset_count. Cardiomyopathy leads with 384 distinct datasets, then dilated cardiomyopathy (215) and preeclampsia (144).\n\n- **How conditions were picked:** \"Cardiovascular disease\" covers every MONDO term under cardiovascular disorder (MONDO_0004995). A condition qualified if at least one research dataset in nde lists it as a health condition. It also needed at least one disease-to-phenotypic-feature association in oard-kg, the EHR-derived graph. 81 conditions passed both tests.\n- **Matching check:** I re-ran the match counting the condition on either side of any oard-kg association, not just as the disease. The top 15 came out the same.\n- **Tie at the cutoff:** Mucocutaneous lymph node syndrome (MONDO_0012727) and angiosarcoma (MONDO_0016982) both have 33 datasets. Breaking the tie by IRI puts mucocutaneous lymph node syndrome in 15th place and angiosarcoma just outside.\n- **Unexpected members:** Kaposi's sarcoma and adrenal cortex carcinoma make the list because MONDO files them under cardiovascular disorder. Remove them if you want only heart and vessel conditions in the strict sense.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

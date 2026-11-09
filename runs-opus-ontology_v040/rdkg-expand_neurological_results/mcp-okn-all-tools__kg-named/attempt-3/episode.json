@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 105.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 genes. TRANK1 leads with 68 expression contrasts, then DYSF (53) and LDLR (49). GATM takes the last place: it is tied with HNF4A and OTOF at 26 contrasts and comes first by symbol.\n\nHow the answer was built:\n- **Causal genes:** a gene counts only if the rare disease graph (rdkg) records one of its variants as causing a disease. Genes that are only associated with a disease, or listed as contributing factors, are left out.\n- **Neurological involvement:** a disease counts if any of its phenotypes falls under \"Abnormality of the nervous system\" (HP:0000707) in the Human Phenotype Ontology. The ontology hierarchy comes from ubergraph, a third graph beyond the two you named. Both counts per gene — distinct neurological features and diseases — cover only the diseases that qualify this way.\n- **Not counted:** some diseases also list phenotype entries that aren't standard ontology terms (39,804 of them), and these can't be checked against that hierarchy. The phenotype links stored in the reverse direction (phenotype to disease) were also not used.\n- **Expression filter:** only studies on Homo sapiens, with an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. Each distinct assay counts as one contrast.\n- **Linking the two graphs:** genes were matched on their NCBI Gene ID. Matching on gene symbol instead gave the same counts for all 17 genes I checked, which covers the whole top 15. The CSV includes each gene's full identifier as an extra first column.\n\nOverall, 78 causal genes had neurological involvement and 76 of them met the expression filter.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

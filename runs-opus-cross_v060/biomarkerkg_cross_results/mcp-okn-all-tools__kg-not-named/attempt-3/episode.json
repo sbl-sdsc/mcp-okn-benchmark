@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 51.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the top 10 proteins. IL6 leads with 52 pathways, followed by BCL2 with 46 and TP53 with 45.\n\nThe 10th place is a three-way tie at 2 pathways between SREBF1, STAT3 and THBD. The alphabetical tie-break keeps SREBF1 and leaves the other two out.\n\nChoices that shape the result:\n- **Diagnostic only:** a protein counts if the biomarker graph links it to a disease with the \"diagnostic for\" relation. Risk, prognostic and monitoring links are left out. Limiting it to records typed as diagnostic biomarkers gives the same top 10.\n- **How the protein is measured:** I counted above-normal, below-normal, presence and absence findings. The precomputed join between the two graphs uses only above-normal levels.\n- **Pathway count:** this is the number of distinct adverse outcome pathways that include a key event targeting the protein. Linking key events to pathways a second way didn't change any count.\n- **Gene symbol:** this comes from the HUGO gene symbol in the pathway graph, since the biomarker graph only has full protein names.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

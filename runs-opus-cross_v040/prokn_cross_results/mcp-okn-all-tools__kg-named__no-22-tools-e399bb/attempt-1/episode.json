@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 44.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the 10-row CSV.\n\n**How the match was made:** the detected chemicals come from spoke-okn (its \"found in location\" links), and the curated catalogue is prokn's drug entries. The two were joined where the InChIKey at the end of each spoke-okn chemical's IRI equals the InChIKey recorded for the prokn drug. Location count is the number of distinct locations each chemical was found in. Each of the 10 chemicals has exactly one molecular weight in prokn, so there were no conflicting values.\n\n**Choices you may want changed:**\n- The structure identifier column holds the plain InChIKey text. If you'd rather have the full IRI, it is `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` followed by the key.\n- Chemical names are spoke-okn's labels (e.g. \"Toluene\"), not prokn's (e.g. \"TOLUENE\" or ChEMBL IDs).\n\n**Result:** Toluene tops the list at 5,059 locations, followed by Ammonia (4,763) and Naphthalene (4,256). Chloroform is 10th at 3,651. No ties needed the alphabetical or identifier tie-breaks.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

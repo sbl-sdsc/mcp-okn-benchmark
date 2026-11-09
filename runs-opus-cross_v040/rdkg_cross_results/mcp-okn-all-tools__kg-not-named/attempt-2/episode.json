@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 41.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 rows.\n\nThe curated features came from the Rare Disease Knowledge Graph, which lists 94 phenotypes for Fabry disease (MONDO_0010526). I matched these against the electronic-health-record associations in the Open Annotations for Rare Diseases graph. I kept only associations where Fabry disease itself is one side and a study result gives both a total sample size and a log odds ratio. That left 65 study results, and the top 10 by sample size were all different phenotypes.\n\nThe top two rows, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio of \"INF\" (infinite) in the source data. I kept them because the value is reported, just not as a finite number. If you want only finite ratios, drop those two and add the next two: Nausea and vomiting (180) and Stroke (173).\n\nFatigue and Hypertension tie at 328 and are ordered alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 65.76,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a 10-row CSV listing the diseases with the most distinct diagnostic biomarkers that also have health-record-derived phenotype associations.\n\n| Disease | Biomarkers | Phenotypes |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\n- **Diagnostic biomarkers:** I counted biomarkers in biomarkerkg linked to a disease by the \"diagnostic_for\" relation.\n- **Phenotypes:** I counted distinct phenotypic features where the disease is the subject of a disease-to-phenotype association in oard-kg. A few associations run the other way, with a phenotype as subject and the disease as object. I left those out; counting them would raise some totals.\n- **Joining the graphs:** I matched diseases on their exact identifiers, which are almost all MONDO terms. The 12 DOID and 4 OMIM disease IDs in biomarkerkg could only match if oard-kg used the same IDs, and none made the top 10.\n- **Ties:** No ties fall at the top-10 cutoff; the 11th disease has 12 biomarkers.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

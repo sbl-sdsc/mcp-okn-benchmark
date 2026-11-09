@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 49.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 inborn errors of metabolism that have both health-record and curated phenotype data. Mucolipidosis type II leads with 2,880 distinct health-record features against 143 curated ones. There were no ties in the health-record count, so the IRI tie-break wasn't used.\n\nHow it was built:\n- **Disease set:** every subtype of \"inborn errors of metabolism\" (http://purl.obolibrary.org/obo/MONDO_0019052), plus that term itself.\n- **Health-record count (oard-kg):** distinct phenotypes linked to the disease by oard-kg's disease-to-phenotype associations.\n- **Curated count (rdkg):** distinct phenotypes linked to the disease by rdkg's \"has phenotype\" links. Some of these links are stored backwards (phenotype → disease), so I counted both directions. In the one disease I spot-checked, the backward links were all already covered by the forward ones, so this probably changes the totals little.\n- **Join:** the two graphs were matched directly on the shared MONDO disease IRI.\n\nSome diseases in the list aren't classic inborn errors of metabolism, such as Leber hereditary optic neuropathy and histiocytoid cardiomyopathy. Just past the cutoff are others like mismatch repair cancer syndrome 1 and Waldenstrom macroglobulinemia. They appear because the disease ontology places them under that category; I didn't filter any out by hand.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

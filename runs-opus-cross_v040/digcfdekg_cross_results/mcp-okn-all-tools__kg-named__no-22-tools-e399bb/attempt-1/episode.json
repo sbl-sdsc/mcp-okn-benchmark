@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 218.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes for retinitis pigmentosa. ABCA4 is linked to the most diseases (18), followed by PRPH2 (14) and CRX (9).\n\n| gene_symbol | gene_iri | weight | disease_count |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Trait and weight:** The trait is the Orphanet entry for retinitis pigmentosa (`Orphanet_791`) in digcfdekg. The weight is the score on each gene-to-trait link, and every link here comes from a single source (PIGEAN).\n- **Matching genes across the two graphs:** The two graphs write gene IRIs differently (`ncbi.nlm.nih.gov/gene/` in digcfdekg, `identifiers.org/ncbigene/` in rdkg), so I matched them on the gene number. The IRIs in the table are the digcfdekg form.\n- **Disease count:** This counts the distinct entries tagged as a disease that rdkg links each gene to with its general \"related to\" link. rdkg also has a narrower link from disease to gene, but it has only 546 edges in the whole graph. I counted the broader link; using the narrow one instead would change the counts and possibly which genes qualify.\n- **Cutoff:** Every one of the highest-weighted genes had at least one rdkg disease link, so the top 10 is simply the 10 highest weights. The three-way tie at 13.1 and the two-way tie at 11.5 are sorted alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
