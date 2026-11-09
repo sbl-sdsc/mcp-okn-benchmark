@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 34.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a 10-row CSV with phenotype name, phenotype IRI, total sample size and log odds ratio.\n\n- **Disease:** I used Fabry disease as `http://purl.obolibrary.org/obo/MONDO_0010526`, the only exact label match in rdkg. It has 94 curated phenotypes.\n- **Matching:** I joined these to oard-kg disease-to-phenotype associations where Fabry disease is the subject. That gave 65 study results that report both a sample size and a log odds ratio. Several phenotypes, such as Fatigue and Vertigo, have more than one study result. Only their largest falls in the top 10.\n- **Infinite values:** The top two, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio of `INF`. I kept them because the study does report a value. If you only want finite ratios, dropping them would bring in Nausea and vomiting (180) and Stroke (173).\n- **Tie:** Fatigue and Hypertension both have a sample size of 328, so Fatigue comes first alphabetically.\n- **Names:** Phenotype names are the rdkg labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

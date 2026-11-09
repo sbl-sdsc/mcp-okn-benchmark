@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 37.35,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 musculoskeletal disorders by phenotype count. Mucopolysaccharidosis type 1 is first with 124 features, and juvenile dermatomyositis is 15th with 45. In all, 39 diseases had both phenotypes and a biomarker.\n\nHow the list was built:\n- **Musculoskeletal disorders:** every disease under \"musculoskeletal system disorder\" (MONDO_0002081) in the disease ontology, including all its subtypes.\n- **Curated biomarker:** at least one biomarkerkg record marking a biomarker as diagnostic for, prognostic for, indicating risk of, or monitoring the disease. The two graphs were matched on the shared disease ID.\n- **Phenotype count:** distinct phenotypic features linked to the disease in rdkg.\n\nTwo things to be aware of:\n- **Blood disorders count as musculoskeletal here.** The ontology puts bone marrow diseases under the musculoskeletal heading, so AL amyloidosis and acquired polycythemia vera made the top 15. Further down the full list are leukaemias and myelofibrosis. I kept the ontology's definition rather than filtering them out. If you want only bone, joint and muscle diseases, these should be excluded.\n- **Ties:** two pairs tie at 67 and 61 features, and each is ordered by IRI as you asked.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

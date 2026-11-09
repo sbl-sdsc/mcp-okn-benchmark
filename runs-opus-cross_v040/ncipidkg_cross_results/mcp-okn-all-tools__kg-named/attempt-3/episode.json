@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 41.63,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. TP53 (P04637) is far ahead with 1,363 variants, then INSR (82) and PIK3CA (51).\n\n**How the list was built:**\n- **Which interactions count:** a signaling statement counted only if it's tagged with protein ubiquitination (GO:0016567) and both partners are proteins. Proteins on either side of the statement were included.\n- **Which variants count:** each protein is identified by its accession in the signaling graph, and I counted only the distinct natural variant records filed under that same accession in prokn. I did not follow accession aliases, so a participant recorded under a secondary or TrEMBL accession gets no credit for its canonical entry's variants.\n\n**Ties:** IL2RG and TERT both have 36, and MTOR and WAS both have 31; these are ordered by symbol. ATR and TGFBR1 tie for 10th with 21 variants each. ATR comes first alphabetically, so the 10-row cutoff leaves TGFBR1 (P36897) out.\n\nMy first query had a scoping error that could have let in proteins outside the ubiquitination set. I re-ran it with the fix, and the submitted list comes from the corrected query.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

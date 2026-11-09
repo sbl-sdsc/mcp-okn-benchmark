@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 39.23,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 musculoskeletal disorders. Each one has recorded phenotypic features in rdkg and at least one curated biomarker in biomarkerkg. Mucopolysaccharidosis type 1 is first with 124 distinct phenotypic features, and juvenile dermatomyositis is 15th with 45.\n\nHow the list was built:\n- **Musculoskeletal scope:** I counted a disease as musculoskeletal if it falls under \"musculoskeletal system disorder\" (MONDO_0002081) in the MONDO disease hierarchy.\n- **Biomarker:** the disease is the target of at least one biomarkerkg biomarker that is either diagnostic for it or indicates the risk of developing it.\n- **Phenotypes:** the count is the number of distinct phenotypic features rdkg links to the disease.\n- **Ties:** two pairs tied and were ordered by IRI: the two diseases at 67 features and the two at 61.\n\nThat scope pulls in some diseases you might not expect. MONDO counts bone-marrow disorders as musculoskeletal, so acquired polycythemia vera (13th) is on the list. Further down, below the cutoff, are leukemias and myelofibrosis. If you'd rather keep strictly bone, joint and muscle conditions, I'd need to drop that branch and rerun.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

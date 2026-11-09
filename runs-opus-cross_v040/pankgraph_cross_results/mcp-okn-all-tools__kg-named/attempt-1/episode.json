@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 56.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 GCK biological processes, ranked by how many ProKN proteins are recorded as involved in each.\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Process list:** pankgraph doesn't say which GO terms are biological processes. I used ProKN's label for that, so GCK has 22 processes in total.\n- **\"Involved in\":** ProKN stores this as `biolink:actively_involved_in`. I counted only that link, not \"acts upstream of or within\" or other links.\n- **NOT records:** ProKN also stores its NOT annotations as ordinary links. I dropped any protein that has a negated record for the same process. For example, glucose homeostasis comes out at 91 rather than 92 because SLC30A8 is recorded as NOT involved. That 91 matches the figure in the tool's documented join recipe.\n- **Ties:** none of the top 10 share a count, so the tie-breaking rules weren't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

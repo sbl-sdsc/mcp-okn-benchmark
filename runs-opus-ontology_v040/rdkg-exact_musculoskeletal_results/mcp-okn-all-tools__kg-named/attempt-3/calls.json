@@ -1,0 +1,98 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"rdkg\", \"kg_b\": \"biomarkerkg\"}",
+      "duration_s": 0.012,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"status\":\"verified\",\"verified_on\":\"2026-11-04\",\"joins\":[{\"id\":\"A16-doid-mondo-biomarkerkg-rdkg\",\"left_kg\":\"biomarkerkg\",\"left_predicate\":\"obo:OBCI_1000008 / obo:OBCI_1000002 (MONDO IRI)\",\"left_role\":\"object\",\"right_kg\":\"rdkg\",\"right_predicate\":\"node-iri (rdkg diseases ARE obo/MONDO_ IRIs)\",\"right_role\":\"object\",\"shared_key\":\"MONDO\",\"key_namespace\":\"biomarkerkg obo:OBCI_1000008 / obo:OBCI_1000002 -> http://purl.obolibrary.org/obo/MONDO_{id} (891 distinct MONDO diseases)\",\"bridge_kg\":null,\"verified_count\":754,\"verified_count_note\":\"754 shared diseases, re-keyed onto MONDO and re-verified live 2026-07-12. SUPERSEDES the previous DOID-keyed count of 595, which no longer reproduces (the old skeleton returns a near-zero remnant). biomarkerkg MIGRATED ITS DISEASE AXIS FROM DOID TO MONDO (observed 2026-07-12). Its disease-biomarker assertions - obo:OBCI_1000008 'indicates_risk_of_developing' and obo:OBCI_1000002 'diagnostic_for' - now carry MONDO objects: 891 distinct MONDO diseases across 179,972 assessments, versus only 28 DOID diseases (20,160 assessments) left as a vestige. 726 obo/DOID_ IRIs still exist in the graph but carry ONLY an rdfs:label and are referenced by nothing - orphan label stubs. The previous recipe joined DOID in OBJECT position (?s ?p ?doid), so it saw only that 28-term remnant and collapsed. Join MONDO directly instead. Do NOT 'fix' this by pointing the join at the 726 DOID node IRIs: they are label-only and reach no biomarker, so that would inflate the count with entities that answer no question. PROSE CORRECTED 2026-09-02: this entry's example questions still described biomarkerkg as DOID-keyed (and in some cases claimed a DOID->MONDO bridge this recipe no longer uses). The recipe itself was re-keyed onto MONDO on 2026-07-12; only the human-readable text lagged, and it is published in the crosswalk inventory.\",\"example_questions\":[\"Rare-disease gene/drug associations (rdkg) for a biomarkerkg disease, joined directly on MONDO.\",\"Do BiomarkerKG's biomarker genes for a disease (MONDO) match the disease genes RDKG records for the same MONDO disease, cross-validating markers against rare-disease gene panels?\"],\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?bp ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?mondo ?q ?o . }\\n}\",\"skeleton_verified\":true,\"domain\":\"Disease & phenotype\"},{\"id\":\"C21-entrez-biomarkerkg-rdkg\",\"left_kg\":\"biomarkerkg\",\"left_predicate\":\"the assessed entity of a biomarker (obo:OBCI_1000009 above-normal / OBCI_1000015 below-normal / OBCI_1000016 presence-of / OBCI_1000017 absence-of), when that entity is a PubChem gene IRI https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID{entrez}\",\"left_role\":\"object\",\"right_kg\":\"rdkg\",\"right_predicate\":\"node-iri (http://identifiers.org/ncbigene/{entrez})\",\"right_role\":\"subject\",\"shared_key\":\"Entrez\",\"key_namespace\":\"biomarkerkg <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID{entrez}> <-> rdkg <http://identifiers.org/ncbigene/{entrez}>\",\"bridge_kg\":null,\"verified_count\":167,\"verified_count_note\":\"167 of BiomarkerKG's 201 PubChem-gene analytes (83.1%) are RDKG genes. Verified 2026-09-01.\",\"example_questions\":[\"Which rare-disease genes in RDKG are also used as clinical biomarkers, and for which (usually different) common diseases?\",\"How many BiomarkerKG gene analytes appear in RDKG?\"],\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?ez) AS ?n) WHERE {\\n  { SELECT DISTINCT ?ez WHERE {\\n      GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n        VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000009>\\n                     <http://purl.obolibrary.org/obo/OBCI_1000015>\\n                     <http://purl.obolibrary.org/obo/OBCI_1000016>\\n                     <http://purl.obolibrary.org/obo/OBCI_1000017> }\\n        ?s ?bp ?g . FILTER(STRSTARTS(STR(?g),'https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID')) }\\n      BIND(REPLACE(STR(?g),'^.*/gene/GID','') AS ?ez) } }\\n  BIND(IRI(CONCAT('http://identifiers.org/ncbigene/',?ez)) AS ?gg)\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?gg ?pp ?oo }\\n}\",\"skeleton_verified\":true,\"verified_on\":\"2026-09-01\",\"domain\":\"Genes\"}]}",
+      "result_chars": 4268,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"rdkg\"}",
+      "duration_s": 0.038,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"rdkg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"label\",\"description\",\"instances\"],\"data\":[[\"owl:ObjectProperty\",\"ObjectProperty\",\"The class of object properties. (source: OWL)\",7],[\"owl:Ontology\",\"Ontology\",\"The class of ontologies. (source: OWL)\",1],[\"biolink:AnatomicalEntity\",\"Anatomical Entity\",\"An anatomical structure or body part.\",96],[\"biolink:BiologicalProcess\",\"Biological Process\",\"A biological process.\",153],[\"biolink:ChemicalEntity\",\"Chemical Entity\",\"A chemical substance or entity.\",21],[\"biolink:ChemicalExposure\",\"Chemical Exposure\",\"An exposure to a chemical, represented as a risk or contributing factor for disease.\",474],[\"biolink:Disease\",\"Disease\",\"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",26106],[\"biolink:Drug\",\"Drug\",\"A drug or pharmaceutical agent used to treat disease.\",16875],[\"biolink:ExposureEvent\",\"Exposure Event\",\"An exposure event associated with disease.\",14],[\"biolink:Gene\",\"Gene\",\"A gene associated with disease, identified by its NCBI Gene identifier.\",9326],[\"biolink:PhenotypicFeature\",\"Phenotypic Feature\",\"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",11709],[\"biolink:SequenceVariant\",\"Sequence Variant\",\"A genomic sequence variant.\",7367],[\"biolink:Treatment\",\"Treatment\",\"A treatment or therapeutic intervention.\",227]],\"count\":13},\"predicates\":{\"columns\":[\"uri\",\"label\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#comment\",\"comment\",\"A descriptive comment or definition for an entity.\",\"owl:ObjectProperty\",\"xsd:string\",false,\"direct\",8,\"Ontology → string (1)\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"label\",\"A human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65009,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +8 more\"],[\"owl:versionInfo\",\"versionInfo\",\"Version information for the knowledge graph.\",\"owl:Ontology\",\"xsd:string\",false,\"direct\",1,\"\"],[\"http://www.w3.org/2004/02/skos/core#prefLabel\",\"prefLabel\",\"The preferred human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65001,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +6 more\"],[\"biolink:category\",\"category\",\"The Biolink category assigned to an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:id\",\"id\",\"The compact identifier (CURIE) of an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:contributes_to\",\"Contributes To\",\"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\"biolink:ChemicalExposure\",\"biolink:Disease\",false,\"direct\",4622,\"Disease → ChemicalExposure (2,304); Disease → Gene (14)\"],[\"biolink:associated_with\",\"Associated With\",\"A general association between a disease and a related entity such as a treatment.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",14,\"\"],[\"biolink:contraindicated_for\",\"Contraindicated For\",\"Indicates a drug or treatment that is contraindicated for a disease.\",\"biolink:Disease\",\"biolink:Drug\",false,\"direct\",61351,\"Drug → Disease (30,674); Treatment → Disease (3)\"],[\"biolink:disease_has_location\",\"Disease Has Location\",\"Relates a disease to the anatomical structure or biological process where it manifests.\",\"biolink:Disease\",\"biolink:AnatomicalEntity\",false,\"direct\",67,\"Disease → BiologicalProcess (2)\"],[\"biolink:gene_associated_with_condition\",\"Gene Associated With Condition\",\"Relates a gene to a disease condition.\",\"biolink:Disease\",\"biolink:BiologicalProcess\",false,\"direct\",32,\"Disease → Gene (14); Disease → AnatomicalEntity (3); Disease → ChemicalEntity (1)\"],[\"biolink:genetic_association\",\"Genetic Association\",\"A genetic association between a disease and a gene.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",546,\"\"],[\"biolink:has_mode_of_inheritance\",\"Has Mode Of Inheritance\",\"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",5216,\"\"],[\"biolink:has_onset\",\"Has Onset\",\"Relates a disease to its age or type of onset.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",11548,\"\"],[\"biolink:has_phenotype\",\"Has Phenotype\",\"Relates a disease to its associated phenotypes.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",480109,\"PhenotypicFeature → Disease (151,304); Disease → Disease (52)\"],[\"biolink:prevented_by\",\"Prevented By\",\"Relates a disease to a treatment that prevents it.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",74,\"\"],[\"biolink:related_to\",\"Related To\",\"A general association between entities.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",225579,\"Gene → Disease (80,335); Disease → Disease (64,584); Disease → BiologicalProcess (150); +3 more\"],[\"biolink:subclass_of\",\"Subclass Of\",\"Indicates a hierarchical relationship between diseases.\",\"biolink:Disease\",\"biolink:Disease\",false,\"direct\",142047,\"\"],[\"biolink:treats\",\"Treats\",\"Relates a drug to the disease it treats.\",\"biolink:Drug\",\"biolink:Disease\",false,\"direct\",39043,\"Treatment → Disease (455)\"],[\"biolink:causes_condition\",\"Causes Condition\",\"Relates a variant to the disease it causes.\",\"biolink:SequenceVariant\",\"biolink:Disease\",false,\"direct\",7971,\"\"],[\"biolink:has_gene\",\"Has Gene\",\"Relates a variant to its gene.\",\"biolink:SequenceVariant\",\"biolink:Gene\",false,\"direct\",7397,\"\"]],\"count\":21},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"label\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('rdkg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('rdkg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\"}",
+      "result_chars": 6380,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?l (COUNT(?c) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { VALUES ?l {\\\"musculoskeletal disorder\\\" \\\"musculoskeletal system disorder\\\" \\\"musculoskeletal disease\\\" \\\"musculoskeletal system disease\\\"} ?d rdfs:label ?l . OPTIONAL { ?c biolink:subclass_of ?d } } } GROUP BY ?d ?l\"}",
+      "duration_s": 0.271,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"d\",\"l\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0002081\",\"musculoskeletal system disease\",1832]],\"count\":1,\"prefixes_added\":[\"rdfs\",\"biolink\"]}",
+      "result_chars": 167,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?d ?label (COUNT(DISTINCT ?p) AS ?n) (COUNT(DISTINCT ?pf) AS ?nf) (COUNT(DISTINCT ?pr) AS ?nr) WHERE {\\n GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?d biolink:subclass_of <http://purl.obolibrary.org/obo/MONDO_0002081> ; rdfs:label ?label .\\n   { ?d biolink:has_phenotype ?p . ?p a biolink:PhenotypicFeature . BIND(?p AS ?pf) } UNION { ?p biolink:has_phenotype ?d . ?p a biolink:PhenotypicFeature . BIND(?p AS ?pr) } }\\n FILTER EXISTS { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { VALUES ?bp { <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_1000002> } ?s ?bp ?d } }\\n} GROUP BY ?d ?label ORDER BY DESC(?n) ?d\"}",
+      "duration_s": 0.965,
+      "ok": true,
+      "error": null,
+      "row_count": 33,
+      "result": "{\"columns\":[\"d\",\"label\",\"n\",\"nf\",\"nr\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0001586\",\"mucopolysaccharidosis type 1\",124,124,0],[\"http://purl.obolibrary.org/obo/MONDO_0010674\",\"mucopolysaccharidosis type 2\",116,116,0],[\"http://purl.obolibrary.org/obo/MONDO_0009290\",\"glycogen storage disease II\",98,98,0],[\"http://purl.obolibrary.org/obo/MONDO_0015776\",\"rhizomelic chondrodysplasia punctata\",95,95,0],[\"http://purl.obolibrary.org/obo/MONDO_0020603\",\"X-linked chondrodysplasia punctata 2\",81,81,0],[\"http://purl.obolibrary.org/obo/MONDO_0008830\",\"aspartylglucosaminuria\",80,80,66],[\"http://purl.obolibrary.org/obo/MONDO_0009282\",\"multiple acyl-CoA dehydrogenase deficiency\",78,78,71],[\"http://purl.obolibrary.org/obo/MONDO_0010130\",\"dihydropyrimidine dehydrogenase deficiency\",77,77,19],[\"http://purl.obolibrary.org/obo/MONDO_0008409\",\"congenital myopathy 7A, myosin storage, autosomal dominant\",67,67,49],[\"http://purl.obolibrary.org/obo/MONDO_0008723\",\"very long chain acyl-CoA dehydrogenase deficiency\",67,67,47],[\"http://purl.obolibrary.org/obo/MONDO_0019127\",\"polymyositis\",61,61,36],[\"http://purl.obolibrary.org/obo/MONDO_0019438\",\"AL amyloidosis\",61,61,47],[\"http://purl.obolibrary.org/obo/MONDO_0009891\",\"acquired polycythemia vera\",51,51,38],[\"http://purl.obolibrary.org/obo/MONDO_0010088\",\"mucosulfatidosis\",50,50,45],[\"http://purl.obolibrary.org/obo/MONDO_0008054\",\"juvenile dermatomyositis\",45,45,0],[\"http://purl.obolibrary.org/obo/MONDO_0009692\",\"primary myelofibrosis\",42,42,37],[\"http://purl.obolibrary.org/obo/MONDO_0010679\",\"Duchenne muscular dystrophy\",42,42,29],[\"http://purl.obolibrary.org/obo/MONDO_0012883\",\"acute promyelocytic leukemia\",40,40,36],[\"http://purl.obolibrary.org/obo/MONDO_0005029\",\"essential thrombocythemia\",37,37,0],[\"http://purl.obolibrary.org/obo/MONDO_0017582\",\"pituitary adenocarcinoma\",23,23,21],[\"http://purl.obolibrary.org/obo/MONDO_0007896\",\"acute monocytic leukemia\",21,21,0],[\"http://purl.obolibrary.org/obo/MONDO_0007827\",\"inclusion body myositis\",20,20,18],[\"http://purl.obolibrary.org/obo/MONDO_0009892\",\"Chuvash polycythemia\",19,19,10],[\"http://purl.obolibrary.org/obo/MONDO_0011996\",\"chronic myelogenous leukemia, BCR-ABL1 positive\",16,16,15],[\"http://purl.obolibrary.org/obo/MONDO_0008978\",\"chordoma\",10,10,4],[\"http://purl.obolibrary.org/obo/MONDO_0018871\",\"acute myelomonocytic leukemia M4\",9,9,0],[\"http://purl.obolibrary.org/obo/MONDO_0005520\",\"rickets\",4,4,3],[\"http://purl.obolibrary.org/obo/MONDO_0011908\",\"juvenile myelomonocytic leukemia\",3,3,0],[\"http://purl.obolibrary.org/obo/MONDO_0018874\",\"acute myeloid leukemia\",3,3,0],[\"http://purl.obolibrary.org/obo/MONDO_0005298\",\"osteoporosis\",2,2,2],[\"http://purl.obolibrary.org/obo/MONDO_0004997\",\"chondroblastoma\",1,1,1],[\"http://purl.obolibrary.org/obo/MONDO_0005674\",\"bone giant cell tumor\",1,1,1],[\"http://purl.obolibrary.org/obo/MONDO_0015691\",\"hypereosinophilic syndrome\",1,1,0]],\"count\":33,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 2953,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "1240 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "get_schema": 1,
+      "sparql_query": 2,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 5,
+    "queries_run": 2,
+    "queries_ok": 2,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 1.287,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 33.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Eight diseases are both a recorded health condition of at least one dataset and treated by at least one compound:\n\n| Disease | IRI | Datasets | Compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **How the match works:** every disease that spoke-okn lists as treated by a compound uses a Disease Ontology (DOID) term. So a dataset counts only if the nde catalogue records that exact DOID term as its health condition. Datasets that record the disease under another vocabulary (MONDO, HP, NCIT) or under a narrower term aren't counted, as you asked.\n- **Dataset filter:** I limited the count to records typed as datasets. Running it without that filter gave the same counts.\n- **Names:** these are the disease labels from spoke-okn.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

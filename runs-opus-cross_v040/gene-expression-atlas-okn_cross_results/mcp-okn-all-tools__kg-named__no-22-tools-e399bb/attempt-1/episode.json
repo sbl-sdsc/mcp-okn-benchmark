@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 89.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. INHBA is first (log2 fold change 4.9, recorded as up-regulated in T1D beta cells), and ZC3H12C is tenth at 3.1. Seven of the ten are up-regulated in beta cells. PNN, RNF6 and MAML2 are down-regulated.\n\n- **Study results:** E-MTAB-5477 compares P-bodies sorted out of HEK293 cells with the fraction before sorting, not diabetes tissue. I kept its results with an adjusted p-value at or below 0.05. Each result points at an NCBI gene IRI, which is the IRI in the table.\n- **Beta-cell direction:** pankgraph (from PanKbase) records each gene as up- or down-regulated in T1D, per cell type. I kept only the records for beta cells (`http://purl.obolibrary.org/obo/CL_0000169`).\n- **Matching:** pankgraph identifies genes by Ensembl ID, so I matched the two graphs on the Ensembl ID stored on each study gene. The symbols come from the study's own gene records, and pankgraph uses the same symbol for all ten.\n- **Overlap:** 623 rows matched in total. Some genes appear twice under an old and a current symbol, such as RESF1/KIAA1551, but none of those reach the top 10. Ties (JADE1/ZNF608 at 3.4, three genes at 3.3, and so on) are broken alphabetically by symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

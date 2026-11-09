@@ -1,0 +1,198 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 0.522,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#label\",205131],[\"http://purl.org/dc/terms/source\",202884],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",202846],[\"http://purl.obolibrary.org/obo/OBCI_1000011\",202827],[\"http://purl.obolibrary.org/obo/OBCI_1000008\",197681],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",196073],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",3451],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",2500],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",718],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",691],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",158],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",96],[\"http://purl.obolibrary.org/obo/OBCI_1000017\",1]],\"count\":13}",
+      "result_chars": 725,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { { SELECT ?s WHERE { ?s <http://purl.obolibrary.org/obo/OBCI_1000011> ?x } LIMIT 3 } ?s ?p ?o } }\"}",
+      "duration_s": 0.583,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\"columns\":[\"s\",\"p\",\"o\"],\"data\":[[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0007254\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"http://purl.obolibrary.org/obo/OBCI_0000006\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://purl.org/dc/terms/source\",\"civic\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000006\"],[\"https://biomarkerkb.org/biomarker/AN4559-1\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Presence of bmkb_I::I1145I sequence variation in gene ABCB1/NCBI:5243\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.obolibrary.org/obo/OBCI_1000008\",\"http://purl.obolibrary.org/obo/MONDO_0005233\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://purl.org/dc/terms/source\",\"civic\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4559-2\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Presence of bmkb_I::I1145I sequence variation in gene ABCB1/NCBI:5243\"],[\"https://biomarkerkb.org/biomarker/AN4560-1\",\"http://purl.obolibrary.org/obo/OBCI_1000008\",\"http://purl.obolibrary.org/obo/MONDO_0011996\"],[\"https://biomarkerkb.org/biomarker/AN4560-1\",\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4560-1\",\"http://purl.org/dc/terms/source\",\"civic\"],[\"https://biomarkerkb.org/biomarker/AN4560-1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000008\"],[\"https://biomarkerkb.org/biomarker/AN4560-1\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Increased expression of gene ABCB1/NCBI:5243\"]],\"count\":15}",
+      "result_chars": 2045,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?t (COUNT(*) AS ?n) (SAMPLE(?l) AS ?lab) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s a ?t . OPTIONAL { ?t rdfs:label ?l } } } GROUP BY ?t ORDER BY DESC(?n)\"}",
+      "duration_s": 5.224,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"t\",\"n\",\"lab\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_0000008\",199314,\"susceptibility/risk biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000002\",2497,\"diagnostic biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000006\",672,\"prognostic biomarker\"],[\"http://purl.uniprot.org/core/Protein\",244,null],[\"http://purl.obolibrary.org/obo/OBCI_0000003\",92,\"monitoring biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000005\",26,\"predictive biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000004\",1,\"pharmacodynamic/response biomarker\"]],\"count\":7,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 595,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (SAMPLE(?s) AS ?ss) (SAMPLE(?o) AS ?oo) (SAMPLE(?l) AS ?pl) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o . FILTER(?p IN (<http://purl.obolibrary.org/obo/OBCI_1000016>,<http://purl.obolibrary.org/obo/OBCI_1000018>,<http://purl.obolibrary.org/obo/OBCI_1000002>,<http://purl.obolibrary.org/obo/OBCI_1000009>,<http://purl.obolibrary.org/obo/OBCI_1000015>,<http://purl.obolibrary.org/obo/OBCI_1000003>,<http://purl.obolibrary.org/obo/OBCI_1000017>)) OPTIONAL { ?p rdfs:label ?l } } } GROUP BY ?p\"}",
+      "duration_s": 0.899,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"p\",\"ss\",\"oo\",\"pl\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"https://biomarkerkb.org/biomarker/AN4577-4\",\"http://purl.obolibrary.org/obo/MONDO_0011996\",\"diagnostic_for\"],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",\"https://biomarkerkb.org/biomarker/AN6171-1\",\"https://www.omim.org/entry/251000\",\"monitors_status_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"https://biomarkerkb.org/biomarker/AN6165-1\",\"https://pubchem.ncbi.nlm.nih.gov/compound/12284\",\"indicated_by_above_normal_level_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"https://biomarkerkb.org/biomarker/AN5841-1\",\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID7422\",\"indicated_by_below_normal_level_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://biomarkerkb.org/biomarker/AN6407-1\",\"https://pubchem.ncbi.nlm.nih.gov/rest/rdf/gene/GID285\",\"indicated_by_presence_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000017\",\"https://biomarkerkb.org/biomarker/BB3816-1\",\"http://purl.uniprot.org/uniprot/Q9NZQ7\",null],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"https://biomarkerkb.org/biomarker/AN5140-3\",\"http://purl.obolibrary.org/obo/UBERON_0000945\",\"determined_using_sample_from\"]],\"count\":7,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 1238,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?b ?p ?o . ?o a <http://purl.uniprot.org/core/Protein> . ?b a ?t } } GROUP BY ?p ?t\"}",
+      "duration_s": 0.412,
+      "ok": true,
+      "error": null,
+      "row_count": 11,
+      "result": "{\"columns\":[\"p\",\"t\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/OBCI_0000002\",82],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/OBCI_0000003\",50],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/OBCI_0000004\",1],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/OBCI_0000005\",16],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/OBCI_0000006\",130],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"http://purl.obolibrary.org/obo/OBCI_0000008\",18],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.obolibrary.org/obo/OBCI_0000002\",7],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.obolibrary.org/obo/OBCI_0000005\",1],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.obolibrary.org/obo/OBCI_0000006\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.obolibrary.org/obo/OBCI_0000008\",2],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"http://purl.obolibrary.org/obo/OBCI_0000008\",1]],\"count\":11}",
+      "result_chars": 1108,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?o ?p ?v WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { { SELECT ?o WHERE { ?o a <http://purl.uniprot.org/core/Protein> } LIMIT 2 } ?o ?p ?v } }\"}",
+      "duration_s": 0.587,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\"columns\":[\"o\",\"p\",\"v\"],\"data\":[[\"http://purl.uniprot.org/uniprot/A2RUH7\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://purl.uniprot.org/uniprot/A2RUH7\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Myosin-binding protein H-like\"],[\"http://purl.uniprot.org/uniprot/HINT1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\"],[\"http://purl.uniprot.org/uniprot/HINT1\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"Adenosine 5'-monophosphoramidase HINT1\"]],\"count\":4}",
+      "result_chars": 555,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 26.437,
+      "ok": true,
+      "error": null,
+      "row_count": 68,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",34587],[\"http://purl.org/dc/elements/1.1/identifier\",21690],[\"http://purl.org/dc/elements/1.1/source\",19745],[\"http://purl.org/dc/terms/alternative\",15119],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",13692],[\"http://edamontology.org/data_2291\",7883],[\"http://purl.org/dc/terms/isPartOf\",6881],[\"http://edamontology.org/data_1025\",5976],[\"http://www.w3.org/2000/01/rdf-schema#label\",4707],[\"http://xmlns.com/foaf/0.1/page\",4680],[\"http://www.w3.org/2000/01/rdf-schema#seeAlso\",4548],[\"http://purl.org/dc/elements/1.1/title\",3870],[\"http://purl.org/dc/terms/modified\",3212],[\"http://purl.org/dc/terms/created\",3211],[\"http://aopkb.org/aop_ontology#has_key_event\",3103],[\"http://aopkb.org/aop_ontology#has_key_event_relationship\",2778],[\"http://aopkb.org/aop_ontology#has_upstream_key_event\",2060],[\"http://aopkb.org/aop_ontology#has_downstream_key_event\",2060],[\"http://purl.org/dc/elements/1.1/description\",1792],[\"http://edamontology.org/data_2298\",1621],[\"http://edamontology.org/data_1027\",1518],[\"http://edamontology.org/data_1033\",1478],[\"http://purl.obolibrary.org/obo/NCIT_C25664\",1469],[\"http://purl.obolibrary.org/obo/NCBITaxon_131567\",1199],[\"http://purl.obolibrary.org/obo/PATO_0000001\",883],[\"http://purl.obolibrary.org/obo/GO_0008150\",848],[\"http://semanticscience.org/resource/CHEMINF_000407\",799],[\"http://aopkb.org/aop_ontology#LifeStageContext\",740],[\"http://purl.obolibrary.org/obo/PATO_0000047\",716],[\"http://purl.obolibrary.org/obo/PATO_0001241\",705],[\"http://purl.obolibrary.org/obo/NCIT_C80263\",623],[\"http://edamontology.org/data_2042\",613],[\"http://purl.obolibrary.org/obo/NCIT_C54571\",603],[\"http://aopkb.org/aop_ontology#has_adverse_outcome\",532],[\"http://www.w3.org/2002/07/owl#sameAs\",526],[\"http://purl.obolibrary.org/obo/NCIT_C71478\",515],[\"http://purl.obolibrary.org/obo/MMO_0000000\",513],[\"http://aopkb.org/aop_ontology#has_molecular_initiating_event\",457],[\"http://semanticscience.org/resource/CHEMINF_000408\",408],[\"http://aopkb.org/aop_ontology#CellTypeContext\",407],[\"http://semanticscience.org/resource/CHEMINF_000405\",406],[\"http://aopkb.org/aop_ontology#has_chemical_entity\",403],[\"http://semanticscience.org/resource/CHEMINF_000140\",403],[\"http://semanticscience.org/resource/CHEMINF_000567\",402],[\"http://semanticscience.org/resource/CHEMINF_000568\",391],[\"http://semanticscience.org/resource/CHEMINF_000446\",391],[\"http://purl.org/dc/elements/1.1/creator\",383],[\"http://semanticscience.org/resource/CHEMINF_000059\",375],[\"http://semanticscience.org/resource/CHEMINF_000412\",333],[\"http://semanticscience.org/resource/CHEMINF_000409\",302],[\"http://aopkb.org/aop_ontology#OrganContext\",288],[\"http://purl.org/dc/terms/abstract\",278],[\"http://semanticscience.org/resource/CHEMINF_000406\",210],[\"http://aopkb.org/aop_ontology#AopContext\",158],[\"http://purl.obolibrary.org/obo/NCIT_C48192\",148],[\"http://aopkb.org/aop_ontology#has_evidence\",143],[\"http://purl.obolibrary.org/obo/NCIT_C25217\",140],[\"http://purl.obolibrary.org/obo/NCIT_C25688\",138],[\"http://edamontology.org/operation_3799\",117],[\"http://purl.obolibrary.org/obo/NCIT_C25725\",104],[\"http://semanticscience.org/resource/CHEMINF_000564\",34],[\"http://www.w3.org/ns/dcat#downloadURL\",5],[\"http://purl.org/pav/createdWith\",4],[\"http://purl.org/pav/importedOn\",2],[\"http://purl.org/pav/createdOn\",2],[\"http://purl.org/pav/createdBy\",2],[\"http://purl.org/dc/terms/accuralPeriodicity\",2],[\"http://xmlns.com/foaf/0.1/homepage\",2]],\"count\":68}",
+      "result_chars": 3520,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (SAMPLE(?s) AS ?ss) (SAMPLE(?o) AS ?oo) (SAMPLE(?t) AS ?tt) WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?s ?p ?o . ?s a ?t . FILTER(?p IN (<http://edamontology.org/data_2291>,<http://edamontology.org/data_1025>,<http://edamontology.org/data_2298>,<http://edamontology.org/data_1027>,<http://edamontology.org/data_1033>,<http://purl.obolibrary.org/obo/NCIT_C80263>,<http://edamontology.org/data_2042>,<http://purl.org/dc/terms/isPartOf>)) } } GROUP BY ?p\"}",
+      "duration_s": 0.677,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"p\",\"ss\",\"oo\",\"tt\"],\"data\":[[\"http://edamontology.org/data_1025\",\"https://identifiers.org/aop.relationships/2019\",\"https://identifiers.org/hgnc/IL17C\",\"http://aopkb.org/aop_ontology#KeyEventRelationship\"],[\"http://edamontology.org/data_1027\",\"https://identifiers.org/ncbigene/4919\",\"4919\",\"http://edamontology.org/data_1027\"],[\"http://edamontology.org/data_1033\",\"https://identifiers.org/ensembl/ENSG00000104321\",\"ENSG00000104321\",\"http://edamontology.org/data_1033\"],[\"http://edamontology.org/data_2042\",\"https://identifiers.org/aop.relationships/1841\",\"In patients suffering from bronchiolitis obliterans and in animal models to study this disease, occlusion of the smaller airways is observed (Morgan et al. 2016, Rose, 2017). Actually, this occlusion is a hallmark of the disease. In the regions of obstruction, fibrotic tissue with excessive deposition of extracellular matrix is typically observed.\\n\\nConcentric narrowing of the lumen of the bronchioles by the inflammatory fibrosis is the hallmark of bronchiolitis obliterans. In some regions there may even be complete occlusion of the lumen. Also in laboratory animals (rats) exposed to a-diketones, fibrotic occlusion of the airways is observed.\\n\",\"http://aopkb.org/aop_ontology#KeyEventRelationship\"],[\"http://edamontology.org/data_2291\",\"https://identifiers.org/uniprot/A0A7P0TAS4\",\"A0A7P0TAS4\",\"http://edamontology.org/data_1025\"],[\"http://edamontology.org/data_2298\",\"https://identifiers.org/hgnc/CCL20\",\"CCL20\",\"http://edamontology.org/data_2298\"],[\"http://purl.obolibrary.org/obo/NCIT_C80263\",\"https://identifiers.org/aop.relationships/1230\",\"Whilst knowledge of the molecular pathways underlying cell proliferation remains incomplete, the consistent observation of increases in both cell proliferation, liver weight and cytokine levels are consistent with biological knowledge.\\n\",\"http://aopkb.org/aop_ontology#KeyEventRelationship\"],[\"http://purl.org/dc/terms/isPartOf\",\"https://identifiers.org/aop.relationships/280\",\"https://identifiers.org/aop/29\",\"http://aopkb.org/aop_ontology#KeyEventRelationship\"]],\"count\":8}",
+      "result_chars": 2099,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?t (COUNT(*) AS ?n) (SAMPLE(?g) AS ?sg) WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { ?ke <http://edamontology.org/data_1025> ?g . ?ke a ?t } } GROUP BY ?t\"}",
+      "duration_s": 0.309,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\"columns\":[\"t\",\"n\",\"sg\"],\"data\":[[\"http://aopkb.org/aop_ontology#KeyEvent\",2067,\"https://identifiers.org/hgnc/ALDH1A1\"],[\"http://aopkb.org/aop_ontology#KeyEventRelationship\",3909,\"https://identifiers.org/hgnc/IFNA1\"]],\"count\":2}",
+      "result_chars": 229,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> { <https://identifiers.org/hgnc/CCL20> ?p ?o } }\"}",
+      "duration_s": 0.135,
+      "ok": true,
+      "error": null,
+      "row_count": 9,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[[\"http://edamontology.org/data_2298\",\"CCL20\"],[\"http://purl.org/dc/elements/1.1/identifier\",\"hgnc:CCL20\"],[\"http://purl.org/dc/elements/1.1/source\",\"HGNC\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://edamontology.org/data_1025\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://edamontology.org/data_2298\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/ensembl/ENSG00000115009\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/ncbigene/6364\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/uniprot/A0A2R8Y806\"],[\"http://www.w3.org/2004/02/skos/core#exactMatch\",\"https://identifiers.org/uniprot/P78556\"]],\"count\":9}",
+      "result_chars": 752,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX aop: <http://aopkb.org/aop_ontology#>\\nSELECT ?sym ?acc (COUNT(DISTINCT ?aop) AS ?n) WHERE {\\n  { SELECT DISTINCT ?acc WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n     ?b a <http://purl.obolibrary.org/obo/OBCI_0000002> ; ?p ?prot . ?prot a <http://purl.uniprot.org/core/Protein> .\\n     BIND(STRAFTER(STR(?prot), \\\"http://purl.uniprot.org/uniprot/\\\") AS ?acc) } } }\\n  BIND(IRI(CONCAT(\\\"https://identifiers.org/uniprot/\\\", ?acc)) AS ?up)\\n  GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> {\\n    ?g skos:exactMatch ?up ; <http://edamontology.org/data_2298> ?sym .\\n    ?ke a aop:KeyEvent ; <http://edamontology.org/data_1025> ?g .\\n    ?aop aop:has_key_event ?ke .\\n  }\\n} GROUP BY ?sym ?acc ORDER BY DESC(?n) ?sym ?acc\"}",
+      "duration_s": 0.767,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"sym\",\"acc\",\"n\"],\"data\":[[\"IL6\",\"P05231\",52],[\"BCL2\",\"P10415\",46],[\"TP53\",\"P04637\",45],[\"CXCL8\",\"P10145\",21],[\"NEFL\",\"P07196\",7],[\"SLPI\",\"P03973\",5],[\"IL1B\",\"P01584\",4],[\"SIGLEC1\",\"Q9BZZ2\",4],[\"CTSB\",\"P07858\",3],[\"SREBF1\",\"P36956\",2],[\"STAT3\",\"P40763\",2],[\"THBD\",\"P07204\",2],[\"CSF1\",\"P09603\",1],[\"DKK1\",\"O94907\",1],[\"F3\",\"P13726\",1],[\"HIF1AN\",\"Q9NWT6\",1],[\"HP\",\"P00738\",1],[\"IFNG\",\"P01579\",1],[\"RELA\",\"Q04206\",1],[\"SLC3A2\",\"P08195\",1]],\"count\":20,\"prefixes_added\":[\"skos\"]}",
+      "result_chars": 485,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX aop: <http://aopkb.org/aop_ontology#>\\nSELECT ?sym ?acc (COUNT(DISTINCT ?aop) AS ?n) WHERE {\\n  { SELECT DISTINCT ?acc WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> {\\n     ?b a <http://purl.obolibrary.org/obo/OBCI_0000002> ; ?p ?prot . ?prot a <http://purl.uniprot.org/core/Protein> .\\n     BIND(STRAFTER(STR(?prot), \\\"http://purl.uniprot.org/uniprot/\\\") AS ?acc) } } }\\n  BIND(IRI(CONCAT(\\\"https://identifiers.org/uniprot/\\\", ?acc)) AS ?up)\\n  GRAPH <https://purl.org/okn/frink/kg/biobricks-aopwiki> {\\n    ?g skos:exactMatch ?up ; <http://edamontology.org/data_2298> ?sym .\\n    ?ke <http://edamontology.org/data_1025> ?g .\\n    ?aop aop:has_key_event|aop:has_molecular_initiating_event|aop:has_adverse_outcome ?ke .\\n  }\\n} GROUP BY ?sym ?acc ORDER BY DESC(?n) ?sym ?acc LIMIT 12\"}",
+      "duration_s": 1.537,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\"columns\":[\"sym\",\"acc\",\"n\"],\"data\":[[\"IL6\",\"P05231\",52],[\"BCL2\",\"P10415\",46],[\"TP53\",\"P04637\",45],[\"CXCL8\",\"P10145\",21],[\"NEFL\",\"P07196\",7],[\"SLPI\",\"P03973\",5],[\"IL1B\",\"P01584\",4],[\"SIGLEC1\",\"Q9BZZ2\",4],[\"CTSB\",\"P07858\",3],[\"SREBF1\",\"P36956\",2],[\"STAT3\",\"P40763\",2],[\"THBD\",\"P07204\",2]],\"count\":12,\"prefixes_added\":[\"skos\"]}",
+      "result_chars": 325,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "193 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 12,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 13,
+    "queries_run": 12,
+    "queries_ok": 12,
+    "queries_errored": 0,
+    "queries_introspective": 7,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 38.09,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

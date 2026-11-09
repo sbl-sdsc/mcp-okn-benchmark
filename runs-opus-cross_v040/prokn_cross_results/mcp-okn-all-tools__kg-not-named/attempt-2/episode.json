@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 36.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals (Toluene first at 5,059 locations, Chloroform tenth at 3,651).\n\n- **Detected chemicals:** chemicals linked to administrative locations by the \"found in\" relation in SPOKE-OKN. Chemical names come from SPOKE-OKN's labels.\n- **Compound catalogue:** ProKN's ChEMBL-derived compounds, matched on the chemical structure key (InChIKey). Molecular weight comes from ProKN.\n- **Location count:** the number of distinct places each chemical was detected in. Locations range from countries down to ZIP codes, so one detection can count at several levels.\n\nThe shared identifier column holds the bare InChIKey, not a full IRI. SPOKE-OKN stores each chemical as an IRI ending in the InChIKey, while ProKN stores it as a plain string, so the bare key is the common value. If you want the full IRI, it is `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` followed by the key.\n\nI used only the direct InChIKey match, which covers 143 of SPOKE-OKN's chemicals. A wider route through an identifier-mapping graph reaches about 278, but it doesn't match on structure, so I left it out. Ties never came into play, because no two counts in the top 10 are equal.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

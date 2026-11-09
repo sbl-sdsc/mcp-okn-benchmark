@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 75.2,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 15 genes, ranked by number of contrasts. TRANK1 comes first with 68 contrasts, followed by DYSF (53) and LDLR (49).\n\nHow I counted:\n- **Causal genes:** only genes with a variant recorded in rdkg as causing a disease. Genes that are only associated with a disease or listed as contributing risk factors are left out.\n- **Neurological involvement:** a disease qualifies if rdkg gives it at least one phenotype under \"Abnormality of the nervous system\" (HP:0000707) or one of its subtypes. The feature count is the number of distinct such phenotypes across the gene's diseases. The disease count only includes diseases that have at least one of them.\n- **Expression contrasts:** only studies run on Homo sapiens in the expression atlas, with absolute log2 fold change of at least 2 and adjusted p-value below 1e-10. A contrast is one assay. The largest fold change is the biggest absolute value among those passing contrasts.\n- **Linking the graphs:** genes were matched by NCBI Gene ID. The atlas records its human results under NCBI Gene entries, not Ensembl ones.\n\n78 causal genes have neurological involvement, and 75 of them have at least one strong human expression contrast.\n\nThere is a tie at the cutoff: GATM, HNF4A and OTOF each have 26 contrasts. Breaking the tie alphabetically keeps GATM in 15th place and leaves the other two out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

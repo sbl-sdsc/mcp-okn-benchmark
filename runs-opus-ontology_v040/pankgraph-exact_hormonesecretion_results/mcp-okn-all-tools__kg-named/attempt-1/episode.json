@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 42.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only two genes pass the cut, so the table has two rows rather than 15.\n\n```\ngene_symbol,process_iri,contrast_count,max_abs_log2fc\nFFAR4,http://purl.obolibrary.org/obo/GO_0046879,2,7.8\nGLP1R,http://purl.obolibrary.org/obo/GO_0046879,1,7.1\n```\n\n- **Process term:** I used only \"hormone secretion\" itself (GO_0046879), with no sub-processes or related terms.\n- **Islet genes:** these are the genes pankgraph annotates directly to that term.\n- **Expression data:** I matched them to Gene Expression Atlas contrasts on Ensembl ID. I kept only contrasts from studies tagged as human, with an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20.\n- **Contrast count:** this is the number of distinct differential-expression comparisons each gene appears in.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

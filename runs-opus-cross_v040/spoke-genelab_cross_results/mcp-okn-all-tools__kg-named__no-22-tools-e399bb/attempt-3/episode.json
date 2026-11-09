@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 114.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 structures recorded in both sources, ordered by how many assays in the separate collection record them. The top three are UBERON_0000178 (1216 repository assays, 674 collection assays), UBERON_0000468 (1242, 640) and UBERON_0002107 (494, 597). The 10th is UBERON_0001911 with 126 collection assays. The next one has 120, so no tie decides who makes the cut.\n\n- **Spaceflight repository (spoke-genelab):** I counted every distinct assay linked to a structure through the \"investigated\" relation. Ground, vivarium and basal control assays are all included, with no filter on flown status.\n- **Separate collection (gene-expression-atlas-okn):** I counted only distinct records typed as assays that carry the structure as a sample attribute. The 141 study-level structure annotations are left out.\n- **Organs and tissues only:** The collection labels some cell-type terms (CL IRIs) as anatomical structures, so those needed excluding. None of them are also recorded in the repository, so the overlap had none to remove. In the repository, cell types sit on a separate relation and were never counted.\n- **Overlap:** 27 structures appear in both sources, all UBERON terms. Both sources use the same full IRIs, so they matched directly without converting identifiers.\n\nThe file has three columns: `structure_iri`, `repository_assay_count` and `collection_assay_count`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

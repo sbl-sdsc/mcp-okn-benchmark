@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 351.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 proteins. IL6 is first with 52 distinct adverse outcome pathways, then BCL2 (46), TP53 (45) and CXCL8 (21). The rest are NEFL, SLPI, IL1B, SIGLEC1, CTSB and SREBF1.\n\n- **Tie at 10th place:** SREBF1, STAT3 and THBD each appear in 2 pathways. SREBF1 made the list only because it comes first alphabetically.\n- **Diagnostic proteins:** I took biomarker records tagged \"diagnostic_for\" a disease, where the biomarker is a UniProt protein measured above or below normal levels.\n- **Key-event targets:** In the AOP-Wiki graph, key events point to HGNC gene records rather than directly to proteins. I matched the UniProt accessions through those gene records. Gene symbols come from HGNC.\n- **Pathway counts:** I counted distinct pathways that include the key event. Counting molecular initiating events and adverse outcomes as well gave the same numbers.\n- **Possibly inflated counts:** The gene links on key events may have been mined from text, so IL6's 52 could be higher than a curated count. AOP-Wiki also records some protein targets as separate \"biological object\" terms. I didn't use those, and they could change the counts.\n\n33 proteins met both conditions; 13 of them had no pathway that contains the key event.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

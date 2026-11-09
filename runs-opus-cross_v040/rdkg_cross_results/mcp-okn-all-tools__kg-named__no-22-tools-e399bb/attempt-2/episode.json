@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 64.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 phenotypes, sorted by total sample size, largest first.\n\n| Phenotype | IRI | Total sample size | Log odds ratio |\n|---|---|---|---|\n| Seizure | http://purl.obolibrary.org/obo/HP_0001250 | 459 | INF |\n| Angiokeratoma corporis diffusum | http://purl.obolibrary.org/obo/HP_0001071 | 427 | INF |\n| Fatigue | http://purl.obolibrary.org/obo/HP_0012378 | 328 | 1.73496 |\n| Hypertension | http://purl.obolibrary.org/obo/HP_0000822 | 328 | 2.00853 |\n| Vertigo | http://purl.obolibrary.org/obo/HP_0002321 | 298 | 1.62189 |\n| Arrhythmia | http://purl.obolibrary.org/obo/HP_0011675 | 297 | 2.92615 |\n| Hyperhidrosis | http://purl.obolibrary.org/obo/HP_0000975 | 295 | 2.9345 |\n| Anxiety | http://purl.obolibrary.org/obo/HP_0000739 | 283 | 1.76205 |\n| Nausea | http://purl.obolibrary.org/obo/HP_0002018 | 266 | 1.31002 |\n| Hearing impairment | http://purl.obolibrary.org/obo/HP_0000365 | 222 | 2.02718 |\n\n- **How I matched them:** the curated phenotypes are Fabry disease's `has_phenotype` links in rdkg. I kept only those that also appear in an oard-kg association where Fabry disease itself is the subject and the phenotype is the object. Each association's study result had to report both a total sample size and a log odds ratio. 65 study results passed this filter.\n- **INF values:** the source records the log odds ratio for Seizure and Angiokeratoma corporis diffusum as \"INF\" (infinite). I kept those two rows, because a value is reported. If you'd rather exclude them, rows 11 and 12 would move up: Nausea and vomiting (180, 1.51482) and Stroke (173, 2.18261).\n- **Ties:** Fatigue and Hypertension both have 328, so they're in alphabetical order.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

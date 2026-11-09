@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 64.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row, because no gene met the \"causal\" requirement.\n\n- **Phenotype term:** No ontology term is labelled exactly \"neurological involvement\". In rdkg the closest is HP_0000707, \"Abnormality of the nervous system\", so I used that term alone, with no subtypes or related terms. That substitution is my choice; it isn't a term you named.\n- **Diseases with that term:** 183 rare diseases in rdkg are linked to HP_0000707 directly.\n- **Causal genes:** None of those 183 diseases has a variant recorded as causing it, so there are no causal genes. The gene-expression filters (absolute log2 fold change of at least 2, adjusted p-value below 1e-10) never came into play.\n\nUsing the nervous-system subtypes, or counting genes listed as associated rather than causal, would likely return genes. Both go against what you asked for, so I didn't do either.\n\nThe CSV has the header `gene_symbol,neurological_feature_count,disease_count,contrast_count,max_abs_log2fc` and no data rows.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 39.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 genes as a CSV with columns `gene_symbol`, `gene_iri` and `assay_count`. VIM is first with 37 assays, followed by ZEB1 (35), SNAI1 and TWIST1 (34 each), CYP1B1 and FGFR1 (33), S100A4 (31), MET and RHOB (28) and SLC22A3 (26).\n\n- **Key event:** \"Epithelial Mesenchymal Transition\" is AOP-Wiki event 1457. It names 27 human genes, and all 27 have a matching human gene in spoke-genelab.\n- **Assays counted:** I kept an assay only if its first group was \"Space Flight\", its second was \"Ground Control\", and it reported the gene with an adjusted p-value of 0.05 or lower. Only the human gene record (taxon 9606) was matched, so assays that report just a mouse or other ortholog are not counted.\n- **Gene IRI:** I used spoke-genelab's NCBI form (`http://www.ncbi.nlm.nih.gov/gene/<id>`). AOP-Wiki writes the same gene IDs as `https://identifiers.org/ncbigene/<id>`.\n- **Ties:** MET and RHOB both have 28 and are ordered alphabetically. The cut-off at 10 falls cleanly: the next gene, EPHB2, has 25.\n- **No extra quality filter:** I didn't apply spoke-genelab's recommended check that the flight and ground groups match on things like tissue, sex and genotype, because the question didn't ask for it. With that check the counts would likely be lower, since mismatched assays would be dropped.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

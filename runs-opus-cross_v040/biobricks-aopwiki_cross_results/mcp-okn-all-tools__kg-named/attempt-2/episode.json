@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 37.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n1. The key event \"Epithelial Mesenchymal Transition\" (aop.events/1457) names 27 human genes. 24 of them appear in spoke-genelab's spaceflight data with at least one qualifying assay.\n2. I counted distinct assays where the first group is \"Space Flight\", the second group is \"Ground Control\", and the adjusted p-value is at or below 0.05. Each count matches the human gene's own ID only, so assays that report just a mouse or other ortholog are left out.\n3. VIM is first with 37 assays. The two ties are ordered alphabetically: SNAI1 before TWIST1 (34 each) and CYP1B1 before FGFR1 (33 each). SLC22A3 is 10th with 26. Next is EPHB2 with 25, so there is no tie at the cutoff.\n\nThe counts include every assay with those two group labels, as you asked. I didn't apply the server's stricter check that drops assays whose two groups also differ in something else, like strain, sex or time point. With that check, some counts would likely be lower.\n\nThe gene IRIs are the NCBI Gene IRIs that spoke-genelab uses (`http://www.ncbi.nlm.nih.gov/gene/…`). AOP-Wiki writes the same IDs in the `https://identifiers.org/ncbigene/…` form.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

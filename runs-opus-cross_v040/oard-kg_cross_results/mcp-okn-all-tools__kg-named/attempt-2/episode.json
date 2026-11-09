@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 34.2,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 diseases.\n\n| Disease | MONDO IRI | Biomarkers | Phenotypes |\n|---|---|---|---|\n| von Hippel-Lindau disease | http://purl.obolibrary.org/obo/MONDO_0008667 | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | http://purl.obolibrary.org/obo/MONDO_0015776 | 33 | 1 |\n| prostate cancer | http://purl.obolibrary.org/obo/MONDO_0008315 | 29 | 1218 |\n| plasma cell myeloma | http://purl.obolibrary.org/obo/MONDO_0009693 | 29 | 853 |\n| chronic primary adrenal insufficiency | http://purl.obolibrary.org/obo/MONDO_0015129 | 27 | 1 |\n| porphyria cutanea tarda | http://purl.obolibrary.org/obo/MONDO_0015104 | 21 | 6 |\n| congenital adrenal hyperplasia | http://purl.obolibrary.org/obo/MONDO_0018479 | 19 | 142 |\n| acute myeloid leukemia | http://purl.obolibrary.org/obo/MONDO_0018874 | 18 | 1486 |\n| dermatitis herpetiformis | http://purl.obolibrary.org/obo/MONDO_0015614 | 14 | 464 |\n| maple syrup urine disease | http://purl.obolibrary.org/obo/MONDO_0009563 | 13 | 40 |\n\n- **Joining the two graphs:** they share MONDO disease IRIs. The recipe for this pair says biomarkerkg moved its diseases from DOID to MONDO, so I joined on MONDO directly.\n- **Biomarker count:** distinct biomarkers linked to the disease by biomarkerkg's \"diagnostic for\" relationship. I counted every biomarker with that link, without also requiring it to be classed as a diagnostic biomarker.\n- **Phenotype count:** distinct phenotypic features in oard-kg's disease-to-phenotype associations where the disease is the subject.\n- **Cut-off:** the 10th disease has 13 biomarkers and the 11th has 12, so no ties at the boundary.\n- **Prostate cancer and plasma cell myeloma:** both have 29 biomarkers, so the phenotype count decides their order.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

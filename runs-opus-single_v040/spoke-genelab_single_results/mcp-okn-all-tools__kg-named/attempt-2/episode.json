@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 30.57,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV with the top 10 genes.\n\n**Which assay:** OSD-244 has four assays that put spaceflight first and ground control second. Only one has the same remaining factors in both groups: `https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-244-57da8b7ca3c3b4af08d72a00029a2c70`. In both groups those factors are \"~30 day\", \"Upon euthanasia\" and \"On Earth\". The other three fail the test:\n- **`0a77…`:** spaceflight is \"On ISS\" but ground control is \"On Earth\".\n- **`adb9…`:** the two groups have different time points and other factors.\n- **`fcfe…`:** same problem as `adb9…`.\n\n**Result:** after keeping genes with an adjusted p-value at or below 0.05, the top 10 by log2 fold change are Trav7d-2 (20.53), Sftpc, Cldn18, Sftpb, Cxcl15, Slc34a2, Prss27, Dbh, Ly6g6c and Lamp3 (4.29). There were no ties, so the tie-breaking rules weren't needed. All ten are mouse genes.\n\nTrav7d-2's fold change of 20.5 is more than twice the next gene's (9.37). That size often comes from a gene with almost no reads in ground control, so it may be worth checking before you rely on it.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

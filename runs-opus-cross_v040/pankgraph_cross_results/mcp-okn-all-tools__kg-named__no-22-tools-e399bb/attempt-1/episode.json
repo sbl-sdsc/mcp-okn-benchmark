@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 79.89,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins prokn records as \"involved in\" each one.\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Which processes:** pankgraph links GCK (ENSG00000106633) to 37 GO terms. 22 of them are biological processes, going by the GO category prokn gives each term. The rest are functions (such as glucose sensor activity) or cell locations. No counts were tied, so the tie-break rules weren't needed.\n- **What counts as \"involved in\":** only prokn's `actively_involved_in` statements. \"Acts upstream of or within\" and other links were left out.\n- **NOT annotations:** prokn marks these as negative assertions. I dropped any protein that has one for that process.\n- **Isoforms count separately:** a protein's isoforms (for example P14618, P14618-1 and P14618-2) each count as a distinct protein. That reads \"distinct proteins\" literally, but it makes some counts higher than a gene-level count would be.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

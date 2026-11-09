@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 31.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the 10-row CSV (disease name, IRI, biomarker count, phenotype count). Von Hippel-Lindau disease is first with 288 diagnostic biomarkers, and maple syrup urine disease is tenth with 13.\n\n**How it was built:**\n- Biomarker counts come from the BiomarkerKB graph. I counted distinct biomarkers linked to each disease by the \"diagnostic for\" relationship. I didn't also require the biomarker to be typed as a diagnostic biomarker.\n- Phenotype counts come from the rare-disease EHR graph (OARD). I counted distinct phenotypic features in its disease-to-phenotype associations. Both graphs use the same MONDO disease IDs, so they join directly.\n- Diseases are ranked by biomarker count, then phenotype count, then name. Prostate cancer comes before plasma cell myeloma (both have 29) because it has more phenotypes.\n\nThree diseases have only 1 associated phenotypic feature: rhizomelic chondrodysplasia punctata, chronic primary adrenal insufficiency and porphyria cutanea tarda.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

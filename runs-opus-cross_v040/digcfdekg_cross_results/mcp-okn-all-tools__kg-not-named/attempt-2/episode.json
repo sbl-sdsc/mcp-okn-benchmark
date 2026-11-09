@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 50.09,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes for retinitis pigmentosa. It's ranked by association weight, with ties broken by gene symbol and then gene IRI.\n\n- **Where the data comes from:** The weights are gene-to-trait scores from the CFDE gene-trait graph (`digcfdekg`) for the trait Orphanet_791, \"Retinitis pigmentosa\". That trait has 594 weighted genes, each with one score.\n- **Disease counts:** For the rare-disease catalogue I used the rare-disease graph (`rdkg`). To match genes across the two graphs, I rewrote the gene IRIs from `http://www.ncbi.nlm.nih.gov/gene/` to `http://identifiers.org/ncbigene/`. The count is the number of distinct disease entries linked to the gene by any relationship, in either direction.\n- **Ties:** CNGB1, RP1 and TULP1 share the top weight of 13.1. ABCA4 and CRX tie at 11.5 and both made the top 10.\n- **Filter effect:** The highest-weighted genes all have at least one disease link in the catalogue. So the \"at least one disease\" filter removed nobody from the top 10.\n\n| Gene | Weight | Distinct diseases |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\nThe submitted file also has the full gene IRI for each row.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

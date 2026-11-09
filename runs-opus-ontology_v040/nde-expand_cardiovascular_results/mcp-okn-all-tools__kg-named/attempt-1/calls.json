@@ -1,0 +1,98 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"oard-kg\"}",
+      "duration_s": 0.012,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"status\":\"verified\",\"verified_on\":\"2026-11-04\",\"joins\":[{\"id\":\"A4-mondo\",\"left_kg\":\"nde\",\"left_predicate\":\"http://schema.org/healthCondition\",\"left_role\":\"object\",\"right_kg\":\"oard-kg\",\"right_predicate\":\"https://w3id.org/biolink/vocab/object\",\"right_role\":\"object\",\"shared_key\":\"MONDO\",\"key_namespace\":\"http://purl.obolibrary.org/obo/MONDO_\",\"bridge_kg\":null,\"verified_count\":889,\"example_questions\":[\"NIAID datasets for a disease (NDE) plus its EHR phenotype signature (OARD).\",\"Which MONDO diseases with an NIAID dataset in NDE carry the richest OARD EHR phenotype profiles, ranked by number of associated phenotypes?\"],\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\"skeleton_verified\":true,\"methodology_note\":\"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 713, now 889).\",\"domain\":\"Disease & phenotype\"}]}",
+      "result_chars": 1390,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"oard-kg\"}",
+      "duration_s": 0.045,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"oard-kg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"label\",\"description\",\"instances\"],\"data\":[[\"biolink:ConceptCountAnalysisResult\",\"Concept Count Analysis Result\",\"A result of a concept count analysis.\",2599159],[\"biolink:Dataset\",\"Dataset\",\"A collection of data items or records that can be used as evidence or supporting data in a study.\",3],[\"biolink:Disease\",\"Disease\",\"A pathological condition or disorder that affects an organism and is associated with signs symptoms or abnormal biological processes.\",2297],[\"biolink:DiseaseToPhenotypicFeatureAssociation\",\"Disease To Phenotypic Feature Association\",\"An association between a disease and a phenotypic feature that may be observed in or characteristic of the disease.\",406403],[\"biolink:EntityToDiseaseAssociation\",\"Entity To Disease Association\",\"An association between an entity and a disease.\",27424],[\"biolink:LogOddsAnalysisResult\",\"Log Odds Analysis Result\",\"A result of a log odds ratio analysis.\",2599159],[\"biolink:PhenotypicFeature\",\"Phenotypic Feature\",\"A biological feature or observable characteristic of an organism that can be measured or described as part of a phenotype.\",6496],[\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"Phenotypic Feature To Phenotypic Feature Association\",\"An association between two phenotypic features.\",1886452],[\"biolink:Study\",\"Study\",\"A planned investigation or analysis that produces study results and may use datasets or other evidence.\",2599159]],\"count\":9},\"predicates\":{\"columns\":[\"uri\",\"label\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"biolink:category\",\"category\",\"A Biolink category or class assigned to an entity, association, or result node.\",\"biolink:ConceptCountAnalysisResult\",\"\",false,\"direct\",10126552,\"LogOddsAnalysisResult → ? (2,599,159); Study → ? (2,599,159); PhenotypicFeatureToPhenotypicFeatureAssociation → ? (1,886,452); +5 more\"],[\"biolink:concept_count_object\",\"concept count object\",\"The number of instances in a dataset or cohort whose records contain the concept in the object slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_count_subject\",\"concept count subject\",\"The number of instances in a dataset or cohort whose records contain the concept in the subject slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_pair_count\",\"concept pair count\",\"The number of instances in a dataset or cohort whose records contain both the subject and object concept of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:dataset_count\",\"dataset count\",\"The total number of instances in a dataset or cohort.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:supporting_data_set\",\"supporting data set\",\"Connects a study result or analysis result to the dataset that supports it.\",\"biolink:ConceptCountAnalysisResult\",\"biolink:Dataset\",false,\"direct\",2599159,\"\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"label\",\"A human-readable version of a resource name.\",\"biolink:PhenotypicFeature\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",false,\"direct\",8796,\"Disease → langString (2,297); Dataset → langString (3)\"],[\"http://www.geneontology.org/formats/oboInOwl#inSubset\",\"in subset\",\"An annotation property indicating that an ontology term belongs to a named subset (slim) of an ontology.\",\"biolink:Disease\",\"\",false,\"direct\",2297,\"\"],[\"biolink:has_supporting_studies\",\"has supporting studies\",\"Connects an association to one or more studies that support or provide evidence for the association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:Study\",false,\"direct\",2599159,\"DiseaseToPhenotypicFeatureAssociation → Study (436,166); EntityToDiseaseAssociation → Study (29,592)\"],[\"biolink:object\",\"object\",\"Connects an association to the object of the association, such as the phenotype in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → PhenotypicFeature (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:predicate\",\"predicate\",\"The relationship type or edge label for an association, corresponding to rdf:predicate in RDF.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → ? (406,403); EntityToDiseaseAssociation → ? (27,424)\"],[\"biolink:subject\",\"subject\",\"Connects an association to the subject of the association, such as the disease in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → Disease (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:log_odds_ratio\",\"log odds ratio\",\"The natural logarithm of the odds ratio for an event or association in an exposed group versus a non-exposed group.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",2599159,\"\"],[\"biolink:log_odds_ratio_95_ci\",\"log odds ratio 95 ci\",\"The 95 percent confidence interval within which the true log odds ratio for the sample population is expected to fall.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",5177770,\"\"],[\"biolink:total_sample_size\",\"total sample size\",\"The total sample size represented by an analysis result.\",\"biolink:LogOddsAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:has_study_results\",\"has study results\",\"Connects a study to instances of its study result.\",\"biolink:Study\",\"biolink:ConceptCountAnalysisResult\",false,\"direct\",5198318,\"Study → LogOddsAnalysisResult (2,599,159)\"]],\"count\":16},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"label\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('oard-kg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('oard-kg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\"}",
+      "result_chars": 6515,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?cond (SAMPLE(?lbl) AS ?label) (COUNT(DISTINCT ?ds) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?cond rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> . }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?cond . ?ds a <http://schema.org/Dataset> . }\\n  FILTER EXISTS { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a a biolink:DiseaseToPhenotypicFeatureAssociation ; biolink:subject ?cond . } }\\n  OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?cond rdfs:label ?lbl } }\\n} GROUP BY ?cond ORDER BY DESC(?n) ?cond\"}",
+      "duration_s": 2.424,
+      "ok": true,
+      "error": null,
+      "row_count": 81,
+      "result": "{\"columns\":[\"cond\",\"label\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0004994\",\"cardiomyopathy\",384],[\"http://purl.obolibrary.org/obo/MONDO_0005021\",\"dilated cardiomyopathy\",215],[\"http://purl.obolibrary.org/obo/MONDO_0005081\",\"preeclampsia\",144],[\"http://purl.obolibrary.org/obo/MONDO_0017988\",\"multifocal atrial tachycardia\",143],[\"http://purl.obolibrary.org/obo/MONDO_0005055\",\"Kaposi's sarcoma\",123],[\"http://purl.obolibrary.org/obo/MONDO_0015924\",\"pulmonary arterial hypertension\",100],[\"http://purl.obolibrary.org/obo/MONDO_0005045\",\"hypertrophic cardiomyopathy\",97],[\"http://purl.obolibrary.org/obo/MONDO_0004496\",\"myocarditis\",70],[\"http://purl.obolibrary.org/obo/MONDO_0012016\",\"capillary malformation-arteriovenous malformation syndrome\",68],[\"http://purl.obolibrary.org/obo/MONDO_0001754\",\"eclampsia\",61],[\"http://purl.obolibrary.org/obo/MONDO_0018882\",\"vasculitis\",50],[\"http://purl.obolibrary.org/obo/MONDO_0016587\",\"arrhythmogenic right ventricular cardiomyopathy\",43],[\"http://purl.obolibrary.org/obo/MONDO_0006639\",\"adrenal cortex carcinoma\",37],[\"http://purl.obolibrary.org/obo/MONDO_0042981\",\"aortic valve stenosis\",35],[\"http://purl.obolibrary.org/obo/MONDO_0012727\",\"mucocutaneous lymph node syndrome\",33],[\"http://purl.obolibrary.org/obo/MONDO_0016982\",\"angiosarcoma\",33],[\"http://purl.obolibrary.org/obo/MONDO_0008965\",\"CHARGE syndrome\",30],[\"http://purl.obolibrary.org/obo/MONDO_0019623\",\"hereditary angioedema\",25],[\"http://purl.obolibrary.org/obo/MONDO_0016830\",\"Emery-Dreifuss muscular dystrophy\",24],[\"http://purl.obolibrary.org/obo/MONDO_0019514\",\"hepatic veno-occlusive disease\",23],[\"http://purl.obolibrary.org/obo/MONDO_0007534\",\"Beckwith-Wiedemann syndrome\",22],[\"http://purl.obolibrary.org/obo/MONDO_0006952\",\"retinopathy of prematurity\",20],[\"http://purl.obolibrary.org/obo/MONDO_0009837\",\"choroid plexus papilloma\",20],[\"http://purl.obolibrary.org/obo/MONDO_0015691\",\"hypereosinophilic syndrome\",20],[\"http://purl.obolibrary.org/obo/MONDO_0019167\",\"immunoglobulin a vasculitis\",20],[\"http://purl.obolibrary.org/obo/MONDO_0005979\",\"thoracic outlet syndrome\",19],[\"http://purl.obolibrary.org/obo/MONDO_0008542\",\"tetralogy of fallot\",19],[\"http://purl.obolibrary.org/obo/MONDO_0007191\",\"Behcet disease\",18],[\"http://purl.obolibrary.org/obo/MONDO_0015281\",\"atrial standstill\",18],[\"http://purl.obolibrary.org/obo/MONDO_0019018\",\"Tako-tsubo cardiomyopathy\",18],[\"http://purl.obolibrary.org/obo/MONDO_0019180\",\"hereditary hemorrhagic telangiectasia\",16],[\"http://purl.obolibrary.org/obo/MONDO_0023833\",\"multifocal choroiditis\",15],[\"http://purl.obolibrary.org/obo/MONDO_0008409\",\"MYH7-related late-onset scapuloperoneal muscular dystrophy\",14],[\"http://purl.obolibrary.org/obo/MONDO_0010557\",\"choroideremia\",14],[\"http://purl.obolibrary.org/obo/MONDO_0005620\",\"cerebral amyloid angiopathy\",13],[\"http://purl.obolibrary.org/obo/MONDO_0015523\",\"epithelioid hemangioendothelioma\",12],[\"http://purl.obolibrary.org/obo/MONDO_0012105\",\"granulomatosis with polyangiitis\",11],[\"http://purl.obolibrary.org/obo/MONDO_0001280\",\"choroiditis\",10],[\"http://purl.obolibrary.org/obo/MONDO_0009934\",\"alveolar capillary dysplasia with misalignment of pulmonary veins\",10],[\"http://purl.obolibrary.org/obo/MONDO_0011827\",\"patent ductus arteriosus\",10],[\"http://purl.obolibrary.org/obo/MONDO_0016820\",\"Moyamoya disease\",10],[\"http://purl.obolibrary.org/obo/MONDO_0010787\",\"Kearns-Sayre syndrome\",9],[\"http://purl.obolibrary.org/obo/MONDO_0015263\",\"Brugada syndrome\",8],[\"http://purl.obolibrary.org/obo/MONDO_0020296\",\"congenital arteriovenous fistula\",8],[\"http://purl.obolibrary.org/obo/MONDO_0007240\",\"progressive familial heart block, type 1A\",7],[\"http://purl.obolibrary.org/obo/MONDO_0016333\",\"familial dilated cardiomyopathy\",7],[\"http://purl.obolibrary.org/obo/MONDO_0019438\",\"AL amyloidosis\",7],[\"http://purl.obolibrary.org/obo/MONDO_0001956\",\"capillary leak syndrome\",6],[\"http://purl.obolibrary.org/obo/MONDO_0019516\",\"exudative vitreoretinopathy\",6],[\"http://purl.obolibrary.org/obo/MONDO_0020983\",\"myocardial rupture\",6],[\"http://purl.obolibrary.org/obo/MONDO_0005201\",\"restrictive cardiomyopathy\",5],[\"http://purl.obolibrary.org/obo/MONDO_0008538\",\"temporal arteritis\",5],[\"http://purl.obolibrary.org/obo/MONDO_0009468\",\"pseudotumor cerebri\",5],[\"http://purl.obolibrary.org/obo/MONDO_0018089\",\"double outlet right ventricle\",5],[\"http://purl.obolibrary.org/obo/MONDO_0010269\",\"Coats disease\",4],[\"http://purl.obolibrary.org/obo/MONDO_0015943\",\"eosinophilic granulomatosis with polyangiitis\",4],[\"http://purl.obolibrary.org/obo/MONDO_0006044\",\"nephrosclerosis\",3],[\"http://purl.obolibrary.org/obo/MONDO_0009026\",\"Costello syndrome\",3],[\"http://purl.obolibrary.org/obo/MONDO_0009290\",\"glycogen storage disease II\",3],[\"http://purl.obolibrary.org/obo/MONDO_0011927\",\"tufted angioma\",3],[\"http://purl.obolibrary.org/obo/MONDO_0016748\",\"hemangioblastoma\",3],[\"http://purl.obolibrary.org/obo/MONDO_0009329\",\"pulmonary venoocclusive disease 2\",2],[\"http://purl.obolibrary.org/obo/MONDO_0009937\",\"pulmonary venoocclusive disease\",2],[\"http://purl.obolibrary.org/obo/MONDO_0010771\",\"histiocytoid cardiomyopathy\",2],[\"http://purl.obolibrary.org/obo/MONDO_0010788\",\"Leber hereditary optic neuropathy\",2],[\"http://purl.obolibrary.org/obo/MONDO_0011895\",\"idiopathic hypereosinophilic syndrome\",2],[\"http://purl.obolibrary.org/obo/MONDO_0013024\",\"chronic thromboembolic pulmonary hypertension\",2],[\"http://purl.obolibrary.org/obo/MONDO_0017990\",\"catecholaminergic polymorphic ventricular tachycardia\",2],[\"http://purl.obolibrary.org/obo/MONDO_0020756\",\"migraine, familial hemiplegic, 1\",2],[\"http://purl.obolibrary.org/obo/MONDO_0007407\",\"Cryoglobulinemic vasculitis\",1],[\"http://purl.obolibrary.org/obo/MONDO_0007571\",\"primary erythermalgia\",1],[\"http://purl.obolibrary.org/obo/MONDO_0008889\",\"thromboangiitis obliterans\",1],[\"http://purl.obolibrary.org/obo/MONDO_0009326\",\"congenital heart block\",1],[\"http://purl.obolibrary.org/obo/MONDO_0010947\",\"Budd-Chiari syndrome\",1],[\"http://purl.obolibrary.org/obo/MONDO_0011479\",\"postural orthostatic tachycardia syndrome\",1],[\"http://purl.obolibrary.org/obo/MONDO_0016236\",\"kaposiform hemangioendothelioma\",1],[\"http://purl.obolibrary.org/obo/MONDO_0017991\",\"Takayasu arteritis\",1],[\"http://purl.obolibrary.org/obo/MONDO_0018901\",\"left ventricular noncompaction\",1],[\"http://purl.obolibrary.org/obo/MONDO_0019170\",\"polyarteritis nodosa\",1],[\"http://purl.obolibrary.org/obo/MONDO_0019293\",\"skin vascular disease\",1],[\"http://purl.obolibrary.org/obo/MONDO_0019944\",\"Eisenmenger syndrome\",1]],\"count\":81,\"prefixes_added\":[\"rdfs\",\"biolink\"]}",
+      "result_chars": 6600,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?cond (COUNT(DISTINCT ?ds) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/ubergraph> { ?cond rdfs:subClassOf* <http://purl.obolibrary.org/obo/MONDO_0004995> . }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?cond . }\\n  FILTER EXISTS { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a a biolink:DiseaseToPhenotypicFeatureAssociation ; biolink:subject ?cond . } }\\n} GROUP BY ?cond ORDER BY DESC(?n) ?cond LIMIT 20\"}",
+      "duration_s": 0.87,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"cond\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0004994\",384],[\"http://purl.obolibrary.org/obo/MONDO_0005021\",215],[\"http://purl.obolibrary.org/obo/MONDO_0005081\",144],[\"http://purl.obolibrary.org/obo/MONDO_0017988\",143],[\"http://purl.obolibrary.org/obo/MONDO_0005055\",123],[\"http://purl.obolibrary.org/obo/MONDO_0015924\",100],[\"http://purl.obolibrary.org/obo/MONDO_0005045\",97],[\"http://purl.obolibrary.org/obo/MONDO_0004496\",70],[\"http://purl.obolibrary.org/obo/MONDO_0012016\",68],[\"http://purl.obolibrary.org/obo/MONDO_0001754\",61],[\"http://purl.obolibrary.org/obo/MONDO_0018882\",50],[\"http://purl.obolibrary.org/obo/MONDO_0016587\",43],[\"http://purl.obolibrary.org/obo/MONDO_0006639\",37],[\"http://purl.obolibrary.org/obo/MONDO_0042981\",35],[\"http://purl.obolibrary.org/obo/MONDO_0012727\",33],[\"http://purl.obolibrary.org/obo/MONDO_0016982\",33],[\"http://purl.obolibrary.org/obo/MONDO_0008965\",30],[\"http://purl.obolibrary.org/obo/MONDO_0019623\",25],[\"http://purl.obolibrary.org/obo/MONDO_0016830\",24],[\"http://purl.obolibrary.org/obo/MONDO_0019514\",23]],\"count\":20,\"prefixes_added\":[\"rdfs\",\"biolink\"]}",
+      "result_chars": 1126,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "1148 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "get_schema": 1,
+      "sparql_query": 2,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 5,
+    "queries_run": 2,
+    "queries_ok": 2,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 3.352,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

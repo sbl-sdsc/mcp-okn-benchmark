@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 38.32,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. Carbohydrate metabolic process has the most proteins (173), then glucose homeostasis (91) and cellular response to insulin stimulus (86).\n\n- **GCK's processes:** these come from the islet gene graph (pankgraph). GCK (ENSG00000106633) has 37 GO annotations there. 22 of them are biological processes, which I checked against GO's own process/function/component labels.\n- **Protein counts:** these come from a separate protein graph (ProKN). I counted only its \"involved in\" relation and left out \"acts upstream of or within\" and similar links.\n- **NOT annotations:** this protein graph also stores \"NOT involved\" annotations as ordinary positive links. I removed any protein marked NOT involved in a process. Without that step, glucose homeostasis would count 92 instead of 91. The 91 matches a check the server already had on record.\n- **Ties:** none of the top 10 share a count, and number 11 has 21, so the alphabetical tie-break never came into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

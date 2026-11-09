@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 32.35,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. It has 8 diseases that both have at least one dataset recording them as a health condition in nde and are treated by at least one compound in spoke-okn.\n\n| Disease | Datasets | Treating compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **Matching:** Every disease spoke-okn lists as treated uses a Disease Ontology (DOID) term. So a dataset counted only where nde records that exact DOID term. I didn't map to equivalent terms in other vocabularies or include subtypes, as you asked.\n- **Coverage:** 65 diseases have a recorded treatment, and only these 8 appear in nde under the same term. The other 57 might still appear in nde under a different vocabulary, but those matches are excluded on purpose.\n- **Dataset check:** Every dataset counted is labelled as a dataset in nde, so restricting to that label didn't change any number.\n\nThe CSV has the full disease IRIs, sorted the way you asked.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 41.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins, led by TP53 (P04637) with 1,363 variants and then INSR with 82. Two other proteins, TGFBR1 and BLM-adjacent entries aside, matter here: TGFBR1 (P36897) also has 21 variants, tying ATR. The tie-break is alphabetical by symbol, so ATR takes 10th place and TGFBR1 is left out.\n\nHow I built it:\n- **Relationships:** I used signaling statements in ncipidkg tagged with the biological process protein ubiquitination (GO:0016567). All of these are \"directly regulates\" relationships, and I kept only those where both ends are typed as proteins.\n- **Participants:** a protein counts whether it appears as the subject or the object of the relationship.\n- **Variants:** I counted distinct natural variant annotations in prokn recorded against the exact accession the participant has in ncipidkg. I did not follow any alias accessions, as you asked.\n\nBecause only own-accession variants count, participants recorded under a secondary or TrEMBL accession get few or none. That's why proteins such as SHC1 and PTK2, which ncipidkg records only under TrEMBL accessions, don't appear.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

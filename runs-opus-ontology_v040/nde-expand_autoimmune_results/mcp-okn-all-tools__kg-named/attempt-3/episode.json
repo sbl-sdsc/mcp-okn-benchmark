@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 41.31,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 autoimmune conditions that have both research datasets in NDE and EHR-derived phenotype associations in OARD.\n\n| condition_name | condition_iri | dataset_count |\n|---|---|---|\n| systemic lupus erythematosus | http://purl.obolibrary.org/obo/MONDO_0007915 | 594 |\n| systemic sclerosis | http://purl.obolibrary.org/obo/MONDO_0005100 | 167 |\n| Sjogren syndrome | http://purl.obolibrary.org/obo/MONDO_0010030 | 61 |\n| scleroderma | http://purl.obolibrary.org/obo/MONDO_0019340 | 61 |\n| Graves disease | http://purl.obolibrary.org/obo/MONDO_0005364 | 46 |\n| autoimmune hepatitis | http://purl.obolibrary.org/obo/MONDO_0016264 | 20 |\n| localized scleroderma | http://purl.obolibrary.org/obo/MONDO_0019562 | 20 |\n| autoimmune lymphoproliferative syndrome | http://purl.obolibrary.org/obo/MONDO_0017979 | 19 |\n| myasthenia gravis | http://purl.obolibrary.org/obo/MONDO_0009688 | 16 |\n| MASS syndrome | http://purl.obolibrary.org/obo/MONDO_0011431 | 15 |\n| autoimmune enteropathy | http://purl.obolibrary.org/obo/MONDO_0019787 | 15 |\n| autoimmune polyendocrinopathy | http://purl.obolibrary.org/obo/MONDO_0017278 | 14 |\n| cutaneous lupus erythematosus | http://purl.obolibrary.org/obo/MONDO_0005282 | 12 |\n| autoimmune thrombocytopenic purpura | http://purl.obolibrary.org/obo/MONDO_0008558 | 12 |\n| discoid lupus erythematosus | http://purl.obolibrary.org/obo/MONDO_0019558 | 11 |\n\n- **What counts as autoimmune:** I took \"autoimmune disease\" (MONDO_0007179) and every condition beneath it in the MONDO disease ontology. 32 conditions met both requirements. Rheumatoid arthritis, type 1 diabetes and multiple sclerosis don't appear because MONDO doesn't list them under that heading.\n- **Matching:** the two graphs were joined on shared MONDO disease identifiers. A condition qualified if NDE had at least one dataset for it and OARD had at least one disease-to-phenotype association with it as the disease.\n- **Counting datasets:** I counted only records NDE classes as",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

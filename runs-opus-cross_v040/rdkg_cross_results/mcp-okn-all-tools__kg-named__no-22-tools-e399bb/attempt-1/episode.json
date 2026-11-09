@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 150.48,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 phenotype–study results for Fabry disease, ranked by total sample size.\n\n1. **Curated features:** I started from the phenotypes rdkg lists as features of Fabry disease (MONDO_0010526).\n2. **Matching EHR associations:** I kept only the oard-kg associations where Fabry disease itself is the subject and the phenotype is the object. Associations between the phenotype and some other disease were left out.\n3. **Study results:** For each matching association I took the supporting study result that reports both a total sample size and a log odds ratio. 65 rows qualified. Some phenotypes have more than one qualifying result, but none of those extra results made the top 10.\n4. **Ties:** Fatigue and Hypertension both have a sample size of 328, so Fatigue is listed first alphabetically.\n\nTwo rows have a log odds ratio of `INF`: Seizure (459) and Angiokeratoma corporis diffusum (427). That is the value the source records, so I kept it as is. You may want to drop or flag those two if you need finite odds ratios.\n\nI didn't check whether any associations list the phenotype as the subject and Fabry disease as the object. In the records I looked at, Fabry disease was always the subject.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

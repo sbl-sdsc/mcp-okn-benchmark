@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 27.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 shared structures, ordered by how many assays in the expression collection (Gene Expression Atlas) record each one.\n\n| Structure IRI | Spaceflight repository assays | Collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Spaceflight repository (spoke-genelab):** I counted every assay linked to a structure through the repository's \"assay investigated anatomy\" link. That includes ground, vivarium and basal control assays as well as flown ones. Cell types are stored under a separate link, so they're left out.\n- **Expression collection (gene-expression-atlas-okn):** I counted only records typed as assays and carrying the structure as a sample attribute. Studies with the same attribute aren't counted.\n- **Overlap:** 27 structures appear in both sources, which matches the expected overlap of 27. All of them are UBERON terms, the standard anatomy ontology for organs and tissues.\n- **Ties:** none affect the cut-off. The 10th structure has 126 collection assays and the 11th has 120.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

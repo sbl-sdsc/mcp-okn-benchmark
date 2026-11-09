@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 46.08,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Eight diseases have both at least one dataset and at least one treating compound when matched on the exact same disease term.\n\n| disease_name | disease_iri | n_datasets | n_compounds |\n|---|---|---|---|\n| skin cancer | http://purl.obolibrary.org/obo/DOID_4159 | 129 | 2 |\n| breast cancer | http://purl.obolibrary.org/obo/DOID_1612 | 79 | 8 |\n| acne | http://purl.obolibrary.org/obo/DOID_6543 | 7 | 4 |\n| brain cancer | http://purl.obolibrary.org/obo/DOID_1319 | 6 | 2 |\n| bipolar disorder | http://purl.obolibrary.org/obo/DOID_3312 | 2 | 4 |\n| cervical cancer | http://purl.obolibrary.org/obo/DOID_4362 | 1 | 2 |\n| schizophrenia | http://purl.obolibrary.org/obo/DOID_5419 | 1 | 2 |\n| urinary bladder cancer | http://purl.obolibrary.org/obo/DOID_11054 | 1 | 2 |\n\n- **Treatment side:** I used the SPOKE-OKN graph's \"compound treats disease\" links. They cover 65 diseases, all recorded as Disease Ontology (DOID) terms.\n- **Dataset side:** I counted a dataset only where the NIAID Data Ecosystem (NDE) graph lists that same DOID term as its health condition. No equivalent terms from other vocabularies and no subtypes were included. Every matched record is typed as a dataset.\n- **Choice of source:** I picked SPOKE-OKN because the question says \"compound\" and its links are explicitly compound-to-disease. The Rare Disease Knowledge Graph also has drug-treats-disease links, using MONDO terms. Using it instead would give a different and probably much larger list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

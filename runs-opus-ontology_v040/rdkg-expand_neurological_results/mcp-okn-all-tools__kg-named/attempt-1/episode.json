@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 69.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the top 15 genes, ranked by how many expression contrasts each appears in. TRANK1 leads with 68 contrasts, followed by DYSF (53) and LDLR (49).\n\n**How I built the list:**\n- **Causal genes:** I only counted genes with a variant on record as causing the disease (rdkg's `causes_condition` link from variant to gene). I left out genes that are only \"associated with\" or \"contribute to\" a disease.\n- **Neurological involvement:** a disease counts if it lists at least one phenotype under the HPO term \"Abnormality of the nervous system\" (HP:0000707) or below it. The feature count is the number of distinct such phenotypes across a gene's qualifying diseases. The disease count covers only those neurologically involved diseases. 78 causal genes met this test.\n- **Expression filter:** only human studies in the Gene Expression Atlas, with an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. Each contrast is one assay. I matched genes across the two graphs by their NCBI Gene ID. 75 of the 78 genes passed the filter.\n- **Ties:** ADA, BRCA1 and MYO7A all have 32 contrasts, and FBN1 and RUNX1 have 27, so they're ordered by symbol. GATM takes the 15th place; it ties at 26 contrasts with HNF4A and OTOF, which come after it alphabetically and fall just outside the cutoff.\n\nSeveral genes near the top aren't mainly neurological genes, such as LDLR, BRCA1/2, ITGB3 and KCNQ1. They qualify because the source data records at least one nervous-system phenotype for a disease they cause, sometimes just one to three features. The textbook neurological genes rank lower because they show up in fewer contrasts: SCN1A has 185 features but 19 contrasts, and MECP2 has 62 features but 1 contrast.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

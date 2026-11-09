@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 38.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 10 chemicals, ranked by how many distinct locations each was detected at.\n\n| Chemical | InChIKey | Molecular weight | Locations |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n\nHow I got there:\n- **Detections:** the \"found in location\" records in spoke-okn.\n- **Catalogue match:** spoke-okn chemicals matched to prokn's ChEMBL compounds on the InChIKey, a standard structure identifier. This direct match covers 143 chemicals in total.\n- **Names and weights:** names are spoke-okn's labels and molecular weights come from prokn. Each chemical had a single weight value.\n- **Ties:** no counts were tied, so the tie-break ordering didn't matter.\n\nChoices you may want to change:\n- **Identifier format:** I gave the InChIKey as a plain string, since that's the form both graphs share. In spoke-okn the chemical itself is an IRI (`http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` + key), which you could use instead.\n- **Coverage:** a wider route through the babel graph reaches 278 spoke-okn chemicals, about twice as many. It maps through ChEMBL and PubChem IDs rather than matching structure directly, so I left it out. Using it could change the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
