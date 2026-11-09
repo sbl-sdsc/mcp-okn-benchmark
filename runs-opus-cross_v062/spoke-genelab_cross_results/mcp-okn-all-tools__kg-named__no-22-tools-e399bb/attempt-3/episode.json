@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 109.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 structures. 27 UBERON structures appear in both sources.\n\n| Structure IRI | Spaceflight repository assays | Expression collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Spaceflight repository (spoke-genelab):** I counted distinct assays linked to each structure by its anatomy link (`INVESTIGATED_ASiA`). Every linked assay counts, whatever its flight or control status. I left out the `material_id` fields, which also carry some UBERON terms.\n- **Expression collection (gene-expression-atlas-okn):** I counted distinct assays whose `has_attribute` value is the structure. Studies are excluded because only nodes typed as assays count.\n- **Organs and tissues only:** I kept UBERON terms and dropped the CL cell-type terms. Both graphs use the same UBERON IRIs, so they joined directly without any ID conversion.\n\nAll the spaceflight counts are even numbers. That could mean the repository records control and flown comparisons in pairs, but I didn't check.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

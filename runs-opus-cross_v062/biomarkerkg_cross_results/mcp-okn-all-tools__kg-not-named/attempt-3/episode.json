@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 44.62,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins.\n\n| Gene symbol | Protein accession | Pathway count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\n- **Sources:** The biomarker side comes from the BiomarkerKB graph and the pathway side from the AOP-Wiki graph. The two were joined on UniProt protein accession.\n- **Which biomarkers count:** Only biomarkers classed as diagnostic and linked to a disease by \"diagnostic for\" were included. Risk, prognostic and monitoring biomarkers were left out. A protein counts whether its level was recorded as above or below normal.\n- **Cut-off tie:** Only 20 proteins appear in both graphs. Three of them tie at 2 pathways: SREBF1, STAT3 and THBD. SREBF1 made the list because it comes first alphabetically; STAT3 (P40763) and THBD (P07204) were left off.\n- **Accessions:** I wrote them as plain UniProt accessions rather than full IRIs, since they are identifiers rather than links.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

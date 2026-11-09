@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 38.46,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the top 15 musculoskeletal diseases as a CSV. Each one has recorded phenotypic features in rdkg and at least one curated biomarker in biomarkerkg. They're ranked by number of distinct phenotypes, with ties broken by the disease's IRI. Mucopolysaccharidosis type 1 is first with 124 phenotypes, then mucopolysaccharidosis type 2 (116) and glycogen storage disease II (98). In total, 34 diseases meet both conditions.\n\n- **What counts as musculoskeletal:** \"musculoskeletal system disorder\" (MONDO_0002081) and everything below it in rdkg's own disease hierarchy. That hierarchy also places some blood and bone-marrow disorders here. Two of them are in your top 15: AL amyloidosis and acquired polycythemia vera. Several leukaemias appear further down the full list of 34. If you want only bone, muscle and joint diseases, these would need filtering out by hand.\n- **What counts as a biomarker:** any biomarker in biomarkerkg that is diagnostic, prognostic, risk-indicating or used to monitor the disease.\n- **What counts as a phenotype:** features linked from the disease to a phenotype record. rdkg also stores some of these links in the reverse direction, from phenotype to disease. I left those out of the counts.\n- **Ties:** two rows tie at 67 (congenital myopathy 7A and very long chain acyl-CoA dehydrogenase deficiency), and two tie at 61 (polymyositis and AL amyloidosis).\n\nFiles are in cwd:\n- the submitted results CSV",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

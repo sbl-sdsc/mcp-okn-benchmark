@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 26.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved and submitted the top 10 diseases as a CSV. They are ranked by how many distinct biomarkers are recorded as diagnostic for them, then by phenotype count, then by name.\n\n| Disease | IRI | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|---|\n| von Hippel-Lindau disease | http://purl.obolibrary.org/obo/MONDO_0008667 | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | http://purl.obolibrary.org/obo/MONDO_0015776 | 33 | 1 |\n| prostate cancer | http://purl.obolibrary.org/obo/MONDO_0008315 | 29 | 1218 |\n| plasma cell myeloma | http://purl.obolibrary.org/obo/MONDO_0009693 | 29 | 853 |\n| chronic primary adrenal insufficiency | http://purl.obolibrary.org/obo/MONDO_0015129 | 27 | 1 |\n| porphyria cutanea tarda | http://purl.obolibrary.org/obo/MONDO_0015104 | 21 | 6 |\n| congenital adrenal hyperplasia | http://purl.obolibrary.org/obo/MONDO_0018479 | 19 | 142 |\n| acute myeloid leukemia | http://purl.obolibrary.org/obo/MONDO_0018874 | 18 | 1486 |\n| dermatitis herpetiformis | http://purl.obolibrary.org/obo/MONDO_0015614 | 14 | 464 |\n| maple syrup urine disease | http://purl.obolibrary.org/obo/MONDO_0009563 | 13 | 40 |\n\n- **Matching the two graphs:** diseases were matched on their MONDO identifiers. biomarkerkg still has a small number of older DOID-coded disease links. Those can't match oard-kg's MONDO identifiers, so I left them out.\n- **Biomarker count:** distinct biomarkers linked by the \"diagnostic for\" relationship in biomarkerkg, whatever type the biomarker is classed as.\n- **Phenotype count:** distinct phenotypic features in oard-kg's disease-to-phenotype associations, with the disease as the subject.\n- **Disease names:** taken from oard-kg's labels.\n- **Ties:** prostate cancer and plasma cell myeloma both have 29 biomarkers, so phenotype count decides their order. There is no tie at the 10th place.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

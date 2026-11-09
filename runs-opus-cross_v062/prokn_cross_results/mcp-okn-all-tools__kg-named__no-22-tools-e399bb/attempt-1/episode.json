@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 60.07,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 rows below.\n\n```\nchemical_name,inchikey,molecular_weight,location_count\nToluene,YXFVVABEGXRONW-UHFFFAOYSA-N,92.14,5059\nAmmonia,QGZKDVFQNNGYKY-UHFFFAOYSA-N,17.03,4763\nNaphthalene,UFWIBTONFRDIAS-UHFFFAOYSA-N,128.17,4256\nTrichloroethylene,XSTXAVWGXDQKEL-UHFFFAOYSA-N,131.39,3987\nTetrachloroethylene,CYTYCFOTNPOANT-UHFFFAOYSA-N,165.83,3935\nEthylene Glycol,LYCAIKOWRPUZTN-UHFFFAOYSA-N,62.07,3904\nPhenol,ISWSIDIOOBJBQZ-UHFFFAOYSA-N,94.11,3796\nFormaldehyde,WSFSSNUMVMOOMR-UHFFFAOYSA-N,30.03,3774\nVinyl Chloride,BZHJMEDXRYGGRV-UHFFFAOYSA-N,62.5,3682\nChloroform,HEDRZPFGACZZDS-UHFFFAOYSA-N,119.38,3651\n```\n\n- **Detections:** come from spoke-okn, which links chemicals to locations with `FOUNDIN_CfL`. The count is the number of distinct locations.\n- **Catalogue:** is the ChEMBL drug set in prokn. Molecular weight is from its `MI_2025` property.\n- **Match:** a chemical counts when its spoke-okn PubChem InChIKey is identical to the prokn `inchi_key_string`. 143 chemicals matched.\n- **Ties:** none of the top 10 share a count, so no tie-breaking was needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 25.71,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases, ranked by how many distinct diagnostic biomarkers they have.\n\n| Disease | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1,218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1,486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\n156 diseases have both kinds of data. The two graphs were joined on the MONDO disease identifier.\n\n- **Biomarkers:** I counted the distinct biomarkers that biomarkerkg links to each disease with its \"diagnostic for\" relation. A few of these are classed as prognostic rather than diagnostic biomarkers, but they still carry the diagnostic relation, so they're included.\n- **Phenotypic features:** I counted the distinct features in the oard-kg disease-to-phenotype associations where the disease is the subject.\n- **Names:** Disease names are oard-kg's labels.\n\nThe cut-off at 10 has no ties: number 10 has 13 biomarkers and the next disease has 12. Prostate cancer is ranked above plasma cell myeloma because both have 29 biomarkers and it has more phenotypic features.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

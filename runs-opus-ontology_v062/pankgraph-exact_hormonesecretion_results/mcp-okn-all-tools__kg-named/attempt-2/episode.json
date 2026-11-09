@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 58.11,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Only two genes pass the filters, not 15:\n\n```\nsymbol,go_term,contrast_count,max_abs_log2fc\nFFAR4,http://purl.obolibrary.org/obo/GO_0046879,2,7.8\nGLP1R,http://purl.obolibrary.org/obo/GO_0046879,1,7.1\n```\n\n- **Term used:** exactly \"hormone secretion\" (GO_0046879), with no sub-processes. Five pankgraph genes are annotated to it: LTBP4, GHRHR, GLP1R, CREB1 and FFAR4.\n- **Filters:** |log2FC| ≥ 6 and adjusted p < 1e-20, counting only studies tagged as human. LTBP4, GHRHR and CREB1 have no contrast that meets both thresholds.\n- **Matching genes:** pankgraph and the expression atlas were matched on the Ensembl ID, so the atlas records filed under NCBI gene IDs were included.\n- **Contrast count:** this is the number of distinct assays (contrasts) per gene that pass both filters.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

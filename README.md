@@ -33,11 +33,12 @@ be read in this order, because each one is the control for the next.
 all three corpora with Opus on v0.3.0, twice — once with `claude-opus-5`, the model the `_2` Opus arm
 ran, and once with `claude-opus-5-5`, which `--model opus` resolves to now — so the build and the
 model can be read apart. 360 further episodes, in `runs-opus5-*_v030/` and `runs-opus-*_v030/`.
-A fifth, [**mcp-okn v0.3.0 through v0.6.0**](results-opus-v030-v060/SUMMARY.md)
-([read it](https://sbl-sdsc.github.io/mcp-okn-benchmark/results-opus-v030-v060/SUMMARY.html)), holds
+A fifth, [**mcp-okn v0.3.0 through v0.6.2**](results-opus-v030-v062/SUMMARY.md)
+([read it](https://sbl-sdsc.github.io/mcp-okn-benchmark/results-opus-v030-v062/SUMMARY.html)), holds
 `claude-opus-5-5` fixed and reruns all three corpora on each release of mcp-okn's token- and
-time-efficiency work, 0.4.0, 0.5.0 and 0.6.0: 540 further episodes, in `runs-opus-*_v040/`,
-`runs-opus-*_v050/` and `runs-opus-*_v060/`.
+time-efficiency work, 0.4.0, 0.5.0 and 0.6.0, and on 0.6.2, which speeds up the crosswalk join
+recipes: 720 further episodes, in `runs-opus-*_v040/`, `runs-opus-*_v050/`, `runs-opus-*_v060/` and
+`runs-opus-*_v062/`.
 
 **The floor comes first because it is what makes the other two readable.** Opus answers 35 of 36
 single-graph attempts, so an Opus failure recorded in the other two studies is a failure at joining

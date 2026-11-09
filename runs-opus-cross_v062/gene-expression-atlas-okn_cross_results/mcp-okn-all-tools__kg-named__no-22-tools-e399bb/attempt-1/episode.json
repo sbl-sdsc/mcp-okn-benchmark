@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 88.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved and submitted the CSV with the top 10 genes, ranked by highest log2 fold change. INHBA comes first at 4.9; the rest run from 3.4 to 3.1. Seven are recorded as upregulated in type 1 diabetes in beta cells and three as downregulated (PNN, RNF6, MAML2).\n\n- **Study results:** E-MTAB-5477 has one comparison, P-bodies against the pre-sorted fraction in HEK293 cells. I kept results with an adjusted p-value of 0.05 or less. Each result points at an NCBI gene IRI, and that is the IRI in the table.\n- **Beta-cell direction:** this comes from pankgraph's up/down regulation records for type B pancreatic cells (CL_0000169).\n- **Join:** pankgraph identifies genes by Ensembl ID, so I matched on the Ensembl ID the atlas stores for each gene.\n- **Ties:** several genes share a fold change (for example, three at 3.3). Within each tie they are listed alphabetically by symbol. No two genes in the top 10 share a symbol, so the IRI tie-break never applied.\n\nNone of the top 30 matches had conflicting directions in beta cells.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

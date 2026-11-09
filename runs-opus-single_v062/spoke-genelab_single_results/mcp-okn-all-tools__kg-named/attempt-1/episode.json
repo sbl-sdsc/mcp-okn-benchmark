@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 26.87,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 genes as a CSV with four columns: gene symbol, full gene IRI, log2 fold change and adjusted p-value.\n\n- **Assay used:** OSD-244 has four assays with Space Flight as the first group and Ground Control as the second. Only `https://purl.org/okn/frink/kg/spoke-genelab/node/OSD-244-57da8b7ca3c3b4af08d72a00029a2c70` has matching factors in both groups: \"Upon euthanasia\", \"On Earth\" and \"~30 day\". In each of the other three, the two groups differ in location (On ISS vs. On Earth), time point (~30 vs. ~60 day) or sample type (\"Carcass\" vs. \"Upon euthanasia\"), so I excluded them. Both groups are the same tissue (UBERON_0002370).\n- **Filter and order:** I kept genes with an adjusted p-value of 0.05 or less and sorted by log2 fold change, highest first, then by symbol and then by IRI.\n- **Results:** All 10 genes are higher in spaceflight. Trav7d-2 has a much larger fold change (log2 about 20.5) than the rest. Next come lung surfactant genes such as Sftpc (about 9.4) and Sftpb (about 6.8). There were no ties.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

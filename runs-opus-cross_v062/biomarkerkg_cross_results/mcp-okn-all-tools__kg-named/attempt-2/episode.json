@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 45.56,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 proteins. Only 20 proteins are both diagnostic biomarkers and key-event targets, so these are the top 10 of 20.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\nThree proteins are tied at 2 pathways. SREBF1 takes the last place only because it comes first alphabetically; STAT3 and THBD are just outside the list.\n\nA few choices behind the result:\n- **Diagnostic biomarker:** a record in biomarkerkg that is \"diagnostic for\" a disease, measured as an above- or below-normal level of the protein.\n- **Key-event target:** a key event in biobricks-aopwiki whose gene maps to the same UniProt accession.\n- **Pathway count:** distinct adverse outcome pathways that include one of the protein's key events. Counting pathways a second way gave the same numbers.\n- **Gene symbols** are the HGNC names from biobricks-aopwiki. Accessions are written as plain IDs, not full IRIs, since the column asks for the accession itself.\n\nThe 20 proteins here are fewer than the 86 that link the two graphs overall. The rest either aren't diagnostic biomarkers or are linked only to relationships between key events, not to a key event itself.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

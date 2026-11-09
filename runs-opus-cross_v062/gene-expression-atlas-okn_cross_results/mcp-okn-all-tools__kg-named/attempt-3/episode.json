@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 39.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 genes. Before the top-10 cut, 623 result rows passed both filters.\n\n- **Study:** E-MTAB-5477 has one comparison, P-bodies vs the pre-sorted fraction. I kept its results with an adjusted p-value of 0.05 or less.\n- **Join:** I linked the two graphs on each gene's Ensembl ID. The gene IRIs in the output are the ones the study's results point at, which are NCBI Gene IRIs.\n- **Beta-cell direction:** this comes from pankgraph's T1D up/down-regulation records for beta cells (CL_0000169).\n\nRows are sorted by descending log2 fold change, then gene symbol, then gene IRI. The top gene is INHBA at 4.9; seven of the ten are recorded as upregulated in T1D and three as downregulated.\n\nSome genes have more than one symbol in the study data, so they appear as separate rows (for example RESF1 and KIAA1551). This doesn't affect the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

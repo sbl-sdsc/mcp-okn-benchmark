@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 72.33,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 chemicals found at the most distinct locations, led by toluene at 5,059 locations and ammonia at 4,763.\n\n- **Detections:** these come from spoke-okn, from its link between each compound and the locations where it was found.\n- **Catalogue:** this is the ChEMBL compound set in prokn.\n- **Shared structure identifier:** the InChIKey. Spoke-okn keeps it at the end of each compound's IRI, and prokn stores it as a plain text field. I matched the two exactly.\n- **Molecular weight:** this comes from prokn's `MI_2025` field. I took it to mean molecular weight because the values fit (toluene 92.14, ammonia 17.03).\n\nNone of the top 10 had a duplicate name or weight, and none tied on location count. Benzene isn't in the list, which you might expect it to be. My guess is that it has no InChIKey match in the ChEMBL data, but I didn't check.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

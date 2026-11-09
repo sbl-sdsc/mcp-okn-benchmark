@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 74.54,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 Fabry disease phenotypes that have the largest total sample sizes.\n\n| Phenotype | Total sample size | Log odds ratio |\n|---|---|---|\n| Seizure | 459 | INF |\n| Angiokeratoma corporis diffusum | 427 | INF |\n| Fatigue | 328 | 1.73496 |\n| Hypertension | 328 | 2.00853 |\n| Vertigo | 298 | 1.62189 |\n| Arrhythmia | 297 | 2.92615 |\n| Hyperhidrosis | 295 | 2.9345 |\n| Anxiety | 283 | 1.76205 |\n| Nausea | 266 | 1.31002 |\n| Hearing impairment | 222 | 2.02718 |\n\n- **Infinite values:** the top two rows have a log odds ratio of \"INF\" in the source data. They still count as reporting a log odds ratio, so I kept them. Drop them if you only want finite values; Nausea and vomiting (180) and Stroke (173) would then be added.\n- **Tie:** Fatigue and Hypertension both have 328, so they're in alphabetical order.\n- **How I matched:** I took the 94 phenotypes listed as features of Fabry disease in rdkg. I kept a phenotype only where oard-kg has an association with Fabry disease as the subject and that phenotype as the object. The study result also had to give both a total sample size and a log odds ratio. That left 65 study results. Some phenotypes have more than one result, but none of the duplicates made the top 10.\n\nThe CSV holds the full phenotype IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

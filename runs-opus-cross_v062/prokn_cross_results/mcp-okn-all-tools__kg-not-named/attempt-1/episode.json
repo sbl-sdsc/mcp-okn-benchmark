@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 33.12,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene ranks first, found at 5,059 distinct locations, and Chloroform is tenth at 3,651. There were no ties within the top 10.\n\n- **Monitoring data:** chemicals come from the SPOKE-OKN graph, where a chemical is \"found in\" a geographic area (cities, ZIP codes, counties and similar).\n- **Compound catalogue:** this is ProKN, the protein graph, which holds ChEMBL compounds and their molecular weights.\n- **Structure match:** the two are joined by InChIKey, a standard code for a chemical's structure, and 143 chemicals appear in both. The `inchikey` column holds the plain InChIKey text rather than a web address (IRI), because that is how ProKN stores it.\n- **Location count:** each chemical's count is the number of different places it was reported in, not the number of measurements.\n\nThere is a broader route that links 278 chemicals through an identifier-mapping graph. I used only the direct structure match, because that is what the question describes, so chemicals linked only through the broader route aren't ranked.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

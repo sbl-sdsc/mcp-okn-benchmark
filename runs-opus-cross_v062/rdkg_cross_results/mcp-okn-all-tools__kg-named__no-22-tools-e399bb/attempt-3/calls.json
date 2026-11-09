@@ -1,0 +1,133 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?p (COUNT(*) AS ?n) WHERE { VALUES ?g { <https://purl.org/okn/frink/kg/rdkg> <https://purl.org/okn/frink/kg/oard-kg> } GRAPH ?g { <http://purl.obolibrary.org/obo/MONDO_0010526> ?p ?o } } GROUP BY ?g ?p\"}",
+      "duration_s": 0.455,
+      "ok": true,
+      "error": null,
+      "row_count": 14,
+      "result": "{\"columns\":[\"g\",\"p\",\"n\"],\"data\":[[\"https://purl.org/okn/frink/kg/oard-kg\",\"http://www.geneontology.org/formats/oboInOwl#inSubset\",1],[\"https://purl.org/okn/frink/kg/oard-kg\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",1],[\"https://purl.org/okn/frink/kg/oard-kg\",\"http://www.w3.org/2000/01/rdf-schema#label\",1],[\"https://purl.org/okn/frink/kg/oard-kg\",\"https://w3id.org/biolink/vocab/category\",1],[\"https://purl.org/okn/frink/kg/rdkg\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",1],[\"https://purl.org/okn/frink/kg/rdkg\",\"http://www.w3.org/2000/01/rdf-schema#label\",1],[\"https://purl.org/okn/frink/kg/rdkg\",\"http://www.w3.org/2004/02/skos/core#prefLabel\",1],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/category\",1],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/has_mode_of_inheritance\",2],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/has_onset\",3],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/has_phenotype\",94],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/id\",1],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/related_to\",41],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/subclass_of\",12]],\"count\":14}",
+      "result_chars": 1284,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?p (COUNT(*) AS ?n) WHERE { VALUES ?g { <https://purl.org/okn/frink/kg/rdkg> <https://purl.org/okn/frink/kg/oard-kg> } GRAPH ?g { ?s ?p <http://purl.obolibrary.org/obo/MONDO_0010526> } } GROUP BY ?g ?p\"}",
+      "duration_s": 0.198,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"g\",\"p\",\"n\"],\"data\":[[\"https://purl.org/okn/frink/kg/oard-kg\",\"https://w3id.org/biolink/vocab/object\",33],[\"https://purl.org/okn/frink/kg/oard-kg\",\"https://w3id.org/biolink/vocab/subject\",788],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/has_phenotype\",69],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/related_to\",40],[\"https://purl.org/okn/frink/kg/rdkg\",\"https://w3id.org/biolink/vocab/treats\",5]],\"count\":5}",
+      "result_chars": 472,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a <https://w3id.org/biolink/vocab/subject> <http://purl.obolibrary.org/obo/MONDO_0010526> . ?a ?p ?o } } LIMIT 40\"}",
+      "duration_s": 0.43,
+      "ok": true,
+      "error": null,
+      "row_count": 40,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_599c561ad2a6\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/HP_0002917\"],[\"https://w3id.org/biolink/vocab/predicate\",\"https://w3id.org/biolink/vocab/positively_correlated_with\"],[\"https://w3id.org/biolink/vocab/subject\",\"http://purl.obolibrary.org/obo/MONDO_0010526\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_47ef8775a7e7\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/HP_0100703\"],[\"https://w3id.org/biolink/vocab/predicate\",\"https://w3id.org/biolink/vocab/positively_correlated_with\"],[\"https://w3id.org/biolink/vocab/subject\",\"http://purl.obolibrary.org/obo/MONDO_0010526\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_f55c43d19851\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/HP_0002167\"],[\"https://w3id.org/biolink/vocab/predicate\",\"https://w3id.org/biolink/vocab/positively_correlated_with\"],[\"https://w3id.org/biolink/vocab/subject\",\"http://purl.obolibrary.org/obo/MONDO_0010526\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_972d24b060f9\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/MONDO_0019558\"],[\"https://w3id.org/biolink/vocab/predicate\",\"https://w3id.org/biolink/vocab/positively_correlated_with\"],[\"https://w3id.org/biolink/vocab/subject\",\"http://purl.obolibrary.org/obo/MONDO_0010526\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_876fdab1e875\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/HP_0001677\"],[\"https://w3id.org/biolink/vocab/predicate\",\"https://w3id.org/biolink/vocab/positively_correlated_with\"],[\"https://w3id.org/biolink/vocab/subject\",\"http://purl.obolibrary.org/obo/MONDO_0010526\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_1cc793d9f153\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/HP_0000739\"],[\"https://w3id.org/biolink/vocab/predicate\",\"https://w3id.org/biolink/vocab/positively_correlated_with\"],[\"https://w3id.org/biolink/vocab/subject\",\"http://purl.obolibrary.org/obo/MONDO_0010526\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\"],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",\"https://rare.cohd.io/study_ecd910ba1ce6\"],[\"https://w3id.org/biolink/vocab/object\",\"http://purl.obolibrary.org/obo/HP_0002925\"]],\"count\":40}",
+      "result_chars": 4160,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?st ?p ?o ?p2 ?o2 WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a <https://w3id.org/biolink/vocab/subject> <http://purl.obolibrary.org/obo/MONDO_0010526> ; <https://w3id.org/biolink/vocab/object> <http://purl.obolibrary.org/obo/HP_0002917> ; <https://w3id.org/biolink/vocab/has_supporting_studies> ?st . ?st ?p ?o . OPTIONAL { ?o ?p2 ?o2 } } } LIMIT 60\"}",
+      "duration_s": 26.433,
+      "ok": true,
+      "error": null,
+      "row_count": 15,
+      "result": "{\"columns\":[\"st\",\"p\",\"o\",\"p2\",\"o2\"],\"data\":[[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\"],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\"],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"https://w3id.org/biolink/vocab/concept_count_object\",2459],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"https://w3id.org/biolink/vocab/concept_count_subject\",427],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"https://w3id.org/biolink/vocab/concept_pair_count\",13],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"https://w3id.org/biolink/vocab/dataset_count\",1512234],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_count_6e18d54eef38\",\"https://w3id.org/biolink/vocab/supporting_data_set\",\"https://rare.cohd.io/dataset_3\"],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_log_odds_6e18d54eef38\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\"],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_log_odds_6e18d54eef38\",\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\"],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_log_odds_6e18d54eef38\",\"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",2.41057],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_log_odds_6e18d54eef38\",\"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",3.51757],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_log_odds_6e18d54eef38\",\"https://w3id.org/biolink/vocab/log_odds_ratio\",2.96407],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/has_study_results\",\"https://rare.cohd.io/result_log_odds_6e18d54eef38\",\"https://w3id.org/biolink/vocab/total_sample_size\",13],[\"https://rare.cohd.io/study_599c561ad2a6\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://w3id.org/biolink/vocab/Study\",null,null],[\"https://rare.cohd.io/study_599c561ad2a6\",\"https://w3id.org/biolink/vocab/category\",\"https://w3id.org/biolink/vocab/Study\",null,null]],\"count\":15}",
+      "result_chars": 3186,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s (SAMPLE(?t) AS ?type) (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?s <https://w3id.org/biolink/vocab/has_phenotype> <http://purl.obolibrary.org/obo/MONDO_0010526> . OPTIONAL { ?s a ?t } } } GROUP BY ?s LIMIT 10\"}",
+      "duration_s": 0.248,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"s\",\"type\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/HP_0000083\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000091\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000093\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000100\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000112\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000179\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000280\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000365\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000648\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1],[\"http://purl.obolibrary.org/obo/HP_0000708\",\"https://w3id.org/biolink/vocab/PhenotypicFeature\",1]],\"count\":10}",
+      "result_chars": 1038,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(DISTINCT ?f) AS ?fwd) (COUNT(DISTINCT ?r) AS ?rev) (COUNT(DISTINCT ?both) AS ?b) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { { <http://purl.obolibrary.org/obo/MONDO_0010526> <https://w3id.org/biolink/vocab/has_phenotype> ?f } UNION { ?r <https://w3id.org/biolink/vocab/has_phenotype> <http://purl.obolibrary.org/obo/MONDO_0010526> } UNION { <http://purl.obolibrary.org/obo/MONDO_0010526> <https://w3id.org/biolink/vocab/has_phenotype> ?both . ?both <https://w3id.org/biolink/vocab/has_phenotype> <http://purl.obolibrary.org/obo/MONDO_0010526> } } }\"}",
+      "duration_s": 0.432,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"fwd\",\"rev\",\"b\"],\"data\":[[94,69,69]],\"count\":1}",
+      "result_chars": 59,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT DISTINCT ?name ?phen ?res ?n ?lor WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { <http://purl.obolibrary.org/obo/MONDO_0010526> bl:has_phenotype ?phen . OPTIONAL { ?phen rdfs:label ?rl } }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n    ?a bl:subject <http://purl.obolibrary.org/obo/MONDO_0010526> ; bl:object ?phen ; bl:has_supporting_studies ?st .\\n    ?st bl:has_study_results ?res . ?res bl:total_sample_size ?n ; bl:log_odds_ratio ?lor .\\n    OPTIONAL { ?phen rdfs:label ?ol }\\n  }\\n  BIND(COALESCE(?rl, ?ol) AS ?name)\\n} ORDER BY DESC(?n) ?name ?phen\"}",
+      "duration_s": 2.086,
+      "ok": true,
+      "error": null,
+      "row_count": 65,
+      "result": "{\"columns\":[\"name\",\"phen\",\"res\",\"n\",\"lor\"],\"data\":[[\"Seizure\",\"http://purl.obolibrary.org/obo/HP_0001250\",\"https://rare.cohd.io/result_log_odds_ac37d5a8fb33\",459,\"INF\"],[\"Angiokeratoma corporis diffusum\",\"http://purl.obolibrary.org/obo/HP_0001071\",\"https://rare.cohd.io/result_log_odds_e5ec5dfcef78\",427,\"INF\"],[\"Fatigue\",\"http://purl.obolibrary.org/obo/HP_0012378\",\"https://rare.cohd.io/result_log_odds_3553c6911a36\",328,1.73496],[\"Hypertension\",\"http://purl.obolibrary.org/obo/HP_0000822\",\"https://rare.cohd.io/result_log_odds_2c4d8324a382\",328,2.00853],[\"Vertigo\",\"http://purl.obolibrary.org/obo/HP_0002321\",\"https://rare.cohd.io/result_log_odds_63947f46354b\",298,1.62189],[\"Arrhythmia\",\"http://purl.obolibrary.org/obo/HP_0011675\",\"https://rare.cohd.io/result_log_odds_5b35d3edfa9b\",297,2.92615],[\"Hyperhidrosis\",\"http://purl.obolibrary.org/obo/HP_0000975\",\"https://rare.cohd.io/result_log_odds_0b6fa2049ff6\",295,2.9345],[\"Anxiety\",\"http://purl.obolibrary.org/obo/HP_0000739\",\"https://rare.cohd.io/result_log_odds_6abffe2abfa4\",283,1.76205],[\"Nausea\",\"http://purl.obolibrary.org/obo/HP_0002018\",\"https://rare.cohd.io/result_log_odds_0a205887cbc1\",266,1.31002],[\"Hearing impairment\",\"http://purl.obolibrary.org/obo/HP_0000365\",\"https://rare.cohd.io/result_log_odds_310ff1c3fab8\",222,2.02718],[\"Nausea and vomiting\",\"http://purl.obolibrary.org/obo/HP_0002017\",\"https://rare.cohd.io/result_log_odds_b96293fda53d\",180,1.51482],[\"Stroke\",\"http://purl.obolibrary.org/obo/HP_0001297\",\"https://rare.cohd.io/result_log_odds_49d46e66c881\",173,2.18261],[\"Myalgia\",\"http://purl.obolibrary.org/obo/HP_0003326\",\"https://rare.cohd.io/result_log_odds_258a18616dba\",170,1.58979],[\"Paresthesia\",\"http://purl.obolibrary.org/obo/HP_0003401\",\"https://rare.cohd.io/result_log_odds_f2f9b363aba2\",166,1.90899],[\"Hematuria\",\"http://purl.obolibrary.org/obo/HP_0000790\",\"https://rare.cohd.io/result_log_odds_2b82b833214f\",161,1.84594],[\"Arthralgia\",\"http://purl.obolibrary.org/obo/HP_0002829\",\"https://rare.cohd.io/result_log_odds_b112f8f96d64\",140,1.92925],[\"Behavioral abnormality\",\"http://purl.obolibrary.org/obo/HP_0000708\",\"https://rare.cohd.io/result_log_odds_aedca6ce1721\",137,1.67368],[\"Arthritis\",\"http://purl.obolibrary.org/obo/HP_0001369\",\"https://rare.cohd.io/result_log_odds_e313acfb0a7c\",129,1.71527],[\"Developmental regression\",\"http://purl.obolibrary.org/obo/HP_0002376\",\"https://rare.cohd.io/result_log_odds_97c564065c1e\",128,2.88317],[\"Nephropathy\",\"http://purl.obolibrary.org/obo/HP_0000112\",\"https://rare.cohd.io/result_log_odds_8ef77a4f30f7\",128,1.70476],[\"Cataract\",\"http://purl.obolibrary.org/obo/HP_0000518\",\"https://rare.cohd.io/result_log_odds_14c1fc486459\",105,2.2636],[\"Chronic pain\",\"http://purl.obolibrary.org/obo/HP_0012532\",\"https://rare.cohd.io/result_log_odds_7387a485eaa7\",104,2.65269],[\"Renal insufficiency\",\"http://purl.obolibrary.org/obo/HP_0000083\",\"https://rare.cohd.io/result_log_odds_89ba6971e158\",94,2.7153],[\"Myocardial infarction\",\"http://purl.obolibrary.org/obo/HP_0001658\",\"https://rare.cohd.io/result_log_odds_791e64424bbb\",88,1.35928],[\"Exercise intolerance\",\"http://purl.obolibrary.org/obo/HP_0003546\",\"https://rare.cohd.io/result_log_odds_acc5d018a5f6\",81,2.99073],[\"Cognitive impairment\",\"http://purl.obolibrary.org/obo/HP_0100543\",\"https://rare.cohd.io/result_log_odds_bdbb2ce7205c\",79,2.96065],[\"Proteinuria\",\"http://purl.obolibrary.org/obo/HP_0000093\",\"https://rare.cohd.io/result_log_odds_b92fb4b1f64d\",77,2.93268],[\"Heat intolerance\",\"http://purl.obolibrary.org/obo/HP_0002046\",\"https://rare.cohd.io/result_log_odds_2b113c5e1a19\",76,4.0951],[\"Tinnitus\",\"http://purl.obolibrary.org/obo/HP_0000360\",\"https://rare.cohd.io/result_log_odds_3698ac6ee9a9\",74,1.94706],[\"Malabsorption\",\"http://purl.obolibrary.org/obo/HP_0002024\",\"https://rare.cohd.io/result_log_odds_3c25a37e09f6\",72,1.93627],[\"Congestive heart failure\",\"http://purl.obolibrary.org/obo/HP_0001635\",\"https://rare.cohd.io/result_log_odds_23618651153b\",71,2.47934],[\"Sensorineural hearing impairment\",\"http://purl.obolibrary.org/obo/HP_0000407\",\"https://rare.cohd.io/result_log_odds_330f961bda9c\",70,2.77856],[\"Short stature\",\"http://purl.obolibrary.org/obo/HP_0004322\",\"https://rare.cohd.io/result_log_odds_d882daad5525\",69,1.92839],[\"Fatigue\",\"http://purl.obolibrary.org/obo/HP_0012378\",\"https://rare.cohd.io/result_log_odds_b15755888b78\",67,1.33497],[\"Angiokeratoma\",\"http://purl.obolibrary.org/obo/HP_0001014\",\"https://rare.cohd.io/result_log_odds_09263e5a1a9c\",61,7.17424],[\"Left ventricular hypertrophy\",\"http://purl.obolibrary.org/obo/HP_0001712\",\"https://rare.cohd.io/result_log_odds_379950d54551\",58,2.64929],[\"Vertigo\",\"http://purl.obolibrary.org/obo/HP_0002321\",\"https://rare.cohd.io/result_log_odds_b251b9fdf910\",52,1.3457],[\"Proteinuria\",\"http://purl.obolibrary.org/obo/HP_0000093\",\"https://rare.cohd.io/result_log_odds_ecfdc7c76d89\",50,2.67796],[\"Stroke\",\"http://purl.obolibrary.org/obo/HP_0001297\",\"https://rare.cohd.io/result_log_odds_0cb649903cf5\",42,1.6057],[\"Mitral regurgitation\",\"http://purl.obolibrary.org/obo/HP_0001653\",\"https://rare.cohd.io/result_log_odds_5a738833e46a\",40,2.43263],[\"Renal insufficiency\",\"http://purl.obolibrary.org/obo/HP_0000083\",\"https://rare.cohd.io/result_log_odds_b8204d2c9f40\",40,2.08732],[\"Optic atrophy\",\"http://purl.obolibrary.org/obo/HP_0000648\",\"https://rare.cohd.io/result_log_odds_02bf27bc1520\",37,3.81],[\"Hypohidrosis\",\"http://purl.obolibrary.org/obo/HP_0000966\",\"https://rare.cohd.io/result_log_odds_d8beb030e8a8\",36,5.81507],[\"Angiokeratoma\",\"http://purl.obolibrary.org/obo/HP_0001014\",\"https://rare.cohd.io/result_log_odds_a2490135b964\",35,7.34365],[\"Congestive heart failure\",\"http://purl.obolibrary.org/obo/HP_0001635\",\"https://rare.cohd.io/result_log_odds_88e80c7bd098\",33,1.6354],[\"Hearing impairment\",\"http://purl.obolibrary.org/obo/HP_0000365\",\"https://rare.cohd.io/result_log_odds_8bd97a420e76\",32,1.58437],[\"Hypertrophic cardiomyopathy\",\"http://purl.obolibrary.org/obo/HP_0001639\",\"https://rare.cohd.io/result_log_odds_14d1ea2f8497\",30,1.83412],[\"Hyperkeratosis\",\"http://purl.obolibrary.org/obo/HP_0000962\",\"https://rare.cohd.io/result_log_odds_379297d34cf4\",29,1.41637],[\"Respiratory insufficiency\",\"http://purl.obolibrary.org/obo/HP_0002093\",\"https://rare.cohd.io/result_log_odds_60d5fabf6448\",29,2.73823],[\"Fasciculations\",\"http://purl.obolibrary.org/obo/HP_0002380\",\"https://rare.cohd.io/result_log_odds_990c039a5086\",26,3.16515],[\"Hyperlipidemia\",\"http://purl.obolibrary.org/obo/HP_0003077\",\"https://rare.cohd.io/result_log_odds_ea9963cafcfb\",24,1.64671],[\"Hypertrophic cardiomyopathy\",\"http://purl.obolibrary.org/obo/HP_0001639\",\"https://rare.cohd.io/result_log_odds_e700219b3fed\",24,1.48405],[\"Glomerulopathy\",\"http://purl.obolibrary.org/obo/HP_0100820\",\"https://rare.cohd.io/result_log_odds_3872880b6991\",23,3.13817],[\"Arrhythmia\",\"http://purl.obolibrary.org/obo/HP_0011675\",\"https://rare.cohd.io/result_log_odds_3dc7e26dfb55\",21,1.69747],[\"Coarse facial features\",\"http://purl.obolibrary.org/obo/HP_0000280\",\"https://rare.cohd.io/result_log_odds_9fba64d57d77\",21,4.10373],[\"Corneal opacity\",\"http://purl.obolibrary.org/obo/HP_0007957\",\"https://rare.cohd.io/result_log_odds_0e75fb6b4781\",20,4.19659],[\"Nephropathy\",\"http://purl.obolibrary.org/obo/HP_0000112\",\"https://rare.cohd.io/result_log_odds_03e60bcc67eb\",15,1.91219],[\"Nephrotic syndrome\",\"http://purl.obolibrary.org/obo/HP_0000100\",\"https://rare.cohd.io/result_log_odds_12b06f58bf5e\",15,2.69002],[\"Hyperhidrosis\",\"http://purl.obolibrary.org/obo/HP_0000975\",\"https://rare.cohd.io/result_log_odds_59cbae727aeb\",14,1.67602],[\"Left ventricular hypertrophy\",\"http://purl.obolibrary.org/obo/HP_0001712\",\"https://rare.cohd.io/result_log_odds_ea02dc4cccde\",14,1.96025],[\"Bundle branch block\",\"http://purl.obolibrary.org/obo/HP_0011710\",\"https://rare.cohd.io/result_log_odds_be6a926e7574\",13,2.04174],[\"Heat intolerance\",\"http://purl.obolibrary.org/obo/HP_0002046\",\"https://rare.cohd.io/result_log_odds_ef475ada17d5\",12,2.55046],[\"Tinnitus\",\"http://purl.obolibrary.org/obo/HP_0000360\",\"https://rare.cohd.io/result_log_odds_2e229c3a8f7d\",12,1.81327],[\"Achalasia\",\"http://purl.obolibrary.org/obo/HP_0002571\",\"https://rare.cohd.io/result_log_odds_981a466c1590\",11,2.32189],[\"Transient ischemic attack\",\"http://purl.obolibrary.org/obo/HP_0002326\",\"https://rare.cohd.io/result_log_odds_3ce29064b5c5\",11,1.67012]],\"count\":65,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 8360,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "721 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 7,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 7,
+    "queries_ok": 7,
+    "queries_errored": 0,
+    "queries_introspective": 1,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 30.283,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

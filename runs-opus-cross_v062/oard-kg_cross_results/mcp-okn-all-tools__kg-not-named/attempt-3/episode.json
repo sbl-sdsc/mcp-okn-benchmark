@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 28.76,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV of the top 10 diseases.\n\nI took the biomarkers from biomarkerkg's \"diagnostic for\" links and the phenotype links from the health-record (EHR) disease-to-phenotype associations in oard-kg. I matched diseases across the two graphs on their MONDO disease IDs. Disease names come from oard-kg.\n\nvon Hippel-Lindau disease leads by far, with 288 diagnostic biomarkers and 44 linked phenotypes. Two pairs share a biomarker count, and phenotype count sets their order: prostate cancer before plasma cell myeloma (both 29), and congenital adrenal hyperplasia after the two diseases with 21 and 27. The cutoff at 10 is clean: number 10 has 13 biomarkers and number 11 has 12.\n\nTwo choices affect the counts:\n- **Diagnostic biomarkers:** I counted any biomarker linked to the disease by \"diagnostic for\", whatever category the biomarker itself is filed under.\n- **Phenotypes:** I counted only associations where the disease is the subject. A few diseases, such as rhizomelic chondrodysplasia punctata and chronic primary adrenal insufficiency, have just 1 linked phenotype.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

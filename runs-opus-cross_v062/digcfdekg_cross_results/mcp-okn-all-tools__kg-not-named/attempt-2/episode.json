@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 39.77,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 genes as a CSV. CNGB1, RP1 and TULP1 tie for first with a weight of 13.1, and ABCA4 is linked to the most diseases (18).\n\n| gene_symbol | weight | n_diseases |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\nThe submitted file also has each gene's full IRI (for example `http://www.ncbi.nlm.nih.gov/gene/1258` for CNGB1).\n\nHow I got there:\n- **Trait:** I used the Orphanet \"Retinitis pigmentosa\" trait (`Orphanet_791`) in the CFDE gene-to-trait graph (digcfdekg). The weight is its PIGEAN combined score. A second, narrower Orphanet trait (\"Retinal ciliopathy due to mutation in the retinitis pigmentosa-1 gene\") also exists; I left it out.\n- **Catalogue:** The rare-disease catalogue is the Rare Disease KG (rdkg). Genes were matched on their NCBI Gene number.\n- **Disease count:** This counts distinct disease entries linked to the gene in either direction by any relationship in rdkg. Most links are the generic \"related to\" type; \"genetic association\" and a few others are much rarer. If you only want \"genetic association\" links, the counts would be lower.\n\nAll of the top-weighted genes had at least one disease link, so none were dropped by that requirement.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

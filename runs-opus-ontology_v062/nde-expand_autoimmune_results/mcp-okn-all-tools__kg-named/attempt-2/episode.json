@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 56.03,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 autoimmune conditions that have both catalogued research datasets and EHR-derived phenotype associations. Systemic lupus erythematosus leads with 594 datasets, followed by systemic sclerosis (167) and Sjogren syndrome (61). Overall, 32 autoimmune conditions met both criteria.\n\n- **How conditions were picked:** I took every condition under \"autoimmune disease\" (MONDO_0007179) and its subtypes. A condition counted only if oard-kg links it to phenotypic features and at least one nde dataset is tagged with it. The dataset count is the number of distinct nde datasets tagged with that exact term.\n- **Ties:** Sjogren syndrome and scleroderma tie at 61 datasets, and other pairs tie lower down. Each tie is ordered by condition IRI. The last row, discoid lupus erythematosus (11), sits clear of the next condition (9), so there's no tie at the cutoff.\n- **Notable absences:** Rheumatoid arthritis, multiple sclerosis and type 1 diabetes have many nde datasets but don't appear in oard-kg under their standard MONDO identifiers. That's why they're missing from the list.\n- **Names:** The condition names are the ontology's standard labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

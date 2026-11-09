@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 40.89,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows. Each phenotype has one supporting study result.\n\n- **Fabry disease ID:** Fabry disease is MONDO_0010526 in both graphs.\n- **Curated phenotypes:** rdkg stores Fabry's phenotypes in two directions: 94 where the disease points to the phenotype, and 69 where the phenotype points to the disease. The two sets don't overlap, and both look like real Fabry features, so I used all of them. If you meant only the disease-to-phenotype direction, the result could change.\n- **Associations:** I kept only oard-kg associations where Fabry disease itself is one side and the phenotype is the other. In practice all matches had Fabry disease as the subject. I also required the supporting study to report both a total sample size and a log odds ratio.\n\n**Infinite log odds ratios:** the top two rows, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio stored as `INF`. I kept that value as it appears in the source.\n\n**Ties:** Fatigue and Hypertension tie at 328 and are ordered alphabetically. The 10th row (Hearing impairment, 222) is well clear of the next one (180), so the cutoff isn't affected by a tie.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

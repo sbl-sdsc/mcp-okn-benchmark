@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 39.66,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 proteins as a CSV; IL6 leads with 52 distinct adverse outcome pathways.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\n- **Cutoff tie:** SREBF1, STAT3 (P40763) and THBD (P07204) each appear in 2 pathways. Only SREBF1 made the list, because the tie is broken alphabetically by gene symbol.\n- **Which biomarkers count:** a protein qualifies if a biomarker record says it is \"diagnostic for\" a disease and is linked to the protein by an above-normal, below-normal, presence or absence measurement. Records that only indicate risk, prognosis or monitoring were left out.\n- **How pathways were counted:** counting key events, molecular initiating events and adverse outcomes together gave the same numbers as counting key events alone.\n- **Identifiers:** accessions are in the plain form (e.g. P05231), not full IRIs. The full IRI form would be `http://purl.uniprot.org/uniprot/P05231`. If the instruction to write IRIs in full is meant to cover this column, it would need resubmitting.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

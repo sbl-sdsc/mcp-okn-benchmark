@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 63.07,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the top 15 causal genes to the CSV, ranked by contrast count with ties broken by symbol. TRANK1 leads with 68 contrasts, followed by DYSF (53), LDLR (49) and ACVRL1 (41). GATM and HNF4A both have 26 contrasts, so the symbol tie-break put GATM in 15th place and left HNF4A out.\n\nHow the columns were built:\n- **Causal genes:** a gene counts only if a variant in it is recorded in rdkg as causing the disease. Genes only listed as associated with a disease or contributing to it were left out. Only 94 genes in rdkg meet that test, and 78 of them cause at least one disease with neurological features.\n- **Neurological features:** a disease's features count if they fall under the phenotype term \"Abnormality of the nervous system\" (HP:0000707) or anything beneath it. A disease counts as having neurological involvement if it has at least one such feature.\n- **Expression contrasts:** a contrast counts when the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. The largest fold change is the biggest absolute value across those contrasts, and the expression atlas stores these values rounded to one decimal.\n\nTwo choices to be aware of:\n- **Human only:** I matched genes by human NCBI Gene ID rather than filtering by study organism.\n- **\"Published\":** I did not limit experiments to those with a PubMed ID, so studies without one are included.\n\nThe gene column links to NCBI Gene pages (`https://www.ncbi.nlm.nih.gov/gene/...`). rdkg uses `http://identifiers.org/ncbigene/...` addresses for the same genes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 170.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 genes as a CSV. Seven of them have weight ties, which are broken by gene symbol as you asked.\n\n| gene_symbol | gene_iri | weight | disease_count |\n|---|---|---|---|\n| CNGB1 | http://www.ncbi.nlm.nih.gov/gene/1258 | 13.1 | 1 |\n| RP1 | http://www.ncbi.nlm.nih.gov/gene/6101 | 13.1 | 1 |\n| TULP1 | http://www.ncbi.nlm.nih.gov/gene/7287 | 13.1 | 2 |\n| RHO | http://www.ncbi.nlm.nih.gov/gene/6010 | 12.8 | 6 |\n| PDE6B | http://www.ncbi.nlm.nih.gov/gene/5158 | 12.0 | 4 |\n| RP1L1 | http://www.ncbi.nlm.nih.gov/gene/94137 | 11.9 | 1 |\n| PDE6A | http://www.ncbi.nlm.nih.gov/gene/5145 | 11.6 | 1 |\n| ABCA4 | http://www.ncbi.nlm.nih.gov/gene/24 | 11.5 | 18 |\n| CRX | http://www.ncbi.nlm.nih.gov/gene/1406 | 11.5 | 9 |\n| PRPH2 | http://www.ncbi.nlm.nih.gov/gene/5961 | 11.4 | 14 |\n\n- **Trait:** retinitis pigmentosa is the Orphanet entry `Orphanet_791` in digcfdekg. The weights are its gene-to-trait scores, all of one type (a combined PIGEAN score).\n- **Gene matching:** rdkg writes the same gene IDs in a different form (`http://identifiers.org/ncbigene/N`), so I converted the IDs to join the two graphs.\n- **Disease count:** this counts distinct disease entries linked to the gene in rdkg, by any predicate in either direction. In practice the only predicate used is `related_to`, and checking RHO showed the same count either way.\n- **Filter:** every one of the top 15 genes by weight had at least one disease link in rdkg, so the rare-disease filter didn't remove any genes from the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 29.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved a 15-row CSV of cardiovascular conditions that have both catalogued research datasets and health-record-derived links to phenotypic features. It is sorted by dataset count, with ties broken by condition IRI. The top three are cardiomyopathy (384 datasets), dilated cardiomyopathy (215) and preeclampsia (144). The 15th is mucocutaneous lymph node syndrome (Kawasaki disease), with 33.\n\nTo build it, I took every condition filed under \"cardiovascular disease\" (MONDO_0004995, including all its subtypes) in the ontology hierarchy. I kept those that appear as the disease in a disease-to-phenotypic-feature association in oard-kg and are tagged as a health condition on at least one nde dataset. Condition names are oard-kg's labels.\n\nTwo rows look out of place for a cardiovascular list: Kaposi's sarcoma (123) and adrenal cortex carcinoma (37). They came through the ontology's cardiovascular classification, so I left them in. You may want to drop them if you only want conditions that are cardiovascular in the usual sense.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
