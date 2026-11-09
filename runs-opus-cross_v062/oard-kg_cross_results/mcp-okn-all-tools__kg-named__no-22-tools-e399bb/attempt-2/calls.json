@@ -1,0 +1,146 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 0.501,
+      "ok": true,
+      "error": null,
+      "row_count": 13,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#label\",205131],[\"http://purl.org/dc/terms/source\",202884],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",202846],[\"http://purl.obolibrary.org/obo/OBCI_1000011\",202827],[\"http://purl.obolibrary.org/obo/OBCI_1000008\",197681],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",196073],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",3451],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",2500],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",718],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",691],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",158],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",96],[\"http://purl.obolibrary.org/obo/OBCI_1000017\",1]],\"count\":13}",
+      "result_chars": 725,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?s ?p ?o } } GROUP BY ?p ORDER BY DESC(?n)\"}",
+      "duration_s": 0.349,
+      "ok": true,
+      "error": null,
+      "row_count": 17,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",10126552],[\"https://w3id.org/biolink/vocab/category\",10126552],[\"https://w3id.org/biolink/vocab/has_study_results\",5198318],[\"https://w3id.org/biolink/vocab/log_odds_ratio_95_ci\",5177770],[\"https://w3id.org/biolink/vocab/concept_count_object\",2599159],[\"https://w3id.org/biolink/vocab/concept_count_subject\",2599159],[\"https://w3id.org/biolink/vocab/concept_pair_count\",2599159],[\"https://w3id.org/biolink/vocab/dataset_count\",2599159],[\"https://w3id.org/biolink/vocab/has_supporting_studies\",2599159],[\"https://w3id.org/biolink/vocab/log_odds_ratio\",2599159],[\"https://w3id.org/biolink/vocab/supporting_data_set\",2599159],[\"https://w3id.org/biolink/vocab/total_sample_size\",2599159],[\"https://w3id.org/biolink/vocab/object\",2320279],[\"https://w3id.org/biolink/vocab/predicate\",2320279],[\"https://w3id.org/biolink/vocab/subject\",2320279],[\"http://www.w3.org/2000/01/rdf-schema#label\",8796],[\"http://www.geneontology.org/formats/oboInOwl#inSubset\",2297]],\"count\":17}",
+      "result_chars": 1045,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?p ?o (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?s ?p ?o FILTER(?p IN (rdf:type, <http://purl.obolibrary.org/obo/OBCI_1000016>, <http://purl.obolibrary.org/obo/OBCI_1000018>,<http://purl.obolibrary.org/obo/OBCI_1000002>,<http://purl.obolibrary.org/obo/OBCI_1000006>,<http://purl.obolibrary.org/obo/OBCI_1000009>,<http://purl.obolibrary.org/obo/OBCI_1000015>,<http://purl.obolibrary.org/obo/OBCI_1000003>)) } } GROUP BY ?p ?o ORDER BY DESC(?n) LIMIT 60\"}",
+      "duration_s": 5.749,
+      "ok": true,
+      "error": null,
+      "row_count": 60,
+      "result": "{\"columns\":[\"p\",\"o\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000008\",199314],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000002\",2497],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001088\",740],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0000178\",734],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000006\",672],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001977\",536],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001969\",477],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0008667\",288],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.uniprot.org/core/Protein\",244],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005240\",194],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000003\",92],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0000173\",83],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0006314\",80],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001359\",77],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",\"http://purl.obolibrary.org/obo/MONDO_0100096\",62],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0007254\",56],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0000479\",55],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001017\",52],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/0000232\",49],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0100096\",47],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0005575\",47],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001988\",46],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001264\",45],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0008170\",39],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0007254\",38],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0000992\",36],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001268\",36],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001968\",35],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0002113\",33],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0015776\",33],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0002048\",32],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0018874\",32],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005155\",32],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005015\",31],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005301\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0850161\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005300\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0008315\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0009693\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"http://purl.uniprot.org/uniprot/P01825\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs11540652\",29],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005148\",27],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0015129\",27],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0005233\",26],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://purl.obolibrary.org/obo/OBCI_0000005\",26],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"http://purl.obolibrary.org/obo/MONDO_0008315\",26],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0000945\",26],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs121912651\",26],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs121913233\",25],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0004535\",25],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0002367\",25],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs121913279\",24],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs3829814\",24],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs104886003\",23],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0005044\",23],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs28934576\",23],[\"http://purl.obolibrary.org/obo/OBCI_1000018\",\"http://purl.obolibrary.org/obo/UBERON_0001090\",22],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"http://purl.obolibrary.org/obo/MONDO_0008233\",21],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs104894230\",21],[\"http://purl.obolibrary.org/obo/OBCI_1000016\",\"https://www.ncbi.nlm.nih.gov/snp/rs104894229\",21]],\"count\":60,\"prefixes_added\":[\"rdf\"]}",
+      "result_chars": 5979,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?pred (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a biolink:predicate ?pred } } GROUP BY ?pred\"}",
+      "duration_s": 0.19,
+      "ok": true,
+      "error": null,
+      "row_count": 2,
+      "result": "{\"columns\":[\"pred\",\"n\"],\"data\":[[\"https://w3id.org/biolink/vocab/negatively_correlated_with\",4046],[\"https://w3id.org/biolink/vocab/positively_correlated_with\",2316233]],\"count\":2,\"prefixes_added\":[\"biolink\"]}",
+      "result_chars": 209,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?x ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { VALUES ?x { <http://purl.obolibrary.org/obo/OBCI_1000002> <http://purl.obolibrary.org/obo/OBCI_1000003> <http://purl.obolibrary.org/obo/OBCI_1000006> <http://purl.obolibrary.org/obo/OBCI_1000009> <http://purl.obolibrary.org/obo/OBCI_1000015> <http://purl.obolibrary.org/obo/OBCI_1000017> <http://purl.obolibrary.org/obo/OBCI_1000011> <http://purl.obolibrary.org/obo/OBCI_1000008> <http://purl.obolibrary.org/obo/OBCI_0000002> <http://purl.obolibrary.org/obo/OBCI_0000003> <http://purl.obolibrary.org/obo/OBCI_0000005> <http://purl.obolibrary.org/obo/OBCI_0000006> <http://purl.obolibrary.org/obo/OBCI_0000008> } ?x rdfs:label ?l } }\"}",
+      "duration_s": 0.202,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\"columns\":[\"x\",\"l\"],\"data\":[[\"http://purl.obolibrary.org/obo/OBCI_0000002\",\"diagnostic biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000003\",\"monitoring biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000005\",\"predictive biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000006\",\"prognostic biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_0000008\",\"susceptibility/risk biomarker\"],[\"http://purl.obolibrary.org/obo/OBCI_1000002\",\"diagnostic_for\"],[\"http://purl.obolibrary.org/obo/OBCI_1000003\",\"monitors_status_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000006\",\"prognostic_for\"],[\"http://purl.obolibrary.org/obo/OBCI_1000008\",\"indicates_risk_of_developing\"],[\"http://purl.obolibrary.org/obo/OBCI_1000009\",\"indicated_by_above_normal_level_of\"],[\"http://purl.obolibrary.org/obo/OBCI_1000011\",\"has_BEST_classification\"],[\"http://purl.obolibrary.org/obo/OBCI_1000015\",\"indicated_by_below_normal_level_of\"]],\"count\":12,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 953,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"allow_scan\": true, \"exploratory\": true, \"query\": \"SELECT ?c (COUNT(*) AS ?n) (SAMPLE(?x) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?x biolink:category ?c } } GROUP BY ?c\"}",
+      "duration_s": 0.844,
+      "ok": true,
+      "error": null,
+      "row_count": 9,
+      "result": "{\"columns\":[\"c\",\"n\",\"ex\"],\"data\":[[\"https://w3id.org/biolink/vocab/ConceptCountAnalysisResult\",2599159,\"https://rare.cohd.io/result_count_00000b3bfda9\"],[\"https://w3id.org/biolink/vocab/Dataset\",3,\"https://rare.cohd.io/dataset_1\"],[\"https://w3id.org/biolink/vocab/Disease\",2297,\"http://purl.obolibrary.org/obo/MONDO_0000050\"],[\"https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation\",406403,\"https://rare.cohd.io/assoc_0000079faf0a\"],[\"https://w3id.org/biolink/vocab/EntityToDiseaseAssociation\",27424,\"https://rare.cohd.io/assoc_000039df0ebf\"],[\"https://w3id.org/biolink/vocab/LogOddsAnalysisResult\",2599159,\"https://rare.cohd.io/result_log_odds_00000b3bfda9\"],[\"https://w3id.org/biolink/vocab/PhenotypicFeature\",6496,\"http://purl.obolibrary.org/obo/HP_0000003\"],[\"https://w3id.org/biolink/vocab/PhenotypicFeatureToPhenotypicFeatureAssociation\",1886452,\"https://rare.cohd.io/assoc_00000bb60433\"],[\"https://w3id.org/biolink/vocab/Study\",2599159,\"https://rare.cohd.io/study_00000abbcd1b\"]],\"count\":9,\"prefixes_added\":[\"biolink\"]}",
+      "result_chars": 1041,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?disease (SAMPLE(?lbl) AS ?name) ?bm (COUNT(DISTINCT ?ph) AS ?phen) WHERE {\\n { SELECT ?disease (COUNT(DISTINCT ?b) AS ?bm) WHERE { GRAPH <https://purl.org/okn/frink/kg/biomarkerkg> { ?b <http://purl.obolibrary.org/obo/OBCI_1000002> ?disease } } GROUP BY ?disease }\\n GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a a biolink:DiseaseToPhenotypicFeatureAssociation ; biolink:subject ?disease ; biolink:object ?ph . OPTIONAL { ?disease rdfs:label ?lbl } }\\n} GROUP BY ?disease ?bm ORDER BY DESC(?bm) DESC(?phen) LIMIT 30\"}",
+      "duration_s": 1.84,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\"columns\":[\"disease\",\"name\",\"bm\",\"phen\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0008667\",\"von Hippel-Lindau disease\",288,44],[\"http://purl.obolibrary.org/obo/MONDO_0015776\",\"rhizomelic chondrodysplasia punctata\",33,1],[\"http://purl.obolibrary.org/obo/MONDO_0008315\",\"prostate cancer\",29,1218],[\"http://purl.obolibrary.org/obo/MONDO_0009693\",\"plasma cell myeloma\",29,853],[\"http://purl.obolibrary.org/obo/MONDO_0015129\",\"chronic primary adrenal insufficiency\",27,1],[\"http://purl.obolibrary.org/obo/MONDO_0015104\",\"porphyria cutanea tarda\",21,6],[\"http://purl.obolibrary.org/obo/MONDO_0018479\",\"congenital adrenal hyperplasia\",19,142],[\"http://purl.obolibrary.org/obo/MONDO_0018874\",\"acute myeloid leukemia\",18,1486],[\"http://purl.obolibrary.org/obo/MONDO_0015614\",\"dermatitis herpetiformis\",14,464],[\"http://purl.obolibrary.org/obo/MONDO_0009563\",\"maple syrup urine disease\",13,40],[\"http://purl.obolibrary.org/obo/MONDO_0019200\",\"retinitis pigmentosa\",12,844],[\"http://purl.obolibrary.org/obo/MONDO_0015194\",\"sideroblastic anemia\",12,664],[\"http://purl.obolibrary.org/obo/MONDO_0009412\",\"scurvy\",12,405],[\"http://purl.obolibrary.org/obo/MONDO_0005072\",\"neuroblastoma\",11,1013],[\"http://purl.obolibrary.org/obo/MONDO_0019438\",\"AL amyloidosis\",10,263],[\"http://purl.obolibrary.org/obo/MONDO_0010130\",\"dihydropyrimidine dehydrogenase deficiency\",10,120],[\"http://purl.obolibrary.org/obo/MONDO_0011628\",\"propionic acidemia\",9,566],[\"http://purl.obolibrary.org/obo/MONDO_0005086\",\"renal cell carcinoma\",9,363],[\"http://purl.obolibrary.org/obo/MONDO_0005942\",\"Reye syndrome\",8,1],[\"http://purl.obolibrary.org/obo/MONDO_0007915\",\"systemic lupus erythematosus\",7,766],[\"http://purl.obolibrary.org/obo/MONDO_0023419\",\"hyperprolinemia\",7,34],[\"http://purl.obolibrary.org/obo/MONDO_0008294\",\"acute intermittent porphyria\",7,14],[\"http://purl.obolibrary.org/obo/MONDO_0010703\",\"ornithine carbamoyltransferase deficiency\",7,10],[\"http://purl.obolibrary.org/obo/MONDO_0009282\",\"multiple acyl-CoA dehydrogenase deficiency\",7,4],[\"http://purl.obolibrary.org/obo/MONDO_0019609\",\"Zellweger spectrum disorders\",7,3],[\"http://purl.obolibrary.org/obo/MONDO_0011996\",\"chronic myelogenous leukemia, BCR-ABL1 positive\",6,891],[\"http://purl.obolibrary.org/obo/MONDO_0019338\",\"sarcoidosis\",6,533],[\"http://purl.obolibrary.org/obo/MONDO_0008919\",\"systemic primary carnitine deficiency disease\",6,149],[\"http://purl.obolibrary.org/obo/MONDO_0009067\",\"cystinuria\",6,107],[\"http://purl.obolibrary.org/obo/MONDO_0009520\",\"3-hydroxy-3-methylglutaric aciduria\",6,25]],\"count\":30,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 2592,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a a biolink:DiseaseToPhenotypicFeatureAssociation ; biolink:object ?o . ?o biolink:category biolink:Disease } }\"}",
+      "duration_s": 0.264,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"n\"],\"data\":[[0]],\"count\":1,\"prefixes_added\":[\"biolink\"]}",
+      "result_chars": 69,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "838 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 8,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 9,
+    "queries_run": 8,
+    "queries_ok": 8,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 9.94,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

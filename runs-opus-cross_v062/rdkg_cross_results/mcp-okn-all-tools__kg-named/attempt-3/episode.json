@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 35.39,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 study results, from Seizure (sample size 459) down to Hearing impairment (222).\n\n- **Disease match:** Fabry disease is `http://purl.obolibrary.org/obo/MONDO_0010526` in both graphs. I used rdkg's curated disease-to-phenotype links, where 94 phenotypes are listed as features of Fabry disease.\n- **Association filter:** I only kept oard-kg associations whose subject is Fabry disease itself and whose study result has both a total sample size and a log odds ratio. That gave 65 study results in all; a phenotype can appear more than once if several studies support it.\n- **Tie:** Fatigue and Hypertension both have a sample size of 328, so they are in alphabetical order.\n- **Infinite values:** Seizure and Angiokeratoma corporis diffusum have a log odds ratio of `INF`. The study does report a value, so I kept them, but it isn't a finite number.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

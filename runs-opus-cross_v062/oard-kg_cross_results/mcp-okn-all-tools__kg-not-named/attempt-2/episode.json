@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 29.79,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the table with the 10 diseases that have the most distinct diagnostic biomarkers.\n\n| Disease | Disease IRI | Biomarkers | Phenotypic features |\n|---|---|---|---|\n| von Hippel-Lindau disease | http://purl.obolibrary.org/obo/MONDO_0008667 | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | http://purl.obolibrary.org/obo/MONDO_0015776 | 33 | 1 |\n| prostate cancer | http://purl.obolibrary.org/obo/MONDO_0008315 | 29 | 1218 |\n| plasma cell myeloma | http://purl.obolibrary.org/obo/MONDO_0009693 | 29 | 853 |\n| chronic primary adrenal insufficiency | http://purl.obolibrary.org/obo/MONDO_0015129 | 27 | 1 |\n| porphyria cutanea tarda | http://purl.obolibrary.org/obo/MONDO_0015104 | 21 | 6 |\n| congenital adrenal hyperplasia | http://purl.obolibrary.org/obo/MONDO_0018479 | 19 | 142 |\n| acute myeloid leukemia | http://purl.obolibrary.org/obo/MONDO_0018874 | 18 | 1486 |\n| dermatitis herpetiformis | http://purl.obolibrary.org/obo/MONDO_0015614 | 14 | 464 |\n| maple syrup urine disease | http://purl.obolibrary.org/obo/MONDO_0009563 | 13 | 40 |\n\n- **Sources:** biomarker counts come from biomarkerkg's \"diagnostic for\" relation. Phenotype counts come from oard-kg's disease-to-phenotypic-feature associations, which are derived from EHRs. Disease names are oard-kg's labels.\n- **Matching:** the two graphs were joined on MONDO disease IDs. 35 of 2,500 \"diagnostic for\" links point to DOID or OMIM IDs instead, so they were left out.\n- **Ties:** prostate cancer and plasma cell myeloma both have 29 biomarkers, so the higher phenotype count puts prostate cancer first. The 11th disease has 12 biomarkers, so nothing ties at the cutoff.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

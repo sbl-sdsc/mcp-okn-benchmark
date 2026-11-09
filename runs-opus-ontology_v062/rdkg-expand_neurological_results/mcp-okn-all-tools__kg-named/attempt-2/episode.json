@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 66.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV of the top 15 genes, ranked by contrast count. TRANK1 comes first with 68 contrasts, then DYSF (53) and LDLR (49). The table also includes each gene's full NCBI Gene IRI.\n\n- **Causal genes:** a gene counts only if rdkg records a variant that causes the disease. Genes that rdkg lists only as associated with a disease or as contributing to it are left out.\n- **Neurological involvement:** a disease qualifies if it has at least one phenotype under \"Abnormality of the nervous system\" (HP:0000707) or below it in the phenotype hierarchy. The feature count is the number of distinct such phenotypes. The disease count includes only the diseases the gene causes that have one of these phenotypes, not every disease it causes.\n- **Expression:** a contrast qualifies if the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. I kept only studies whose organism is recorded as Homo sapiens.\n- **Gene matching:** the two graphs write the same gene ID in different web-address forms, so I rewrote rdkg's NCBI Gene IDs to match the expression atlas's form.\n- **Ties:** where contrast counts tie, genes are ordered by symbol. That applies to ADA, BRCA1 and MYO7A at 32 contrasts, and FBN1 and RUNX1 at 27. GATM takes the 15th place because it comes first alphabetically among three genes with 26 contrasts; HNF4A and OTOF are the two left out.\n\nThe fold changes are reported to one decimal place.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

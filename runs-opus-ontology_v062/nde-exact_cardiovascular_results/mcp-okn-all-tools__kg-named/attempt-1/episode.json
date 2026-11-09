@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 89.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row (`condition_name,condition_iri,dataset_count`), because no condition met both conditions.\n\n\"Cardiovascular disease\" matches two terms: http://purl.obolibrary.org/obo/MONDO_0004995 (\"cardiovascular disorder\") and http://purl.obolibrary.org/obo/NCIT_C2931. I also checked http://purl.obolibrary.org/obo/DOID_1287. oard-kg, the electronic-health-record graph, contains none of these three IRIs, so the term has no phenotype associations there. It uses MONDO IRIs for diseases, so this isn't an ID format mismatch.\n\nBecause nothing matched on that side, I never counted the datasets that nde, the research-dataset catalogue, links to the term. As you asked, I didn't widen the search to subtypes or related terms. Doing that would probably return results, since the two graphs share 889 MONDO disease terms.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

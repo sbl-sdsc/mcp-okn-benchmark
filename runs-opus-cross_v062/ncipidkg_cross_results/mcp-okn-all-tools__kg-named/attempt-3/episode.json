@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 38.88,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the table of the 10 proteins with the most natural sequence variants, led by TP53 with 1,363 (next is INSR with 82).\n\n- **Proteins included:** I took the signaling relationships in ncipidkg tagged with protein ubiquitination (GO:0016567) where both sides are proteins. That gives 461 participants with UniProt accessions, counted whether they appear on either side.\n- **Variant counting:** I counted distinct natural-variant annotations in prokn recorded against each participant's own accession. Following the alias links (`owl:sameAs`) to other entries was left out, as you asked.\n- **Tie at the cutoff:** ATR and TGFBR1 both have 21 variants. ATR takes the 10th place because it comes first alphabetically, so TGFBR1 is left out.\n- **Robustness check:** I re-ran the count over all ubiquitination participants and every variant link, without requiring both sides to be proteins or checking the variant type. The top 10 came out the same.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

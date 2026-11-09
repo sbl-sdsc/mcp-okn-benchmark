@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 32.2,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene is first, found at 5,059 distinct locations, and Chloroform is 10th, at 3,651.\n\n- **Data used:** the location detections come from the SPOKE-OKN graph (\"found in\" links from a chemical to a place). The compound catalogue is ProKN, the protein graph, whose compounds come from the ChEMBL database. The shared structure identifier is the InChIKey, a hashed code for a chemical's structure.\n- **Name and weight:** the chemical name comes from SPOKE-OKN, and the molecular weight (g/mol) comes from the ProKN compound.\n- **Location count:** a location can be a city, ZIP code, county, state or country. Each counts as a separate location, so a chemical found in a city and in its county counts twice.\n- **Coverage:** I matched only on identical InChIKeys. There is also a broader identifier-mapping route that links about twice as many SPOKE-OKN chemicals to ProKN. I didn't use it because the question asks for a match by structure, so chemicals linked only that way are left out.\n\nThe structure identifier is written as the plain InChIKey (for example `YXFVVABEGXRONW-UHFFFAOYSA-N`), not as a full IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

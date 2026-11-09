@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 366.57,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the top 10 proteins as a CSV. Each one is a diagnostic biomarker in biomarkerkg and the gene target of a key event in AOP-Wiki.\n\n| gene_symbol | protein | pathway_count |\n|---|---|---|\n| IL6 | http://purl.uniprot.org/uniprot/P05231 | 52 |\n| BCL2 | http://purl.uniprot.org/uniprot/P10415 | 46 |\n| TP53 | http://purl.uniprot.org/uniprot/P04637 | 45 |\n| CXCL8 | http://purl.uniprot.org/uniprot/P10145 | 21 |\n| NEFL | http://purl.uniprot.org/uniprot/P07196 | 7 |\n| SLPI | http://purl.uniprot.org/uniprot/P03973 | 5 |\n| IL1B | http://purl.uniprot.org/uniprot/P01584 | 4 |\n| SIGLEC1 | http://purl.uniprot.org/uniprot/Q9BZZ2 | 4 |\n| CTSB | http://purl.uniprot.org/uniprot/P07858 | 3 |\n| SREBF1 | http://purl.uniprot.org/uniprot/P36956 | 2 |\n\n- **Diagnostic only:** I counted a biomarker only if it has the \"diagnostic_for\" link to a disease. Biomarkers that only indicate risk, prognosis or ongoing status were left out.\n- **Linking the graphs:** AOP-Wiki ties key events to genes by HGNC symbol. I matched those symbols to UniProt accessions using AOP-Wiki's own gene-to-protein mappings.\n- **Pathway count:** I counted the distinct pathways that list the key event as one of their key events. AOP-Wiki's \"part of\" link would have added some pathways (4 more for IL6). On checking, those extra links came from relationships between key events, not from key events themselves, so I left them out.\n- **Tie at 10th place:** 20 proteins matched overall. SREBF1, STAT3 and THBD each appear in 2 pathways, and SREBF1 makes the list because it comes first alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

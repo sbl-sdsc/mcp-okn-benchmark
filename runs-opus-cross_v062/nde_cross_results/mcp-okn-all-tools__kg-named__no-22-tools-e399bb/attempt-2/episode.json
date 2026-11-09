@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 57.85,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. It lists 8 diseases that are both a dataset's health condition in the dataset catalogue (nde) and treated by at least one compound in spoke-okn.\n\n| Disease | Datasets | Compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **Vocabulary:** spoke-okn records every treated disease as a Disease Ontology (DOID) term. So, as you asked, a dataset counts only if nde records that same DOID term. Datasets that record the disease under a MONDO or other term, or under a subtype, are left out.\n- **Small treatment side:** spoke-okn has just 163 compound–treats–disease links, covering 65 diseases. That small pool is the main reason so few diseases qualify.\n- **Health-condition predicate:** nde stores health conditions under both the `http://` and `https://` forms of schema.org's `healthCondition`. I counted datasets under either form, and the results were the same as with `http://` alone.\n\nThe CSV has the columns `disease_name, disease_iri, dataset_count, compound_count`, with IRIs written in full.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

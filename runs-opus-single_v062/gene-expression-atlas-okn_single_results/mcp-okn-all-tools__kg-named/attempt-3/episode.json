@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_single",
+  "wall_s": 33.29,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 up-regulated genes for E-GEOD-54456, a psoriasis RNA-seq study. They are ranked by log2 fold change, from IL36A (10.7) down to VNN3 (8.3). Every gene in the list has an adjusted p-value of 0.05 or lower.\n\n- **One comparison:** the study has a single comparison (assay `E-GEOD-54456-g2_g1`), with 2,200 genes up-regulated and 3,366 down-regulated. All 10 rows come from it.\n- **Duplicate gene:** gene `https://www.ncbi.nlm.nih.gov/gene/3332` has two symbols in the graph, AC130360.2 and HSPD1P3. It therefore takes two rows with the same fold change (8.6) and p-value. If you want one row per gene, the list would drop one of these and pick up VNN3P.\n- **Ties:** VNN3 and VNN3P share the same gene IRI and fold change (8.3). VNN3 is in the list and VNN3P is cut off at 10 rows only because of the alphabetical tie-break.\n- **Zero p-values:** several genes have an adjusted p-value of exactly 0.0 in the data. This is most likely a number too small to store, not a true zero.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,135 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o . FILTER(CONTAINS(LCASE(STR(?p)),\\\"treat\\\")) } } GROUP BY ?p\"}",
+      "duration_s": 15.367,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"This query was stopped after 15s: `?s ?p ?o` has no anchor (no constant subject or object, no VALUES, no link to an anchored variable), so the string FILTER on ?p would read every triple in the graph and time out. Instead: bind the value exactly (`?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"asthma\\\"@en`); anchor the subject to a class (`?s a <Class> ; ?p ?o`); or, to find a predicate by name, call `get_schema(kg, match='term')`. If you really mean to scan, call again with `allow_scan=True` (full time limit).\"}",
+      "result_chars": 524,
+      "redacted": [],
+      "soft_error": "This query was stopped after 15s: `?s ?p ?o` has no anchor (no constant subject or object, no VALUES, no link to an anchored variable), so the string FILTER on ?p would read every triple in the graph and time out. Instead: bind the value exactly (`?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"asthma\\\"@en`); anchor the subject to a class (`?s a <Class> ; ?p ?o`); or, to find a predicate by name, call `get_schema(kg, match='term')`. If you really mean to scan, call again with `allow_scan=True` (full time limit)."
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT DISTINCT ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?p a ?t } } LIMIT 300\"}",
+      "duration_s": 0.493,
+      "ok": true,
+      "error": null,
+      "row_count": 300,
+      "result": "{\"columns\":[\"p\"],\"data\":[[\"http://identifiers.org/chembl.compound/CHEMBL2108232\"],[\"http://purl.obolibrary.org/obo/CHEBI_134049\"],[\"http://purl.obolibrary.org/obo/CHEBI_172390\"],[\"http://purl.obolibrary.org/obo/CHEBI_22632\"],[\"http://purl.obolibrary.org/obo/CHEBI_22978\"],[\"http://purl.obolibrary.org/obo/CHEBI_23237\"],[\"http://purl.obolibrary.org/obo/CHEBI_23377\"],[\"http://purl.obolibrary.org/obo/CHEBI_24472\"],[\"http://purl.obolibrary.org/obo/CHEBI_24632\"],[\"http://purl.obolibrary.org/obo/CHEBI_24835\"],[\"http://purl.obolibrary.org/obo/CHEBI_25154\"],[\"http://purl.obolibrary.org/obo/CHEBI_25196\"],[\"http://purl.obolibrary.org/obo/CHEBI_25657\"],[\"http://purl.obolibrary.org/obo/CHEBI_25944\"],[\"http://purl.obolibrary.org/obo/CHEBI_27275\"],[\"http://purl.obolibrary.org/obo/CHEBI_27364\"],[\"http://purl.obolibrary.org/obo/CHEBI_33521\"],[\"http://purl.obolibrary.org/obo/CHEBI_33585\"],[\"http://purl.obolibrary.org/obo/CHEBI_33748\"],[\"http://purl.obolibrary.org/obo/CHEBI_33780\"],[\"http://purl.obolibrary.org/obo/CHEBI_33888\"],[\"http://purl.obolibrary.org/obo/CHEBI_33964\"],[\"http://purl.obolibrary.org/obo/CHEBI_35196\"],[\"http://purl.obolibrary.org/obo/CHEBI_36919\"],[\"http://purl.obolibrary.org/obo/CHEBI_37110\"],[\"http://purl.obolibrary.org/obo/CHEBI_37133\"],[\"http://purl.obolibrary.org/obo/CHEBI_46661\"],[\"http://purl.obolibrary.org/obo/CHEBI_46787\"],[\"http://purl.obolibrary.org/obo/CHEBI_53156\"],[\"http://purl.obolibrary.org/obo/CHEBI_53213\"],[\"http://purl.obolibrary.org/obo/CHEBI_5631\"],[\"http://purl.obolibrary.org/obo/CHEBI_60004\"],[\"http://purl.obolibrary.org/obo/CHEBI_63248\"],[\"http://purl.obolibrary.org/obo/CHEBI_63490\"],[\"http://purl.obolibrary.org/obo/CHEBI_77850\"],[\"http://purl.obolibrary.org/obo/CHEBI_79516\"],[\"http://purl.obolibrary.org/obo/DOID_0050567\"],[\"http://purl.obolibrary.org/obo/DOID_0050589\"],[\"http://purl.obolibrary.org/obo/DOID_0050700\"],[\"http://purl.obolibrary.org/obo/DOID_0050827\"],[\"http://purl.obolibrary.org/obo/DOID_0050830\"],[\"http://purl.obolibrary.org/obo/DOID_0060041\"],[\"http://purl.obolibrary.org/obo/DOID_0060060\"],[\"http://purl.obolibrary.org/obo/DOID_0060262\"],[\"http://purl.obolibrary.org/obo/DOID_0060329\"],[\"http://purl.obolibrary.org/obo/DOID_0060478\"],[\"http://purl.obolibrary.org/obo/DOID_0080074\"],[\"http://purl.obolibrary.org/obo/DOID_0080199\"],[\"http://purl.obolibrary.org/obo/DOID_0080600\"],[\"http://purl.obolibrary.org/obo/DOID_0080653\"],[\"http://purl.obolibrary.org/obo/DOID_10079\"],[\"http://purl.obolibrary.org/obo/DOID_10112\"],[\"http://purl.obolibrary.org/obo/DOID_1024\"],[\"http://purl.obolibrary.org/obo/DOID_10241\"],[\"http://purl.obolibrary.org/obo/DOID_10283\"],[\"http://purl.obolibrary.org/obo/DOID_10314\"],[\"http://purl.obolibrary.org/obo/DOID_10316\"],[\"http://purl.obolibrary.org/obo/DOID_10320\"],[\"http://purl.obolibrary.org/obo/DOID_10325\"],[\"http://purl.obolibrary.org/obo/DOID_1037\"],[\"http://purl.obolibrary.org/obo/DOID_10533\"],[\"http://purl.obolibrary.org/obo/DOID_10534\"],[\"http://purl.obolibrary.org/obo/DOID_1063\"],[\"http://purl.obolibrary.org/obo/DOID_10652\"],[\"http://purl.obolibrary.org/obo/DOID_10754\"],[\"http://purl.obolibrary.org/obo/DOID_10763\"],[\"http://purl.obolibrary.org/obo/DOID_11054\"],[\"http://purl.obolibrary.org/obo/DOID_1107\"],[\"http://purl.obolibrary.org/obo/DOID_11088\"],[\"http://purl.obolibrary.org/obo/DOID_1116\"],[\"http://purl.obolibrary.org/obo/DOID_11260\"],[\"http://purl.obolibrary.org/obo/DOID_11263\"],[\"http://purl.obolibrary.org/obo/DOID_11265\"],[\"http://purl.obolibrary.org/obo/DOID_11338\"],[\"http://purl.obolibrary.org/obo/DOID_11405\"],[\"http://purl.obolibrary.org/obo/DOID_11516\"],[\"http://purl.obolibrary.org/obo/DOID_11612\"],[\"http://purl.obolibrary.org/obo/DOID_11678\"],[\"http://purl.obolibrary.org/obo/DOID_11758\"],[\"http://purl.obolibrary.org/obo/DOID_11801\"],[\"http://purl.obolibrary.org/obo/DOID_11830\"],[\"http://purl.obolibrary.org/obo/DOID_12129\"],[\"http://purl.obolibrary.org/obo/DOID_12139\"],[\"http://purl.obolibrary.org/obo/DOID_12140\"],[\"http://purl.obolibrary.org/obo/DOID_12205\"],[\"http://purl.obolibrary.org/obo/DOID_12211\"],[\"http://purl.obolibrary.org/obo/DOID_12336\"],[\"http://purl.obolibrary.org/obo/DOID_12365\"],[\"http://purl.obolibrary.org/obo/DOID_1240\"],[\"http://purl.obolibrary.org/obo/DOID_1252\"],[\"http://purl.obolibrary.org/obo/DOID_12549\"],[\"http://purl.obolibrary.org/obo/DOID_1284\"],[\"http://purl.obolibrary.org/obo/DOID_12935\"],[\"http://purl.obolibrary.org/obo/DOID_12995\"],[\"http://purl.obolibrary.org/obo/DOID_13189\"],[\"http://purl.obolibrary.org/obo/DOID_1319\"],[\"http://purl.obolibrary.org/obo/DOID_13223\"],[\"http://purl.obolibrary.org/obo/DOID_1324\"],[\"http://purl.obolibrary.org/obo/DOID_13258\"],[\"http://purl.obolibrary.org/obo/DOID_13589\"],[\"http://purl.obolibrary.org/obo/DOID_13810\"],[\"http://purl.obolibrary.org/obo/DOID_1395\"],[\"http://purl.obolibrary.org/obo/DOID_14250\"],[\"http://purl.obolibrary.org/obo/DOID_1432\"],[\"http://purl.obolibrary.org/obo/DOID_14330\"],[\"http://purl.obolibrary.org/obo/DOID_1470\"],[\"http://purl.obolibrary.org/obo/DOID_1495\"],[\"http://purl.obolibrary.org/obo/DOID_1496\"],[\"http://purl.obolibrary.org/obo/DOID_1509\"],[\"http://purl.obolibrary.org/obo/DOID_1555\"],[\"http://purl.obolibrary.org/obo/DOID_1574\"],[\"http://purl.obolibrary.org/obo/DOID_1596\"],[\"http://purl.obolibrary.org/obo/DOID_1612\"],[\"http://purl.obolibrary.org/obo/DOID_1686\"],[\"http://purl.obolibrary.org/obo/DOID_1749\"],[\"http://purl.obolibrary.org/obo/DOID_1781\"],[\"http://purl.obolibrary.org/obo/DOID_1793\"],[\"http://purl.obolibrary.org/obo/DOID_1826\"],[\"http://purl.obolibrary.org/obo/DOID_1827\"],[\"http://purl.obolibrary.org/obo/DOID_1837\"],[\"http://purl.obolibrary.org/obo/DOID_1883\"],[\"http://purl.obolibrary.org/obo/DOID_1921\"],[\"http://purl.obolibrary.org/obo/DOID_1947\"],[\"http://purl.obolibrary.org/obo/DOID_1993\"],[\"http://purl.obolibrary.org/obo/DOID_2030\"],[\"http://purl.obolibrary.org/obo/DOID_2043\"],[\"http://purl.obolibrary.org/obo/DOID_219\"],[\"http://purl.obolibrary.org/obo/DOID_2237\"],[\"http://purl.obolibrary.org/obo/DOID_231\"],[\"http://purl.obolibrary.org/obo/DOID_234\"],[\"http://purl.obolibrary.org/obo/DOID_2349\"],[\"http://purl.obolibrary.org/obo/DOID_235\"],[\"http://purl.obolibrary.org/obo/DOID_2377\"],[\"http://purl.obolibrary.org/obo/DOID_2394\"],[\"http://purl.obolibrary.org/obo/DOID_2513\"],[\"http://purl.obolibrary.org/obo/DOID_2596\"],[\"http://purl.obolibrary.org/obo/DOID_263\"],[\"http://purl.obolibrary.org/obo/DOID_2723\"],[\"http://purl.obolibrary.org/obo/DOID_2745\"],[\"http://purl.obolibrary.org/obo/DOID_2773\"],[\"http://purl.obolibrary.org/obo/DOID_2841\"],[\"http://purl.obolibrary.org/obo/DOID_289\"],[\"http://purl.obolibrary.org/obo/DOID_2921\"],[\"http://purl.obolibrary.org/obo/DOID_2998\"],[\"http://purl.obolibrary.org/obo/DOID_3055\"],[\"http://purl.obolibrary.org/obo/DOID_3068\"],[\"http://purl.obolibrary.org/obo/DOID_3074\"],[\"http://purl.obolibrary.org/obo/DOID_3083\"],[\"http://purl.obolibrary.org/obo/DOID_3165\"],[\"http://purl.obolibrary.org/obo/DOID_3310\"],[\"http://purl.obolibrary.org/obo/DOID_3312\"],[\"http://purl.obolibrary.org/obo/DOID_3393\"],[\"http://purl.obolibrary.org/obo/DOID_3459\"],[\"http://purl.obolibrary.org/obo/DOID_3488\"],[\"http://purl.obolibrary.org/obo/DOID_3491\"],[\"http://purl.obolibrary.org/obo/DOID_3571\"],[\"http://purl.obolibrary.org/obo/DOID_363\"],[\"http://purl.obolibrary.org/obo/DOID_374\"],[\"http://purl.obolibrary.org/obo/DOID_399\"],[\"http://purl.obolibrary.org/obo/DOID_409\"],[\"http://purl.obolibrary.org/obo/DOID_4159\"],[\"http://purl.obolibrary.org/obo/DOID_4166\"],[\"http://purl.obolibrary.org/obo/DOID_4223\"],[\"http://purl.obolibrary.org/obo/DOID_4325\"],[\"http://purl.obolibrary.org/obo/DOID_4362\"],[\"http://purl.obolibrary.org/obo/DOID_4411\"],[\"http://purl.obolibrary.org/obo/DOID_456\"],[\"http://purl.obolibrary.org/obo/DOID_4607\"],[\"http://purl.obolibrary.org/obo/DOID_4989\"],[\"http://purl.obolibrary.org/obo/DOID_5041\"],[\"http://purl.obolibrary.org/obo/DOID_5113\"],[\"http://purl.obolibrary.org/obo/DOID_526\"],[\"http://purl.obolibrary.org/obo/DOID_5419\"],[\"http://purl.obolibrary.org/obo/DOID_6364\"],[\"http://purl.obolibrary.org/obo/DOID_6543\"],[\"http://purl.obolibrary.org/obo/DOID_670\"],[\"http://purl.obolibrary.org/obo/DOID_6713\"],[\"http://purl.obolibrary.org/obo/DOID_7148\"],[\"http://purl.obolibrary.org/obo/DOID_750\"],[\"http://purl.obolibrary.org/obo/DOID_7527\"],[\"http://purl.obolibrary.org/obo/DOID_784\"],[\"http://purl.obolibrary.org/obo/DOID_820\"],[\"http://purl.obolibrary.org/obo/DOID_8295\"],[\"http://purl.obolibrary.org/obo/DOID_83\"],[\"http://purl.obolibrary.org/obo/DOID_8337\"],[\"http://purl.obolibrary.org/obo/DOID_8398\"],[\"http://purl.obolibrary.org/obo/DOID_8534\"],[\"http://purl.obolibrary.org/obo/DOID_8538\"],[\"http://purl.obolibrary.org/obo/DOID_8543\"],[\"http://purl.obolibrary.org/obo/DOID_8552\"],[\"http://purl.obolibrary.org/obo/DOID_8567\"],[\"http://purl.obolibrary.org/obo/DOID_8618\"],[\"http://purl.obolibrary.org/obo/DOID_8622\"],[\"http://purl.obolibrary.org/obo/DOID_863\"],[\"http://purl.obolibrary.org/obo/DOID_8670\"],[\"http://purl.obolibrary.org/obo/DOID_8689\"],[\"http://purl.obolibrary.org/obo/DOID_8704\"],[\"http://purl.obolibrary.org/obo/DOID_8717\"],[\"http://purl.obolibrary.org/obo/DOID_8741\"],[\"http://purl.obolibrary.org/obo/DOID_8893\"],[\"http://purl.obolibrary.org/obo/DOID_8923\"],[\"http://purl.obolibrary.org/obo/DOID_9065\"],[\"http://purl.obolibrary.org/obo/DOID_9119\"],[\"http://purl.obolibrary.org/obo/DOID_9146\"],[\"http://purl.obolibrary.org/obo/DOID_9256\"],[\"http://purl.obolibrary.org/obo/DOID_9261\"],[\"http://purl.obolibrary.org/obo/DOID_934\"],[\"http://purl.obolibrary.org/obo/DOID_9351\"],[\"http://purl.obolibrary.org/obo/DOID_9460\"],[\"http://purl.obolibrary.org/obo/DOID_9471\"],[\"http://purl.obolibrary.org/obo/DOID_9538\"],[\"http://purl.obolibrary.org/obo/DOID_9588\"],[\"http://purl.obolibrary.org/obo/DOID_9682\"],[\"http://purl.obolibrary.org/obo/DOID_986\"],[\"http://purl.obolibrary.org/obo/DOID_9970\"],[\"http://purl.obolibrary.org/obo/DOID_9975\"],[\"http://purl.obolibrary.org/obo/ENVO_01000405\"],[\"http://purl.obolibrary.org/obo/ENVO_01000415\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AAEVYOVXGOFMJO-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AAPVQEMYVNZIOO-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ACGUYXCXAPNIKK-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ACYOLKMEHHTLAB-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AGUIVNYEYSCPNI-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AHJKRLASYNVKDZ-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AIGRXSNSLVJMEA-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AIKKULXCBHRFOS-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AJDIZQLSFPQPEY-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AKCRQHGQIJBRMN-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ALRLPDGCPYIVHP-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AMIMRNSIRUDHCM-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ANUCHZVCBDOPOX-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/APFVFJFRJDLVQX-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ARSRBNBHOADGJU-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ASVDRLYVNFOSCI-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ATBAMAFKBVZNFJ-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ATJFFYVFTNAWJD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/ATZBPOVXVPIOMR-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AUGNBQPSMWGAJE-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AUHZEENZYGFFBQ-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AWMVMTVKBNGEAK-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AWYFNIZYMPNGAI-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/AZQWKYJCGOJGHM-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BAJQRLZAPXASRD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BAPJBEWLBFYGME-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BASFCYQUMIYNBI-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BBEAQIROQSPTKN-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BDAGIHXWWSANSR-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BDOSMKKIYDKNTQ-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BFGKITSFLPAWGI-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BFKJFAAPBSQJPD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BGZZWXTVIYUUEY-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BHFJBHMTEDLICO-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BIWJNBZANLAXMG-IDTQJTQFSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BIWJNBZANLAXMG-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BJQHLKABXJIVAM-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BKIMMITUMNQMOS-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BKVIYDNLLOSFOA-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BLVHWJCLSMYFMT-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BMLIZLVNXIYGCK-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BMTAFVWTTFSTOG-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BNIXVQGCZULYKV-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BQCADISMDOOEFD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BRLQWZUYTZBJKN-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BRWIZMBXBAOCCF-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BSKHPKMHTQYZBB-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BTAGRXWGMYTPBY-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BTANRVKWQNVYAZ-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BTJIUGUIPKRLHP-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BUGBHKTXTAQXES-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BULVZWIRKLYCBC-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BUYMVQAILCEWRR-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BVKZGUZCCUSVTD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BXNANOICGRISHX-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BZHJMEDXRYGGRV-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/BZLVMXJERCGZMT-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CAHQGWAXKLQREW-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CAWXEEYDBZRFPE-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CBCKQZAAMUWICA-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CBENFWSGALASAD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CEOCDNVZRAIOQZ-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CFKMVGJGLGKFKI-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CFXQEHVMCRXUSD-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CGYGETOMCSJHJU-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CHIFOSRWCNZCFN-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CHNUNORXWHYHNE-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CHUGKEQJSLOLHL-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CIOAGBVUUVVLOB-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CJJOSEISRRTUQB-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CKAPSXZOOQJIBF-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CNCOEDDPFOAUMB-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CNJRPYFBORAQAU-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/COBPKKZHLDDMTB-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CPGPAVAKSZHMBP-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CPJSUEIXXCENMM-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CQEYYJKEWSMYFG-UHFFFAOYSA-N\"],[\"http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/CRQQGFGUEAVUIL-UHFFFAOYSA-N\"],[...",
+      "result_chars": 16317,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?t (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p <http://purl.obolibrary.org/obo/DOID_9351> . OPTIONAL { ?s a ?t } } } GROUP BY ?p ?t\"}",
+      "duration_s": 6.269,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"p\",\"t\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",11],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\",27565],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/CONTRAINDICATES_CcD\",\"https://w3id.org/biolink/vocab/ChemicalEntity\",7],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/RESEMBLES_DrD\",\"https://w3id.org/biolink/vocab/Disease\",2],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD\",\"https://w3id.org/biolink/vocab/ChemicalEntity\",2]],\"count\":5}",
+      "result_chars": 613,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(DISTINCT ?d) AS ?nd) (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d } }\"}",
+      "duration_s": 0.169,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"nd\",\"n\"],\"data\":[[65,163]],\"count\":1}",
+      "result_chars": 50,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?ns (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?h . BIND(REPLACE(STR(?h),\\\"[_/#:][^_/#:]*$\\\",\\\"\\\") AS ?ns) } } GROUP BY ?ns\"}",
+      "duration_s": 0.764,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\"columns\":[\"ns\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID\",5426],[\"http://purl.obolibrary.org/obo/HP\",5093],[\"http://purl.obolibrary.org/obo/MONDO\",207838],[\"http://purl.obolibrary.org/obo/NCIT\",32254]],\"count\":4}",
+      "result_chars": 223,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?label ?t (COUNT(DISTINCT ?ds) AS ?nds) WHERE {\\n { SELECT DISTINCT ?d WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d } } }\\n GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?d . OPTIONAL { ?ds a ?t } }\\n OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?d rdfs:label ?label } }\\n} GROUP BY ?d ?label ?t\"}",
+      "duration_s": 5.251,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"d\",\"label\",\"t\",\"nds\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_11054\",\"urinary bladder cancer\",\"http://schema.org/Dataset\",1],[\"http://purl.obolibrary.org/obo/DOID_1319\",\"brain cancer\",\"http://schema.org/Dataset\",6],[\"http://purl.obolibrary.org/obo/DOID_1612\",\"breast cancer\",\"http://schema.org/Dataset\",79],[\"http://purl.obolibrary.org/obo/DOID_3312\",\"bipolar disorder\",\"http://schema.org/Dataset\",2],[\"http://purl.obolibrary.org/obo/DOID_4159\",\"skin cancer\",\"http://schema.org/Dataset\",129],[\"http://purl.obolibrary.org/obo/DOID_4362\",\"cervical cancer\",\"http://schema.org/Dataset\",1],[\"http://purl.obolibrary.org/obo/DOID_5419\",\"schizophrenia\",\"http://schema.org/Dataset\",1],[\"http://purl.obolibrary.org/obo/DOID_6543\",\"acne\",\"http://schema.org/Dataset\",7]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 814,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?d (SAMPLE(?label) AS ?name) (COUNT(DISTINCT ?ds) AS ?datasets) (COUNT(DISTINCT ?c) AS ?compounds) WHERE {\\n GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d . OPTIONAL { ?d rdfs:label ?label } }\\n GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?d ; a <http://schema.org/Dataset> }\\n} GROUP BY ?d ORDER BY DESC(?datasets) DESC(?compounds) ?name\"}",
+      "duration_s": 0.305,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"d\",\"name\",\"datasets\",\"compounds\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_4159\",\"skin cancer\",129,2],[\"http://purl.obolibrary.org/obo/DOID_1612\",\"breast cancer\",79,8],[\"http://purl.obolibrary.org/obo/DOID_6543\",\"acne\",7,4],[\"http://purl.obolibrary.org/obo/DOID_1319\",\"brain cancer\",6,2],[\"http://purl.obolibrary.org/obo/DOID_3312\",\"bipolar disorder\",2,4],[\"http://purl.obolibrary.org/obo/DOID_4362\",\"cervical cancer\",1,2],[\"http://purl.obolibrary.org/obo/DOID_5419\",\"schizophrenia\",1,2],[\"http://purl.obolibrary.org/obo/DOID_11054\",\"urinary bladder cancer\",1,2]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 618,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "532 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 7,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 7,
+    "queries_ok": 7,
+    "queries_errored": 0,
+    "queries_introspective": 4,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 1
+    },
+    "server_time_s": 28.619,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

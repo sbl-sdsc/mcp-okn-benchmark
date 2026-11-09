@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_musculoskeletal",
+  "wall_s": 54.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 musculoskeletal disorders that have both recorded phenotypic features and at least one curated biomarker. Mucopolysaccharidosis type 1 is first with 124 features, and juvenile dermatomyositis is 15th with 45.\n\n- **Which diseases count as musculoskeletal:** the rare-disease graph (rdkg) links 1,832 diseases to \"musculoskeletal system disorder\" (http://purl.obolibrary.org/obo/MONDO_0002081). I took those links as stored and did not search the disease hierarchy for further subtypes or related terms. That is how I read \"use the term exactly as given\". Some of the diseases this brings in are blood cancers, such as polycythemia vera and leukemias.\n- **33 diseases qualified;** the CSV has the top 15.\n- **Phenotype count:** I counted the distinct features each disease lists as its own. A smaller set of reverse links (feature pointing to disease) exists in the graph, but I didn't add those in.\n- **Biomarker:** a disease qualified if the biomarker graph (biomarkerkg) has at least one diagnostic, risk, prognostic or monitoring biomarker for it. Restricting to diagnostic and risk biomarkers only might change which diseases make the list. I didn't check that.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

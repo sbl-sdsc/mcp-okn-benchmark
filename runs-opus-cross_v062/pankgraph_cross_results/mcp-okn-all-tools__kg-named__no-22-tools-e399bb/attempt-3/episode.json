@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 91.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. GCK has 22 biological-process annotations that prokn also records with \"involved in\"; carbohydrate metabolic process ranks highest with 173 proteins.\n\nHow I built it:\n- **GCK's processes:** pankgraph links GCK (Ensembl ENSG00000106633) to 37 Gene Ontology terms through `biolink:functional_association`. pankgraph doesn't say which terms are processes, so I kept the ones prokn tags as \"Biological Process\". That leaves out function and location terms.\n- **Protein counts:** I counted distinct UniProt proteins in prokn that have a `biolink:actively_involved_in` statement for each process. In prokn, that predicate is the GO \"involved in\" relation. Statements using `acts_upstream_of_or_within` and other predicates were not counted.\n- **NOT annotations:** prokn marks a negated statement with the type `owl:NegativePropertyAssertion`. I dropped any protein with such a statement for that process. Only one turned up across GCK's processes.\n- **Ties and species:** Ties are broken by process name, then by IRI, though none of the top 10 counts are tied. Counts include proteins from every species prokn covers, not just human.\n- **Names:** Process names come from prokn's labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

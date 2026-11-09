@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 175.37,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 structures. 27 structures appear in both sources, and the 10 submitted are those with the most assays in the expression-atlas collection.\n\n**How each side was counted:**\n- **Spaceflight repository (spoke-genelab):** every distinct assay linked to a structure through its anatomy link (`INVESTIGATED_ASiA`), flown or not. Cell-type links use a separate link, so they're left out.\n- **Expression-atlas collection (gene-expression-atlas-okn):** distinct items typed as assays whose sample attribute is a UBERON anatomy term. Studies aren't counted.\n\n**Things to know:**\n- **Second place is the whole organism, not an organ.** `UBERON_0000468` means \"multicellular organism\". I kept it because the repository files it as an anatomical entity, not a cell type. If you don't want it, the 11th structure, `UBERON_0002106` (120 collection assays), would come in at the bottom of the list.\n- **Many collection assays weren't matched.** About 7,000 of the collection's sample attributes use UBERON terms, and only those could be joined. Others are free-text labels such as \"liver\" or \"lung\", which would add assays to some structures if they were mapped to UBERON.\n\nThe top three are `UBERON_0000178` (1,216 repository / 674 collection assays), `UBERON_0000468` (1,242 / 640) and `UBERON_0002107` (494 / 597).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

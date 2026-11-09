@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 94.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases.\n\n| disease_name | biomarker_count | phenotype_count |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nThe submitted file also has the full disease IRI for each row (all MONDO terms).\n\n- **Biomarkers:** these are the biomarkerkg records that use the \"diagnostic_for\" relation.\n- **Phenotypes:** these are oard-kg records where the disease is the subject and the linked term is a phenotypic feature. I counted both positive and negative correlations.\n- **Matching:** the two graphs were joined on identical MONDO IRIs. Diseases that biomarkerkg records only under an OMIM IRI were not matched to oard-kg, so they are missing from the ranking.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

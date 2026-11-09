@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 56.39,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases. Von Hippel-Lindau disease leads by a wide margin with 288 diagnostic biomarkers. Prostate cancer and plasma cell myeloma tie at 29, and the phenotype count breaks the tie.\n\n| Disease | Biomarkers | Phenotypic features |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\nHow the counts were made:\n- **Biomarkers:** distinct biomarkers linked to the disease with biomarkerkg's `diagnostic_for` relation. Prognostic, monitoring and risk links were not counted.\n- **Phenotypic features:** distinct features in oard-kg's disease-to-phenotype associations, which come from health-record data. Diseases are always the subject of these associations; I checked that none appear on the other side.\n- **Matching:** diseases were matched on the same MONDO identifier in both graphs, without expanding to parent or child terms.\n\nSome diseases with many diagnostic biomarkers in biomarkerkg are missing because they have no disease-to-phenotype associations in oard-kg. For example, MONDO_0005240 has 194 biomarkers but doesn't appear in the results.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

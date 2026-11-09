@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 32.08,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 20 conditions. Every one is a MONDO term, ranging from cardiac arrest with 1,409 datasets down to situs inversus with 101. None of the counts were tied, so the tie-breaking rules never came into play.\n\n- **How I built it:** I took \"cardiovascular disorder\" (MONDO_0004995) and all of its subclasses at any depth from ubergraph. I then counted the distinct NDE datasets tagged with each one as a studied health condition. The root term itself is included and ranks 9th with 447 datasets.\n- **Other vocabularies:** NDE also tags conditions with NCIT, DOID and HP terms. I ran a second search under the NCIT \"Cardiovascular Disorder\" term, and its highest count was 94 (Ischemic Cerebrovascular Accident). That is below the 20th-place 101, so it doesn't change the list. I did not search the DOID or HP trees, which hold only about 5,000 tags each.\n- **Some members may look odd:** the MONDO hierarchy places Kaposi's sarcoma and situs inversus under cardiovascular disorder, so they appear in the list.\n\nThe names in the file come from NDE and match the MONDO labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

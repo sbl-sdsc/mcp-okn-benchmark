@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 63.35,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved and submitted a 10-row CSV, with no prose in the file.\n\nThe top 10 genes by log2 fold change are INHBA (4.9), JADE1 (3.4), ZNF608 (3.4), HIVEP1, PNN, RNF6 (all 3.3), CTTNBP2NL, MAML2 (both 3.2), ONECUT2 and ZC3H12C (both 3.1). Seven are recorded as up-regulated in type 1 diabetes in beta cells; PNN, RNF6 and MAML2 are recorded as down-regulated.\n\n- **Study results:** E-MTAB-5477 has one comparison, P-bodies against the pre-sorted fraction in HEK293 cells. Each result points at an NCBI Gene IRI (`https://www.ncbi.nlm.nih.gov/gene/...`), and those are the IRIs in the file.\n- **Beta-cell records:** these come from pankgraph, from records tagged \"Beta Cell\" (`CL_0000169`), which give the direction as \"Upregulated in T1D\" or \"Downregulated in T1D\".\n- **How they were matched:** the two sources share no gene IRI, so I joined them on the Ensembl gene ID stored with each study gene.\n- **Size of the match:** 623 matched rows passed the adjusted p-value cutoff of 0.05. The tool cut off the end of that result, but the file only needs the top 10.\n- **Ties:** the ties at 3.4, 3.3, 3.2 and 3.1 are broken alphabetically by symbol. No two genes in the top 10 share a symbol, so the gene IRI tiebreak wasn't needed.\n\nFurther down the list, some single gene IRIs appear under two symbols (an old name and a new one, e.g. KIAA1551 and RESF1). None of these fall in the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 120.0,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 leads with 68 contrasts, followed by DYSF (53) and LDLR (49). Ties are broken by symbol: ADA, BRCA1 and MYO7A at 32, and FBN1 and RUNX1 at 27. The 15th place is GATM (26); HNF4A and OTOF also have 26 and fall just outside the cut.\n\nHow the answer was built:\n- **Causal genes:** in rdkg, these are genes with a variant recorded as causing a disease. Genes only listed as \"associated with\" or \"contributes to\" a disease were left out. This gives 94 genes across 211 diseases.\n- **Neurological features:** any disease phenotype that falls under \"Abnormality of the nervous system\" in the Human Phenotype Ontology. rdkg stores disease–phenotype links in both directions, so I counted both.\n- **Disease count:** only the diseases a gene causes that have at least one neurological feature, not every disease it causes.\n- **Expression:** a contrast counts if the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10 there. The largest fold change is taken over those same contrasts.\n- **Human only:** the expression atlas keys human genes by NCBI gene ID, so I joined on that ID rather than gene symbol. Matching on symbol would also pull in the same-named genes from other species.\n\nThe causal-gene set is small, so these 15 are close to the whole overlap with the expression atlas.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

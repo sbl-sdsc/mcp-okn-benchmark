@@ -1,0 +1,180 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"oard-kg\"}",
+      "duration_s": 0.012,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"status\":\"verified\",\"verified_on\":\"2026-11-04\",\"joins\":[{\"id\":\"A4-mondo\",\"left_kg\":\"nde\",\"left_predicate\":\"http://schema.org/healthCondition\",\"left_role\":\"object\",\"right_kg\":\"oard-kg\",\"right_predicate\":\"https://w3id.org/biolink/vocab/object\",\"right_role\":\"object\",\"shared_key\":\"MONDO\",\"key_namespace\":\"http://purl.obolibrary.org/obo/MONDO_\",\"bridge_kg\":null,\"verified_count\":889,\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?s <http://schema.org/healthCondition> ?mondo . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\"skeleton_verified\":true,\"methodology_note\":\"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 713, now 889).\",\"domain\":\"Disease & phenotype\"}]}",
+      "result_chars": 1148,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "lookup_term",
+      "args": "{\"label\": \"cardiovascular disease\"}",
+      "duration_s": 3.06,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"columns\":[\"term\",\"label\",\"matched_on\",\"matched_text\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0004995\",\"cardiovascular disorder\",\"exact_synonym\",\"cardiovascular disease\"],[\"http://purl.obolibrary.org/obo/NCIT_C2931\",\"Cardiovascular Disorder\",\"exact_synonym\",\"Cardiovascular Disease\"]],\"count\":2,\"note\":\"Left out 1 term(s) matching only a related, narrow or broad synonym: they name a different concept.\"}",
+      "result_chars": 413,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"oard-kg\"}",
+      "duration_s": 0.026,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"oard-kg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"biolink:ConceptCountAnalysisResult\",\"A result of a concept count analysis.\",2599159],[\"biolink:Dataset\",\"A collection of data items or records that can be used as evidence or supporting data in a study.\",3],[\"biolink:Disease\",\"A pathological condition or disorder that affects an organism and is associated with signs symptoms or abnormal biological processes.\",2297],[\"biolink:DiseaseToPhenotypicFeatureAssociation\",\"An association between a disease and a phenotypic feature that may be observed in or characteristic of the disease.\",406403],[\"biolink:EntityToDiseaseAssociation\",\"An association between an entity and a disease.\",27424],[\"biolink:LogOddsAnalysisResult\",\"A result of a log odds ratio analysis.\",2599159],[\"biolink:PhenotypicFeature\",\"A biological feature or observable characteristic of an organism that can be measured or described as part of a phenotype.\",6496],[\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"An association between two phenotypic features.\",1886452],[\"biolink:Study\",\"A planned investigation or analysis that produces study results and may use datasets or other evidence.\",2599159]],\"count\":9},\"predicates\":{\"columns\":[\"uri\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"biolink:category\",\"A Biolink category or class assigned to an entity, association, or result node.\",\"biolink:ConceptCountAnalysisResult\",\"\",false,\"direct\",10126552,\"LogOddsAnalysisResult → ? (2,599,159); Study → ? (2,599,159); PhenotypicFeatureToPhenotypicFeatureAssociation → ? (1,886,452); +5 more\"],[\"biolink:concept_count_object\",\"The number of instances in a dataset or cohort whose records contain the concept in the object slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_count_subject\",\"The number of instances in a dataset or cohort whose records contain the concept in the subject slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_pair_count\",\"The number of instances in a dataset or cohort whose records contain both the subject and object concept of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:dataset_count\",\"The total number of instances in a dataset or cohort.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:supporting_data_set\",\"Connects a study result or analysis result to the dataset that supports it.\",\"biolink:ConceptCountAnalysisResult\",\"biolink:Dataset\",false,\"direct\",2599159,\"\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"A human-readable version of a resource name.\",\"biolink:PhenotypicFeature\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",false,\"direct\",8796,\"Disease → langString (2,297); Dataset → langString (3)\"],[\"http://www.geneontology.org/formats/oboInOwl#inSubset\",\"An annotation property indicating that an ontology term belongs to a named subset (slim) of an ontology.\",\"biolink:Disease\",\"\",false,\"direct\",2297,\"\"],[\"biolink:has_supporting_studies\",\"Connects an association to one or more studies that support or provide evidence for the association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:Study\",false,\"direct\",2599159,\"DiseaseToPhenotypicFeatureAssociation → Study (436,166); EntityToDiseaseAssociation → Study (29,592)\"],[\"biolink:object\",\"Connects an association to the object of the association, such as the phenotype in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → PhenotypicFeature (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:predicate\",\"The relationship type or edge label for an association, corresponding to rdf:predicate in RDF.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → ? (406,403); EntityToDiseaseAssociation → ? (27,424)\"],[\"biolink:subject\",\"Connects an association to the subject of the association, such as the disease in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → Disease (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:log_odds_ratio\",\"The natural logarithm of the odds ratio for an event or association in an exposed group versus a non-exposed group.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",2599159,\"\"],[\"biolink:log_odds_ratio_95_ci\",\"The 95 percent confidence interval within which the true log odds ratio for the sample population is expected to fall.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",5177770,\"\"],[\"biolink:total_sample_size\",\"The total sample size represented by an analysis result.\",\"biolink:LogOddsAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:has_study_results\",\"Connects a study to instances of its study result.\",\"biolink:Study\",\"biolink:ConceptCountAnalysisResult\",false,\"direct\",5198318,\"Study → LogOddsAnalysisResult (2,599,159)\"]],\"count\":16},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('oard-kg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('oard-kg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\"}",
+      "result_chars": 5979,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"match\": \"healthCondition|Dataset\", \"shortname\": \"nde\"}",
+      "duration_s": 0.025,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"nde\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"schema:DataCatalog\",\"A collection of datasets.\",8],[\"schema:Dataset\",\"A body of structured information describing some topic(s) of interest.\",256367],[\"schema:DefinedTerm\",\"A word, name, acronym, phrase, etc. with a formal definition.\",8554],[\"schema:MonetaryGrant\",\"A monetary grant.\",55862],[\"schema:Person\",\"A person (alive, dead, undead, or fictional).\",270285]],\"count\":5},\"predicates\":{\"columns\":[\"uri\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"schema:archivedAt\",\"Indicates a page or other link involved in archival of a CreativeWork.\",\"schema:DataCatalog\",\"xsd:string\",false,\"direct\",257145,\"\"],[\"schema:url\",\"URL of the item.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",312327,\"MonetaryGrant → string (55,860); DataCatalog → string (99); Person → string (1)\"],[\"schema:versionDate\",\"The release date of a product or product model.\",\"schema:DataCatalog\",\"xsd:dateTime\",false,\"direct\",80,\"DataCatalog → date (9)\"],[\"schema:abstract\",\"An abstract is a short description that summarizes a CreativeWork.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",1320,\"\"],[\"schema:author\",\"The author of this content or rating. Please note that author is special in that HTML 5 provides a special mechanism for indicating authorship via the rel tag.\",\"schema:Dataset\",\"schema:Person\",false,\"direct\",1031644,\"Dataset → string (15,352)\"],[\"schema:date\",\"The date on which the CreativeWork was created or the item became available for distribution.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",256314,\"\"],[\"schema:dateCreated\",\"The date on which the CreativeWork was created or the item became available for distribution.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",8451,\"\"],[\"schema:dateModified\",\"The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",255715,\"Dataset → dateTime (1,320)\"],[\"schema:datePublished\",\"Date of first publication or broadcast.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",254994,\"\"],[\"schema:description\",\"A description of the item.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",254630,\"\"],[\"schema:funding\",\"A Grant that directly or indirectly provide funding or sponsorship for this item.\",\"schema:Dataset\",\"schema:MonetaryGrant\",false,\"direct\",844672,\"\"],[\"schema:healthCondition\",\"Specifying the health condition(s) of a patient, medical study, or other target audience.\",\"schema:Dataset\",\"schema:DefinedTerm\",false,\"direct\",250611,\"\"],[\"schema:identifier\",\"The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",314939,\"MonetaryGrant → string (55,862); Organization → string (38); Person → string (4)\"],[\"schema:includedInDataCatalog\",\"A data catalog which contains this dataset.\",\"schema:Dataset\",\"schema:DataCatalog\",false,\"direct\",257145,\"\"],[\"schema:infectiousAgent\",\"The actual infectious agent, such as a specific bacterium.\",\"schema:Dataset\",\"schema:DefinedTerm\",false,\"direct\",34080,\"\"],[\"schema:sameAs\",\"URL of a reference Web page that unambiguously indicates the item's identity.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",19502,\"Dataset → ? (9,741)\"],[\"schema:species\",\"The species of the organism.\",\"schema:Dataset\",\"schema:DefinedTerm\",false,\"direct\",264209,\"\"],[\"http://www.w3.org/2002/07/owl#sameAs\",\"The property that determines that two given individuals are equal.\",\"schema:Dataset\",\"\",false,\"direct\",9741,\"\"]],\"count\":18},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('nde', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('nde') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"schema_view\":{\"match\":\"healthCondition|Dataset\",\"found\":{\"classes\":5,\"predicates\":18,\"node_properties\":0,\"edge_properties\":0},\"of\":{\"classes\":7,\"predicates\":29,\"node_properties\":0,\"edge_properties\":0}},\"sparql_prefixes\":\"PREFIX schema: <http://schema.org/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\"}",
+      "result_chars": 4435,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?cond (SAMPLE(?lbl) AS ?name) (COUNT(DISTINCT ?ds) AS ?n) WHERE {\\n  VALUES ?cond { <http://purl.obolibrary.org/obo/MONDO_0004995> <http://purl.obolibrary.org/obo/NCIT_C2931> }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?cond . }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> {\\n    ?a a biolink:DiseaseToPhenotypicFeatureAssociation ; biolink:subject ?cond .\\n    OPTIONAL { ?cond rdfs:label ?lbl }\\n  }\\n} GROUP BY ?cond ORDER BY DESC(?n) ?cond\"}",
+      "duration_s": 3.679,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"cond\",\"name\",\"n\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No match in oard-kg for `?a <https://w3id.org/biolink/vocab/subject> ?cond` with ?cond from its VALUES list (2).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\",\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 439,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?p ?type (COUNT(*) AS ?n) WHERE {\\n  VALUES ?cond { <http://purl.obolibrary.org/obo/MONDO_0004995> <http://purl.obolibrary.org/obo/NCIT_C2931> }\\n  { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a ?p ?cond . OPTIONAL { ?a a ?type } } BIND(\\\"oard\\\" AS ?g) }\\n  UNION\\n  { GRAPH <https://purl.org/okn/frink/kg/nde> { ?a ?p ?cond . } BIND(\\\"nde\\\" AS ?g) }\\n} GROUP BY ?g ?p ?type\"}",
+      "duration_s": 0.017,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"Not run: QLever evaluates each UNION branch on its own before joining it to the rest of the query, so what binds ?cond outside it does not reach inside, and `?a ?p ?cond` there would read every triple in the store (QLever fails with \\\"Tried to allocate 235 GB\\\", times out, or takes minutes). Repeat the anchor inside the UNION branch: `{ VALUES ?u {…} ?u ?p ?o } UNION { VALUES ?u {…} ?o ?p ?u }`, or `{ ?u a <Class> . ?u ?p ?o } UNION { ?u a <Class> . ?o ?p ?u }`; or run each direction as its own query. (`allow_scan=True` sends it anyway.)\"}",
+      "result_chars": 555,
+      "redacted": [],
+      "soft_error": "Not run: QLever evaluates each UNION branch on its own before joining it to the rest of the query, so what binds ?cond outside it does not reach inside, and `?a ?p ?cond` there would read every triple in the store (QLever fails with \\\"Tried to allocate 235 GB\\\", times out, or takes minutes). Repeat the anchor inside the UNION branch: `{ VALUES ?u {…} ?u ?p ?o } UNION { VALUES ?u {…} ?o ?p ?u }`, or `{ ?u a <Class> . ?u ?p ?o } UNION { ?u a <Class> . ?o ?p ?u }`; or run each direction as its own query. (`allow_scan=True` sends it anyway.)"
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?cond ?p ?type (COUNT(*) AS ?n) WHERE {\\n  { VALUES ?cond { <http://purl.obolibrary.org/obo/MONDO_0004995> <http://purl.obolibrary.org/obo/NCIT_C2931> }\\n    GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a ?p ?cond . OPTIONAL { ?a a ?type } } BIND(\\\"oard\\\" AS ?g) }\\n  UNION\\n  { VALUES ?cond { <http://purl.obolibrary.org/obo/MONDO_0004995> <http://purl.obolibrary.org/obo/NCIT_C2931> }\\n    GRAPH <https://purl.org/okn/frink/kg/nde> { ?a ?p ?cond . } BIND(\\\"nde\\\" AS ?g) }\\n} GROUP BY ?g ?cond ?p ?type\"}",
+      "duration_s": 47.909,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"g\",\"cond\",\"p\",\"type\",\"n\"],\"data\":[[\"nde\",\"http://purl.obolibrary.org/obo/MONDO_0004995\",\"http://schema.org/healthCondition\",null,447]],\"count\":1}",
+      "result_chars": 158,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE {\\n  VALUES ?cond { <http://purl.obolibrary.org/obo/MONDO_0004995> <http://purl.obolibrary.org/obo/NCIT_C2931> }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?cond ?p ?o . }\\n} GROUP BY ?p\"}",
+      "duration_s": 2.223,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No match in oard-kg for `?cond ?p ?o` with ?cond from its VALUES list (2).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\"}",
+      "result_chars": 355,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?d a biolink:Disease . OPTIONAL { ?d rdfs:label ?l } FILTER(CONTAINS(LCASE(STR(?l)),\\\"cardiovascular\\\")) } } LIMIT 20\"}",
+      "duration_s": 2.339,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"d\",\"l\"],\"data\":[],\"count\":0,\"diagnosis\":[\"Without the FILTERs every pattern matches, so a FILTER (or NOT EXISTS / MINUS / HAVING) removes the rows: check its value forms and that it sits where its variables are bound.\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\",\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 492,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d ?l WHERE { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?d a biolink:Disease . OPTIONAL { ?d rdfs:label ?l } FILTER(REGEX(STR(?l),\\\"cardi|heart\\\",\\\"i\\\")) } } LIMIT 30\"}",
+      "duration_s": 0.434,
+      "ok": true,
+      "error": null,
+      "row_count": 30,
+      "result": "{\"columns\":[\"d\",\"l\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0000565\",\"infective endocarditis\"],[\"http://purl.obolibrary.org/obo/MONDO_0004496\",\"myocarditis\"],[\"http://purl.obolibrary.org/obo/MONDO_0004994\",\"cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0005021\",\"dilated cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0005045\",\"hypertrophic cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0005201\",\"restrictive cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0006746\",\"endomyocardial fibrosis\"],[\"http://purl.obolibrary.org/obo/MONDO_0007240\",\"progressive familial heart block, type 1A\"],[\"http://purl.obolibrary.org/obo/MONDO_0007269\",\"dilated cardiomyopathy 1A\"],[\"http://purl.obolibrary.org/obo/MONDO_0008828\",\"camptodactyly-arthropathy-coxa vara-pericarditis syndrome\"],[\"http://purl.obolibrary.org/obo/MONDO_0009169\",\"endocardial fibroelastosis\"],[\"http://purl.obolibrary.org/obo/MONDO_0009326\",\"congenital heart block\"],[\"http://purl.obolibrary.org/obo/MONDO_0010568\",\"Aicardi syndrome\"],[\"http://purl.obolibrary.org/obo/MONDO_0010753\",\"cardiac valvular dysplasia, X-linked\"],[\"http://purl.obolibrary.org/obo/MONDO_0010771\",\"histiocytoid cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0011479\",\"postural orthostatic tachycardia syndrome\"],[\"http://purl.obolibrary.org/obo/MONDO_0015450\",\"triatrial heart\"],[\"http://purl.obolibrary.org/obo/MONDO_0015470\",\"familial isolated dilated cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0015661\",\"dextrocardia\"],[\"http://purl.obolibrary.org/obo/MONDO_0016330\",\"non-familial hypertrophic cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0016333\",\"familial dilated cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0016338\",\"non-familial dilated cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0016340\",\"familial restrictive cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0016581\",\"conotruncal heart malformations\"],[\"http://purl.obolibrary.org/obo/MONDO_0016587\",\"arrhythmogenic right ventricular cardiomyopathy\"],[\"http://purl.obolibrary.org/obo/MONDO_0016662\",\"idiopathic recurrent pericarditis\"],[\"http://purl.obolibrary.org/obo/MONDO_0017131\",\"genetic cardiac anomaly\"],[\"http://purl.obolibrary.org/obo/MONDO_0017152\",\"pulmonary arterial hypertension associated with congenital heart disease\"],[\"http://purl.obolibrary.org/obo/MONDO_0017776\",\"nocardiosis\"],[\"http://purl.obolibrary.org/obo/MONDO_0017988\",\"multifocal atrial tachycardia\"]],\"count\":30,\"prefixes_added\":[\"biolink\",\"rdfs\"]}",
+      "result_chars": 2527,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "43 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "lookup_term",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "lookup_term": 1,
+      "get_schema": 2,
+      "sparql_query": 6,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "lookup_term",
+      "get_schema",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 11,
+    "queries_run": 6,
+    "queries_ok": 6,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 1
+    },
+    "server_time_s": 59.725,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 23.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the table: the top 10 of the 27 anatomical structures that both sources record, ranked by how many expression-collection assays examined each one.\n\n- **How structures were matched:** both sources use the same UBERON anatomy IRIs, so they were joined directly. I kept only UBERON terms, which leaves out cell types. A check query also found exactly 27 structures in common.\n- **Spaceflight repository count:** every assay linked to the structure, including ground, vivarium and basal controls, not just flown assays.\n- **Expression collection count:** only records typed as assays, so studies that carry the same attribute are not counted.\n- **Ties:** none of the top 10 share an assay count.\n\nOne result you might not expect: second place, UBERON_0000468, is \"multicellular organism\", meaning a whole animal rather than a specific organ or tissue. Both sources record it as a UBERON term, so I kept it. If you want only organs and tissues, dropping it moves UBERON_0002106 (120 assays) into tenth place.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

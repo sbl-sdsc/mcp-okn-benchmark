@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 35.26,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 rows that have the largest total sample sizes, one row per supporting study result.\n\n| Phenotype | Total sample size | Log odds ratio |\n|---|---|---|\n| Seizure | 459 | INF |\n| Angiokeratoma corporis diffusum | 427 | INF |\n| Fatigue | 328 | 1.73496 |\n| Hypertension | 328 | 2.00853 |\n| Vertigo | 298 | 1.62189 |\n| Arrhythmia | 297 | 2.92615 |\n| Hyperhidrosis | 295 | 2.9345 |\n| Anxiety | 283 | 1.76205 |\n| Nausea | 266 | 1.31002 |\n| Hearing impairment | 222 | 2.02718 |\n\n- **Infinite values:** the top two rows have a log odds ratio of \"INF\" (infinite) in the source data. I counted that as a reported value and kept them. If infinite values shouldn't count, those two drop out and Nausea and vomiting (180) and Stroke (173) come in at the bottom.\n- **Sources:** the curated phenotypes come from the Rare Disease Knowledge Graph (94 for Fabry disease). The health-record associations come from the Open Annotations for Rare Diseases graph. I only kept associations with Fabry disease itself on one side and the phenotype on the other. In total, 65 study results matched.\n- **Ties:** Fatigue and Hypertension tie at 328 and are ordered alphabetically. Some phenotypes have more than one study result, but each one's second result is too small to make the top 10.\n\nThe CSV uses full IRIs (e.g. `http://purl.obolibrary.org/obo/HP_0001250` for Seizure).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

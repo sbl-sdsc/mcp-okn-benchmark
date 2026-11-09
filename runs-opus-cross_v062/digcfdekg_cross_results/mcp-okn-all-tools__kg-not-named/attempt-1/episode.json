@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 40.74,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a 10-row CSV with columns gene_symbol, gene_iri, weight and n_diseases.\n\n- **Gene-to-trait weights:** these come from the CFDE gene-trait graph, where retinitis pigmentosa is the Orphanet trait `Orphanet_791`. The weight is the PIGEAN combined score.\n- **Disease counts:** these come from the rare-disease graph (rdkg). I matched genes on their NCBI Gene number and counted distinct disease entries linked to the gene by any relation, in either direction.\n- **Ties:** CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5. Both ties are ordered alphabetically by symbol.\n\n| gene_symbol | weight | n_diseases |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\nThe submitted file also includes each gene's full IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

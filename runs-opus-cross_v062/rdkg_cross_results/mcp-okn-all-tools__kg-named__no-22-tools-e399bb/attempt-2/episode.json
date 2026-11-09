@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 166.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 Fabry disease phenotypes that have the largest total sample sizes.\n\n| Phenotype | Total sample size | Log odds ratio |\n|---|---|---|\n| Seizure | 459 | INF |\n| Angiokeratoma corporis diffusum | 427 | INF |\n| Fatigue | 328 | 1.73496 |\n| Hypertension | 328 | 2.00853 |\n| Vertigo | 298 | 1.62189 |\n| Arrhythmia | 297 | 2.92615 |\n| Hyperhidrosis | 295 | 2.9345 |\n| Anxiety | 283 | 1.76205 |\n| Nausea | 266 | 1.31002 |\n| Hearing impairment | 222 | 2.02718 |\n\nThe submitted file also has the full phenotype IRI for each row.\n\n- **Infinite values:** The source data gives the log odds ratio for Seizure and Angiokeratoma corporis diffusum as infinite (\"INF\"). I kept that value as written rather than dropping those rows, since the study does report a ratio.\n- **How the rows were matched:** I took the curated phenotype features of Fabry disease (MONDO_0010526) from rdkg. I kept only those with a health-record co-occurrence association in oard-kg linking Fabry disease itself to the phenotype. I checked both directions, but every match had Fabry disease as the subject.\n- **Ties:** Fatigue and Hypertension both have 328, so they are in alphabetical order.\n- **Beyond the top 10:** In total, 65 study results met the criteria. Some phenotypes, such as Fatigue and Vertigo, also have a second, smaller study result that falls outside the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

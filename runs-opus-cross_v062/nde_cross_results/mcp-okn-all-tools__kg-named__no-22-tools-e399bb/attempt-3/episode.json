@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 66.39,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 8 diseases meet both conditions.\n\n| Disease | Datasets | Treating compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **Treatment side:** spoke-okn has 163 \"treats\" links from compounds to 65 diseases. All 8 of these matches are Disease Ontology (DOID) terms.\n- **Dataset side:** the dataset catalogue (nde) records health conditions under four vocabularies: MONDO (most records), NCIT, DOID and HP. I only counted a dataset when it uses the exact same DOID term as the treatment side. I didn't use equivalent terms from other vocabularies or subtypes, so many datasets on these diseases aren't counted.\n- **What counts as a dataset:** only records typed as datasets in the catalogue. Every match I found was one.\n\nDisease names come from the treatment side's labels. The CSV has full IRIs in the form `http://purl.obolibrary.org/obo/DOID_…`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

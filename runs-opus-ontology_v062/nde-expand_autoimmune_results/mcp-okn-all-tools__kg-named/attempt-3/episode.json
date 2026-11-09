@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_autoimmune",
+  "wall_s": 52.17,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 autoimmune conditions. Systemic lupus erythematosus is first by a wide margin with 594 datasets, then systemic sclerosis with 167. Sjogren syndrome and scleroderma tie at 61, as do autoimmune hepatitis and localized scleroderma at 20. These and the other ties are ordered by condition IRI. In total, 32 conditions had both kinds of evidence.\n\n- **Autoimmune conditions:** \"autoimmune disease\" (MONDO_0007179) and every subtype under it in the MONDO hierarchy.\n- **Research datasets:** distinct dataset records in `nde` tagged with the condition.\n- **EHR evidence:** the condition is the disease in at least one disease-to-phenotypic-feature association in `oard-kg`. A broader check that took any `oard-kg` association, on either side, gave the same leading conditions.\n\n**Missing conditions:** rheumatoid arthritis, type 1 diabetes and multiple sclerosis are not in the list. I didn't check why. Either MONDO doesn't place them under \"autoimmune disease\", or they don't appear in both graphs.\n\n**Disease codes:** I only matched conditions coded with MONDO IDs. Datasets in `nde` tagged only with other disease codes (DOID, NCIT, HP) are not counted, so some dataset counts may be low.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

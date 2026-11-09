@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 29.11,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 proteins. TP53 (P04637) is far ahead with 1,363 variants, followed by INSR with 82 and PIK3CA with 51.\n\n- **Signaling relationships:** I used the \"directly regulates\" statements in ncipidkg tagged with protein ubiquitination (GO:0016567), with both ends typed as proteins. Proteins on either side count.\n- **Variants:** For each protein I counted the distinct natural variants in prokn recorded against the exact accession ncipidkg uses for it. I did not follow the owl:sameAs aliases, as you asked.\n- **Tie at the cutoff:** ATR and TGFBR1 both have 21 variants. ATR comes first alphabetically, so it is 10th and TGFBR1 is left out.\n- **Type check:** Dropping the requirement that both ends be proteins gives the same top 10.\n\nThe schema notes for the signaling graph say most participants in these statements are recorded under TrEMBL or secondary accessions. Those proteins only get variants through an alias, so they don't appear here; using aliases would change the ranking.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

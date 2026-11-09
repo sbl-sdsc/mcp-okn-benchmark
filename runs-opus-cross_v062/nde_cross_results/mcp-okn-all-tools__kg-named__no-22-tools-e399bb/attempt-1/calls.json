@@ -1,0 +1,135 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) (SAMPLE(?s) AS ?ss) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p ?o . FILTER(CONTAINS(STR(?p),\\\"TREATS\\\")) } } GROUP BY ?p\"}",
+      "duration_s": 15.317,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"This query was stopped after 15s: `?s ?p ?o` has no anchor (no constant subject or object, no VALUES, no link to an anchored variable), so the string FILTER on ?p would read every triple in the graph and time out. Instead: bind the value exactly (`?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"asthma\\\"@en`); anchor the subject to a class (`?s a <Class> ; ?p ?o`); or, to find a predicate by name, call `get_schema(kg, match='term')`. If you really mean to scan, call again with `allow_scan=True` (full time limit).\"}",
+      "result_chars": 524,
+      "redacted": [],
+      "soft_error": "This query was stopped after 15s: `?s ?p ?o` has no anchor (no constant subject or object, no VALUES, no link to an anchored variable), so the string FILTER on ?p would read every triple in the graph and time out. Instead: bind the value exactly (`?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"asthma\\\"@en`); anchor the subject to a class (`?s a <Class> ; ?p ?o`); or, to find a predicate by name, call `get_schema(kg, match='term')`. If you really mean to scan, call again with `allow_scan=True` (full time limit)."
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?n) (SAMPLE(?s) AS ?ss) (SAMPLE(?o) AS ?so) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?o } }\"}",
+      "duration_s": 0.172,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"n\",\"ss\",\"so\"],\"data\":[[163,\"http://identifiers.org/chembl.compound/CHEMBL2108232\",\"http://purl.obolibrary.org/obo/DOID_8741\"]],\"count\":1}",
+      "result_chars": 150,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?s ?p <http://purl.obolibrary.org/obo/DOID_8741> } } GROUP BY ?p\"}",
+      "duration_s": 0.184,
+      "ok": true,
+      "error": null,
+      "row_count": 4,
+      "result": "{\"columns\":[\"p\",\"n\"],\"data\":[[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",3],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",202],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/RESEMBLES_DrD\",1],[\"https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD\",2]],\"count\":4}",
+      "result_chars": 286,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?n) (COUNT(DISTINCT ?o) AS ?d) WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?st rdf:predicate <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ; rdf:object ?o } }\"}",
+      "duration_s": 0.477,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"n\",\"d\"],\"data\":[[163,65]],\"count\":1,\"prefixes_added\":[\"rdf\"]}",
+      "result_chars": 74,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX schema: <http://schema.org/>\\nSELECT ?disease (SAMPLE(?l) AS ?name) (COUNT(DISTINCT ?ds) AS ?datasets) (COUNT(DISTINCT ?c) AS ?compounds) WHERE {\\n  { SELECT DISTINCT ?disease ?c WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?disease } } }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds schema:healthCondition ?disease }\\n  OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?disease rdfs:label ?l } }\\n} GROUP BY ?disease ORDER BY DESC(?datasets) DESC(?compounds) ?name\"}",
+      "duration_s": 0.926,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"disease\",\"name\",\"datasets\",\"compounds\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_4159\",\"skin cancer\",129,2],[\"http://purl.obolibrary.org/obo/DOID_1612\",\"breast cancer\",79,8],[\"http://purl.obolibrary.org/obo/DOID_6543\",\"acne\",7,4],[\"http://purl.obolibrary.org/obo/DOID_1319\",\"brain cancer\",6,2],[\"http://purl.obolibrary.org/obo/DOID_3312\",\"bipolar disorder\",2,4],[\"http://purl.obolibrary.org/obo/DOID_4362\",\"cervical cancer\",1,2],[\"http://purl.obolibrary.org/obo/DOID_5419\",\"schizophrenia\",1,2],[\"http://purl.obolibrary.org/obo/DOID_11054\",\"urinary bladder cancer\",1,2]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 624,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <https://schema.org/healthCondition> ?d } }\"}",
+      "duration_s": 0.323,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"n\"],\"data\":[[250611]],\"count\":1}",
+      "result_chars": 45,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?disease (SAMPLE(?l) AS ?name) (COUNT(DISTINCT ?ds) AS ?datasets) (COUNT(DISTINCT ?c) AS ?compounds) WHERE {\\n  { SELECT DISTINCT ?disease ?c WHERE { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?disease } } }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { { ?ds <https://schema.org/healthCondition> ?disease } UNION { ?ds <http://schema.org/healthCondition> ?disease } }\\n  OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?disease rdfs:label ?l } }\\n} GROUP BY ?disease ORDER BY DESC(?datasets) DESC(?compounds) ?name\"}",
+      "duration_s": 0.83,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"disease\",\"name\",\"datasets\",\"compounds\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_4159\",\"skin cancer\",129,2],[\"http://purl.obolibrary.org/obo/DOID_1612\",\"breast cancer\",79,8],[\"http://purl.obolibrary.org/obo/DOID_6543\",\"acne\",7,4],[\"http://purl.obolibrary.org/obo/DOID_1319\",\"brain cancer\",6,2],[\"http://purl.obolibrary.org/obo/DOID_3312\",\"bipolar disorder\",2,4],[\"http://purl.obolibrary.org/obo/DOID_4362\",\"cervical cancer\",1,2],[\"http://purl.obolibrary.org/obo/DOID_5419\",\"schizophrenia\",1,2],[\"http://purl.obolibrary.org/obo/DOID_11054\",\"urinary bladder cancer\",1,2]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 624,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "532 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 7,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 8,
+    "queries_run": 7,
+    "queries_ok": 7,
+    "queries_errored": 0,
+    "queries_introspective": 2,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {
+      "sparql_query": 1
+    },
+    "server_time_s": 18.23,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}
