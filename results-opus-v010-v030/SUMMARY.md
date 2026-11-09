@@ -13,7 +13,7 @@ those three studies, reused unchanged.
 **The headline: with the model held fixed, v0.3.0 answers as well as v0.1.0 everywhere except the
 ontology corpus, with 17% fewer queries — and about 40% fewer wherever the full toolkit meets a
 named graph. It costs 24% more per attempt, because its `get_schema` replies are more than twice as
-long.** The ontology corpus is the exception: 33 exact attempts of 36 on v0.1.0, 27 on v0.3.0. Every
+long.** The ontology corpus is the exception: 34 exact attempts of 36 on v0.1.0, 30 on v0.3.0. Every
 one of those misses walked the hierarchy correctly and then counted something differently.
 
 ![overview.svg](overview.svg)
@@ -56,8 +56,8 @@ graphs — sits behind tools these corpora rarely call.
 | cross, KG named | 36/36 | 36/36 | 36/36 |
 | cross, KG not named | 35/36 | 35/36 | 36/36 |
 | cross, 20 tools withheld | 35/36 | 34/36 | 32/36 |
-| ontology | 33/36 | 27/36 | 30/36 |
-| **all five** | **174/180** | **168/180** | **170/180** |
+| ontology | 34/36 | 30/36 | 33/36 |
+| **all five** | **175/180** | **171/180** | **173/180** |
 
 **On the single-graph and cross-graph corpora the build changes nothing.** With Opus 5 on both,
 those four arms go from 141 to 141 exact attempts: one miss fixed in single, one moved within the
@@ -72,9 +72,9 @@ and the one record Opus 5 misses on both builds, `prokn`, Opus 5.5 gets 3/3.
 ![outcome-cross.svg](outcome-cross.svg)
 
 **The ontology drop is real in the sense that it happened, and small in the sense that it is three
-records.** Six attempts fewer, spread over `nde-expand_autoimmune` (3/3 → 1/3),
-`rdkg-expand_neurological` (3/3 → 1/3) and `pankgraph-expand_hormonesecretion` (3/3 → 2/3), plus
-`oard-kg-expand_metabolic`'s one v0.1.0 success not recurring. §5 reads each one.
+records.** Five attempts fewer on `nde-expand_autoimmune` (3/3 → 1/3),
+`rdkg-expand_neurological` (3/3 → 1/3) and `pankgraph-expand_hormonesecretion` (3/3 → 2/3), less
+one gained on `oard-kg-expand_metabolic` (2/3 → 3/3): four in all. §5 reads each one.
 
 ![outcome-ontology.svg](outcome-ontology.svg)
 
@@ -120,8 +120,8 @@ The ontology corpus saves least from the build (9.4 → 8.4), and is the only on
 | All five arms | mean F1 | queries | cost | cost per attempt | median wall |
 |---|---:|---:|---:|---:|---:|
 | v0.1.0 · Opus 5 | 0.982 | 1,372 | $87.58 | $0.49 | 63s |
-| v0.3.0 · Opus 5 | 0.965 | 1,145 | $108.83 | $0.60 | 58s |
-| v0.3.0 · Opus 5.5 | 0.974 | 860 | $61.97 | $0.34 | 47s |
+| v0.3.0 · Opus 5 | 0.966 | 1,145 | $108.83 | $0.60 | 58s |
+| v0.3.0 · Opus 5.5 | 0.975 | 860 | $61.97 | $0.34 | 47s |
 
 **Fewer queries did not make v0.3.0 cheaper; it made it 24% dearer.** The cause is the schema reply.
 The median `get_schema` reply is 11,680 characters on v0.1.0 and 27,928 on v0.3.0 in the
@@ -166,10 +166,9 @@ rows below are what each wrong answer got wrong.
 | `rdkg-expand_neurological` #1 | v0.3.0 · Opus 5.5 | the same column, off by one (69 against 68 for TRANK1), which swaps two rows |
 | `pankgraph-expand_hormonesecretion` #1 | v0.3.0 · Opus 5, Opus 5.5 | contrast counts low on every row (IL6 at 10 and 11 against 15), which reorders them |
 | `rdkg-exact_neurological` | v0.1.0 #3, v0.3.0 · Opus 5 #1 | rows where the key is empty: the `-exact` twin asks for the un-expanded answer, and the attempt expanded anyway |
-| `oard-kg-expand_metabolic` | all three, 8 of 9 attempts | `curatedPhenotypeCount` counted differently in every run — a property of the record, not of either build |
+| `oard-kg-expand_metabolic` #3 | v0.1.0 · Opus 5 | `curatedPhenotypeCount` one high for Fabry disease (94 against 93): every rdkg `has_phenotype` object counted, one of them a disease rather than a phenotypic feature |
 
-`oard-kg-expand_metabolic` fails the same way in all three runs, so it explains none of the
-difference. What is left of the drop is two records where v0.1.0's Opus 5 was 3/3 and v0.3.0's
+`oard-kg-expand_metabolic` moves one attempt the other way. What is left of the drop is two records where v0.1.0's Opus 5 was 3/3 and v0.3.0's
 Opus 5 was 1/3, and one where it was 3/3 against 2/3 — each a counting choice on a correctly
 expanded set, and each something three attempts cannot distinguish from noise. It is worth a
 rerun at more attempts before it is worth an explanation.
@@ -195,8 +194,13 @@ rerun at more attempts before it is worth an explanation.
 - **The v0.3.0 ontology runs did not pass `--controls`.** That flag only names the strategy behind
   a wrong answer and never changes a score, so the numbers are comparable; the v0.3.0 misses simply
   have no named strategy attached.
+- **One answer key was corrected after these runs, and all three are re-scored against it.**
+  `oard-kg-expand_metabolic` counted every rdkg `has_phenotype` object, so Fabry disease scored 94
+  features, one of them a disease. The key now counts only `biolink:PhenotypicFeature` objects, as
+  the question asks, giving 93. The episodes are unchanged; `okn-benchmark rescore` re-judged the
+  stored answers. Under the old key this record failed 8 of 9 attempts here; under the new one, 1.
 - **n is small.** Twelve records, three attempts. A difference of one or two attempts in an arm is
-  one or two episodes; the ontology difference is six, on three records.
+  one or two episodes; the ontology difference is four, on four records.
 
 ## 7. Per record
 
@@ -280,7 +284,7 @@ Exact attempts, then queries per attempt as attempt 1·2·3 = total.
 | `nde-exact_cardiovascular` | 3/3 | 3/3 | 3/3 | 7·8·7 = 22 | 8·8·10 = 26 | 8·7·6 = 21 |
 | `pankgraph-expand_hormonesecretion` | 3/3 | 2/3 | 2/3 | 8·7·7 = 22 | 3·4·3 = 10 | 3·4·4 = 11 |
 | `pankgraph-exact_hormonesecretion` | 3/3 | 3/3 | 3/3 | 6·10·14 = 30 | 9·6·8 = 23 | 3·4·5 = 12 |
-| `oard-kg-expand_metabolic` | 1/3 | 0/3 | 0/3 | 5·6·5 = 16 | 2·5·3 = 10 | 4·4·5 = 13 |
+| `oard-kg-expand_metabolic` | 2/3 | 3/3 | 3/3 | 5·6·5 = 16 | 2·5·3 = 10 | 4·4·5 = 13 |
 | `oard-kg-exact_metabolic` | 3/3 | 3/3 | 3/3 | 8·9·9 = 26 | 7·9·5 = 21 | 6·7·8 = 21 |
 | `rdkg-expand_musculoskeletal` | 3/3 | 3/3 | 3/3 | 11·11·6 = 28 | 9·7·8 = 24 | 2·2·3 = 7 |
 | `rdkg-exact_musculoskeletal` | 3/3 | 3/3 | 3/3 | 12·7·5 = 24 | 7·10·9 = 26 | 3·5·4 = 12 |

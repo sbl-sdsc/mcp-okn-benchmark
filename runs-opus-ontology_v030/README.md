@@ -39,7 +39,7 @@ high count is reporting reliability as much as accuracy.
 
 | Condition | Questions | Attempts each | Always | Ever | Success rate | Flaky | Timed out |
 |---|---|---|---|---|---|---|---|
-| mcp-okn, all tools · KG named | 12 | 3 | 8/12 (67%) | 11/12 (92%) | 83% | 3 | — |
+| mcp-okn, all tools · KG named | 12 | 3 | 9/12 (75%) | 12/12 (100%) | 92% | 3 | — |
 
 ## How hard did it have to work?
 
@@ -63,7 +63,6 @@ A tool that is never called contributes nothing, whatever the scores say.
 | Condition | Question | Diagnosis |
 |---|---|---|
 | mcp-okn, all tools · KG named | `nde-expand_autoimmune` | 0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0 |
-| mcp-okn, all tools · KG named | `oard-kg-expand_metabolic` | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 | mcp-okn, all tools · KG named | `pankgraph-expand_hormonesecretion` | 1/4 columns align; no counterpart for symbol, contrastCount, maxAbsLog2FC; rows match on the remaining 1 |
 | mcp-okn, all tools · KG named | `rdkg-expand_neurological` | 1/5 columns align; no counterpart for geneSymbol, phenotypeCount, contrastCount, maxAbsLog2FC; rows match on the remaining 1 |
 
@@ -157,7 +156,7 @@ Every column is a **per-attempt average**: *Exact* counts attempts that matched,
 
 | Condition | Exact | Order | F1 | Queries | Tools called | Wall | Server | Notes |
 |---|---|---|---|---|---|---|---|---|
-| mcp-okn, all tools · KG named | 0/3 | ✗ | 0.93 | 4.3 | `sparql_query` ×4.3, `get_schema` ×2, `get_join_strategy` ×1, `submit_csv` ×1 | 57s | 10s | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
+| mcp-okn, all tools · KG named | 3/3 | ✓ | 1.00 | 4.3 | `sparql_query` ×4.3, `get_schema` ×2, `get_join_strategy` ×1, `submit_csv` ×1 | 57s | 10s |  |
 
 _The answer key itself runs in 1.2s — the floor any agent query is judged against._
 

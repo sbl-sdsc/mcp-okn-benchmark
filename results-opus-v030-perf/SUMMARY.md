@@ -15,11 +15,11 @@ Two releases came out of this work:
 - **0.4.0** ([sbl-sdsc/mcp-okn#48](https://github.com/sbl-sdsc/mcp-okn/pull/48)): round 2 plus the three changes in §6.
 - **0.5.0** ([#50](https://github.com/sbl-sdsc/mcp-okn/pull/50)): round 3, measured on top of 0.4.0.
 
-**The headline: with the model held fixed, round 3 answers as many questions as round 2 at 18% lower cost than v0.3.0.** Round 2 was already 9% cheaper than v0.3.0, so round 3 is a further 10% cut.
+**The headline: with the model held fixed, round 3 answers within two attempts of round 2 at 18% lower cost than v0.3.0.** Round 2 was already 9% cheaper than v0.3.0, so round 3 is a further 10% cut.
 
 | All 180 episodes | v0.3.0 | round 3 | change |
 |---|---:|---:|---:|
-| Exact attempts | 170 | 174 | +4 |
+| Exact attempts | 173 | 175 | +2 |
 | Cost | $61.97 | $50.58 | −18% |
 | Time inside the server | 6,090 s | 2,544 s | −58% |
 | Queries | 860 | 758 | −12% |
@@ -104,10 +104,10 @@ The v0.3.0 run is the Opus 5.5 run of `results-opus-v010-v030/`, reused unchange
 | cross, KG named | 36/36 | 36/36 | 36/36 | 36/36 |
 | cross, KG not named | 36/36 | 35/36 | 36/36 | 36/36 |
 | cross, tools withheld | 32/36 | 35/36 | 35/36 | 33/36 |
-| ontology | 30/36 | 32/36 | 31/36 | 33/36 |
-| **all five** | **170/180** | **174/180** | **174/180** | **174/180** |
-| mean F1 | 0.974 | 0.982 | 0.991 | 0.983 |
-| always-exact records (of 60) | 53 | 55 | 56 | 56 |
+| ontology | 33/36 | 33/36 | 34/36 | 34/36 |
+| **all five** | **173/180** | **175/180** | **177/180** | **175/180** |
+| mean F1 | 0.975 | 0.982 | 0.992 | 0.984 |
+| always-exact records (of 60) | 54 | 55 | 57 | 56 |
 
 On single-graph and cross-graph with the KG named, every attempt is exact in every run. The not-named arm loses one attempt in round 1 (`ncipidkg` #2, the same record the withheld arm misses) and recovers it in round 2.
 
@@ -121,7 +121,7 @@ All three of round 2's attempts joined on the InChIKey without a class filter. T
 
 ![outcome-cross.svg](outcome-cross.svg)
 
-**The ontology corpus gains one to three attempts, and its misses are the agent's.** §5 reads each one; none is a tool failure.
+**The ontology corpus holds or gains one attempt, and its misses are the agent's.** §5 reads each one; none is a tool failure. These counts use the corrected `oard-kg-expand_metabolic` key (§7).
 
 ![outcome-ontology.svg](outcome-ontology.svg)
 
@@ -226,14 +226,14 @@ The withheld arm moves least on cost, as expected: it calls neither `get_schema`
 
 ## 5. The misses, one by one
 
-Round 3's six misses:
+Round 3's five misses:
 
-- **`oard-kg-expand_metabolic` #2 and #3 (F1 0.93).** v0.3.0 and round 2 miss all three attempts here, and round 1 misses two. The agent adds `?q a biolink:PhenotypicFeature` to the phenotype count, which drops one curated phenotype for one disease (Fabry: 93 against the key's 94). The question does not ask for that filter, so this is agent judgment, not a tool failure.
+- **`oard-kg-expand_metabolic` #1 (F1 0.93).** The agent counts every rdkg `has_phenotype` object, which includes one disease for Fabry (MONDO_0005066, "metabolic disease"), so it reports 94 curated features against the key's 93. The question asks for phenotypic features, and the other two attempts type the object `biolink:PhenotypicFeature`. Round 1 misses one attempt the same way; v0.3.0 and round 2 miss none.
 - **`rdkg-exact_musculoskeletal` #3 (F1 0.00).** The same slot missed in rounds 1 and 2. The question says to use the disease term exactly, not its subtypes. Attempts 1 and 2 correctly submit an empty table; attempt 3 expands through `subclass_of` and submits 33 rows.
 - **`ncipidkg`, cross, tools withheld, #3 (F1 0.70).** The same record that every run misses at least once, with two of its three columns right.
 - **`prokn`, cross, tools withheld, #1 (F1 0.40) and #3 (F1 0.00).** Wrong compound class and wrong identifier, as described in §2.
 
-Round 2 missed `rdkg-expand_neurological` #2 and a third `oard-kg-expand_metabolic` attempt; round 3 got both right. §8 lists every miss with the scorer's note.
+Round 2 missed `rdkg-expand_neurological` #2; round 3 got it right. §8 lists every miss with the scorer's note.
 
 ## 6. Changes after round 2 (measured in round 3)
 
@@ -252,6 +252,7 @@ The round-2 failures led to three more changes. They went into 0.4.0 after being
 - **The withheld arm is not tool-for-tool identical.** v0.3.0 withholds 20 of its 23 tools and leaves `sparql_query`, `expand_ontology_term` and `get_valid_contrasts`. The perf builds have 24 tools and withhold 22, leaving the first two. Leaving `get_valid_contrasts` available was a gap in v0.3.0's withhold list, closed here.
 - **Reply sizes come from `calls.json`, which caps a logged reply at 32,000 characters.** Every run hit the cap at least once, so v0.3.0's largest replies are understated, and the true reply saving is somewhat larger than shown.
 - **The harness's own `queries_errored` metric undercounts the perf builds.** They return a failed query as an ordinary reply with an `error` key, not an MCP error. Every failure count here is classified from the calls themselves, the same way for all four runs.
+- **One answer key was corrected after these runs, and every run is re-scored against it.** `oard-kg-expand_metabolic` counted every rdkg `has_phenotype` object, so Fabry disease scored 94 features, one of them a disease. The key now counts only `biolink:PhenotypicFeature` objects, as the question asks, giving 93. The episodes are unchanged; `okn-benchmark rescore` re-judged the stored answers against the rebuilt ground truth. The old key scored 10 of the 12 attempts in these four runs as misses, among them every v0.3.0 and round-2 attempt; the new one scores 2.
 - **n is small.** Twelve records, three attempts each. A difference of one or two attempts in an arm is one or two episodes.
 
 ## 8. Every miss
@@ -269,22 +270,14 @@ The round-2 failures led to three more changes. They went into 0.4.0 after being
 | cross, tools withheld | perf round 3 | `prokn` #1 | 0.40 | 0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on t… |
 | cross, tools withheld | perf round 3 | `prokn` #3 | 0.00 | 0/4 columns align; no counterpart for chemicalName, structureKey, molecularWeight, locationCount; rows still differ on t… |
 | ontology | v0.3.0 | `nde-expand_autoimmune` #2 | 0.33 | 0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0 |
-| ontology | v0.3.0 | `oard-kg-expand_metabolic` #1 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
-| ontology | v0.3.0 | `oard-kg-expand_metabolic` #2 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
-| ontology | v0.3.0 | `oard-kg-expand_metabolic` #3 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 | ontology | v0.3.0 | `pankgraph-expand_hormonesecretion` #1 | 0.13 | 1/4 columns align; no counterpart for symbol, contrastCount, maxAbsLog2FC; rows match on the remaining 1 |
 | ontology | v0.3.0 | `rdkg-expand_neurological` #1 | 0.80 | 1/5 columns align; no counterpart for geneSymbol, phenotypeCount, contrastCount, maxAbsLog2FC; rows match on the remaini… |
 | ontology | perf round 1 | `nde-expand_autoimmune` #2 | 0.47 | 0/3 columns align; no counterpart for conditionName, condition, datasetCount; rows still differ on the remaining 0 |
-| ontology | perf round 1 | `oard-kg-expand_metabolic` #1 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
-| ontology | perf round 1 | `oard-kg-expand_metabolic` #2 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
+| ontology | perf round 1 | `oard-kg-expand_metabolic` #3 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 | ontology | perf round 1 | `rdkg-exact_musculoskeletal` #3 | 0.00 |  |
-| ontology | perf round 2 | `oard-kg-expand_metabolic` #1 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
-| ontology | perf round 2 | `oard-kg-expand_metabolic` #2 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
-| ontology | perf round 2 | `oard-kg-expand_metabolic` #3 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 | ontology | perf round 2 | `rdkg-exact_musculoskeletal` #3 | 0.00 |  |
 | ontology | perf round 2 | `rdkg-expand_neurological` #2 | 0.80 | 1/5 columns align; no counterpart for geneSymbol, phenotypeCount, contrastCount, maxAbsLog2FC; rows match on the remaini… |
-| ontology | perf round 3 | `oard-kg-expand_metabolic` #2 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
-| ontology | perf round 3 | `oard-kg-expand_metabolic` #3 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
+| ontology | perf round 3 | `oard-kg-expand_metabolic` #1 | 0.93 | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 | ontology | perf round 3 | `rdkg-exact_musculoskeletal` #3 | 0.00 |  |
 
 ## 9. Per record
@@ -368,7 +361,7 @@ Exact attempts, then queries per attempt (attempt 1 · 2 · 3 = total).
 | `nde-expand_autoimmune` | 2/3 | 2/3 | 3/3 | 3/3 | 2·2·3 = 7 | 1·3·2 = 6 | 2·2·3 = 7 | 1·1·2 = 4 |
 | `nde-expand_cardiovascular` | 3/3 | 3/3 | 3/3 | 3/3 | 2·2·2 = 6 | 2·2·2 = 6 | 2·2·1 = 5 | 2·1·2 = 5 |
 | `oard-kg-exact_metabolic` | 3/3 | 3/3 | 3/3 | 3/3 | 6·7·8 = 21 | 4·4·3 = 11 | 5·3·3 = 11 | 3·3·6 = 12 |
-| `oard-kg-expand_metabolic` | 0/3 | 1/3 | 0/3 | 1/3 | 4·4·5 = 13 | 4·5·3 = 12 | 5·3·5 = 13 | 4·4·4 = 12 |
+| `oard-kg-expand_metabolic` | 3/3 | 2/3 | 3/3 | 2/3 | 4·4·5 = 13 | 4·5·3 = 12 | 5·3·5 = 13 | 4·4·4 = 12 |
 | `pankgraph-exact_hormonesecretion` | 3/3 | 3/3 | 3/3 | 3/3 | 3·4·5 = 12 | 3·3·3 = 9 | 3·3·3 = 9 | 3·4·3 = 10 |
 | `pankgraph-expand_hormonesecretion` | 2/3 | 3/3 | 3/3 | 3/3 | 3·4·4 = 11 | 4·5·4 = 13 | 3·4·3 = 10 | 3·4·3 = 10 |
 | `rdkg-exact_musculoskeletal` | 3/3 | 2/3 | 2/3 | 2/3 | 3·5·4 = 12 | 3·4·3 = 10 | 3·2·3 = 8 | 3·3·3 = 9 |

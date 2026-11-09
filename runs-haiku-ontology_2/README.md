@@ -39,7 +39,7 @@ high count is reporting reliability as much as accuracy.
 
 | Condition | Questions | Attempts each | Always | Ever | Success rate | Flaky | Timed out |
 |---|---|---|---|---|---|---|---|
-| mcp-okn, all tools · KG named | 12 | 3 | 4/12 (33%) | 6/12 (50%) | 42% | 2 | — |
+| mcp-okn, all tools · KG named | 12 | 3 | 4/12 (33%) | 5/12 (42%) | 36% | 1 | — |
 
 ## How hard did it have to work?
 
@@ -63,7 +63,7 @@ A tool that is never called contributes nothing, whatever the scores say.
 | Condition | Question | Diagnosis |
 |---|---|---|
 | mcp-okn, all tools · KG named | `nde-exact_autoimmune` | reproduces autoimmune/B-keyword-matching |
-| mcp-okn, all tools · KG named | `oard-kg-expand_metabolic` | 3/4 columns align; no counterpart for ehrPhenotypeCount; rows match on the remaining 3 |
+| mcp-okn, all tools · KG named | `oard-kg-expand_metabolic` | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 | mcp-okn, all tools · KG named | `pankgraph-expand_hormonesecretion` | reproduces hormonesecretion/A-root-term-only; 0/4 columns align; no counterpart for symbol, goTerm, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0 |
 | mcp-okn, all tools · KG named | `rdkg-expand_musculoskeletal` | 0/3 columns align; no counterpart for diseaseName, disease, phenotypeCount; rows still differ on the remaining 0 |
 | mcp-okn, all tools · KG named | `rdkg-expand_neurological` | 0/5 columns align; no counterpart for geneSymbol, phenotypeCount, diseaseCount, contrastCount, maxAbsLog2FC; rows still differ on the remaining 0 |
@@ -158,7 +158,7 @@ Every column is a **per-attempt average**: *Exact* counts attempts that matched,
 
 | Condition | Exact | Order | F1 | Queries | Tools called | Wall | Server | Notes |
 |---|---|---|---|---|---|---|---|---|
-| mcp-okn, all tools · KG named | 2/3 ⚠ | ✗ | 0.67 | 4.7 | `sparql_query` ×4.7, `describe_kg` ×2, `get_schema` ×2, `probe_namespaces` ×2, `list_kgs` ×1, `submit_csv` ×1 | 81s | 26s | 3/4 columns align; no counterpart for ehrPhenotypeCount; rows match on the remaining 3 |
+| mcp-okn, all tools · KG named | 0/3 | ✗ | 0.62 | 4.7 | `sparql_query` ×4.7, `describe_kg` ×2, `get_schema` ×2, `probe_namespaces` ×2, `list_kgs` ×1, `submit_csv` ×1 | 81s | 26s | 3/4 columns align; no counterpart for curatedPhenotypeCount; rows match on the remaining 3 |
 
 _The answer key itself runs in 1.2s — the floor any agent query is judged against._
 
