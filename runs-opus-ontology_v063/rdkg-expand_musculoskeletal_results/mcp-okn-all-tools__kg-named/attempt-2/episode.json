@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 25.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 musculoskeletal disorders that have both recorded phenotypic features and at least one curated biomarker. Mucopolysaccharidosis type 1 is first with 124 distinct phenotypic features, and juvenile dermatomyositis is 15th with 45.\n\nHow I defined each part:\n- **Musculoskeletal:** any MONDO disease filed under \"musculoskeletal system disorder\" (MONDO_0002081) in rdkg. I left out rdkg's own grouped disease categories, which aren't MONDO terms.\n- **Phenotypic features:** distinct HPO terms linked to the disease in rdkg.\n- **Curated biomarker:** at least one biomarkerkg record that is diagnostic for the disease, prognostic for it, monitors it, or indicates risk of developing it. Most of biomarkerkg's records are the risk kind, so most matches likely come from those. If you'd count only diagnostic or prognostic biomarkers, the list could change.\n\nSome entries may look out of place, such as AL amyloidosis, polycythemia vera and dihydropyrimidine dehydrogenase deficiency. They are there because rdkg files them under musculoskeletal disorders.\n\nTwo ties were broken by IRI as you asked: the two diseases at 67 and the two at 61.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

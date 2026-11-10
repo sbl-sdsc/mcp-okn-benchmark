@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 33.95,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins are recorded as involved in each. Counts range from 173 proteins for \"carbohydrate metabolic process\" down to 25 for \"carbohydrate phosphorylation\".\n\n- **GCK's processes** come from its Gene Ontology annotations in pankgraph. Of its 37 annotations, 22 are biological processes, identified from GO's own category labels in the federation's ontology graph (ubergraph). The rest are molecular functions or cellular locations.\n- **Protein counts** come from prokn, using only its GO \"involved in\" relation. Weaker links such as \"acts upstream of or within\" are not counted.\n- **NOT annotations:** prokn also stores each of these as a plain positive link. I dropped any protein that prokn marks as NOT involved in that process. As a check, \"glucose homeostasis\" gives 91, which matches the federation's own verified count once those are removed.\n\nThere were no ties, so the tie-breaking rules didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

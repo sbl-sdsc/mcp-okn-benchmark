@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 29.87,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 Fabry disease phenotypes that have the largest total sample size. Seizure leads (459), followed by Angiokeratoma corporis diffusum (427), then Fatigue and Hypertension (both 328, in alphabetical order). The list ends with Hearing impairment (222).\n\n**Two rows have a log odds ratio of INF:** Seizure and Angiokeratoma corporis diffusum. The graph stores that value for both, and I kept them because they do report one. Most likely the phenotype appeared in every Fabry patient record, which makes the ratio infinite. If you only want finite values, dropping those two would bring in Nausea and vomiting (180) and Stroke (173).\n\n**How I matched the data:**\n- **Phenotypes:** I took the disease's curated phenotypes from rdkg, reading the links from Fabry disease (MONDO_0010526) to phenotype terms.\n- **Associations:** I kept only health-record associations in oard-kg whose subject is Fabry disease itself and whose object is that phenotype. I also checked associations with Fabry disease on the other side, but none of them matched a curated phenotype.\n- **Studies:** every kept row comes from a study result that reports both a total sample size and a log odds ratio.\n\n65 study results met all the conditions, and the file holds the top 10. Some phenotypes have more than one study result, but none of the extra results fall in the top 10, so each phenotype appears only once.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

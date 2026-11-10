@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 31.78,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 diseases that have the most distinct diagnostic biomarkers.\n\n| Disease | IRI | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|---|\n| von Hippel-Lindau disease | http://purl.obolibrary.org/obo/MONDO_0008667 | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | http://purl.obolibrary.org/obo/MONDO_0015776 | 33 | 1 |\n| prostate cancer | http://purl.obolibrary.org/obo/MONDO_0008315 | 29 | 1218 |\n| plasma cell myeloma | http://purl.obolibrary.org/obo/MONDO_0009693 | 29 | 853 |\n| chronic primary adrenal insufficiency | http://purl.obolibrary.org/obo/MONDO_0015129 | 27 | 1 |\n| porphyria cutanea tarda | http://purl.obolibrary.org/obo/MONDO_0015104 | 21 | 6 |\n| congenital adrenal hyperplasia | http://purl.obolibrary.org/obo/MONDO_0018479 | 19 | 142 |\n| acute myeloid leukemia | http://purl.obolibrary.org/obo/MONDO_0018874 | 18 | 1486 |\n| dermatitis herpetiformis | http://purl.obolibrary.org/obo/MONDO_0015614 | 14 | 464 |\n| maple syrup urine disease | http://purl.obolibrary.org/obo/MONDO_0009563 | 13 | 40 |\n\n- **Biomarkers:** these come from the BiomarkerKB graph. A biomarker counts if it is linked to the disease by the \"diagnostic for\" relation.\n- **Phenotypic features:** these are the distinct features in the Open Annotations for Rare Diseases graph's health-record disease-to-phenotype associations. Only associations with the disease as the subject are counted.\n- **Join:** the two graphs are matched on MONDO disease IDs, and only MONDO diseases were kept. Disease names come from the rare-disease graph's labels.\n- **Ties:** prostate cancer and plasma cell myeloma tie at 29 biomarkers, so the phenotype count orders them. The 10th row (13 biomarkers) is clear of the next disease (12), so no other disease ties for a place in the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

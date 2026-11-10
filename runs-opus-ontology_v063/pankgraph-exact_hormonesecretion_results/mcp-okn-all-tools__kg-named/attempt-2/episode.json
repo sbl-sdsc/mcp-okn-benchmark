@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 38.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV. Two genes qualify, so the table has 2 rows instead of the 15 you asked for:\n\n| gene_symbol | process_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **Term used:** only \"hormone secretion\" itself (GO:0046879), with no sub-processes. Five islet genes in pankgraph are annotated to it directly, and only these two pass your cutoffs.\n- **FFAR4:** the two contrasts point in opposite directions. It is up 7.8 in one human study (E-MTAB-3158) and down 6.7 in another (E-GEOD-57494).\n- **GLP1R:** it is up 7.1 in one human study (E-MTAB-7340).\n- **Human only:** I kept only studies whose organism is recorded as Homo sapiens. All three passing contrasts come from human studies.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

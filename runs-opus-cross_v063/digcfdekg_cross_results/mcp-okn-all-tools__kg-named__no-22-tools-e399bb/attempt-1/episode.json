@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 54.75,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes for retinitis pigmentosa.\n\n| Gene | Weight | Disease entries |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\nThe submitted file also has the full gene IRI for each row (for example, `http://www.ncbi.nlm.nih.gov/gene/1258` for CNGB1).\n\n- **Weights:** These come from digcfdekg's gene-to-trait links to retinitis pigmentosa (`http://www.orpha.net/ORDO/Orphanet_791`). There are 594 such genes, each with one PIGEAN combined score. Links from gene sets to the trait were left out.\n- **Matching genes across the two graphs:** The graphs write gene IRIs differently, so I matched them by rewriting `http://www.ncbi.nlm.nih.gov/gene/N` to `http://identifiers.org/ncbigene/N`.\n- **Disease counts:** I counted the distinct `biolink:Disease` entries that rdkg links to each gene through `biolink:related_to`. Some of these are rdkg's own grouped disease entries rather than single MONDO diseases. I checked one gene, MERTK, and every entry it links to in rdkg is typed as a disease.\n- **Ties:** CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5. Both ties are ordered alphabetically by gene symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

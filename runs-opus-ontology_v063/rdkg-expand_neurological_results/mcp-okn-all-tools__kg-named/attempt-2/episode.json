@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 39.16,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 15 genes. TRANK1 leads with 68 expression contrasts, followed by DYSF (53) and LDLR (49). One tie at the cutoff: GATM, HNF4A and OTOF each appear in 26 contrasts, and alphabetical order kept GATM in 15th place.\n\nHow I applied your criteria:\n- **Causal genes:** a gene counts only if one of its variants is recorded in the rare disease graph as causing a disease. Genes only listed as associated with a disease or as contributing to it were left out.\n- **Neurological involvement:** a disease qualifies if it has at least one phenotype under \"Abnormality of the nervous system\" (HP:0000707) or one of its subtypes. That gave 78 causal genes, and 75 of them pass the expression filter.\n- **The disease count only includes the diseases that qualify.** A gene's diseases with no neurological feature on record are not counted.\n- **Expression contrasts:** each one is a single comparison in a human study in the Expression Atlas. A gene counts when it has |log2 fold change| ≥ 2 and adjusted p < 1e-10. The largest fold change is the maximum absolute value among those passing contrasts.\n\n| symbol | neurological features | diseases | contrasts | max abs log2FC |\n|---|---|---|---|---|\n| TRANK1 | 24 | 1 | 68 | 5.0 |\n| DYSF | 7 | 1 | 53 | 7.5 |\n| LDLR | 3 | 1 | 49 | 4.4 |\n| ACVRL1 | 10 | 1 | 41 | 6.7 |\n| ITGB3 | 2 | 2 | 36 | 8.0 |\n| ENG | 13 | 2 | 35 | 9.7 |\n| BRCA2 | 27 | 5 | 34 | 6.0 |\n| ADA | 2 | 2 | 32 | 8.1 |\n| BRCA1 | 6 | 2 | 32 | 5.3 |\n| MYO7A | 32 | 2 | 32 | 8.3 |\n| KCNQ1 | 5 | 1 | 31 | 6.1 |\n| ANO5 | 1 | 1 | 30 | 9.4 |\n| FBN1 | 32 | 3 | 27 | 8.0 |\n| RUNX1 | 1 | 2 | 27 | 8.2 |\n| GATM | 5 | 1 | 26 | 9.3 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

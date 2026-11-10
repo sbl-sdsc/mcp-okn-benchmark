@@ -7,7 +7,7 @@
 # machine, and it is the same engine the figures were designed against — so what
 # lands in the PNG is what a reader sees in the browser.
 #
-#   ./results-opus-v030-v062/build_png.sh
+#   ./results-opus-v030-v063/build_png.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -22,5 +22,5 @@ for svg in *.svg; do
   "$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars \
     --force-device-scale-factor="$SCALE" --default-background-color=FFFFFFFF \
     --window-size="1000,$h" --screenshot="$png" "file://$PWD/$svg" >/dev/null 2>&1
-  echo "  wrote results-opus-v030-v062/$png  ($(sed -n 's/.*pixelWidth: //p' <(sips -g pixelWidth "$png" 2>/dev/null) | tr -d ' ')px wide)"
+  echo "  wrote results-opus-v030-v063/$png  ($(sed -n 's/.*pixelWidth: //p' <(sips -g pixelWidth "$png" 2>/dev/null) | tr -d ' ')px wide)"
 done

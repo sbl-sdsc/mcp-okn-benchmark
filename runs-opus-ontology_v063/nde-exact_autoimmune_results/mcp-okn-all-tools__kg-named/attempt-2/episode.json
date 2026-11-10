@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_autoimmune",
+  "wall_s": 35.35,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row: no autoimmune condition has both catalogued research datasets and EHR-derived phenotype associations when the term is used exactly as given.\n\n- **nde (research datasets):** 1,055 datasets are tagged with \"autoimmune disease\" (http://purl.obolibrary.org/obo/MONDO_0007179).\n- **oard-kg (EHR associations):** that IRI doesn't appear anywhere. The only matching term there is \"Autoimmunity\" (http://purl.obolibrary.org/obo/HP_0002960), which comes from a phenotype vocabulary, and nde doesn't use it.\n- **Other \"autoimmune disease\" terms:** two more vocabularies have a term with the same name (NCIT_C2889 and OBI_1110054), but neither graph uses them.\n\nThe two graphs do share disease identifiers in general (889 in common), so the empty result is specific to this term. Pairing nde's \"autoimmune disease\" with oard-kg's \"Autoimmunity\" would give one row, but that means treating them as the same concept, so I left it out. Including subtypes would give a ranked list, but you asked me not to expand the term.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 57.19,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Eight diseases are both the recorded health condition of at least one dataset and treated by at least one compound:\n\n| Disease | Datasets | Treating compounds |\n|---|---|---|\n| skin cancer | 129 | 2 |\n| breast cancer | 79 | 8 |\n| acne | 7 | 4 |\n| brain cancer | 6 | 2 |\n| bipolar disorder | 2 | 4 |\n| cervical cancer | 1 | 2 |\n| schizophrenia | 1 | 2 |\n| urinary bladder cancer | 1 | 2 |\n\n- **How they were matched:** All of the treatment data in spoke-okn (163 compound-treats-disease links covering 65 diseases) uses Disease Ontology (DOID) terms. So a dataset in nde counts only when it records the disease under that exact DOID term. Datasets that record the same disease under MONDO, HP or another vocabulary, or under a narrower subtype, are not counted.\n- **Ordering:** The rows are sorted by dataset count, then compound count, then name. The three diseases with 1 dataset and 2 compounds are tied, so they're in alphabetical order.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

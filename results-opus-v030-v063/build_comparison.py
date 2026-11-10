@@ -1,8 +1,8 @@
-"""Build the figures comparing mcp-okn v0.3.0 through v0.6.2, Opus 5.5 only.
+"""Build the figures comparing mcp-okn v0.3.0 through v0.6.3, Opus 5.5 only.
 
-    uv run python results-opus-v030-v062/build_comparison.py
+    uv run python results-opus-v030-v063/build_comparison.py
 
-The model is held fixed (``claude-opus-5-5``, effort high) and five mcp-okn
+The model is held fixed (``claude-opus-5-5``, effort high) and six mcp-okn
 releases are stacked as bands:
 
 ``v0.3.0``
@@ -20,12 +20,16 @@ releases are stacked as bands:
 ``v0.6.2``
     ``runs-opus-*_v062/``: 52 faster crosswalk join skeletons and the opt-in
     ``# okn:prefilter`` namespace prefilter.
+``v0.6.3``
+    ``runs-opus-*_v063/``: VALUES lists that feed an open predicate written
+    inline as a UNION, ``lookup_term``'s VALUES moved into each branch, an rdkg
+    usage note and the rdkg-to-GXA gene crosswalk.
 
 Sixteen figures are built. One overview, ``overview.svg``, puts every study arm
 on one page as exact attempts and queries per attempt. The other fifteen are
 the per-attempt grids the sibling studies use, five per corpus —
 ``{outcome,f1,queries,server-time,cost}-{single,cross,ontology}.svg`` — with the
-five releases as bands where those studies have three models.
+six releases as bands where those studies have three models.
 
 Visual language is imported from :mod:`okn_benchmark.figure` rather than
 re-chosen, so these sit beside the three-model figures without the reader having
@@ -80,6 +84,7 @@ RUNS = (
     ("mcp-okn v0.5.0\nclaude-opus-5-5", "runs-opus-{c}_v050"),
     ("mcp-okn v0.6.0\nclaude-opus-5-5", "runs-opus-{c}_v060"),
     ("mcp-okn v0.6.2\nclaude-opus-5-5", "runs-opus-{c}_v062"),
+    ("mcp-okn v0.6.3\nclaude-opus-5-5", "runs-opus-{c}_v063"),
 )
 
 CORPORA = (
@@ -247,7 +252,7 @@ def heat_figure(
         ),
         totals=("total", per_row(corpus, summed(get, fmt_total))),
         title=title,
-        desc=f"Heatmap of {what} per attempt, Opus 5.5 against five "
+        desc=f"Heatmap of {what} per attempt, Opus 5.5 against six "
         "mcp-okn builds, three attempts per question.",
         order=order,
     )
@@ -276,8 +281,8 @@ def corpus_figures(corpus: str, corpus_title: str) -> None:
             rows_for(corpus, outcome_cell),
             legend=lambda x0: _swatch_legend(x0, states),
             totals=("exact", per_row(corpus, exact)),
-            title=f"Outcome per Attempt, v0.3.0 to v0.6.2 — {corpus_title}",
-            desc=f"{n_att} episodes: Opus 5.5 against five mcp-okn releases.",
+            title=f"Outcome per Attempt, v0.3.0 to v0.6.3 — {corpus_title}",
+            desc=f"{n_att} episodes: Opus 5.5 against six mcp-okn releases.",
             order=order,
         ),
         f"outcome-{corpus}.svg",
@@ -304,7 +309,7 @@ def corpus_figures(corpus: str, corpus_title: str) -> None:
             rows_for(corpus, f1_cell),
             legend=lambda x0: _swatch_legend(x0, F1_BANDS, F1_FILL),
             totals=("mean F1", per_row(corpus, mean_f1)),
-            title=f"F1 per Attempt, v0.3.0 to v0.6.2 — {corpus_title}",
+            title=f"F1 per Attempt, v0.3.0 to v0.6.3 — {corpus_title}",
             desc=f"How nearly right each of {n_att} attempts was.",
             order=order,
         ),
@@ -314,7 +319,7 @@ def corpus_figures(corpus: str, corpus_title: str) -> None:
     write(
         heat_figure(
             corpus,
-            f"Queries per Attempt, v0.3.0 to v0.6.2 — {corpus_title}",
+            f"Queries per Attempt, v0.3.0 to v0.6.3 — {corpus_title}",
             lambda a, *_: _queries(a),
             what="queries run",
             fmt_cell=lambda v: f"{v:.0f} {'query' if v == 1 else 'queries'}",
@@ -331,7 +336,7 @@ def corpus_figures(corpus: str, corpus_title: str) -> None:
     write(
         heat_figure(
             corpus,
-            f"Server Time per Attempt, v0.3.0 to v0.6.2 — {corpus_title}",
+            f"Server Time per Attempt, v0.3.0 to v0.6.3 — {corpus_title}",
             lambda a, *_: _server_s(a),
             what="seconds spent inside the server",
             fmt_cell=lambda v: f"{v:.1f}s",
@@ -346,7 +351,7 @@ def corpus_figures(corpus: str, corpus_title: str) -> None:
     write(
         heat_figure(
             corpus,
-            f"Cost per Attempt, v0.3.0 to v0.6.2 — {corpus_title}",
+            f"Cost per Attempt, v0.3.0 to v0.6.3 — {corpus_title}",
             lambda a, qid, root, arm, i: cost_of(root, qid, arm, i),
             what="US dollars",
             fmt_cell=lambda v: f"${v:.3f}",
@@ -413,17 +418,17 @@ def overview_svg() -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height:.0f}" '
         f'width="1000" height="{height:.0f}" '
         'font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">',
-        "<title>Exact Attempts and Queries per Attempt, v0.3.0 to v0.6.2</title>",
-        "<desc>Five study arms, five runs each: Opus 5.5 on mcp-okn v0.3.0, "
-        "v0.4.0, v0.5.0, v0.6.0 and v0.6.2. Left, exact attempts out of 36; right, "
+        "<title>Exact Attempts and Queries per Attempt, v0.3.0 to v0.6.3</title>",
+        "<desc>Five study arms, six runs each: Opus 5.5 on mcp-okn v0.3.0, "
+        "v0.4.0, v0.5.0, v0.6.0, v0.6.2 and v0.6.3. Left, exact attempts out of 36; right, "
         "mean queries per attempt.</desc>",
         f'<rect width="1000" height="{height:.0f}" fill="{SURFACE}"/>',
         f'<text x="22" y="22" font-size="15" font-weight="600" fill="{INK}">'
-        "Exact Attempts and Queries per Attempt, v0.3.0 to v0.6.2</text>",
+        "Exact Attempts and Queries per Attempt, v0.3.0 to v0.6.3</text>",
     ]
     lx = 22.0
     for i, (band, _) in enumerate(RUNS):
-        # The release alone: every run is claude-opus-5-5, and five full
+        # The release alone: every run is claude-opus-5-5, and six full
         # "release · model" labels would not fit on one 1000-px line.
         name = band.split("\n")[0]
         out.append(

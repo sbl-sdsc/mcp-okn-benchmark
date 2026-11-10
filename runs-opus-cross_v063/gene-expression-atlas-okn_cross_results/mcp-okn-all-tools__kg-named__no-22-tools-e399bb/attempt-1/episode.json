@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 93.34,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 genes as a CSV.\n\n| gene_symbol | gene_iri | log2fc | adj_p_value | beta_cell_t1d_direction |\n|---|---|---|---|---|\n| INHBA | https://www.ncbi.nlm.nih.gov/gene/3624 | 4.9 | 4.19287e-14 | Upregulated in T1D |\n| JADE1 | https://www.ncbi.nlm.nih.gov/gene/79960 | 3.4 | 3.31651e-57 | Upregulated in T1D |\n| ZNF608 | https://www.ncbi.nlm.nih.gov/gene/57507 | 3.4 | 8.22151e-65 | Upregulated in T1D |\n| HIVEP1 | https://www.ncbi.nlm.nih.gov/gene/3096 | 3.3 | 5.98667e-32 | Upregulated in T1D |\n| PNN | https://www.ncbi.nlm.nih.gov/gene/5411 | 3.3 | 7.64673e-24 | Downregulated in T1D |\n| RNF6 | https://www.ncbi.nlm.nih.gov/gene/6049 | 3.3 | 5.42567e-27 | Downregulated in T1D |\n| CTTNBP2NL | https://www.ncbi.nlm.nih.gov/gene/55917 | 3.2 | 1.89717e-40 | Upregulated in T1D |\n| MAML2 | https://www.ncbi.nlm.nih.gov/gene/84441 | 3.2 | 3.26593e-37 | Downregulated in T1D |\n| ONECUT2 | https://www.ncbi.nlm.nih.gov/gene/9480 | 3.1 | 7.83287e-30 | Upregulated in T1D |\n| ZC3H12C | https://www.ncbi.nlm.nih.gov/gene/85463 | 3.1 | 9.09257e-47 | Upregulated in T1D |\n\n- **Study results:** E-MTAB-5477 has one comparison (P-bodies against the pre-sorted fraction in HEK293 cells). I kept its results with an adjusted p-value of 0.05 or below.\n- **Matching genes:** The study's gene records each carry an Ensembl ID, and I matched those to the Ensembl genes in pankgraph. I kept only pankgraph records for pancreatic beta cells (CL_0000169) marked \"Upregulated in T1D\" or \"Downregulated in T1D\".\n- **Columns:** Gene symbols come from the study's own records. All 10 gene IRIs are the NCBI Gene IRIs the study points at. Some of the study's other results use Ensembl IRIs instead, but none of those made the top 10.\n- **Near the cutoff:** Several genes tie at a log2 fold change of 3.1. Above ten, the alphabetical tie-break puts ATXN1, CWC25, HIVEP2 and MYOM1 (all 3.0) out of the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

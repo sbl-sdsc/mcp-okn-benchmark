@@ -1,4 +1,4 @@
-"""Render the v0.3.0-to-v0.6.2 comparison to self-contained HTML.
+"""Render the v0.3.0-to-v0.6.3 comparison to self-contained HTML.
 
 The conversion is :mod:`okn_benchmark.mdhtml` and the link rules are
 :mod:`okn_benchmark.site`, both shared with the three `_2` studies and with
@@ -6,7 +6,7 @@ The conversion is :mod:`okn_benchmark.mdhtml` and the link rules are
 
 The markdown remains the source. Rebuild after editing it:
 
-    uv run python results-opus-v030-v062/build_html.py
+    uv run python results-opus-v030-v063/build_html.py
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def build(name: str) -> None:
     text = page(title_of(md, doc.stem), body)
     out.write_text(text, encoding="utf-8")
     print(
-        f"  wrote results-opus-v030-v062/{out.name}  ({len(text) // 1024} KB, self-contained)"
+        f"  wrote results-opus-v030-v063/{out.name}  ({len(text) // 1024} KB, self-contained)"
     )
 
 

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 47.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. IL6 and INHBA lead with 15 contrasts each (largest absolute log2 fold change 13.4 and 12.5), and the list ends with GAL, GATA3, HNF1A and TBX3 at 3 contrasts each.\n\n- **Process term:** hormone secretion is http://purl.obolibrary.org/obo/GO_0046879, and that IRI is in every row. I counted islet genes annotated to it or to any of its more specific subtypes, which brings in 71 genes across 21 terms. Only 5 genes are annotated to the parent term itself, so the list would be much shorter without the subtypes.\n- **Matching genes:** islet genes were matched to the expression data by their Ensembl ID.\n- **Experiments counted:** contrasts had to meet both cut-offs (absolute log2 fold change of at least 6 and adjusted p-value below 1e-20) and come from human studies. 28 genes qualify in total; the file keeps the top 15 by contrast count, with ties broken alphabetically.\n- **\"Published\" not checked:** I took this to mean any study in the expression atlas. I did not require a PubMed ID; my attempt to count that went wrong, so I don't know how many of these contrasts come from studies with one.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

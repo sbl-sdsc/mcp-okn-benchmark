@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 37.82,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 genes as a CSV. They come from study E-MTAB-5477, with an adjusted p-value of 0.05 or less, and are recorded as up- or down-regulated in type 1 diabetes beta cells by a second source.\n\n| Gene | Gene IRI | log2 fold change | Adjusted p-value | Direction in beta cells |\n|---|---|---|---|---|\n| INHBA | https://www.ncbi.nlm.nih.gov/gene/3624 | 4.9 | 4.19287e-14 | Upregulated in T1D |\n| JADE1 | https://www.ncbi.nlm.nih.gov/gene/79960 | 3.4 | 3.31651e-57 | Upregulated in T1D |\n| ZNF608 | https://www.ncbi.nlm.nih.gov/gene/57507 | 3.4 | 8.22151e-65 | Upregulated in T1D |\n| HIVEP1 | https://www.ncbi.nlm.nih.gov/gene/3096 | 3.3 | 5.98667e-32 | Upregulated in T1D |\n| PNN | https://www.ncbi.nlm.nih.gov/gene/5411 | 3.3 | 7.64673e-24 | Downregulated in T1D |\n| RNF6 | https://www.ncbi.nlm.nih.gov/gene/6049 | 3.3 | 5.42567e-27 | Downregulated in T1D |\n| CTTNBP2NL | https://www.ncbi.nlm.nih.gov/gene/55917 | 3.2 | 1.89717e-40 | Upregulated in T1D |\n| MAML2 | https://www.ncbi.nlm.nih.gov/gene/84441 | 3.2 | 3.26593e-37 | Downregulated in T1D |\n| ONECUT2 | https://www.ncbi.nlm.nih.gov/gene/9480 | 3.1 | 7.83287e-30 | Upregulated in T1D |\n| ZC3H12C | https://www.ncbi.nlm.nih.gov/gene/85463 | 3.1 | 9.09257e-47 | Upregulated in T1D |\n\n- **Sources:** The study results come from the Gene Expression Atlas graph, which has a single comparison for this study. The beta-cell directions come from the pancreas graph (`pankgraph`), using its records for pancreatic beta cells (`CL_0000169`).\n- **Linking genes:** The study's results point at NCBI gene IRIs, so those are the IRIs in the table. I matched each one to the pancreas graph through the Ensembl ID stored on the gene record.\n- **Size of the match:** 623 study-and-beta-cell matches passed the filter, and the table keeps the top 10. That count includes some duplicates, because a few genes appear once under each of two symbols. None of the top 10 are affected.\n- **Direction can disagree:** The direction column is the pancreas gra",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

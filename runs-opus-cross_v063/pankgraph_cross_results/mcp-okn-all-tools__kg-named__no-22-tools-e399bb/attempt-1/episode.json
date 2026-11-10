@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 87.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 biological processes for GCK, ranked by how many distinct proteins prokn records as involved in each.\n\n| Process | IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **GCK's processes:** pankgraph links GCK (Ensembl gene ENSG00000106633) to 37 GO terms of all three kinds. I kept the 22 that prokn labels as \"Biological Process\" and dropped the functions and cell locations.\n- **\"Involved in\" only:** I counted only prokn's `actively_involved_in` relation, so weaker links such as `acts_upstream_of_or_within` are not counted.\n- **NOT annotations:** prokn marks these as negative assertions. I left out any protein with such a NOT record for that process, even if it also has a positive record.\n- **What counts as a protein:** prokn identifies proteins by both UniProt and Ensembl protein IDs. I counted distinct IDs, so one protein listed under both kinds of ID would be counted twice.\n- **Ties:** there are no ties in the top 10. Ties only start below the cut-off; 12 more processes fell outside it, with counts from 21 down to 5.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

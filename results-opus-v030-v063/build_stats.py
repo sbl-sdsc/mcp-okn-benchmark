@@ -1,14 +1,14 @@
-"""Every number the v0.3.0-to-v0.6.2 SUMMARY.md carries, recomputed from the runs.
+"""Every number the v0.3.0-to-v0.6.3 SUMMARY.md carries, recomputed from the runs.
 
-    uv run python results-opus-v030-v062/build_stats.py
+    uv run python results-opus-v030-v063/build_stats.py
 
 Nothing here re-runs an agent or touches an endpoint: it reads the recorded
 ``conditions/*.json``, ``summary.csv`` and per-attempt ``agent.json`` /
 ``calls.json`` that the harness already wrote, and prints them as the markdown
 tables the summary quotes.
 
-Five runs per corpus, one model (``claude-opus-5-5``, effort high), one per
-mcp-okn release: v0.3.0, v0.4.0, v0.5.0, v0.6.0 and v0.6.2. Each root from v0.4.0 on
+Six runs per corpus, one model (``claude-opus-5-5``, effort high), one per
+mcp-okn release: v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.6.2 and v0.6.3. Each root from v0.4.0 on
 names its release in ``mcp-okn-commit.txt``.
 """
 
@@ -30,6 +30,7 @@ RUNS = (
     ("v0.5.0", "runs-opus-{c}_v050"),
     ("v0.6.0", "runs-opus-{c}_v060"),
     ("v0.6.2", "runs-opus-{c}_v062"),
+    ("v0.6.3", "runs-opus-{c}_v063"),
 )
 
 ARM_NAMED = "mcp-okn-all-tools__kg-named"

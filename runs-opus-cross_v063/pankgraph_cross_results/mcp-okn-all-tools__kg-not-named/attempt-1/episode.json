@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 32.37,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the CSV of the top 10 processes. GCK's biological process annotations came from the pancreatic-islet graph (pankgraph, gene ENSG00000106633), and the protein counts came from the protein graph (ProKN). Of GCK's processes, 22 have at least one protein involved in them in ProKN.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\n- **Which links count:** only ProKN's \"actively involved in\" relation, which is GO's \"involved in\". Weaker links such as \"acts upstream of or within\" are left out.\n- **NOT annotations:** ProKN stores \"NOT involved in\" annotations as ordinary links too, so I removed those proteins explicitly. Without that step, glucose homeostasis would come out at 92 instead of 91, wrongly including SLC30A8. The 91 matches ProKN's own documented check.\n- **Process filter:** I kept only GCK's annotations that the Gene Ontology lists as biological processes, which drops its molecular functions and cell locations. Process names also come from the Gene Ontology.\n\nThere were no ties in the top 10, so the alphabetical tie-break never applied.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

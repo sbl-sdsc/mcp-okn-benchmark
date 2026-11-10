@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 35.18,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row: no condition matching \"cardiovascular disease\" exactly has both catalogued datasets and EHR-derived phenotype associations.\n\n- **Research datasets (nde):** \"cardiovascular disease\" corresponds to the term `http://purl.obolibrary.org/obo/MONDO_0004995` (labelled \"cardiovascular disorder\"). 447 distinct datasets list it as a health condition. A second matching term, `http://purl.obolibrary.org/obo/NCIT_C2931`, isn't used in nde.\n- **EHR-derived associations (oard-kg):** Neither term appears anywhere in this graph, as subject or object. No disease there has \"cardiovascular\" in its label either. The recommended way of joining these two graphs uses the same MONDO identifiers on both sides, so this isn't a mismatch in how the identifiers are written.\n\nBecause you asked me not to include subtypes, the top-15 list has no rows. Specific cardiovascular conditions would probably appear in both graphs if you allow subtypes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 38.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 Fabry disease phenotypes that have the largest total sample sizes.\n\nI took the curated Fabry disease features from the rare disease graph (RDKG) and matched them to the electronic-health-record co-occurrence data (OARD). I only used associations whose subject is Fabry disease itself and whose object is the phenotype.\n\nTwo rows, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio of `INF` (infinite), which is how the source stores it. I left them in because the study does report a value, but you may want to drop them if you need finite ratios.\n\nFatigue and Hypertension tie at 328 and are ordered alphabetically. There is no tie at the cutoff: row 10 (Hearing impairment) is 222 and the next is 180.\n\n| phenotype_name | phenotype_iri | total_sample_size | log_odds_ratio |\n|---|---|---|---|\n| Seizure | http://purl.obolibrary.org/obo/HP_0001250 | 459 | INF |\n| Angiokeratoma corporis diffusum | http://purl.obolibrary.org/obo/HP_0001071 | 427 | INF |\n| Fatigue | http://purl.obolibrary.org/obo/HP_0012378 | 328 | 1.73496 |\n| Hypertension | http://purl.obolibrary.org/obo/HP_0000822 | 328 | 2.00853 |\n| Vertigo | http://purl.obolibrary.org/obo/HP_0002321 | 298 | 1.62189 |\n| Arrhythmia | http://purl.obolibrary.org/obo/HP_0011675 | 297 | 2.92615 |\n| Hyperhidrosis | http://purl.obolibrary.org/obo/HP_0000975 | 295 | 2.9345 |\n| Anxiety | http://purl.obolibrary.org/obo/HP_0000739 | 283 | 1.76205 |\n| Nausea | http://purl.obolibrary.org/obo/HP_0002018 | 266 | 1.31002 |\n| Hearing impairment | http://purl.obolibrary.org/obo/HP_0000365 | 222 | 2.02718 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

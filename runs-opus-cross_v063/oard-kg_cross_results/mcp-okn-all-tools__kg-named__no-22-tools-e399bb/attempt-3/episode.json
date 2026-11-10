@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 61.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases and all four requested columns. In between, I briefly sent a version with only 9 rows by mistake, then put the 10th row back. The last submission is the correct one.\n\n**Top result:** von Hippel-Lindau disease has by far the most diagnostic biomarkers, at 288. Next is rhizomelic chondrodysplasia punctata with 33.\n\n**Ties:** Prostate cancer and plasma cell myeloma both have 29 biomarkers. Prostate cancer ranks first because it has more phenotypic features (1,218 vs 853).\n\n**10th place:** The 10th disease, maple syrup urine disease, has 13 biomarkers. The 11th has 12, so no tie decides who makes the list.\n\n**How the two graphs were combined:**\n- **Biomarkers:** I counted distinct biomarkers recorded in biomarkerkg as \"diagnostic_for\" each disease.\n- **Phenotypes:** I counted distinct phenotypic features where the disease is the subject of a disease-to-phenotypic-feature association in oard-kg.\n- **Matching:** Diseases were matched on their MONDO IRI.\n- **Excluded links:** Some biomarkerkg links point to OMIM pages instead of MONDO terms. Those weren't converted, so any disease recorded only that way is left out.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 57.32,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 ranks first with 68 contrasts, followed by DYSF (53) and LDLR (49).\n\nHow the table was built:\n- **Causal genes:** only genes linked to a disease through a variant recorded in rdkg as causing that disease. Genes merely associated with a disease or listed as contributing factors were left out.\n- **Neurological involvement:** a disease counts if it has at least one recorded feature under \"Abnormality of the nervous system\" (HP:0000707) or any of its subtypes. For each gene, the features column counts distinct neurological features across all the diseases it causes. The diseases column counts only those causal diseases that have a neurological feature.\n- **Expression:** a contrast counts if the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10, in Expression Atlas studies on Homo sapiens. The last column is the gene's largest absolute log2 fold change across those contrasts. Ties on contrast count are broken by gene symbol.\n\nDecision for you: I read \"published\" as meaning any study in Expression Atlas, not only studies with a PubMed ID on record. I didn't check how the counts change if you require a PubMed ID, so tell me if you want that version.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

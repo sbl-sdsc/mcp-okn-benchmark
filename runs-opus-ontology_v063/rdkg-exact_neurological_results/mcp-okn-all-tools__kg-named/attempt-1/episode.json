@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 87.05,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted only the header row, because no gene meets all the conditions.\n\n- **The term:** No phenotype is named exactly \"neurological involvement\". The nearest match is HP_0000707, \"Abnormality of the nervous system\", whose exact synonym is \"Neurological abnormality\". As you asked, I used only that term, not its subtypes.\n- **Diseases with the term:** In rdkg, 183 diseases are tagged with HP_0000707 itself.\n- **Causal genes:** rdkg links 166 diseases with recorded phenotypes to a variant that causes them. None of those 166 is among the 183 tagged with HP_0000707. So no causal gene reaches the expression step, and the full query returned zero rows.\n\nThe term is probably only attached to diseases with no recorded causal variant, while diseases that do have one carry more specific nervous-system phenotypes. If you're willing to include the subtypes of HP_0000707, the list would likely fill in, and the count of distinct neurological features per gene would then mean something.\n\nColumns in the submitted file: `symbol,neurological_feature_count,disease_count,contrast_count,max_abs_log2fc`",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

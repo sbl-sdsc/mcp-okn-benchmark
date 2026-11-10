@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 32.15,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes. The list runs from CNGB1, RP1 and TULP1 (weight 13.1 each) down to PRPH2 (11.4). ABCA4 has the most disease links in the rare-disease catalogue (rdkg), with 18.\n\n- **Trait:** In the gene-trait graph (digcfdekg), retinitis pigmentosa is stored as the Orphanet term Orphanet_791. That is the only trait I used.\n- **Weight:** If a gene had more than one weighted link to the trait, I kept the highest. I didn't check whether any gene actually has more than one.\n- **Gene matching:** I matched genes between the two graphs by their NCBI gene number. The two graphs write the gene IRI differently, so I rewrote one form into the other.\n- **Disease count:** I counted every distinct disease linked to the gene in rdkg, in either direction and by any kind of link. Most of these links are generic \"related to\" links; only a few hundred are explicit genetic associations. If you only count the explicit ones, the numbers would be lower.\n- **Ties:** Equal weights are ordered by gene symbol, then gene IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

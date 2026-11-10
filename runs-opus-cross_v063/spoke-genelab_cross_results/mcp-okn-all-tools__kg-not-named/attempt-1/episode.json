@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 28.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 10 rows and the header `structure,repository_assay_count,collection_assay_count`.\n\n- **Sources:** the spaceflight repository is NASA GeneLab (`spoke-genelab`). The separate collection is the Gene Expression Atlas (`gene-expression-atlas-okn`).\n- **Shared structures:** the two sources have 27 UBERON (anatomy ontology) terms in common, joined on their full IRIs. Cell types were left out because GeneLab keeps them on a separate predicate (`INVESTIGATED_ASiCT`).\n- **Repository count:** every GeneLab assay linked to the structure through `INVESTIGATED_ASiA`, with no filter on flight or control status.\n- **Collection count:** only Gene Expression Atlas records of type assay that carry the structure as an attribute, so the studies are not counted.\n\nThe top three are UBERON_0000178 with 674 collection assays (1,216 in GeneLab), UBERON_0000468 with 640 (1,242) and UBERON_0002107 with 597 (494). The tenth is UBERON_0001911 with 126 (194). There were no ties in the collection count, so the IRI tie-break never applied.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

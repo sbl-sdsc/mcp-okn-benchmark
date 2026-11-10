@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 45.87,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 genes. TRANK1 comes first with 68 contrasts, then DYSF (53), LDLR (49) and ACVRL1 (41). The table ends with GATM, at 26 contrasts.\n\nHow each part was defined:\n- **Causal genes:** a gene counts only if the rare-disease graph has a variant that causes a disease and belongs to that gene. Genes only marked as \"associated with\" or \"contributes to\" a disease are left out.\n- **Neurological involvement:** a disease qualifies if at least one of its recorded features falls under \"Abnormality of the nervous system\" (HP:0000707) or any of its subtypes. For each gene, the feature count is the distinct neurological features across all the qualifying diseases it causes. The disease count only includes those diseases, not other diseases the gene causes.\n- **Contrasts:** an expression result counts if it has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. Each gene's count is the number of distinct contrasts it meets that in. The largest absolute log2 fold change is taken from those same results.\n- **Human experiments:** I limited the expression data to studies on Homo sapiens. I did not also require a linked PubMed record, although about a third of the human studies lack one; that stricter reading of \"published\" could lower some counts.\n- **Ties:** ADA, BRCA1 and MYO7A (32 each), and FBN1 and RUNX1 (27 each), are ordered by gene symbol.\n\nIn total, 75 causal genes linked to neurological rare diseases met the expression thresholds.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
