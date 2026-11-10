@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 42.17,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 inborn errors of metabolism, ranked by how many distinct phenotypic features appear in the health records. No ties came up in the ranking.\n\n| Rank | Disease | Health-record features | Curated features |\n|---|---|---|---|\n| 1 | mucolipidosis type II | 2,880 | 143 |\n| 2 | abetalipoproteinemia | 1,035 | 74 |\n| 3 | maturity-onset diabetes of the young type 1 | 791 | 3 |\n| 4 | Fabry disease | 754 | 93 |\n| 5 | familial renal glucosuria | 714 | 20 |\n| 6 | carbamoyl phosphate synthetase I deficiency disease | 695 | 22 |\n| 7 | GM1 gangliosidosis type 1 | 641 | 80 |\n| 8 | propionic acidemia | 566 | 42 |\n| 9 | hereditary fructose intolerance | 560 | 44 |\n| 10 | glycine encephalopathy | 548 | 28 |\n| 11 | histidinemia | 496 | 11 |\n| 12 | pseudohypoparathyroidism type 1A | 442 | 78 |\n| 13 | histiocytoid cardiomyopathy | 395 | 49 |\n| 14 | Leber hereditary optic neuropathy | 386 | 35 |\n| 15 | familial amyloid neuropathy | 271 | 84 |\n\nHow I built it:\n- **Disease set:** \"inborn errors of metabolism\" (MONDO_0019052) and everything under it in the disease ontology hierarchy, including the category itself.\n- **Health-record count:** distinct phenotypic features linked to each disease in oard-kg.\n- **Curated count:** distinct phenotype terms (HPO) linked to each disease in rdkg.\n- **Diseases dropped:** some diseases that rank high in the health records have no curated phenotypes in rdkg, so they're left out. Examples are inborn mitochondrial myopathy (1,213), galactosemia (972) and retinitis pigmentosa (844). This also drops broad groupings such as GM1 gangliosidosis.\n- **Hierarchy check:** rdkg's own disease hierarchy adds one more qualifying disease, MONDO_0010204. It has only 36 health-record features, so the top 15 don't change.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

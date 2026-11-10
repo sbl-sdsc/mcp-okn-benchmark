@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_single",
+  "wall_s": 33.99,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 40 rows, one per biomarker-and-specimen pair, sorted by specimen name, then biomarker name, then IRI.\n\n- **Diagnostic only:** I kept biomarkers linked to cirrhosis of liver (MONDO_0005155) by the \"diagnostic for\" relation. Risk, prognosis and monitoring links use different relations, so they are left out.\n- **Named specimens only:** each row needs a sample source with a label in the graph, so any source without a name was dropped.\n- **Exact term only:** narrower types of liver cirrhosis were not included.\n- **Specimens:** there are 12 sample sources, from amniotic fluid to urine. Blood plasma (10) and blood serum (13) account for most rows.\n- **Names as stored:** many biomarker names carry a \"[biomarker_term_in_review]\" tag, and one is just \"Decreased\" (BB2728-3). They are reported unchanged.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

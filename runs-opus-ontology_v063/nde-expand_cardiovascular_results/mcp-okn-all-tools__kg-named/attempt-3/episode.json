@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 37.7,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 15 cardiovascular conditions as a CSV with three columns: condition name, full IRI and number of distinct datasets.\n\n| Condition | Datasets |\n|---|---|\n| cardiomyopathy | 384 |\n| dilated cardiomyopathy | 215 |\n| preeclampsia | 144 |\n| multifocal atrial tachycardia | 143 |\n| Kaposi's sarcoma | 123 |\n| pulmonary arterial hypertension | 100 |\n| hypertrophic cardiomyopathy | 97 |\n| myocarditis | 70 |\n| capillary malformation-arteriovenous malformation syndrome | 68 |\n| eclampsia | 61 |\n| vasculitis | 50 |\n| arrhythmogenic right ventricular cardiomyopathy | 43 |\n| adrenal cortex carcinoma | 37 |\n| aortic valve stenosis | 35 |\n| mucocutaneous lymph node syndrome | 33 |\n\n- **What counts as cardiovascular:** I included \"cardiovascular disorder\" (MONDO_0004995) and every condition classed under it in the MONDO disease ontology. That is why Kaposi's sarcoma and adrenal cortex carcinoma appear.\n- **What qualifies a condition:** it must be listed as a health condition on at least one research dataset in nde. It must also be the disease side of at least one disease-to-phenotypic-feature association in oard-kg, the graph with the health-record-derived associations.\n- **Tie at the cutoff:** mucocutaneous lymph node syndrome and angiosarcoma both have 33 datasets. Angiosarcoma (MONDO_0016982) sorts later by IRI, so it falls just outside the top 15.\n\nI also ran a looser match that accepts the condition anywhere in an oard-kg association. It produced the same top 15.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

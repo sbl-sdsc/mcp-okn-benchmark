@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 40.14,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene is first at 5,059 distinct locations, followed by Ammonia (4,763) and Naphthalene (4,256). The list ends with Chloroform at 3,651.\n\n- **Detected chemicals:** these come from spoke-okn's `FOUNDIN_CfL` links between chemicals and locations, counted as distinct locations per chemical.\n- **Structure match:** a chemical counted only if its InChIKey (the shared structure identifier) appeared in prokn's ChEMBL compound records. Most detected chemicals in spoke-okn are named by InChIKey in their IRIs. This rule left out 36 detected chemicals named by other identifiers: 35 ontology terms and one ChEMBL record (coal tar).\n- **Names and weights:** chemical names are spoke-okn's labels. Molecular weights come from prokn (`MI_2025`).\n- **Ties:** there were no ties in the location counts, so the tie-breaking order didn't affect the result.\n\nThe structure identifier column holds plain InChIKey strings rather than IRIs. That matches how prokn stores them. If you want the full IRI form, spoke-okn's version is `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/` followed by the key.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

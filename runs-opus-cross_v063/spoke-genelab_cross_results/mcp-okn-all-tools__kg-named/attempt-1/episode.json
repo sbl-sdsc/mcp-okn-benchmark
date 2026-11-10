@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 25.25,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with the 10 anatomical structures recorded in both spoke-genelab and the Gene Expression Atlas that appear in the most Atlas assays. 27 structures appear in both sources, the same number the precomputed join recipe reported.\n\n- **spoke-genelab:** every assay linked to the structure is counted, including ground, vivarium and basal controls.\n- **Gene Expression Atlas:** only records typed as assays are counted, so studies tagged with the same structure are left out.\n\nEvery shared term is an anatomy (UBERON) term, so no cell types are included. Two of the top 10 are very broad terms: UBERON_0000468 and UBERON_0000922. I kept them because they're anatomy terms, not cell types; drop them if you only want specific organs and tissues.\n\n| Structure | spoke-genelab assays | Atlas assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1,216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1,242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\nNone of the top 10 tie on the Atlas count, so the tie-break wasn't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

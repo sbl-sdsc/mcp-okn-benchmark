@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 140.01,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 genes as a CSV with columns gene_symbol, gene_iri, weight and disease_count.\n\n| Gene | Weight | Disease entries |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\n- **Trait:** retinitis pigmentosa is the Orphanet entry 791 in digcfdekg. Every gene-to-trait link there carried a weight, and all of them came from a single scoring source, PIGEAN.\n- **Gene matching:** the two graphs write gene IRIs differently, so I rewrote the digcfdekg form (`http://www.ncbi.nlm.nih.gov/gene/…`) to the rdkg form (`http://identifiers.org/ncbigene/…`) to match them. The CSV gives the digcfdekg form.\n- **Disease count:** this counts the distinct disease entries rdkg links each gene to with its \"related to\" link. Many of these are rdkg's own grouped disease entries, not single MONDO terms, so the count includes both kinds. I got the same counts when I counted every rdkg link from the gene that wasn't a type statement.\n- **Ties:** CNGB1, RP1 and TULP1 tie at 13.1, and ABCA4 and CRX tie at 11.5; both ties are ordered alphabetically by symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

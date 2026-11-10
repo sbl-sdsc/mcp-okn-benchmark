@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 58.11,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. 20 proteins are both diagnostic biomarkers and key-event targets. IL6 leads with 52 distinct pathways, then BCL2 with 46 and TP53 with 45.\n\n- **Cut-off tie:** SREBF1, STAT3 and THBD all have 2 pathways. Only SREBF1 makes the list, because it comes first alphabetically.\n- **Diagnostic only:** A protein counts only if a biomarker record uses the \"diagnostic for\" relation and that protein is its measured component. Risk, prognostic and monitoring records are excluded.\n- **Linking the two graphs:** I matched the graphs on UniProt accession. Each key event's gene links to its accessions in the pathway graph. Gene symbols are the HGNC symbols from that graph.\n- **Pathway count:** Each count is the number of distinct pathways containing a key event for that gene. I got the same counts when I also included molecular initiating events and adverse outcomes.\n- **Accession format:** Accessions are plain strings such as P05231, not full UniProt IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

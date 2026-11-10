@@ -1,0 +1,176 @@
+{
+  "calls": [
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?s rdfs:label ?l . FILTER(STR(?l)=\\\"retinitis pigmentosa\\\") ?s ?p ?o } } LIMIT 50\"}",
+      "duration_s": 60.274,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"error\":\"SPARQL query stopped by the endpoint after 60s (Operation timed out). The query scanned too much. Common causes and fixes: (1) an all-variable triple `?s ?p ?o` constrained only by a string FILTER (CONTAINS/REGEX/LCASE(STR(..))) reads the whole graph, so bind the value exactly instead, e.g. `?s ?p \\\"E-MTAB-5477\\\"` or `?s rdfs:label \\\"autoimmune disease\\\"@en`; (2) looking up an ontology term by label in <redacted>: use `lookup_term(label)`; (3) hunting for a predicate by name: use `get_schema(kg, match='term')`, which reads metadata instantly; (4) a COUNT/GROUP BY over a whole large graph: scope it to one class or add a LIMIT in a subquery.\",\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 685,
+      "redacted": [
+        "ubergraph"
+      ],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { VALUES ?l { \\\"retinitis pigmentosa\\\" \\\"retinitis pigmentosa\\\"@en \\\"Retinitis pigmentosa\\\" \\\"Retinitis pigmentosa\\\"@en \\\"Retinitis Pigmentosa\\\" } ?s ?p ?l } } LIMIT 50\"}",
+      "duration_s": 0.58,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"s\",\"p\"],\"data\":[[\"http://www.orpha.net/ORDO/Orphanet_791\",\"http://www.w3.org/2000/01/rdf-schema#label\"]],\"count\":1}",
+      "result_chars": 128,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p (COUNT(*) AS ?n) WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { ?s ?p <http://www.orpha.net/ORDO/Orphanet_791> } } GROUP BY ?s ?p LIMIT 20\"}",
+      "duration_s": 0.169,
+      "ok": true,
+      "error": null,
+      "row_count": 20,
+      "result": "{\"columns\":[\"s\",\"p\",\"n\"],\"data\":[[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/00301a54431f78c65e99\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/009902ae05803bf6398f\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/00a30732348e189349cd\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/012b00993ea4c1dab754\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/01ed938329b143002a59\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0234f8295926f9d3eaf2\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/02440870879724b72cb9\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0257d5011d4eb2455fb4\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/030f92fdc3bb5c5d2eb1\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/035d957d6b6ca1a42521\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/03acbe402f73feb81c56\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/03c9815969e6d05fb732\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/03d24d647ab6eec3a358\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/03d7308e3ada44a3d174\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/03e33e1f7e5432a6ae8f\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0447f2c078748b31145a\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/0480e94972e0daba1a1c\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/04ad4d5e9fecbeaa7c1a\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/051e107028d970cfa61c\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1],[\"https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/053b5869297b515ec07b\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",1]],\"count\":20}",
+      "result_chars": 2965,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?p ?o WHERE { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { <https://purl.org/okn/frink/kg/digcfdekg/relationship/Gene_to_Trait/00301a54431f78c65e99> ?p ?o } }\"}",
+      "duration_s": 0.33,
+      "ok": true,
+      "error": null,
+      "row_count": 10,
+      "result": "{\"columns\":[\"p\",\"o\"],\"data\":[[\"http://purl.org/dc/terms/source\",\"PIGEAN\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#object\",\"http://www.orpha.net/ORDO/Orphanet_791\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneToTrait\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#subject\",\"http://www.ncbi.nlm.nih.gov/gene/84747\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement\"],[\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/GeneTraitAssociation\"],[\"http://www.w3.org/ns/prov#wasGeneratedBy\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEAN\"],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/edgeType\",\"Gene_to_Trait\"],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/scoreType\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\"],[\"https://purl.org/okn/frink/kg/digcfdekg/schema/weight\",1.03]],\"count\":10}",
+      "result_chars": 994,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?g ?p ?o WHERE { { GRAPH <https://purl.org/okn/frink/kg/digcfdekg> { <http://www.ncbi.nlm.nih.gov/gene/84747> ?p ?o } BIND(\\\"dig\\\" AS ?g) } UNION { GRAPH <https://purl.org/okn/frink/kg/rdkg> { <http://www.ncbi.nlm.nih.gov/gene/84747> ?p ?o } BIND(\\\"rd\\\" AS ?g) } UNION { GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?o ?p <http://www.ncbi.nlm.nih.gov/gene/84747> } BIND(\\\"rdin\\\" AS ?g) } } LIMIT 50\"}",
+      "duration_s": 0.251,
+      "ok": true,
+      "error": null,
+      "row_count": 50,
+      "result": "{\"columns\":[\"g\",\"p\",\"o\"],\"data\":[[\"dig\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/Gene\"],[\"dig\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"UNC119B\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/01bd6e875e46b42459c5\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/02ce49b842fc23bfbe41\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0377fcd02681f33dba43\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/047526e4725e5d6529d1\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/048aa15d8eeccf71f027\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/05a7e045d0c6e79b5b33\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/05f747abdb4af35d5790\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/076a2c1f04f5b0fa8d92\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0853ca0bd3e37fabcb4d\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/091822eb05e9962e3193\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/09ca9b1319a9e83e5acc\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0a06e3f4f48d4913cc77\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0a8e1ea3c4cebd363d30\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0d0a03d99024cbcaa115\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0d1a97a31ecbc422d8c6\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0dfdc245f0282208d6c6\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0e55a04adb2f4aba9412\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0ee76dffd481b8bf0d9d\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/0f59c1e7810e38bc46a2\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/109bd7a31de8907555ae\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/115471e5ba1647ce84af\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/11583542ff2265a7a93e\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/123c3f80ea886a78eaf7\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/131ded1a7aa414b5be0c\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/137d3c3fe9600e3bf2a5\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/139734101678fd58d846\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/13b072d648f79bdc8b4d\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/167ca71aafdaadb832db\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/16852a1edc086e3a9fbc\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1699c93ccc50f175e985\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/16b06b3b0a93fc76d570\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/17c365baa720d765b604\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/18701f4444d203a68eff\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/19612bbc7303d4a20d13\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/19d16ba163e250eb8653\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1a4dffb27132af32d78b\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1aa59997417705c3607c\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1ab6146af71fe6544868\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1b1cbfb876404b3a8a9f\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1b33b549c222bf6e982f\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1c20b8122c67e7a73f9d\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1d11f2c504fcbeda0d6b\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1dcdcc4a6b700e6c4225\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1e2cae74c5e01f8bd14d\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/1f8637f453dc6fa3daff\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/217f8890a930afdfde1b\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/21c8f2a18f6f31b04d93\"],[\"dig\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/geneInGeneSet\",\"https://purl.org/okn/frink/kg/digcfdekg/node/gene-set/23aef70806379a38874f\"]],\"count\":50}",
+      "result_chars": 7324,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?s ?p ?t WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { VALUES ?l { \\\"RHO\\\" \\\"RHO\\\"@en \\\"6010\\\" \\\"NCBIGene:6010\\\" } ?s ?p ?l . OPTIONAL { ?s a ?t } } } LIMIT 20\"}",
+      "duration_s": 0.555,
+      "ok": true,
+      "error": null,
+      "row_count": 3,
+      "result": "{\"columns\":[\"s\",\"p\",\"t\"],\"data\":[[\"http://identifiers.org/ncbigene/6010\",\"https://w3id.org/biolink/vocab/id\",\"https://w3id.org/biolink/vocab/Gene\"],[\"http://identifiers.org/ncbigene/6010\",\"http://www.w3.org/2000/01/rdf-schema#label\",\"https://w3id.org/biolink/vocab/Gene\"],[\"http://identifiers.org/ncbigene/6010\",\"http://www.w3.org/2004/02/skos/core#prefLabel\",\"https://w3id.org/biolink/vocab/Gene\"]],\"count\":3}",
+      "result_chars": 410,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dir ?p ?t (COUNT(*) AS ?n) (SAMPLE(?x) AS ?ex) WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { { <http://identifiers.org/ncbigene/6010> ?p ?x BIND(\\\"out\\\" AS ?dir) } UNION { ?x ?p <http://identifiers.org/ncbigene/6010> BIND(\\\"in\\\" AS ?dir) } OPTIONAL { ?x a ?t } } } GROUP BY ?dir ?p ?t\"}",
+      "duration_s": 4.956,
+      "ok": true,
+      "error": null,
+      "row_count": 7,
+      "result": "{\"columns\":[\"dir\",\"p\",\"t\",\"n\",\"ex\"],\"data\":[[\"in\",\"https://w3id.org/biolink/vocab/related_to\",\"https://w3id.org/biolink/vocab/Disease\",6,\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_d1ab5dcf8953cbbe\"],[\"out\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#type\",null,1,\"https://w3id.org/biolink/vocab/Gene\"],[\"out\",\"http://www.w3.org/2000/01/rdf-schema#label\",null,1,\"RHO\"],[\"out\",\"http://www.w3.org/2004/02/skos/core#prefLabel\",null,1,\"RHO\"],[\"out\",\"https://w3id.org/biolink/vocab/category\",null,1,\"biolink:Gene\"],[\"out\",\"https://w3id.org/biolink/vocab/id\",null,1,\"NCBIGene:6010\"],[\"out\",\"https://w3id.org/biolink/vocab/related_to\",\"https://w3id.org/biolink/vocab/Disease\",6,\"http://purl.obolibrary.org/obo/MONDO_0018877\"]],\"count\":7}",
+      "result_chars": 741,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?dir ?x WHERE { GRAPH <https://purl.org/okn/frink/kg/rdkg> { { <http://identifiers.org/ncbigene/6010> <https://w3id.org/biolink/vocab/related_to> ?x BIND(\\\"out\\\" AS ?dir) } UNION { ?x <https://w3id.org/biolink/vocab/related_to> <http://identifiers.org/ncbigene/6010> BIND(\\\"in\\\" AS ?dir) } } }\"}",
+      "duration_s": 0.143,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\"columns\":[\"dir\",\"x\"],\"data\":[[\"out\",\"http://purl.obolibrary.org/obo/MONDO_0007639\"],[\"out\",\"http://purl.obolibrary.org/obo/MONDO_0018877\"],[\"out\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_33543_12490\"],[\"out\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_8099_12497_12498\"],[\"out\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\"],[\"out\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_d1ab5dcf8953cbbe\"],[\"in\",\"http://purl.obolibrary.org/obo/MONDO_0007639\"],[\"in\",\"http://purl.obolibrary.org/obo/MONDO_0018877\"],[\"in\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_33543_12490\"],[\"in\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_8099_12497_12498\"],[\"in\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_c0f02cd08e75ece4\"],[\"in\",\"https://rdaccelerate.org/resource/MONDO_GROUPED_GROUP_d1ab5dcf8953cbbe\"]],\"count\":12}",
+      "result_chars": 871,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX dig: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?sym ?w ?src ?st (COUNT(DISTINCT ?d) AS ?nd) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?r rdf:object <http://www.orpha.net/ORDO/Orphanet_791> ; rdf:subject ?gene ; dig:weight ?w ; rdf:predicate dig:geneToTrait .\\n    OPTIONAL { ?r <http://purl.org/dc/terms/source> ?src } OPTIONAL { ?r dig:scoreType ?st }\\n    OPTIONAL { ?gene rdfs:label ?sym }\\n    BIND(IRI(REPLACE(STR(?gene), \\\"^http://www.ncbi.nlm.nih.gov/gene/\\\", \\\"http://identifiers.org/ncbigene/\\\")) AS ?rg)\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?rg <https://w3id.org/biolink/vocab/related_to> ?d . ?d a <https://w3id.org/biolink/vocab/Disease> .\\n  }\\n} GROUP BY ?gene ?sym ?w ?src ?st ORDER BY DESC(?w) ?sym ?gene LIMIT 25\"}",
+      "duration_s": 2.103,
+      "ok": true,
+      "error": null,
+      "row_count": 25,
+      "result": "{\"columns\":[\"gene\",\"sym\",\"w\",\"src\",\"st\",\"nd\"],\"data\":[[\"http://www.ncbi.nlm.nih.gov/gene/1258\",\"CNGB1\",13.1,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/6101\",\"RP1\",13.1,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/7287\",\"TULP1\",13.1,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",2],[\"http://www.ncbi.nlm.nih.gov/gene/6010\",\"RHO\",12.8,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",6],[\"http://www.ncbi.nlm.nih.gov/gene/5158\",\"PDE6B\",12.0,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",4],[\"http://www.ncbi.nlm.nih.gov/gene/94137\",\"RP1L1\",11.9,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/5145\",\"PDE6A\",11.6,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/24\",\"ABCA4\",11.5,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",18],[\"http://www.ncbi.nlm.nih.gov/gene/1406\",\"CRX\",11.5,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",9],[\"http://www.ncbi.nlm.nih.gov/gene/5961\",\"PRPH2\",11.4,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",14],[\"http://www.ncbi.nlm.nih.gov/gene/6094\",\"ROM1\",11.1,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/50939\",\"IMPG2\",10.9,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",3],[\"http://www.ncbi.nlm.nih.gov/gene/4901\",\"NRL\",10.8,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",4],[\"http://www.ncbi.nlm.nih.gov/gene/768206\",\"PRCD\",10.8,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/1259\",\"CNGA1\",10.6,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/6102\",\"RP2\",10.6,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",2],[\"http://www.ncbi.nlm.nih.gov/gene/9227\",\"LRAT\",10.5,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",15],[\"http://www.ncbi.nlm.nih.gov/gene/583\",\"BBS2\",10.4,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",6],[\"http://www.ncbi.nlm.nih.gov/gene/23418\",\"CRB1\",10.3,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",18],[\"http://www.ncbi.nlm.nih.gov/gene/55812\",\"SPATA7\",10.3,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",3],[\"http://www.ncbi.nlm.nih.gov/gene/54806\",\"AHI1\",10.2,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",11],[\"http://www.ncbi.nlm.nih.gov/gene/6121\",\"RPE65\",9.92,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",5],[\"http://www.ncbi.nlm.nih.gov/gene/2979\",\"GUCA1B\",9.9,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/4117\",\"MAK\",9.75,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1],[\"http://www.ncbi.nlm.nih.gov/gene/388939\",\"PCARE\",9.73,\"PIGEAN\",\"https://purl.org/okn/frink/kg/digcfdekg/schema/PIGEANCombinedScore\",1]],\"count\":25,\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 3467,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX dig: <https://purl.org/okn/frink/kg/digcfdekg/schema/>\\nSELECT ?gene ?sym ?w (COUNT(DISTINCT ?d) AS ?nd) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/digcfdekg> {\\n    ?r rdf:object <http://www.orpha.net/ORDO/Orphanet_791> ; rdf:subject ?gene ; dig:weight ?w .\\n    OPTIONAL { ?gene rdfs:label ?sym }\\n    BIND(IRI(REPLACE(STR(?gene), \\\"^http://www.ncbi.nlm.nih.gov/gene/\\\", \\\"http://identifiers.org/ncbigene/\\\")) AS ?rg)\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?rg ?p ?d . FILTER(isIRI(?d) && ?p != rdf:type) }\\n} GROUP BY ?gene ?sym ?w ORDER BY DESC(?w) ?sym ?gene LIMIT 12\"}",
+      "duration_s": 20.949,
+      "ok": true,
+      "error": null,
+      "row_count": 12,
+      "result": "{\"columns\":[\"gene\",\"sym\",\"w\",\"nd\"],\"data\":[[\"http://www.ncbi.nlm.nih.gov/gene/1258\",\"CNGB1\",13.1,1],[\"http://www.ncbi.nlm.nih.gov/gene/6101\",\"RP1\",13.1,1],[\"http://www.ncbi.nlm.nih.gov/gene/7287\",\"TULP1\",13.1,2],[\"http://www.ncbi.nlm.nih.gov/gene/6010\",\"RHO\",12.8,6],[\"http://www.ncbi.nlm.nih.gov/gene/5158\",\"PDE6B\",12.0,4],[\"http://www.ncbi.nlm.nih.gov/gene/94137\",\"RP1L1\",11.9,1],[\"http://www.ncbi.nlm.nih.gov/gene/5145\",\"PDE6A\",11.6,1],[\"http://www.ncbi.nlm.nih.gov/gene/24\",\"ABCA4\",11.5,18],[\"http://www.ncbi.nlm.nih.gov/gene/1406\",\"CRX\",11.5,9],[\"http://www.ncbi.nlm.nih.gov/gene/5961\",\"PRPH2\",11.4,14],[\"http://www.ncbi.nlm.nih.gov/gene/6094\",\"ROM1\",11.1,1],[\"http://www.ncbi.nlm.nih.gov/gene/50939\",\"IMPG2\",10.9,3]],\"count\":12,\"prefixes_added\":[\"rdf\",\"rdfs\"]}",
+      "result_chars": 766,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "547 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "sparql_query": 10,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 11,
+    "queries_run": 10,
+    "queries_ok": 10,
+    "queries_errored": 0,
+    "queries_introspective": 3,
+    "withheld_attempts": {},
+    "leaks_blocked": {
+      "sparql_query": 1
+    },
+    "upstream_soft_errors": {},
+    "server_time_s": 90.311,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

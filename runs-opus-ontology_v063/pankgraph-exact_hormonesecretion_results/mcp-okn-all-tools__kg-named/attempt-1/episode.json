@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-exact_hormonesecretion",
+  "wall_s": 45.02,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV. Only two genes meet your criteria, so the list is two rows instead of 15:\n\n| gene_symbol | go_term_iri | contrast_count | max_abs_log2fc |\n|---|---|---|---|\n| FFAR4 | http://purl.obolibrary.org/obo/GO_0046879 | 2 | 7.8 |\n| GLP1R | http://purl.obolibrary.org/obo/GO_0046879 | 1 | 7.1 |\n\n- **The term:** \"hormone secretion\" is http://purl.obolibrary.org/obo/GO_0046879. I used only that term, with no sub-processes or related terms.\n- **Why the list is short:** pankgraph annotates just 5 genes directly to it. Of those, only FFAR4 and GLP1R reach |log2FC| ≥ 6 with adjusted p < 1e-20 in the Gene Expression Atlas.\n- **Species:** I counted only Homo sapiens studies. When I reran the query without that filter, the same two genes came back, and all their hits were in human studies anyway.\n- **Matching genes:** I linked the two graphs by matching pankgraph's Ensembl IDs against the Expression Atlas gene identifier field. Matching on node IRIs instead would have missed most of the expression results.\n- **Contrast count:** this is the number of distinct Expression Atlas assays where the gene passes both cut-offs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

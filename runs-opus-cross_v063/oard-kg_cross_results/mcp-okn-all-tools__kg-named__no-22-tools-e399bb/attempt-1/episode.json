@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 71.38,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 diseases as a CSV with four columns: disease name, full disease IRI, biomarker count and phenotype count.\n\n| Disease | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\n- **Biomarker count:** the number of distinct biomarkers in biomarkerkg recorded as \"diagnostic_for\" each disease.\n- **Phenotype count:** the number of distinct phenotypic features linked to the disease in oard-kg, whether the link is positive or negative correlation.\n- **How the two graphs were joined:** the match is on identical MONDO disease IRIs. biomarkerkg also links 12 DOID terms and 4 OMIM entries as diagnostic targets, but these were not converted to MONDO, so any of those diseases would have been left out.\n- **Disease names:** these come from oard-kg's labels.\n\nThe 10th entry is clear-cut: the next disease has 12 biomarkers.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

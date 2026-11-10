@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 30.65,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV of GCK's top 10 biological processes. \"Carbohydrate metabolic process\" ranks first with 173 proteins, and \"carbohydrate phosphorylation\" is tenth with 25. No two of these processes have the same count, so the alphabetical tie-break never came into play.\n\n- **Processes for GCK:** pankgraph has one GCK gene, linked to 37 Gene Ontology terms. I kept the 22 that prokn classes as biological processes and dropped the molecular-function and cellular-component terms.\n- **Protein counts:** these come from prokn. I counted only its \"actively involved in\" relation, which is how it stores the Gene Ontology \"involved in\" relation. Weaker links such as \"acts upstream of or within\" are not counted.\n- **NOT annotations:** prokn also stores \"NOT involved in\" annotations as ordinary positive links. I removed any protein with such an annotation for that process. As a check, glucose homeostasis comes out at 91 proteins, which matches the source's own verified figure for that process with these exclusions applied.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

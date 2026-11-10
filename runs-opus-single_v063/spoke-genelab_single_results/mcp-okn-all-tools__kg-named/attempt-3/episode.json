@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_single",
+  "wall_s": 149.34,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n- **Assay used:** OSD-244 has four assays with spaceflight as the first group and ground control as the second. Only `OSD-244-57da8b7ca3c3b4af08d72a00029a2c70` gives both groups the same other factors: \"~30 day\", \"Upon euthanasia\" and \"On Earth\". In the other three, the spaceflight group has \"On ISS\" while ground control has \"On Earth\", and two of them also mix ~30-day and ~60-day groups.\n- **Result:** I kept genes with an adjusted p-value of 0.05 or less and sorted by log2 fold change, highest first. The top 10 are Trav7d-2 (20.53), Sftpc, Cldn18, Sftpb, Cxcl15, Slc34a2, Prss27, Dbh, Ly6g6c and Lamp3 (4.29). All are higher in spaceflight than in ground control. No ties came up, so the tie-break rules weren't needed.\n- **One thing to know:** I chose the assay by reading the factor lists, then ran the final query on that assay ID alone. That query rechecks that spaceflight is the first group, but not that the other factors match. A version that included the factor check timed out after 60 seconds.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

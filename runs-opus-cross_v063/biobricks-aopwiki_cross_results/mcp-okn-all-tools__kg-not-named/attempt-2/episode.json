@@ -1,0 +1,11 @@
+{
+  "id": "biobricks-aopwiki_cross",
+  "wall_s": 47.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 table as a CSV. VIM leads with 37 assays and SLC22A3 is tenth with 26.\n\n```\ngene_symbol,gene_iri,assay_count\nVIM,http://www.ncbi.nlm.nih.gov/gene/7431,37\nZEB1,http://www.ncbi.nlm.nih.gov/gene/6935,35\nSNAI1,http://www.ncbi.nlm.nih.gov/gene/6615,34\nTWIST1,http://www.ncbi.nlm.nih.gov/gene/7291,34\nCYP1B1,http://www.ncbi.nlm.nih.gov/gene/1545,33\nFGFR1,http://www.ncbi.nlm.nih.gov/gene/2260,33\nS100A4,http://www.ncbi.nlm.nih.gov/gene/6275,31\nMET,http://www.ncbi.nlm.nih.gov/gene/4233,28\nRHOB,http://www.ncbi.nlm.nih.gov/gene/388,28\nSLC22A3,http://www.ncbi.nlm.nih.gov/gene/6581,26\n```\n\n- **Which genes counted:** I matched the key event's genes (AOP-Wiki event 1457) to NASA's spaceflight gene-expression graph (`spoke-genelab`) by NCBI gene number. I counted only results reported for the human gene itself, not for mouse or other orthologs. 24 of the key event's genes had at least one qualifying assay.\n- **Assay filter:** I used exactly the rule you gave: first group spaceflight, second group ground control, adjusted p-value at or below 0.05. The graph's own notes also recommend dropping assays whose two groups differ in something else, such as genotype, sex or tissue. I didn't apply that extra rule, so some of these counts may include such assays.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

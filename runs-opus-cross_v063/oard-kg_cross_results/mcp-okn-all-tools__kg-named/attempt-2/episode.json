@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 27.1,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases. Von Hippel-Lindau disease is far ahead with 288 distinct diagnostic biomarkers. The next highest is rhizomelic chondrodysplasia punctata with 33.\n\n- **How the graphs were joined:** I matched diseases on their MONDO IRI, using the join recipe the server had already checked for these two graphs. That recipe finds 290 diseases shared between the two graphs.\n- **Biomarker count:** the number of distinct biomarkers in biomarkerkg linked to the disease by the \"diagnostic for\" relation.\n- **Phenotype count:** the number of distinct phenotypic features linked to the disease through oard-kg's disease-to-phenotypic-feature associations. Disease names come from oard-kg's labels.\n- **Ties:** none affect the cutoff. Prostate cancer and plasma cell myeloma both have 29 biomarkers and are ordered by phenotype count. The 10th disease has 13 biomarkers and the 11th has 12, so no tie decides which diseases make the list.\n- **Low phenotype counts:** several diseases have very few associated phenotypic features. Rhizomelic chondrodysplasia punctata and chronic primary adrenal insufficiency have only 1 each, so they rank high on biomarkers but have little EHR phenotype data.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

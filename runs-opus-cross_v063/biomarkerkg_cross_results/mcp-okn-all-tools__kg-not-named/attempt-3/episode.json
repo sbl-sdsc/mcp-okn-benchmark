@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 45.53,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. IL6 leads with 52 distinct adverse outcome pathways, followed by BCL2 (46), TP53 (45) and CXCL8 (21). The list ends with SREBF1 at 2.\n\n**Tie at the cutoff:** SREBF1, STAT3 and THBD each appear in 2 pathways. SREBF1 made the list only because it comes first alphabetically, so STAT3 and THBD are left out.\n\nHow I matched the two sources:\n- **Biomarker side:** a protein counted if the biomarker graph records it as diagnostic for a disease, measured either above or below the normal level. Risk, prognostic and monitoring biomarkers were excluded.\n- **Pathway side:** the protein's accession had to match the target of a key event in the adverse outcome pathway graph. I counted a pathway whether the protein's event was listed as an ordinary key event, the starting (molecular initiating) event or the adverse outcome. Counting ordinary key events only gives the same top 12.\n- **Gene symbols** come from the pathway graph.\n\nAccessions are plain UniProt codes such as P05231, not full IRIs.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

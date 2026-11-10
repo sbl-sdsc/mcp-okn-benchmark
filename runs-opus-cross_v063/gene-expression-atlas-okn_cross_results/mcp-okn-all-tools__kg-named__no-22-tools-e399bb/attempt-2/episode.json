@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 44.55,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with 10 rows, one per gene. INHBA ranks first (log2 fold change 4.9, upregulated in type 1 diabetes in beta cells). ZC3H12C is tenth (3.1, also upregulated). Three of the ten are downregulated in beta cells: PNN, RNF6 and MAML2.\n\n- **Study results:** E-MTAB-5477 has one comparison, P-bodies against the pre-sorted fraction in HEK293 cells. I kept only results with an adjusted p-value at or below 0.05. The gene IRIs are the NCBI Gene IRIs the study's results point at.\n- **Beta-cell direction:** this comes from pankgraph's \"Upregulated in T1D\" / \"Downregulated in T1D\" records for pancreatic beta cells (CL_0000169). I left out the records for other pancreatic cell types.\n- **Matching genes:** I matched the two sources on Ensembl gene ID. A gene would be dropped if the study's record has no Ensembl ID.\n- **Ties:** several genes share a fold change (3.4, 3.3, 3.2, 3.1). Within each tie they are ordered alphabetically by symbol.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

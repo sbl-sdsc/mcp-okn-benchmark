@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 49.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. GCK's functional annotations came from PanKgraph, and the protein counts came from ProKN, linked on the shared GO term IRI.\n\n| Process | Process IRI | Proteins |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **\"Involved in\":** I counted only ProKN's `biolink:actively_involved_in` relation, which ProKN labels as the GO \"involved in\" annotation. \"Acts upstream of or within\" and other weaker links were left out.\n- **NOT annotations:** ProKN also stores its \"NOT involved\" annotations as ordinary positive links. I dropped any protein with such a NOT record for that process. As a check, glucose homeostasis comes out at 91, not 92, which matches the reference count that excludes SLC30A8.\n- **Biological processes only:** GCK has 37 GO annotations in PanKgraph. I kept the 22 that ProKN files under \"Biological Process\" and that have at least one involved protein, then took the top 10. There were no ties in this top 10, so the alphabetical tie-break didn't come into play.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

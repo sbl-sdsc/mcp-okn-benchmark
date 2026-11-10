@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 64.84,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 proteins that show up in the most distinct adverse outcome pathways. IL6 leads with 52, then BCL2 (46) and TP53 (45). Gene symbols come from AOP-Wiki's HGNC (gene naming) records, because biomarkerkg only stores full protein names. Accessions are plain UniProt IDs, not full IRIs.\n\n- **Diagnostic only:** a protein counts only if biomarkerkg types its biomarker as diagnostic and links it to a disease with \"diagnostic for\". Risk, prognostic and monitoring biomarkers are left out.\n- **How a protein qualifies:** a biomarker counts whether it is read from an above-normal or a below-normal level of the protein.\n- **Joining the graphs:** UniProt accessions are matched across the two graphs. In AOP-Wiki, a protein counts as a target only when it is attached to a key event directly. Genes that appear only on links between key events (APOA1, for example) are not counted.\n- **Pathway counting:** counting pathways from their key-event lists alone gave the same numbers as also including the starting and outcome events.\n- **Tie at 10th place:** SREBF1, STAT3 and THBD all have 2 pathways. Sorting alphabetically puts SREBF1 in 10th place, so STAT3 and THBD are cut.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

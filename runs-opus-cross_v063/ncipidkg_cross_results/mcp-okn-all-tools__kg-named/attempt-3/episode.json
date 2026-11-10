@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 31.13,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 proteins. TP53 is far ahead with 1,363 variants; the next is INSR with 82.\n\n| symbol | variants |\n|---|---|\n| TP53 | 1363 |\n| INSR | 82 |\n| PIK3CA | 51 |\n| IL2RG | 36 |\n| TERT | 36 |\n| CD40LG | 35 |\n| MTOR | 31 |\n| WAS | 31 |\n| INS | 27 |\n| ATR | 21 |\n\n- **Which relationships count:** I kept statements in the signaling graph (ncipidkg) whose process is protein ubiquitination and where both sides are proteins. A protein qualifies if it appears on either side.\n- **Which variants count:** only variants that the other graph (prokn) records against the exact accession the protein carries in the signaling graph. I didn't follow any accession aliases. Under this rule, 73 proteins have at least one variant. The graph's own notes give the same figure.\n- **Tie for 10th place:** TGFBR1 also has 21 variants. It drops out because ATR comes first alphabetically.\n\nMy first query had a bug that let unrelated proteins in and returned 420 rows. I rewrote it, and the corrected query gave the 73 proteins above.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

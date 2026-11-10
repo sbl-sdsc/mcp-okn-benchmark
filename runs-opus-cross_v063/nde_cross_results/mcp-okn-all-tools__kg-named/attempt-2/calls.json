@@ -1,0 +1,124 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"nde\", \"kg_b\": \"spoke-okn\"}",
+      "duration_s": 0.012,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"status\":\"verified\",\"verified_on\":\"2026-11-09\",\"joins\":[{\"id\":\"A9-doid-spokeokn-nde\",\"left_kg\":\"spoke-okn\",\"left_predicate\":\"node-iri\",\"left_role\":\"subject\",\"right_kg\":\"nde\",\"right_predicate\":\"schema:healthCondition (any object position)\",\"right_role\":\"object\",\"shared_key\":\"DOID\",\"key_namespace\":\"http://purl.obolibrary.org/obo/DOID_\",\"bridge_kg\":null,\"verified_count\":20,\"verified_count_note\":\"DISTINCT DOID diseases shared (of spoke-okn's 180). nde also joins oard-kg on MONDO (A4); the DOID slice is the spoke-okn-reachable subset.\",\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?doid) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?doid a <https://w3id.org/biolink/vocab/Disease> . FILTER(STRSTARTS(STR(?doid),'http://purl.obolibrary.org/obo/DOID_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?x <http://schema.org/healthCondition> ?doid . }\\n}\",\"skeleton_verified\":true,\"domain\":\"Disease & phenotype\"}]}",
+      "result_chars": 934,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"match\": \"treat\", \"shortname\": \"spoke-okn\"}",
+      "duration_s": 0.041,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"spoke-okn\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"biolink:ChemicalEntity\",\"A chemical substance or compound\",798],[\"biolink:Disease\",\"A disorder or illness that affects health\",180]],\"count\":2},\"predicates\":{\"columns\":[\"uri\",\"label\",\"description\",\"source_class\",\"target_class\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"kg:TREATS_CtD\",\"Treats (Compound treats Disease)\",\"Shows that a drug or compound is used to treat a particular disease\",\"biolink:ChemicalEntity\",\"biolink:Disease\",\"direct;reified\",163,\"\"]],\"count\":1},\"edge_properties\":{\"TREATS_CtD\":{\"uri\":\"kg:TREATS_CtD\",\"properties\":[\"http://purl.org/dc/terms/source\",\"kg:act_sources\",\"kg:phase\"],\"query_template\":\"SELECT ?chemicalentity ?disease ?source ?act_sources ?phase\\nWHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?stmt rdf:subject ?chemicalentity ;\\n          rdf:predicate kg:TREATS_CtD ;\\n          rdf:object ?disease .\\n    # Edge properties are sparse: keep OPTIONAL except on ones you filter by.\\n    OPTIONAL { ?stmt dcterms:source ?source }\\n    OPTIONAL { ?stmt kg:act_sources ?act_sources }\\n    OPTIONAL { ?stmt kg:phase ?phase }\\n  }\\n}\",\"pattern\":\"direct;reified\"}},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0},\"pattern_guidance\":{\"direct;reified\":{\"guidance\":\"Stored twice, one-to-one: as a direct triple `?s <p> ?o` AND as an rdf:Statement (rdf:subject / rdf:predicate / rdf:object). Use the direct triple to traverse or test the link; use the relationship's edge_properties query_template only to read or filter its edge properties, which exist only on the statement.\",\"count\":17}},\"edge_property_defs\":{\"http://purl.org/dc/terms/source\":{\"label\":\"Source\",\"description\":\"Where the information originally came from\"},\"kg:act_sources\":{\"label\":\"Activity Sources\",\"description\":\"Where information about biological activity came from\"},\"kg:phase\":{\"label\":\"Phase\",\"description\":\"The stage of clinical testing for a drug\"}}},\"usage_notes\":{\"title\":\"Location-kind notes\",\"guidance\":\"LOCATION KIND IS ON A MALFORMED PREDICATE (verified live 2026-10-16). Every\\nspoke-okn location (113,882 nodes under .../spoke-okn/location/) is typed\\nrdf:type <https://schema.org/AdministrativeArea>; WHAT KIND of place it is sits\\nonly on the bare RDF namespace used as a predicate,\\n<http://www.w3.org/1999/02/22-rdf-syntax-ns#> (no local name - a mangled\\nrdf:type). Its values:\\n  https://schema.org/City                         58,441\\n  http://www.wikidata.org/entity/Q37447            42,724  (postal code / ZIP)\\n  .../spoke-okn/node/SubDivision                    5,402\\n  http://www.wikidata.org/entity/Q5284423           3,816  (division)\\n  http://www.wikidata.org/entity/Q28575             3,196  (county)\\n  https://schema.org/Country                          251\\n  https://schema.org/State                             52\\nSo \\\"which counties / states / cities\\\" filters on that predicate; rdf:type alone\\ncannot tell a county from a ZIP code. Locations also carry rdfs:label and\\nspoke-okn schema properties state_fips, state_name, county_fips, city_fips.\\n\\nTHE schema.org KINDS ARE https. City, State and Country are stored as\\nhttps://schema.org/..., and this server rewrites a bracketed\\n<https://schema.org/...> IRI to http before sending it, so\\n`?loc <http://www.w3.org/1999/02/22-rdf-syntax-ns#> <https://schema.org/State>`\\nsilently returns 0 rows. Build the IRI instead -\\nBIND(IRI(CONCAT(\\\"https://schema.org/\\\", \\\"State\\\")) AS ?kind) - or compare\\nSTR(?kind). The same applies to schema:AdministrativeArea in rdf:type. The\\nWikidata kinds (http://www.wikidata.org/entity/...) are unaffected.\",\"query_snippet\":\"# spoke-okn counties in a state. The kind is on the bare rdf: namespace\\n# predicate, not rdf:type; Wikidata Q28575 = county. For City / State /\\n# Country use BIND(IRI(CONCAT(\\\"https://schema.org/\\\", \\\"State\\\")) AS ?kind) and\\n# ?loc <http://www.w3.org/1999/02/22-rdf-syntax-ns#> ?kind (https, see notes).\\nSELECT ?county ?name ?state_fips ?county_fips WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?county <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\\n              <http://www.wikidata.org/entity/Q28575> ;\\n            <https://purl.org/okn/frink/kg/spoke-okn/schema/state_name> \\\"California\\\" ;\\n            <http://www.w3.org/2000/01/rdf-schema#label> ?name ;\\n            <https://purl.org/okn/frink/kg/spoke-okn/schema/state_fips> ?state_fips ;\\n            <https://purl.org/okn/frink/kg/spoke-okn/schema/county_fips> ?county_fips .\\n  }\\n}\\nORDER BY ?county_fips\"},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('spoke-okn', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('spoke-okn') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"schema_view\":{\"match\":\"treat\",\"found\":{\"classes\":2,\"predicates\":1,\"node_properties\":0,\"edge_properties\":1},\"of\":{\"classes\":8,\"predicates\":85,\"node_properties\":0,\"edge_properties\":17}},\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX kg: <https://purl.org/okn/frink/kg/spoke-okn/schema/>\"}",
+      "result_chars": 5305,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"match\": \"healthCondition|Dataset\", \"shortname\": \"nde\"}",
+      "duration_s": 0.025,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"nde\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"schema:DataCatalog\",\"A collection of datasets.\",8],[\"schema:Dataset\",\"A body of structured information describing some topic(s) of interest.\",256367],[\"schema:DefinedTerm\",\"A word, name, acronym, phrase, etc. with a formal definition.\",8554],[\"schema:MonetaryGrant\",\"A monetary grant.\",55862],[\"schema:Person\",\"A person (alive, dead, undead, or fictional).\",270285]],\"count\":5},\"predicates\":{\"columns\":[\"uri\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"schema:archivedAt\",\"Indicates a page or other link involved in archival of a CreativeWork.\",\"schema:DataCatalog\",\"xsd:string\",false,\"direct\",257145,\"\"],[\"schema:url\",\"URL of the item.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",312327,\"MonetaryGrant → string (55,860); DataCatalog → string (99); Person → string (1)\"],[\"schema:versionDate\",\"The release date of a product or product model.\",\"schema:DataCatalog\",\"xsd:dateTime\",false,\"direct\",80,\"DataCatalog → date (9)\"],[\"schema:abstract\",\"An abstract is a short description that summarizes a CreativeWork.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",1320,\"\"],[\"schema:author\",\"The author of this content or rating. Please note that author is special in that HTML 5 provides a special mechanism for indicating authorship via the rel tag.\",\"schema:Dataset\",\"schema:Person\",false,\"direct\",1031644,\"Dataset → string (15,352)\"],[\"schema:date\",\"The date on which the CreativeWork was created or the item became available for distribution.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",256314,\"\"],[\"schema:dateCreated\",\"The date on which the CreativeWork was created or the item became available for distribution.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",8451,\"\"],[\"schema:dateModified\",\"The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",255715,\"Dataset → dateTime (1,320)\"],[\"schema:datePublished\",\"Date of first publication or broadcast.\",\"schema:Dataset\",\"xsd:date\",false,\"direct\",254994,\"\"],[\"schema:description\",\"A description of the item.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",254630,\"\"],[\"schema:funding\",\"A Grant that directly or indirectly provide funding or sponsorship for this item.\",\"schema:Dataset\",\"schema:MonetaryGrant\",false,\"direct\",844672,\"\"],[\"schema:healthCondition\",\"Specifying the health condition(s) of a patient, medical study, or other target audience.\",\"schema:Dataset\",\"schema:DefinedTerm\",false,\"direct\",250611,\"\"],[\"schema:identifier\",\"The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",314939,\"MonetaryGrant → string (55,862); Organization → string (38); Person → string (4)\"],[\"schema:includedInDataCatalog\",\"A data catalog which contains this dataset.\",\"schema:Dataset\",\"schema:DataCatalog\",false,\"direct\",257145,\"\"],[\"schema:infectiousAgent\",\"The actual infectious agent, such as a specific bacterium.\",\"schema:Dataset\",\"schema:DefinedTerm\",false,\"direct\",34080,\"\"],[\"schema:sameAs\",\"URL of a reference Web page that unambiguously indicates the item's identity.\",\"schema:Dataset\",\"xsd:string\",false,\"direct\",19502,\"Dataset → ? (9,741)\"],[\"schema:species\",\"The species of the organism.\",\"schema:Dataset\",\"schema:DefinedTerm\",false,\"direct\",264209,\"\"],[\"http://www.w3.org/2002/07/owl#sameAs\",\"The property that determines that two given individuals are equal.\",\"schema:Dataset\",\"\",false,\"direct\",9741,\"\"]],\"count\":18},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('nde', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('nde') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"schema_view\":{\"match\":\"healthCondition|Dataset\",\"found\":{\"classes\":5,\"predicates\":18,\"node_properties\":0,\"edge_properties\":0},\"of\":{\"classes\":7,\"predicates\":29,\"node_properties\":0,\"edge_properties\":0}},\"sparql_prefixes\":\"PREFIX schema: <http://schema.org/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\"}",
+      "result_chars": 4435,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?d (COUNT(DISTINCT ?c) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> { ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?d . }\\n} GROUP BY ?d ORDER BY DESC(?n) LIMIT 5\"}",
+      "duration_s": 0.33,
+      "ok": true,
+      "error": null,
+      "row_count": 5,
+      "result": "{\"columns\":[\"d\",\"n\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_1612\",8],[\"http://purl.obolibrary.org/obo/DOID_3459\",8],[\"http://purl.obolibrary.org/obo/DOID_9256\",7],[\"http://purl.obolibrary.org/obo/DOID_0080199\",7],[\"http://purl.obolibrary.org/obo/DOID_1793\",6]],\"count\":5}",
+      "result_chars": 278,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"SELECT ?disease (SAMPLE(?lbl) AS ?name) (COUNT(DISTINCT ?ds) AS ?datasets) (COUNT(DISTINCT ?c) AS ?compounds) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?disease .\\n    OPTIONAL { ?disease rdfs:label ?lbl }\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?disease . ?ds a <http://schema.org/Dataset> . }\\n} GROUP BY ?disease ORDER BY DESC(?datasets) DESC(?compounds) ?name\"}",
+      "duration_s": 0.433,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"disease\",\"name\",\"datasets\",\"compounds\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_4159\",\"skin cancer\",129,2],[\"http://purl.obolibrary.org/obo/DOID_1612\",\"breast cancer\",79,8],[\"http://purl.obolibrary.org/obo/DOID_6543\",\"acne\",7,4],[\"http://purl.obolibrary.org/obo/DOID_1319\",\"brain cancer\",6,2],[\"http://purl.obolibrary.org/obo/DOID_3312\",\"bipolar disorder\",2,4],[\"http://purl.obolibrary.org/obo/DOID_4362\",\"cervical cancer\",1,2],[\"http://purl.obolibrary.org/obo/DOID_5419\",\"schizophrenia\",1,2],[\"http://purl.obolibrary.org/obo/DOID_11054\",\"urinary bladder cancer\",1,2]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 624,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"SELECT ?disease (COUNT(DISTINCT ?ds) AS ?datasets) (COUNT(DISTINCT ?lbl) AS ?nl) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/spoke-okn> {\\n    ?c <https://purl.org/okn/frink/kg/spoke-okn/schema/TREATS_CtD> ?disease .\\n    OPTIONAL { ?disease rdfs:label ?lbl }\\n  }\\n  GRAPH <https://purl.org/okn/frink/kg/nde> { ?ds <http://schema.org/healthCondition> ?disease . }\\n} GROUP BY ?disease\"}",
+      "duration_s": 0.609,
+      "ok": true,
+      "error": null,
+      "row_count": 8,
+      "result": "{\"columns\":[\"disease\",\"datasets\",\"nl\"],\"data\":[[\"http://purl.obolibrary.org/obo/DOID_11054\",1,1],[\"http://purl.obolibrary.org/obo/DOID_1319\",6,1],[\"http://purl.obolibrary.org/obo/DOID_1612\",79,1],[\"http://purl.obolibrary.org/obo/DOID_3312\",2,1],[\"http://purl.obolibrary.org/obo/DOID_4159\",129,1],[\"http://purl.obolibrary.org/obo/DOID_4362\",1,1],[\"http://purl.obolibrary.org/obo/DOID_5419\",1,1],[\"http://purl.obolibrary.org/obo/DOID_6543\",7,1]],\"count\":8,\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 480,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "532 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "get_schema": 2,
+      "sparql_query": 3,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "get_schema",
+      "get_schema",
+      "sparql_query",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 3,
+    "queries_ok": 3,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 1.451,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

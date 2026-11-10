@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_musculoskeletal",
+  "wall_s": 24.69,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 musculoskeletal disorders that have both recorded phenotypic features and at least one curated biomarker. Mucopolysaccharidosis type 1 leads with 124 features, followed by mucopolysaccharidosis type 2 (116) and glycogen storage disease II (98).\n\nHow the list was built:\n- **Musculoskeletal disorders:** every MONDO disease that the rare-disease graph (rdkg) files under \"musculoskeletal system disorder\" (MONDO_0002081). That graph's hierarchy already reaches every level, so no extra expansion was needed. I left out the grouped disease categories it also stores, so only individual diseases are counted.\n- **Phenotypic features:** distinct Human Phenotype Ontology (HPO) terms linked to the disease, counted in one direction only. The graph stores each link twice, so counting both directions would double them.\n- **Curated biomarker:** a biomarker in biomarkerkg that is diagnostic for, prognostic for, monitors, or indicates risk of developing the disease.\n- **Ties:** two pairs tie: congenital myopathy 7A and very long chain acyl-CoA dehydrogenase deficiency (67 each), and polymyositis and AL amyloidosis (61 each). Each pair is ordered by IRI.\n\nA few entries, such as AL amyloidosis and acquired polycythemia vera, are not what most people would call musculoskeletal. They are included because the source graph classifies them under that category.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

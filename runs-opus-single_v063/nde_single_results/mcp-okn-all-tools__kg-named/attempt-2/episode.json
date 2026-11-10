@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 31.29,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 20 conditions as a CSV with columns condition_name, condition_iri and dataset_count. Cardiac arrest is first with 1,409 datasets, and situs inversus is 20th with 101. There are no ties at the cutoff: the next condition has 100.\n\n- **Hierarchy used:** \"Cardiovascular disease\" is MONDO_0004995 (\"cardiovascular disorder\"). I counted it plus every MONDO term below it at any depth in ubergraph, matched to the studied-condition tag in nde.\n- **NCIT terms left out:** Some nde datasets are tagged with NCIT terms under the NCIT \"Cardiovascular Disorder\" class instead. They don't change the top 20 because the highest, Ischemic Stroke, has only 94 datasets. I didn't check the DOID and HP tags in nde.\n- **Names:** Condition names are the ubergraph labels, so a few differ from everyday wording, such as \"stroke disorder\" and \"hypertensive disorder\".\n- **Unexpected entries:** Kaposi's sarcoma and situs inversus appear because MONDO files them under cardiovascular disorder.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

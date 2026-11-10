@@ -1,0 +1,126 @@
+{
+  "calls": [
+    {
+      "name": "get_join_strategy",
+      "args": "{\"kg_a\": \"oard-kg\", \"kg_b\": \"rdkg\"}",
+      "duration_s": 0.012,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"status\":\"verified\",\"verified_on\":\"2026-11-09\",\"joins\":[{\"id\":\"A2-mondo\",\"left_kg\":\"rdkg\",\"left_predicate\":\"node-iri\",\"left_role\":\"subject\",\"right_kg\":\"oard-kg\",\"right_predicate\":\"https://w3id.org/biolink/vocab/object\",\"right_role\":\"object\",\"shared_key\":\"MONDO\",\"key_namespace\":\"http://purl.obolibrary.org/obo/MONDO_\",\"bridge_kg\":null,\"verified_count\":2014,\"skeleton_query\":\"SELECT (COUNT(DISTINCT ?mondo) AS ?n) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?mondo ?p ?o . FILTER(STRSTARTS(STR(?mondo),'http://purl.obolibrary.org/obo/MONDO_')) }\\n  GRAPH <https://purl.org/okn/frink/kg/oard-kg> { { ?x <https://w3id.org/biolink/vocab/object> ?mondo } UNION { ?xs <https://w3id.org/biolink/vocab/subject> ?mondo } }\\n}\",\"skeleton_verified\":true,\"methodology_note\":\"oard-kg disease/phenotype IRIs appear as the object of BOTH biolink:subject and biolink:object (a reified association can carry the entity on either side); the skeleton UNIONs both positions so the join is entity-complete. Joining on one position only undercounts (was 1444, now 2014).\",\"domain\":\"Disease & phenotype\"}]}",
+      "result_chars": 1096,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"oard-kg\"}",
+      "duration_s": 0.033,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"oard-kg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"biolink:ConceptCountAnalysisResult\",\"A result of a concept count analysis.\",2599159],[\"biolink:Dataset\",\"A collection of data items or records that can be used as evidence or supporting data in a study.\",3],[\"biolink:Disease\",\"A pathological condition or disorder that affects an organism and is associated with signs symptoms or abnormal biological processes.\",2297],[\"biolink:DiseaseToPhenotypicFeatureAssociation\",\"An association between a disease and a phenotypic feature that may be observed in or characteristic of the disease.\",406403],[\"biolink:EntityToDiseaseAssociation\",\"An association between an entity and a disease.\",27424],[\"biolink:LogOddsAnalysisResult\",\"A result of a log odds ratio analysis.\",2599159],[\"biolink:PhenotypicFeature\",\"A biological feature or observable characteristic of an organism that can be measured or described as part of a phenotype.\",6496],[\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"An association between two phenotypic features.\",1886452],[\"biolink:Study\",\"A planned investigation or analysis that produces study results and may use datasets or other evidence.\",2599159]],\"count\":9},\"predicates\":{\"columns\":[\"uri\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"biolink:category\",\"A Biolink category or class assigned to an entity, association, or result node.\",\"biolink:ConceptCountAnalysisResult\",\"\",false,\"direct\",10126552,\"LogOddsAnalysisResult → ? (2,599,159); Study → ? (2,599,159); PhenotypicFeatureToPhenotypicFeatureAssociation → ? (1,886,452); +5 more\"],[\"biolink:concept_count_object\",\"The number of instances in a dataset or cohort whose records contain the concept in the object slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_count_subject\",\"The number of instances in a dataset or cohort whose records contain the concept in the subject slot of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:concept_pair_count\",\"The number of instances in a dataset or cohort whose records contain both the subject and object concept of an association.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:dataset_count\",\"The total number of instances in a dataset or cohort.\",\"biolink:ConceptCountAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:supporting_data_set\",\"Connects a study result or analysis result to the dataset that supports it.\",\"biolink:ConceptCountAnalysisResult\",\"biolink:Dataset\",false,\"direct\",2599159,\"\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"A human-readable version of a resource name.\",\"biolink:PhenotypicFeature\",\"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString\",false,\"direct\",8796,\"Disease → langString (2,297); Dataset → langString (3)\"],[\"http://www.geneontology.org/formats/oboInOwl#inSubset\",\"An annotation property indicating that an ontology term belongs to a named subset (slim) of an ontology.\",\"biolink:Disease\",\"\",false,\"direct\",2297,\"\"],[\"biolink:has_supporting_studies\",\"Connects an association to one or more studies that support or provide evidence for the association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:Study\",false,\"direct\",2599159,\"DiseaseToPhenotypicFeatureAssociation → Study (436,166); EntityToDiseaseAssociation → Study (29,592)\"],[\"biolink:object\",\"Connects an association to the object of the association, such as the phenotype in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → PhenotypicFeature (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:predicate\",\"The relationship type or edge label for an association, corresponding to rdf:predicate in RDF.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → ? (406,403); EntityToDiseaseAssociation → ? (27,424)\"],[\"biolink:subject\",\"Connects an association to the subject of the association, such as the disease in a disease-to-phenotype association.\",\"biolink:PhenotypicFeatureToPhenotypicFeatureAssociation\",\"biolink:PhenotypicFeature\",false,\"direct\",2320279,\"DiseaseToPhenotypicFeatureAssociation → Disease (406,403); EntityToDiseaseAssociation → Disease (27,424)\"],[\"biolink:log_odds_ratio\",\"The natural logarithm of the odds ratio for an event or association in an exposed group versus a non-exposed group.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",2599159,\"\"],[\"biolink:log_odds_ratio_95_ci\",\"The 95 percent confidence interval within which the true log odds ratio for the sample population is expected to fall.\",\"biolink:LogOddsAnalysisResult\",\"xsd:double\",false,\"direct\",5177770,\"\"],[\"biolink:total_sample_size\",\"The total sample size represented by an analysis result.\",\"biolink:LogOddsAnalysisResult\",\"xsd:integer\",false,\"direct\",2599159,\"\"],[\"biolink:has_study_results\",\"Connects a study to instances of its study result.\",\"biolink:Study\",\"biolink:ConceptCountAnalysisResult\",false,\"direct\",5198318,\"Study → LogOddsAnalysisResult (2,599,159)\"]],\"count\":16},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('oard-kg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('oard-kg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\"}",
+      "result_chars": 5979,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "get_schema",
+      "args": "{\"shortname\": \"rdkg\"}",
+      "duration_s": 0.025,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"shortname\":\"rdkg\",\"schema\":{\"classes\":{\"columns\":[\"uri\",\"description\",\"instances\"],\"data\":[[\"owl:ObjectProperty\",\"The class of object properties. (source: OWL)\",7],[\"owl:Ontology\",\"The class of ontologies. (source: OWL)\",1],[\"biolink:AnatomicalEntity\",\"An anatomical structure or body part.\",96],[\"biolink:BiologicalProcess\",\"A biological process.\",153],[\"biolink:ChemicalEntity\",\"A chemical substance or entity.\",21],[\"biolink:ChemicalExposure\",\"An exposure to a chemical, represented as a risk or contributing factor for disease.\",474],[\"biolink:Disease\",\"A rare disease or disorder, harmonized across MONDO, Orphanet/ORDO, OMIM, and UMLS identifiers.\",26106],[\"biolink:Drug\",\"A drug or pharmaceutical agent used to treat disease.\",16875],[\"biolink:ExposureEvent\",\"An exposure event associated with disease.\",14],[\"biolink:Gene\",\"A gene associated with disease, identified by its NCBI Gene identifier.\",9326],[\"biolink:PhenotypicFeature\",\"A phenotype or clinical feature, such as a sign, symptom, mode of inheritance, or onset (HPO terms).\",11709],[\"biolink:SequenceVariant\",\"A genomic sequence variant.\",7367],[\"biolink:Treatment\",\"A treatment or therapeutic intervention.\",227]],\"count\":13},\"predicates\":{\"columns\":[\"uri\",\"description\",\"source_class\",\"target_class\",\"has_edge_properties\",\"pattern\",\"triples\",\"other_pairs\"],\"data\":[[\"http://www.w3.org/2000/01/rdf-schema#comment\",\"A descriptive comment or definition for an entity.\",\"owl:ObjectProperty\",\"xsd:string\",false,\"direct\",8,\"Ontology → string (1)\"],[\"http://www.w3.org/2000/01/rdf-schema#label\",\"A human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65009,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +8 more\"],[\"owl:versionInfo\",\"Version information for the knowledge graph.\",\"owl:Ontology\",\"xsd:string\",false,\"direct\",1,\"\"],[\"http://www.w3.org/2004/02/skos/core#prefLabel\",\"The preferred human-readable label for an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",65001,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +6 more\"],[\"biolink:category\",\"The Biolink category assigned to an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:id\",\"The compact identifier (CURIE) of an entity.\",\"biolink:Disease\",\"xsd:string\",false,\"direct\",72368,\"Drug → string (16,875); PhenotypicFeature → string (11,709); Gene → string (9,326); +7 more\"],[\"biolink:contributes_to\",\"Relates a contributing factor, such as a chemical exposure or gene, to a disease.\",\"biolink:ChemicalExposure\",\"biolink:Disease\",false,\"direct\",4622,\"Disease → ChemicalExposure (2,304); Disease → Gene (14)\"],[\"biolink:associated_with\",\"A general association between a disease and a related entity such as a treatment.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",14,\"\"],[\"biolink:contraindicated_for\",\"Indicates a drug or treatment that is contraindicated for a disease.\",\"biolink:Disease\",\"biolink:Drug\",false,\"direct\",61351,\"Drug → Disease (30,674); Treatment → Disease (3)\"],[\"biolink:disease_has_location\",\"Relates a disease to the anatomical structure or biological process where it manifests.\",\"biolink:Disease\",\"biolink:AnatomicalEntity\",false,\"direct\",67,\"Disease → BiologicalProcess (2)\"],[\"biolink:gene_associated_with_condition\",\"Relates a gene to a disease condition.\",\"biolink:Disease\",\"biolink:BiologicalProcess\",false,\"direct\",32,\"Disease → Gene (14); Disease → AnatomicalEntity (3); Disease → ChemicalEntity (1)\"],[\"biolink:genetic_association\",\"A genetic association between a disease and a gene.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",546,\"\"],[\"biolink:has_mode_of_inheritance\",\"Relates a disease to its mode of inheritance (an HPO inheritance term).\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",5216,\"\"],[\"biolink:has_onset\",\"Relates a disease to its age or type of onset.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",11548,\"\"],[\"biolink:has_phenotype\",\"Relates a disease to its associated phenotypes.\",\"biolink:Disease\",\"biolink:PhenotypicFeature\",false,\"direct\",480109,\"PhenotypicFeature → Disease (151,304); Disease → Disease (52)\"],[\"biolink:prevented_by\",\"Relates a disease to a treatment that prevents it.\",\"biolink:Disease\",\"biolink:Treatment\",false,\"direct\",74,\"\"],[\"biolink:related_to\",\"A general association between entities.\",\"biolink:Disease\",\"biolink:Gene\",false,\"direct\",225579,\"Gene → Disease (80,335); Disease → Disease (64,584); Disease → BiologicalProcess (150); +3 more\"],[\"biolink:subclass_of\",\"Indicates a hierarchical relationship between diseases.\",\"biolink:Disease\",\"biolink:Disease\",false,\"direct\",142047,\"\"],[\"biolink:treats\",\"Relates a drug to the disease it treats.\",\"biolink:Drug\",\"biolink:Disease\",false,\"direct\",39043,\"Treatment → Disease (455)\"],[\"biolink:causes_condition\",\"Relates a variant to the disease it causes.\",\"biolink:SequenceVariant\",\"biolink:Disease\",false,\"direct\",7971,\"\"],[\"biolink:has_gene\",\"Relates a variant to its gene.\",\"biolink:SequenceVariant\",\"biolink:Gene\",false,\"direct\",7397,\"\"]],\"count\":21},\"edge_properties\":{},\"node_properties\":{\"columns\":[\"uri\",\"description\",\"type\",\"class\"],\"data\":[],\"count\":0}},\"usage_notes\":{\"title\":\"Disease-hierarchy notes\",\"guidance\":\"biolink:subclass_of IS MATERIALIZED TRANSITIVELY (verified live 2026-11-09).\\nEvery disease links to EVERY MONDO ancestor, not just its parent: 1,832\\ndiseases carry `bl:subclass_of <MONDO_0002081>` (musculoskeletal system\\ndisorder) directly, and SLE (MONDO_0007915) links to all 7 of its MONDO\\nancestors. There is no reflexive edge (a term is not subclass_of itself).\\nSo:\\n  - `?d bl:subclass_of <X>` already means \\\"a descendant of X\\\" - no `*` path\\n    needed, and adding one only repeats rows. Add X itself if you want it.\\n  - \\\"Diseases rdkg links to X\\\", \\\"using X exactly\\\" or \\\"not expanded\\\" means\\n    edges that name X itself (has_phenotype, related_to, treats, ...), NOT\\n    subclass_of: reading the subclass_of rows answers the expanded question.\\n  - Parent/child structure (immediate parent, depth) is not recoverable\\n    here; use ubergraph's non-transitive rdfs:subClassOf for that.\\n  - The subjects include rdaccelerate disease groups\\n    (https://rdaccelerate.org/resource/MONDO_GROUPED_...) besides MONDO terms:\\n    104 of the 1,832 under MONDO_0002081. Say which you count; keep MONDO only\\n    with FILTER(STRSTARTS(STR(?d), \\\"http://purl.obolibrary.org/obo/MONDO_\\\")).\\n\\nbiolink:has_phenotype IS ALSO STORED IN REVERSE. Besides disease ->\\nphenotype (328,805 edges) rdkg holds 151,304 phenotype -> disease edges\\n(subject an HP term), and every one of them mirrors a forward edge. Match\\nthe forward direction only (disease as subject, HP term as object): it is\\ncomplete, and an undirected pattern or a UNION of both directions counts a\\nmirrored pair twice.\",\"query_snippet\":\"# rdkg diseases under musculoskeletal system disorder and their phenotype\\n# counts. subclass_of is already transitive: no `*`, one hop reaches every\\n# descendant. has_phenotype is read forward only (disease -> HP). The FILTER\\n# keeps MONDO terms and drops rdaccelerate's MONDO_GROUPED_ disease groups.\\nPREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?disease (COUNT(DISTINCT ?hp) AS ?phenotypes) WHERE {\\n  GRAPH <https://purl.org/okn/frink/kg/rdkg> {\\n    ?disease bl:subclass_of <http://purl.obolibrary.org/obo/MONDO_0002081> ;\\n             bl:has_phenotype ?hp .\\n  }\\n  FILTER(STRSTARTS(STR(?disease), \\\"http://purl.obolibrary.org/obo/MONDO_\\\"))\\n} GROUP BY ?disease ORDER BY DESC(?phenotypes) LIMIT 20\"},\"next_step\":\"Before joining on a predicate whose objects are ontology terms (diseases, chemicals, genes, anatomy), check which identifier scheme fills it with probe_namespaces('rdkg', <predicate>) and pick the richest; don't infer it from names. If the id you need isn't on an obvious predicate, try find_crosswalks('rdkg') (rdfs:seeAlso / owl:sameAs / skos:exactMatch).\",\"sparql_prefixes\":\"PREFIX biolink: <https://w3id.org/biolink/vocab/>\\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\"}",
+      "result_chars": 8218,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "lookup_term",
+      "args": "{\"label\": \"inborn errors of metabolism\"}",
+      "duration_s": 1.164,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": "{\"columns\":[\"term\",\"label\",\"matched_on\",\"matched_text\"],\"data\":[[\"http://purl.obolibrary.org/obo/MONDO_0019052\",\"inborn errors of metabolism\",\"label\",\"inborn errors of metabolism\"]],\"count\":1}",
+      "result_chars": 192,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT ?disease ?label ?ehr ?cur WHERE {\\n { SELECT ?disease (COUNT(DISTINCT ?pf) AS ?ehr) WHERE {\\n   VALUES ?disease { <http://purl.obolibrary.org/obo/MONDO_0019052> }\\n   GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a a bl:DiseaseToPhenotypicFeatureAssociation ; bl:subject ?disease ; bl:object ?pf . }\\n } GROUP BY ?disease }\\n { SELECT ?disease (COUNT(DISTINCT ?hp) AS ?cur) WHERE {\\n   VALUES ?disease { <http://purl.obolibrary.org/obo/MONDO_0019052> }\\n   GRAPH <https://purl.org/okn/frink/kg/rdkg> { ?disease bl:has_phenotype ?hp . }\\n } GROUP BY ?disease }\\n OPTIONAL { GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?disease rdfs:label ?label } }\\n}\"}",
+      "duration_s": 1.46,
+      "ok": true,
+      "error": null,
+      "row_count": 0,
+      "result": "{\"columns\":[\"disease\",\"label\",\"ehr\",\"cur\"],\"data\":[],\"count\":0,\"diagnosis\":[\"No match in rdkg for `<http://purl.obolibrary.org/obo/MONDO_0019052> <https://w3id.org/biolink/vocab/has_phenotype> ?hp`.\",\"<http://purl.obolibrary.org/obo/MONDO_0019052> does occur in rdkg, as object of <https://w3id.org/biolink/vocab/subclass_of> (2112), object of <https://w3id.org/biolink/vocab/related_to> (86), subject of <https://w3id.org/biolink/vocab/related_to> (86), subject of <https://w3id.org/biolink/vocab/subclass_of> (4), subject of <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> (1).\"],\"hint\":\"0 rows; the diagnosis says where they were lost. An id written in another namespace is the usual cause (probe_namespaces, find_crosswalks, get_join_strategy), so rule that out before concluding the data is absent.\",\"prefixes_added\":[\"rdfs\"]}",
+      "result_chars": 833,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "sparql_query",
+      "args": "{\"exploratory\": true, \"query\": \"PREFIX bl: <https://w3id.org/biolink/vocab/>\\nSELECT (COUNT(DISTINCT ?pf) AS ?ehr) WHERE {\\n   GRAPH <https://purl.org/okn/frink/kg/oard-kg> { ?a bl:subject <http://purl.obolibrary.org/obo/MONDO_0019052> ; bl:object ?pf . }\\n}\"}",
+      "duration_s": 0.178,
+      "ok": true,
+      "error": null,
+      "row_count": 1,
+      "result": "{\"columns\":[\"ehr\"],\"data\":[[259]],\"count\":1}",
+      "result_chars": 44,
+      "redacted": [],
+      "soft_error": null
+    },
+    {
+      "name": "submit_csv",
+      "args": "69 chars of CSV",
+      "duration_s": 0.001,
+      "ok": true,
+      "error": null,
+      "row_count": null,
+      "result": null,
+      "result_chars": null,
+      "redacted": [],
+      "soft_error": null
+    }
+  ],
+  "metrics": {
+    "tools_used": [
+      "get_join_strategy",
+      "get_schema",
+      "lookup_term",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "tool_calls": {
+      "get_join_strategy": 1,
+      "get_schema": 2,
+      "lookup_term": 1,
+      "sparql_query": 2,
+      "submit_csv": 1
+    },
+    "tool_sequence": [
+      "get_join_strategy",
+      "get_schema",
+      "get_schema",
+      "lookup_term",
+      "sparql_query",
+      "sparql_query",
+      "submit_csv"
+    ],
+    "total_calls": 7,
+    "queries_run": 2,
+    "queries_ok": 2,
+    "queries_errored": 0,
+    "queries_introspective": 0,
+    "withheld_attempts": {},
+    "leaks_blocked": {},
+    "upstream_soft_errors": {},
+    "server_time_s": 2.873,
+    "submitted": true,
+    "blocked": false,
+    "startup_error": null,
+    "lost_upstream": null
+  }
+}

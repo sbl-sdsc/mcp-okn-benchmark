@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 47.21,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with these 10 proteins:\n\ngene_symbol,protein_accession,pathway_count\nIL6,P05231,52\nBCL2,P10415,46\nTP53,P04637,45\nCXCL8,P10145,21\nNEFL,P07196,7\nSLPI,P03973,5\nIL1B,P01584,4\nSIGLEC1,Q9BZZ2,4\nCTSB,P07858,3\nSREBF1,P36956,2\n\nSREBF1, STAT3 and THBD each appear in 2 pathways. Sorting by gene symbol puts SREBF1 in 10th place, so STAT3 and THBD are left out.\n\n- **Diagnostic proteins:** a protein counts if a biomarker graph lists it as the measured protein (at any level) of a biomarker marked \"diagnostic for\" a disease. Its separate list of biomarkers typed as diagnostic gave the same top 10.\n- **AOP link:** proteins are matched to an adverse outcome pathway database by UniProt accession, through the gene behind each key event.\n- **Pathway count:** distinct pathways that contain such a key event. I took gene symbols from that pathway database's HGNC gene records.\n\nAccessions are plain UniProt IDs, not full IRIs, because the question asked for accessions.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

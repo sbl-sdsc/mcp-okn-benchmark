@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg-expand_metabolic",
+  "wall_s": 31.75,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 inborn errors of metabolism that have both health-record phenotype associations (from oard-kg) and curated phenotypes (from rdkg). Mucolipidosis type II leads with 2,880 health-record features against 143 curated ones.\n\n- **Disease set:** I took every disease rdkg files under \"inborn errors of metabolism\" (MONDO_0019052), plus that term itself. I didn't cross-check this against the ubergraph ontology.\n- **Health-record count:** this is the distinct phenotypes oard-kg links to each disease. It includes 704 negatively correlated associations as well as the positive ones, out of about 406,000 in the whole graph. Counting only positive correlations would lower some numbers slightly.\n- **Curated count:** this is the distinct HPO phenotype terms rdkg records for each disease, counted in the disease-to-phenotype direction only (rdkg also stores each link reversed).\n\nThe CSV has four columns: disease name, full IRI, health-record count and curated count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "spoke-genelab_cross",
+  "wall_s": 118.11,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 anatomical structures that both sources record, ranked by how many assays the expression-assay collection records against each. No two of them tied on that count.\n\n| Structure IRI | Spaceflight repository assays | Expression collection assays |\n|---|---|---|\n| http://purl.obolibrary.org/obo/UBERON_0000178 | 1216 | 674 |\n| http://purl.obolibrary.org/obo/UBERON_0000468 | 1242 | 640 |\n| http://purl.obolibrary.org/obo/UBERON_0002107 | 494 | 597 |\n| http://purl.obolibrary.org/obo/UBERON_0002048 | 72 | 483 |\n| http://purl.obolibrary.org/obo/UBERON_0002371 | 68 | 301 |\n| http://purl.obolibrary.org/obo/UBERON_0000955 | 58 | 234 |\n| http://purl.obolibrary.org/obo/UBERON_0001155 | 56 | 183 |\n| http://purl.obolibrary.org/obo/UBERON_0000948 | 16 | 147 |\n| http://purl.obolibrary.org/obo/UBERON_0000922 | 12 | 144 |\n| http://purl.obolibrary.org/obo/UBERON_0001911 | 194 | 126 |\n\n- **Repository count:** every assay linked to the structure, with no filter on flown status, so ground, vivarium and basal controls are included.\n- **Expression collection count:** only records typed as assays. The 141 study-level structure links in that collection were left out.\n- **Overlap:** the two sources share 27 structures, all of them UBERON anatomy terms. Matching on the exact IRI shared no cell-type terms, so none had to be removed.\n- **Mixed typing:** the expression collection also tags some of these structures with a second type. Four are also typed as cells: UBERON_0000178, UBERON_0002107, UBERON_0002371 and UBERON_0001155. UBERON_0000922 is also typed as a life stage. They are all UBERON anatomy terms, so I kept them.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

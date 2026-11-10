@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 33.6,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 15 cardiovascular conditions as a CSV with three columns: condition_name, condition_iri and dataset_count.\n\n**Ties:** Mucocutaneous lymph node syndrome and angiosarcoma both have 33 datasets. Mucocutaneous lymph node syndrome takes 15th place because its IRI (MONDO_0012727) sorts first. My first submission had this wrong and listed angiosarcoma; I resubmitted, and only the last submission counts.\n\n**How conditions were chosen:**\n- **Cardiovascular:** every condition filed under cardiovascular disease in the Mondo disease ontology, including all subtypes.\n- **Research data:** the condition is tagged on datasets in nde. The count is distinct datasets.\n- **Health-record evidence:** the condition is linked to phenotypic features in oard-kg.\n\n81 conditions met all three; cardiomyopathy leads with 384 datasets.\n\n**Things to check:**\n- **Broad category:** a few entries are not heart or vessel diseases in the everyday sense, but Mondo files them under cardiovascular disease. Kaposi's sarcoma is in the top 15 on that basis, and adrenal cortex carcinoma, which comes up in the same search, is in 13th place.\n- **Matching:** I only counted conditions recorded under the same Mondo IRI in both graphs. A condition stored under another ID scheme in either graph would be missed. That may be why common conditions such as hypertension and heart failure don't appear.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

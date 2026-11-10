@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 32.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the 10 diseases that have the most distinct diagnostic biomarkers. Each one also has phenotype associations derived from electronic health records.\n\n| Disease | Diagnostic biomarkers | Phenotypic features |\n|---|---|---|\n| von Hippel-Lindau disease | 288 | 44 |\n| rhizomelic chondrodysplasia punctata | 33 | 1 |\n| prostate cancer | 29 | 1218 |\n| plasma cell myeloma | 29 | 853 |\n| chronic primary adrenal insufficiency | 27 | 1 |\n| porphyria cutanea tarda | 21 | 6 |\n| congenital adrenal hyperplasia | 19 | 142 |\n| acute myeloid leukemia | 18 | 1486 |\n| dermatitis herpetiformis | 14 | 464 |\n| maple syrup urine disease | 13 | 40 |\n\n- **How the two graphs were joined:** I matched diseases by their MONDO identifier, as the precomputed join recipe recommends. A check run on that recipe confirmed 290 diseases appear in both graphs.\n- **How counts were made:** a biomarker counts only if it is recorded as \"diagnostic for\" the disease. Phenotypic features are counted from disease-to-phenotype associations where the disease is the subject.\n- **Diseases left out:** several diseases with more diagnostic biomarkers have no phenotype associations in the health-record graph, so they don't qualify. Examples are kidney disorder (194 biomarkers), breast cancer (38) and cirrhosis of liver (32).\n\nThe table above is sorted by biomarker count. Prostate cancer and plasma cell myeloma tie at 29, so the higher phenotype count puts prostate cancer first.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
