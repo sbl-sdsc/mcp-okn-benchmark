@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 27.68,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the top 10 biological processes for GCK.\n\n| Process | Protein count |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\n- **GCK's processes** come from the pancreatic-islet graph (PanKgraph). GCK carries 37 Gene Ontology terms there. I kept only the biological processes, using the ontology's own namespace field, and took the process names from the same ontology.\n- **Protein counts** come from a separate protein graph (ProKN). They count only the \"actively involved in\" relation, which is that graph's form of \"involved in\". \"Acts upstream of or within\" and similar weaker links are not counted.\n- **NOT annotations**: that graph also stores GO NOT annotations as ordinary positive links. I removed any protein with a NOT record for the process. The glucose homeostasis count of 91 matches the figure the database notes give after that exclusion; without it the count is 92.\n- 22 of GCK's processes have at least one such protein; the CSV holds the top 10. No tie-breaking was needed because none of these counts are tied.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

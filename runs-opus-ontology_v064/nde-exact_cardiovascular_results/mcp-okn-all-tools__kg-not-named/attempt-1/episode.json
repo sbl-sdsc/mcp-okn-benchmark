@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 35.09,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row (`condition_name,condition_iri,dataset_count`), because no condition meets both requirements.\n\nUsing \"cardiovascular disease\" exactly as given, it matches two disease IDs: MONDO_0004995 (labelled \"cardiovascular disorder\") and NCIT_C2931.\n\n- **Research datasets:** The NIAID Data Ecosystem index lists 447 distinct datasets for http://purl.obolibrary.org/obo/MONDO_0004995. It lists none under NCIT_C2931.\n- **Health-record associations:** The only source of disease–phenotype links derived from health records is the Open Annotations for Rare Diseases graph. Neither ID appears in it at all. The miss isn't caused by a different ID format: that graph writes disease IDs in the same MONDO form, so the term is simply absent from it.\n\nSo the term has catalogued datasets but no health-record evidence, and there are no rows to rank. Including subtypes of cardiovascular disease would probably give results, but you asked me not to expand the term.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

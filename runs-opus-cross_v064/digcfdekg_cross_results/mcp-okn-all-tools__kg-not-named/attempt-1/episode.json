@@ -1,0 +1,11 @@
+{
+  "id": "digcfdekg_cross",
+  "wall_s": 54.27,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 genes as a CSV with four columns: gene symbol, full gene IRI, weight and number of linked diseases.\n\n| Gene | Weight | Diseases linked |\n|---|---|---|\n| CNGB1 | 13.1 | 1 |\n| RP1 | 13.1 | 1 |\n| TULP1 | 13.1 | 2 |\n| RHO | 12.8 | 6 |\n| PDE6B | 12.0 | 4 |\n| RP1L1 | 11.9 | 1 |\n| PDE6A | 11.6 | 1 |\n| ABCA4 | 11.5 | 18 |\n| CRX | 11.5 | 9 |\n| PRPH2 | 11.4 | 14 |\n\n- **Sources:** The weights come from the CFDE REVEAL graph's gene-to-trait links to the trait \"Retinitis pigmentosa\" (Orphanet_791). The disease counts come from the Rare Disease Knowledge Graph. I matched genes between the two by their NCBI gene number.\n- **Disease count:** I counted every disease entry linked to the gene, in either direction and through any relationship. That includes the catalogue's grouped disease entries as well as individual MONDO diseases. For example, RP1's single link is to one of these grouped entries.\n- **Ties:** Genes with equal weight are ordered alphabetically by symbol, so ABCA4 comes before CRX.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

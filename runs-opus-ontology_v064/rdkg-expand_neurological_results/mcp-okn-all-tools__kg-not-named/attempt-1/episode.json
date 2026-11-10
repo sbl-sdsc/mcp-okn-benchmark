@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 49.58,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top-15 table as a CSV. TRANK1 leads with 68 qualifying contrasts, followed by DYSF (53) and LDLR (49).\n\n**How I built it:**\n- **Causal genes:** I took genes from the Rare Disease Knowledge Graph only where a variant on record causes the disease, and its gene is known. Genes that are only \"associated with\" a disease or listed as contributing factors are left out. That gives 94 genes across 211 diseases.\n- **Neurological involvement:** a disease counts if it has at least one recorded phenotype under \"Abnormality of the nervous system\" (HP_0000707) or any of its subterms. I used the full term hierarchy to find the subterms. The feature count is the number of distinct such phenotypes across a gene's causal diseases. The disease count covers only those causal diseases that have at least one of these features. 78 genes qualify.\n- **Expression:** I joined those genes to the EMBL-EBI Expression Atlas by NCBI Gene ID, keeping only Homo sapiens studies. A contrast counts if the gene has an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10 in it. The max fold change is the largest absolute value across those qualifying contrasts.\n- **Ranking:** by contrast count, with ties broken alphabetically by symbol. FBN1 and RUNX1 tie at 27. GATM, HNF4A and OTOF tie at 26, so the alphabetical rule puts GATM in 15th place and leaves the other two out.\n\n75 of the 78 genes appear in at least one qualifying contrast, so the cut at 15 is what limits the list.\n\n**Worth knowing:**\n- A few genes on the list have little neurological involvement: ANO5, RUNX1 and others each have only one recorded neurological feature.\n- High contrast counts may simply reflect broad expression changes in common experiments rather than anything specific to their diseases.\n- SCN1A, which has the most neurological features (185), appears in only 19 contrasts and doesn't make the top 15.\n\nFiles are in the working directory:\n- top-15 table (submitted CSV)",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

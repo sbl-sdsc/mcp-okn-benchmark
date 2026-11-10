@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_single",
+  "wall_s": 33.27,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the CSV with the 10 Marfan syndrome phenotypes that have the highest log odds ratios.\n\n| Phenotype | Log odds ratio | Sample size |\n|---|---|---|\n| Increased arm span | 7.354 | 11 |\n| Arachnodactyly | 6.543 | 38 |\n| Prolonged QT interval | 6.268 | 423 |\n| Disproportionate tall stature | 6.169 | 30 |\n| Dural ectasia | 5.987 | 17 |\n| Slender finger | 5.860 | 15 |\n| Ectopia lentis | 5.726 | 44 |\n| Dental crowding | 5.551 | 18 |\n| Tall stature | 5.114 | 44 |\n| Dilated cardiomyopathy | 5.027 | 421 |\n\n- **Data source:** The data comes from the oard-kg graph, where Marfan syndrome is `http://purl.obolibrary.org/obo/MONDO_0007947`. I counted links in either direction between the disease and a phenotype.\n- **Phenotypes only:** I kept only items typed as phenotypic features. Marfan syndrome is also linked to other diseases, such as Ehlers-Danlos syndrome and lens position anomaly, and some of those would have made the top 10. I left them out because they are diseases, not phenotypes.\n- **No ties:** None of the top 10 has more than one study result, and no two share a log odds ratio, so the tie-break rules were never needed.\n\nThe full IRIs for each phenotype are in the CSV.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

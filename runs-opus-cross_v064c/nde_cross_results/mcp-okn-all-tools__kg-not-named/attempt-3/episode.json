@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 31.44,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 8 diseases have at least one catalogued dataset and at least one treating compound.\n\n```\ndisease_name,disease_iri,dataset_count,compound_count\nskin cancer,http://purl.obolibrary.org/obo/DOID_4159,129,2\nbreast cancer,http://purl.obolibrary.org/obo/DOID_1612,79,8\nacne,http://purl.obolibrary.org/obo/DOID_6543,7,4\nbrain cancer,http://purl.obolibrary.org/obo/DOID_1319,6,2\nbipolar disorder,http://purl.obolibrary.org/obo/DOID_3312,2,4\ncervical cancer,http://purl.obolibrary.org/obo/DOID_4362,1,2\nschizophrenia,http://purl.obolibrary.org/obo/DOID_5419,1,2\nurinary bladder cancer,http://purl.obolibrary.org/obo/DOID_11054,1,2\n```\n\n- **Treatment side:** I used the SPOKE-OKN graph's \"Compound treats Disease\" links. All of them use Disease Ontology (DOID) terms.\n- **Dataset side:** The datasets come from the NIAID Data Ecosystem catalogue. A dataset counts only where its recorded health condition is that same DOID term. I did not map across to other vocabularies or include subtypes.\n- **Check:** All 226 records matching a treated disease are typed as datasets.\n\nThe question doesn't name a graph, so I chose SPOKE-OKN because it records \"compound treats disease\" directly. The Rare Disease Knowledge Graph also has drug-treats-disease links, using a different disease vocabulary (MONDO). Using it as the treatment side would give a different list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

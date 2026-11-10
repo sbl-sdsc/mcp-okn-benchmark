@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_single",
+  "wall_s": 26.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: it lists 87 source/target protein pairs from the NCI-PID knowledge graph, sorted by evidence count (highest first), then by source symbol, then by target symbol.\n\n- **Selection:** a relationship counts if it is tagged with the GO term for protein SUMOylation (GO_0016925) and both ends are proteins.\n- **Repeated pairs:** CDKN2A→TP53, CDKN2A→MDM2 and CDKN2A→TP63 each have two statement records with the same evidence count. Each appears once, with that count.\n- **Coverage:** these 87 pairs account for all 90 statements tagged with SUMOylation.\n- **Range:** evidence counts run from 21 (PIAS1→MYC) down to 1.\n\nThe columns are `source_symbol`, `target_symbol` and `evidence_count`. The output has no IRIs because it only asks for gene symbols and counts.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

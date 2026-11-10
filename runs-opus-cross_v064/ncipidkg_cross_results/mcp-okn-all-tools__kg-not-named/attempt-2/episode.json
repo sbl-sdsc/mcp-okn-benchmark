@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 36.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. TP53 (P04637) leads by far with 1,363 variants, followed by INSR (82) and PIK3CA (51).\n\n- **Signaling graph:** the NCI-PID graph (`ncipidkg`). I took every relationship tagged with the process \"protein ubiquitination\" (GO:0016567). Both ends had to be proteins, so links to chemicals or gene families don't count. I kept participants from either side that are identified by a UniProt accession.\n- **Variant source:** ProKN, a separate protein graph. I counted distinct natural sequence variants recorded against each participant's own accession. I didn't follow the alternative accessions listed for the same protein, so a canonical entry's variants aren't credited to a participant stored under a secondary or TrEMBL accession.\n- **Tie at 10th place:** ATR and TGFBR1 both have 21 variants. ATR comes first alphabetically, so TGFBR1 is left out as 11th.\n\nBecause aliases aren't followed, proteins the graph stores only under an alternative accession count as having no variants. For example, the graph's notes say SHC1 and PTK2 are stored only under TrEMBL accessions, so neither can appear in the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

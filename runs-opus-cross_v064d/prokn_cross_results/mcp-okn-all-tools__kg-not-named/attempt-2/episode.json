@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 37.61,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 chemicals as a CSV. Toluene leads with 5,059 distinct locations, and Chloroform is tenth with 3,651. There were no ties, so the tie-break rules didn't come into play.\n\n- **Graphs used:** the detections come from SPOKE-OKN's \"found in location\" links. The compound catalogue is ChEMBL inside the Protein Knowledge Network (ProKN). The two are matched on InChIKey, which is the shared structure identifier.\n- **Where each column comes from:** chemical names are SPOKE-OKN's. Molecular weights (g/mol) come from the ProKN compound record. Each InChIKey matched exactly one ProKN compound, so every chemical has a single weight.\n- **Identifier format:** I gave the InChIKey as plain text, because that's how the two graphs share it. SPOKE-OKN also stores it as an IRI, `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/<InChIKey>`. If your instruction to write IRIs in full was meant to cover this column, it needs that form instead.\n- **Coverage:** I used only the direct InChIKey match, which covers 143 chemicals. A wider route through the Babel identifier-mapping graph reaches about 278, but it links compounds by other identifiers rather than structure, so I left it out.\n\nColumns: chemical_name, inchikey, molecular_weight, location_count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

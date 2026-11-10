@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 97.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes; INHBA ranks first with a log2 fold change of 4.9.\n\n- **Study results:** E-MTAB-5477 has one comparison in the Gene Expression Atlas, P-bodies versus the pre-sorted fraction. I kept its results with an adjusted p-value of 0.05 or less.\n- **Beta-cell source:** PanKgraph records whether each gene is \"Upregulated in T1D\" or \"Downregulated in T1D\" in pancreatic beta cells. I matched genes between the two sources by their Ensembl ID.\n- **Matches:** 623 matching results passed the p-value cut, and the table holds the 10 highest by log2 fold change. The last two places tie at 3.1 (ONECUT2 and ZC3H12C), and the next value down is 3.0, so the cutoff is clean.\n- **Gene IRIs:** these are the NCBI gene links (`https://www.ncbi.nlm.nih.gov/gene/...`) that the study's results point at.\n- **Gene symbols:** these come from the study's own gene records, not from PanKgraph.\n- **Direction:** the direction column is PanKgraph's beta-cell call, not the direction in this study. Three of the ten (PNN, RNF6, MAML2) are recorded as down-regulated in T1D even though they go up in this comparison.\n\nColumns are gene symbol, gene IRI, log2 fold change, adjusted p-value and beta-cell direction.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-exact_neurological",
+  "wall_s": 73.41,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row: no genes meet all your conditions when the phenotype term is used exactly.\n\n- **The phenotype term:** no ontology term is named \"neurological involvement\" exactly, so I used the Human Phenotype Ontology term \"Abnormality of the nervous system\" (http://purl.obolibrary.org/obo/HP_0000707) as its formal equivalent. In the Rare Disease Knowledge Graph, 183 diseases list that term directly.\n- **Causal genes:** none of those 183 diseases has a variant recorded as causing it. So no causal genes exist to check against the Gene Expression Atlas (|log2 fold change| ≥ 2 and adjusted p < 1e-10). The full query across both graphs returned no rows.\n- **Linked diseases:** there are causal genes on related diseases, such as broader or narrower disease groupings. For example, SCN1A causes developmental and epileptic encephalopathy, which the graph links to infantile spasms. Taking those genes would broaden the disease set, so I left them out.\n\nHeader of the submitted table: `symbol,n_neurological_features,n_diseases,n_contrasts,max_abs_log2fc`",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

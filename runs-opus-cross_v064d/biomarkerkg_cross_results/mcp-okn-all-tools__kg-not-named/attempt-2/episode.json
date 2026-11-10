@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 40.96,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins. IL6 leads with 56 distinct adverse outcome pathways, followed by TP53 (52), BCL2 (51) and CXCL8 (31).\n\nThree things you should know about how I counted:\n\n- **Tie at the cutoff:** HP, SLPI and STAT3 each appear in 6 pathways. Sorting alphabetically by gene symbol keeps HP and SLPI and puts STAT3 eleventh, so STAT3 is left out.\n- **Which pathways count:** a key event's pathways were collected from four links: \"has key event\", \"molecular initiating event\", \"adverse outcome\" and \"part of\". \"Has key event\" alone misses some memberships and gives lower counts: IL6 drops to 52 and MMP9 to 0. That would change the ranking.\n- **Accession format:** I wrote accessions as plain UniProt IDs (e.g. P05231), not full IRIs. The column holds an ID rather than a link, but if you want the full IRI it is `http://purl.uniprot.org/uniprot/<accession>`.\n\nThe biomarker data comes from the BiomarkerKB graph and the pathway data from the AOP-Wiki graph. I kept only biomarker records marked \"diagnostic for\" a disease, so risk, prognosis and status-monitoring records are excluded. 33 proteins met both conditions.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

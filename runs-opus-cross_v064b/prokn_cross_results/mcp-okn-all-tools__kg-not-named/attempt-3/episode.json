@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 30.24,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 chemicals as a CSV. Toluene leads with 5,059 distinct locations, then ammonia (4,763) and naphthalene (4,256).\n\n- **Sources:** the detections come from the SPOKE-OKN environmental graph, where a chemical is \"found in\" an administrative area. The curated catalogue is ProKN's ChEMBL compound set. The two are joined on the InChIKey structure identifier, and molecular weight comes from ProKN.\n- **Identifier format:** the identifier column holds the bare InChIKey text (for example `YXFVVABEGXRONW-UHFFFAOYSA-N`), not a full IRI. In SPOKE-OKN the same key is part of the chemical's IRI, `http://rdf.ncbi.nlm.nih.gov/pubchem/inchikey/{InChIKey}`. I'd need to resubmit if you want that full form.\n- **Matching scope:** I used only exact InChIKey matches, which link 143 of SPOKE-OKN's chemicals to ProKN. A wider route through an identifier-mapping graph reaches about 278, but it matches on other IDs rather than structure, so I left it out.\n- **Molecular weight:** I took one value per compound and assumed each has only one in ProKN; I didn't check this.\n\nColumns: chemical_name, inchikey, molecular_weight, location_count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

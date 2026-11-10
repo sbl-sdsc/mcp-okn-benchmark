@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 61.23,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 proteins. IL6 is first with 52 adverse outcome pathways, then BCL2 (46) and TP53 (45). The list ends with SREBF1 at 2 pathways, the cut-off.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\n- **How the proteins were picked:** a protein counts if a biomarker in BiomarkerKB is \"diagnostic for\" a disease and is measured on that protein. Above-normal, below-normal, presence and absence levels all count. Picking biomarkers by their \"diagnostic biomarker\" class instead gives the same list.\n- **Matching to the pathways:** each protein was matched to AOP-Wiki key-event targets by UniProt accession. A pathway is counted when it lists one of those key events.\n- **Gene symbols** come from AOP-Wiki's HGNC gene entries. Each protein had exactly one.\n- **The cut-off:** 20 proteins met both conditions. STAT3 and THBD also appear in 2 pathways, the same as SREBF1. SREBF1 made the top 10 only because it comes first alphabetically.\n\nAccessions are given as bare IDs such as P05231, not as full IRIs. If you need IRIs, the BiomarkerKB form is `http://purl.uniprot.org/uniprot/P05231`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

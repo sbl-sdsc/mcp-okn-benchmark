@@ -1,0 +1,11 @@
+{
+  "id": "oard-kg_cross",
+  "wall_s": 37.59,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 diseases. Von Hippel-Lindau disease leads by a wide margin with 288 diagnostic biomarkers and 44 associated phenotypic features. Maple syrup urine disease is 10th with 13 biomarkers.\n\n- **Sources:** biomarkers come from the BiomarkerKB graph (biomarkerkg), using its \"diagnostic for\" relation. Phenotypes come from the EHR-derived disease-to-phenotypic-feature associations in the rare-disease annotations graph (oard-kg). The two graphs are linked on shared MONDO disease IRIs, which is the matching key the federation has already verified.\n- **Counts:** each count is of distinct items. Disease names are the labels from oard-kg.\n- **Left out:** 31 \"diagnostic for\" links point to old DOID disease IDs or OMIM entries instead of MONDO. None of these diseases has more than 7 biomarkers, and I didn't map them to MONDO. The 10th and 11th places differ by only one biomarker (14 vs 13), so a few of these unmapped biomarkers could still change the order near the bottom of the list.\n- **Ties:** prostate cancer and plasma cell myeloma both have 29 biomarkers. Prostate cancer ranks first because it has more phenotypes.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

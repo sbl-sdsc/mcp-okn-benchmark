@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 44.91,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 genes. IL6 and INHBA are tied for first, each in 15 human contrasts.\n\n| Gene | Contrasts | Max \\|log2FC\\| |\n|---|---|---|\n| IL6 | 15 | 13.4 |\n| INHBA | 15 | 12.5 |\n| IL1RN | 9 | 8.0 |\n| EDN1 | 6 | 8.8 |\n| AQP1 | 5 | 8.4 |\n| HNF1B | 5 | 7.2 |\n| PTPRN | 5 | 7.9 |\n| ANXA1 | 4 | 6.9 |\n| NEUROD1 | 4 | 9.7 |\n| SLC16A10 | 4 | 9.9 |\n| VGF | 4 | 7.0 |\n| GAL | 3 | 7.3 |\n| GATA3 | 3 | 8.7 |\n| HNF1A | 3 | 7.3 |\n| TBX3 | 3 | 7.6 |\n\nEvery row has the process IRI http://purl.obolibrary.org/obo/GO_0046879 (hormone secretion).\n\n- **Islet genes:** these are the genes in PanKgraph, the pancreatic islet knowledge graph, annotated to hormone secretion. I also counted genes annotated to its more specific subtypes, such as insulin secretion and peptide hormone secretion. Genes annotated to a subtype are listed under the hormone secretion IRI.\n- **Expression data:** the fold changes come from the EMBL-EBI Expression Atlas, limited to human studies. A contrast counts when the gene has an absolute log2 fold change of at least 6 and an adjusted p-value below 1e-20.\n- **\"Published\":** I didn't require a linked PubMed ID. Requiring one could lower some of the counts.\n- **Cut at 15:** 28 genes passed the filters. GAL, GATA3, HNF1A and TBX3 make the list on gene symbol order and no other gene had 3 contrasts, so there is no tie at position 15.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
