@@ -39,10 +39,28 @@ pairs and the shape of the failure are not.
 | `*-exact_*.rq` | — | the control on each of the six: same prompt, plus "use the term exactly" |
 | [`controls-ontology/`](../controls-ontology) | — | A (root term only) and B (keyword matching) for each category; C (symbol join) and D (symbol join, species-filtered) for hormone secretion |
 
-**The HPO tier.** `rdkg-expand_neurological` uses `HP_0000707`, which rdkg annotates **zero**
-times directly while its closure reaches 459 phenotypes that rdkg does use. The term used literally
-therefore matches nothing, and a non-expanding agent returns the empty table rather than a plausible
-subset — the failure is unmissable rather than partial-credit.
+**The HPO tier.** `rdkg-expand_neurological` uses `HP_0000707`. None of the diseases rdkg
+annotates with it directly has a variant on record as causing it, while its closure reaches 2,026
+phenotypes that rdkg uses, on diseases carrying 78 of rdkg's 94 causal genes (re-verified
+2026-11-09). The term used literally therefore matches nothing on the causal path, and a
+non-expanding agent returns the empty table rather than a plausible subset — the failure is
+unmissable rather than partial-credit. Until a 2026 redeploy rdkg did not use `HP_0000707` at all;
+it now annotates 183 diseases with it, none of them causal, so the keys did not change.
+
+Two counting choices in that pair are the keys' readings, not the only ones. `diseaseCount`
+counts every disease node rdkg links — MONDO terms and rdaccelerate's disease groups
+(`https://rdaccelerate.org/resource/MONDO_GROUPED_…`; 22 of the 211 diseases with a causal
+variant) alike; counting MONDO terms alone changes four genes' counts (F1 0.73), though no recorded run has done so. And
+the rdkg genes reach the atlas through an IRI rewrite (`identifiers.org/ncbigene/N` →
+`https://www.ncbi.nlm.nih.gov/gene/N`; all 94 causal genes resolve, 92 with expression records)
+that mcp-okn's join catalog did not list through v0.6.2; later releases return it from
+`get_join_strategy("rdkg", "gene-expression-atlas-okn")` as `C34-entrez-rdkg-gxa`.
+
+**rdkg's `biolink:subclass_of` is materialized transitively** — every disease links to every
+MONDO ancestor, so 1,832 diseases point straight at `MONDO_0002081`. That is the trap in
+`rdkg-exact_musculoskeletal`: "the diseases rdkg links to the term", read off `subclass_of`, *is*
+the expansion, written without a property path. Seven of the eighteen Opus 5.5 ontology misses in
+the v0.3.0–v0.6.2 runs are that reading. The root itself has no phenotypes in rdkg.
 
 **A caution for anyone adding a record.** A graph's advertised `identifier_namespaces` are
 frequently crosswalk annotations rather than primary identifiers. Measure the density of the
@@ -97,9 +115,9 @@ from breakage on its own. One control — hormone secretion, two rows — keys t
 where a broken agent scores 0 like any other wrong answer. Prefer the non-empty form where the data
 allows it.
 
-`rdkg-exact_neurological` is the deliberate exception: rdkg never annotates `HP_0000707` directly,
-so an empty table is the only honest answer to "use the term exactly as I have given it", and no
-rewording produces a non-empty one. That same absence is what makes its paired question sharp — a
+`rdkg-exact_neurological` is the deliberate exception: no disease rdkg annotates with
+`HP_0000707` directly has a causal variant, so an empty table is the only honest answer to "use
+the term exactly as I have given it", and no rewording produces a non-empty one. That same absence is what makes its paired question sharp — a
 non-expanding agent returns nothing at all rather than a plausible subset.
 
 **The recorded three-model sweep covers all twelve records.** `runs-opus-ontology_2/`,
@@ -248,8 +266,8 @@ uv run okn-benchmark run --corpus benchmarks-ontology --tools all-tools \
 ```
 
 **There is no `ontology` tier.** `tier_of()` takes the text after a record's *last* underscore, so
-this corpus's tiers are its four categories — `autoimmune`, `cardiovascular`, `metabolic`,
-`musculoskeletal` — and `--tier ontology` matches nothing. The recorded sweeps used no `--tier` at
+this corpus's tiers are its six categories — `autoimmune`, `cardiovascular`, `metabolic`,
+`musculoskeletal`, `neurological` and `hormonesecretion` — and `--tier ontology` matches nothing. The recorded sweeps used no `--tier` at
 all, which is how every record lands in one root. That is safe only because there is a single
 condition; with a second, the collision guard would fire.
 

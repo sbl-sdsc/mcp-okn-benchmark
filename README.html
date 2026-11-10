@@ -325,6 +325,7 @@ Use --label NAME to keep them apart, or --force to replace.</code></pre>
 </ul>
 <p>Both strict and normalized scores are reported. The gap between them measures how far the servers' serializations diverge, which is worth seeing rather than hiding.</p>
 <p>Order matters too: the summaries state a total <code>ORDER BY</code> with named tie-breakers, so an order-sensitive exact match is reported alongside the order-insensitive one.</p>
+<p>A third figure, <strong>exact on requested columns</strong> (<code>requested</code> in the report, <code>exact_on_requested</code> in the JSON), counts an answer that has every column the key has, adds columns of its own, and matches the key's rows once those extras are dropped. Row-level matching gives such an answer F1 0 — no row with an extra field equals a key row — the same score as a failed query. The score itself is unchanged: whether an extra column is wrong is the question's call. The figure only separates "the right table plus a column" from a wrong answer.</p>
 <h2>Where the results go</h2>
 <p>Results are organized <strong>by question</strong>, so every condition's answer to one question sits beside the expected rows rather than in four sibling directories:</p>
 <pre><code>runs-opus-cross_2/

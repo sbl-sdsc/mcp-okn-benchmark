@@ -145,6 +145,16 @@ class Attempt:
         return bool(self.comparison and self.comparison.strict.exact)
 
     @property
+    def exact_on_requested(self) -> bool:
+        """Exact, or exact once columns nobody asked for are dropped.
+
+        Not a pass: the strict and normalized tiers are the score. It separates
+        "the right table with an extra column" from a wrong answer, which
+        row-level matching scores identically.
+        """
+        return bool(self.comparison and self.comparison.exact_on_requested)
+
+    @property
     def f1(self) -> float:
         """Partial credit, so a near-miss scores above zero."""
         return self.comparison.normalized.f1 if self.comparison else 0.0
@@ -174,6 +184,7 @@ class Attempt:
             "index": self.index,
             "exact": self.exact,
             "ordered_exact": self.ordered_exact,
+            "exact_on_requested": self.exact_on_requested,
             "f1": round(self.f1, 4),
             "blocked": self.blocked,
             "blocked_reason": self.blocked_reason,
@@ -251,6 +262,11 @@ class QuestionResult:
     def exact_count(self) -> int:
         """Episodes that ran and matched."""
         return sum(a.exact for a in self.ran)
+
+    @property
+    def exact_on_requested_count(self) -> int:
+        """Episodes that ran and matched on the columns the question asked for."""
+        return sum(a.exact_on_requested for a in self.ran)
 
     @property
     def exact_rate(self) -> float:
@@ -417,6 +433,7 @@ class QuestionResult:
             "blocked": self.blocked_count,
             "blocked_reason": self.blocked_reason,
             "exact_count": self.exact_count,
+            "exact_on_requested_count": self.exact_on_requested_count,
             "exact_rate": round(self.exact_rate, 4),
             "flaky": self.flaky,
             # Aggregates across every attempt. Reporting used to read these off
@@ -514,6 +531,12 @@ class CellResult:
             "mean_f1": round(sum(q.f1 for q in scored) / n, 4),
             "submitted": sum(1 for q in scored if q.metrics.get("submitted", False)),
             "strict_exact": sum(q.strict_exact for q in scored),
+            # Questions exact on every attempt once extra columns are dropped.
+            # Never below `exact`; the gap is answers that added a column.
+            "exact_on_requested": sum(
+                q.attempted > 0 and q.exact_on_requested_count == q.attempted
+                for q in scored
+            ),
             # Misses that found the right rows and differed only on a field.
             # Scored zero like any other miss, but a different kind of failure.
             "right_rows_wrong_field": sum(

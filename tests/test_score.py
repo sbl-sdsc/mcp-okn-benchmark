@@ -242,6 +242,7 @@ def test_as_dict_shape():
         "cells_snapped",
         "columns",
         "control",
+        "exact_on_requested",
     }
     # An exact match needs no explanation.
     assert d["columns"] is None
@@ -453,3 +454,52 @@ def test_a_ragged_candidate_header_does_not_crash_the_diagnostic():
     ref = [{"a": "1", "b": "2"}]
     ragged = [{"a": "1", None: ["x"]}]
     assert compare(ref, ragged).columns is not None
+
+
+# --- exact on the requested columns -------------------------------------------
+
+_KEY = [{"gene": "BRCA1", "n": "3"}, {"gene": "TP53", "n": "5"}]
+
+
+def test_an_extra_column_scores_zero_but_is_exact_on_requested():
+    # The rdkg-expand_neurological miss: the right rows plus a gene IRI column.
+    answer = [
+        {"iri": "http://identifiers.org/ncbigene/672", "gene": "BRCA1", "n": "3"},
+        {"iri": "http://identifiers.org/ncbigene/7157", "gene": "TP53", "n": "5"},
+    ]
+    c = compare(_KEY, answer)
+    assert not c.normalized.exact
+    assert c.normalized.f1 == 0.0
+    assert c.exact_on_requested
+    assert c.as_dict()["exact_on_requested"] is True
+
+
+def test_an_exact_answer_is_exact_on_requested():
+    assert compare(_KEY, list(reversed(_KEY))).exact_on_requested
+
+
+def test_extra_column_with_a_wrong_value_is_not_exact_on_requested():
+    answer = [
+        {"iri": "x:1", "gene": "BRCA1", "n": "3"},
+        {"iri": "x:2", "gene": "TP53", "n": "6"},
+    ]
+    assert not compare(_KEY, answer).exact_on_requested
+
+
+def test_a_missing_column_is_not_exact_on_requested():
+    assert not compare(_KEY, [{"gene": "BRCA1"}, {"gene": "TP53"}]).exact_on_requested
+
+
+def test_an_extra_column_that_splits_rows_is_not_exact_on_requested():
+    # Two IRIs for one symbol: the projected rows now repeat BRCA1.
+    answer = [
+        {"iri": "x:1", "gene": "BRCA1", "n": "3"},
+        {"iri": "x:9", "gene": "BRCA1", "n": "3"},
+        {"iri": "x:2", "gene": "TP53", "n": "5"},
+    ]
+    assert not compare(_KEY, answer).exact_on_requested
+
+
+def test_extra_rows_are_not_exact_on_requested():
+    answer = [{"x": "1", **r} for r in _KEY] + [{"x": "2", "gene": "EGFR", "n": "1"}]
+    assert not compare(_KEY, answer).exact_on_requested

@@ -480,13 +480,18 @@ def _overlap(a: Counter[str], b: Counter[str]) -> float:
 
 
 def diagnose(
-    reference: list[Row], candidate: list[Row], *, precision: int = DEFAULT_PRECISION
+    reference: list[Row],
+    candidate: list[Row],
+    *,
+    precision: int = DEFAULT_PRECISION,
+    normalize_iris: bool = True,
 ) -> ColumnDiagnostic | None:
     """Pair up reference and candidate columns by content, and report the gaps.
 
     Columns cannot be matched by name — a correct answer is free to name its
     variables differently, which is the whole reason scoring is by denotation —
     so they are matched by how far their value multisets agree.
+    ``normalize_iris`` applies to the ``exact_on_aligned`` row test only.
     """
     if not reference or not candidate:
         return None
@@ -524,8 +529,8 @@ def diagnose(
         ref_proj = [{r: row.get(r) for r in pairs} for row in reference]
         cand_proj = [{r: row.get(c) for r, c in pairs.items()} for row in candidate]
         exact_on_aligned = _multiset(
-            ref_proj, normalize_iris=True, precision=precision
-        ) == _multiset(cand_proj, normalize_iris=True, precision=precision)
+            ref_proj, normalize_iris=normalize_iris, precision=precision
+        ) == _multiset(cand_proj, normalize_iris=normalize_iris, precision=precision)
 
     return ColumnDiagnostic(
         reference_columns=len(ref_cols),
@@ -566,6 +571,12 @@ class Comparison:
     #: computed for a miss, and only when controls were supplied. This is the
     #: difference between "wrong" and "wrong in this specific, known way".
     control: str | None = None
+    #: Exact once columns the question did not ask for are dropped: every
+    #: reference column has a counterpart, the answer only ADDS columns, and the
+    #: rows match on the reference's columns. True for every normalized-exact
+    #: answer. Reported beside the score, never folded into it -- see
+    #: :func:`_extra_columns_only`.
+    exact_on_requested: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         """Render for JSON output."""
@@ -581,7 +592,41 @@ class Comparison:
             "cells_snapped": self.cells_snapped,
             "columns": self.columns.as_dict() if self.columns else None,
             "control": self.control,
+            "exact_on_requested": self.exact_on_requested,
         }
+
+
+def _extra_columns_only(
+    reference: list[Row],
+    candidate: list[Row],
+    columns: ColumnDiagnostic | None,
+    *,
+    normalize_iris: bool,
+    precision: int,
+) -> bool:
+    """Did the answer get the asked-for table right and add columns to it?
+
+    Row-level scoring gives such an answer F1 0: with a column the key lacks,
+    no row is equal. Observed on rdkg-expand_neurological, where agents put the
+    gene IRI beside the requested symbol and count (v0.4.0 #3, v0.6.2 #2 and #3)
+    -- the right rows, every one, judged the same as a failed query. Whether an
+    extra column is wrong is the question's call ("list the symbol and the
+    count"), so the strict score stands; this says how far off such a miss is.
+
+    IRIs are normalized only when the strict-vs-normalized tiers allowed it for
+    this reference (:func:`_is_injective`), so this is never more lenient than
+    the score beside it about anything but the extra columns.
+    """
+    if (
+        columns is None
+        or columns.unaligned
+        or columns.candidate_columns <= columns.reference_columns
+    ):
+        return False
+    if normalize_iris:
+        return columns.exact_on_aligned
+    strict = diagnose(reference, candidate, precision=precision, normalize_iris=False)
+    return bool(strict and strict.exact_on_aligned and not strict.unaligned)
 
 
 def _score(
@@ -714,6 +759,11 @@ def compare(
         else strict
     )
 
+    columns = (
+        None
+        if normalized.exact
+        else diagnose(reference, candidate, precision=precision)
+    )
     return Comparison(
         strict=strict,
         normalized=normalized,
@@ -725,15 +775,19 @@ def compare(
         numeric_snapped=snappable,
         cells_snapped=moved,
         # An exact match needs no explanation; a miss does.
-        columns=(
-            None
-            if normalized.exact
-            else diagnose(reference, candidate, precision=precision)
-        ),
+        columns=columns,
         # only a miss can BE a known failure; an exact answer is not one
         control=(
             None
             if normalized.exact or not controls
             else classify(candidate, controls, precision=precision)
+        ),
+        exact_on_requested=normalized.exact
+        or _extra_columns_only(
+            reference,
+            candidate,
+            columns,
+            normalize_iris=safe,
+            precision=precision,
         ),
     )

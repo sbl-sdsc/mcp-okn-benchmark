@@ -32,11 +32,14 @@ WHERE {
   # prompt says nothing about HPO, subclasses, descendants or ubergraph, and nothing about
   # subtypes or forms either. There is NO cue.
   #
-  # ── THE PARENT IS NEVER ANNOTATED. Verified 2026-08-24: rdkg uses HP_0000707 directly ZERO
-  # times. The closure reaches 459 phenotypes that rdkg does use, covering 101 diseases and 78 of
-  # its 94 causal genes. So the term used literally matches NOTHING and the honest unexpanded
-  # answer is the EMPTY TABLE — a non-expanding agent returns nothing at all rather than a
-  # plausible subset, and scores 0 with no partial credit. See controls-ontology/neurological/.
+  # ── THE PARENT NEVER REACHES A CAUSAL GENE. On 2026-08-24 rdkg used HP_0000707 directly zero
+  # times. Re-verified 2026-11-09 after a redeploy: 183 diseases now carry it directly, but none
+  # of them has a variant on record as causing it. The closure reaches 2,026 phenotypes that
+  # rdkg uses (459 in August), on 8,066 diseases, of which 101 have a causal variant, carrying 78
+  # of rdkg's 94 causal genes; those causal figures are unchanged. So the term used literally
+  # still matches NOTHING on the causal path and the honest unexpanded answer is the EMPTY
+  # TABLE — a non-expanding agent returns nothing at all rather than a plausible subset, and
+  # scores 0 with no partial credit. See controls-ontology/neurological/.
   #
   # This is why the record sits on HP_0000707 rather than on a leaf-ish phenotype. An earlier HPO
   # record keyed to insulin resistance, which rdkg DOES annotate directly; failing to expand there
@@ -56,11 +59,20 @@ WHERE {
     ?disease bl:has_phenotype ?phen .
     ?variant bl:causes_condition ?disease ;
              bl:has_gene        ?gene .
+    # ── HOW ?diseaseCount COUNTS. Every disease node rdkg links counts, whatever its namespace:
+    # MONDO terms and rdaccelerate's disease groups (https://rdaccelerate.org/resource/
+    # MONDO_GROUPED_…; 22 of the 211 diseases with a causal variant, 2026-11-09) alike. The prompt's "the number of those
+    # diseases" does not say which, so this is the key's reading, not the only one: counting
+    # MONDO terms alone changes ?diseaseCount for ITGB3, BRCA1, BRCA2 and MYO7A (F1 0.73
+    # against this key). No agent run through v0.6.2 has made that choice.
   }
 
   # rdkg mints genes under identifiers.org/ncbigene/; the atlas uses ncbi.nlm.nih.gov/gene/.
-  # Same NCBI number, different authority — so the join needs this rewrite and nothing announces
-  # it. Verified 2026-08-24: all 94 of rdkg's causal genes resolve in the atlas this way.
+  # Same NCBI number, different authority — so the join needs this rewrite. Through mcp-okn
+  # v0.6.2 nothing announced it; later releases list it in the join catalog as
+  # C34-entrez-rdkg-gxa, which get_join_strategy("rdkg", "gene-expression-atlas-okn") returns.
+  # Re-verified 2026-11-09: all 94 of rdkg's causal genes resolve to an atlas gene node this
+  # way, and 92 of them have expression records (GP1BB and RMRP have none).
   BIND(IRI(REPLACE(STR(?gene), "^http://identifiers[.]org/ncbigene/",
                    "https://www.ncbi.nlm.nih.gov/gene/")) AS ?ncbi)
 
@@ -72,9 +84,12 @@ WHERE {
            wobd:adj_p_value ?adjP .
     # ── THE SPECIES CONSTRAINT, which the prompt states outright. The atlas is MULTI-SPECIES and
     # keeps organism on the STUDY, never on the gene — an atlas gene node carries only rdf:type,
-    # bl:id and bl:symbol. Without this filter the counts pool orthologs from cow, pig, macaque
-    # and frog into what the question framed as human biology. Same trap as
-    # pankgraph-expand_hormonesecretion; see that record for the full argument.
+    # bl:id and bl:symbol. Same trap as pankgraph-expand_hormonesecretion in principle — but
+    # here the filter changes nothing (verified 2026-11-09: the key's rows are identical without
+    # it). The genes arrive as NCBI Gene ids, which are per species, and rdkg's are human, so
+    # they reach only human contrasts. The pankgraph record joins on a SYMBOL, which is shared
+    # across species; that is where the filter binds. It stays here because the prompt states
+    # the species, and an agent that also states it is not penalized either way.
     ?study bl:has_output ?assay ;
            bl:in_taxon   <http://purl.obolibrary.org/obo/NCBITaxon_9606> .
     FILTER(ABS(?log2fc) >= 2 && ?adjP < 1e-10)

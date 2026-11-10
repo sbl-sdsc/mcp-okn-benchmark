@@ -38,10 +38,20 @@ WHERE {
   # The prompt says nothing about subtypes, descendants or hierarchies; working out that the
   # question needs one is the task.
   #
-  # The root is NOT a dead end on the rare-disease side: 19 triples hang off MONDO_0002081
-  # itself, so a single-graph query returns something. biomarkerkg records ZERO assessments for
-  # the root, because a biomarker is curated against a specific diagnosis and never against a
-  # body-system category, so the cross-graph join collapses to 0 rows.
+  # The root is NOT a dead end on the rare-disease side, though it has no phenotypes of its own
+  # (verified 2026-11-09: zero bl:has_phenotype edges at MONDO_0002081). 1,832 diseases point at
+  # it through bl:subclass_of, which rdkg MATERIALIZES TRANSITIVELY — every disease links to
+  # every ancestor, so one hop reaches every descendant rdkg holds — and it also has 15
+  # related_to and 8 treats in-links. So a single-graph query returns something. biomarkerkg
+  # records ZERO assessments for the root, because a biomarker is curated against a specific
+  # diagnosis and never against a body-system category, so the cross-graph join collapses to 0
+  # rows.
+  #
+  # That materialized subclass_of is this record's trap, and it accounts for 7 of the 18
+  # ontology misses in the v0.3.0-v0.6.2 runs: "the diseases rdkg links to musculoskeletal
+  # system disorder" read off `?d bl:subclass_of obo:MONDO_0002081` IS the expansion, written
+  # without a property path, so an agent can expand while believing it used the term exactly.
+  # Using the term exactly means the root as the disease node itself, as below.
   # See controls-ontology/musculoskeletal/A-root-term-only.rq.
   #
   # What makes this category worth using: its largest members are METABOLIC diseases —

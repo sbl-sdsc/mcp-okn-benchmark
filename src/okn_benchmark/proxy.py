@@ -473,7 +473,9 @@ def _submit_tool() -> types.Tool:
             "Save your final result table as CSV. Include a header row of column "
             "names. If nothing satisfies the question, send the header row on its "
             "own: an empty result is an answer, and is not the same as not "
-            "answering. Call this exactly once, when you are confident in the answer."
+            "answering. Call it when you are confident in the answer. Only the "
+            "last call counts: if you find a mistake in a table you already sent, "
+            "call it again with the corrected table and it replaces the earlier one."
         ),
         inputSchema={
             "type": "object",
@@ -661,7 +663,7 @@ def build_server(
                     ok=True,
                 )
             )
-            return _say("Answer recorded.")
+            return _say("Answer recorded. A later call replaces it.")
 
         if name == NEUTRAL_TOOL:
             query = str(arguments.get("query", ""))

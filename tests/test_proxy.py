@@ -908,3 +908,19 @@ def test_never_submitting_is_not_the_same_as_submitting_nothing():
 def test_the_answer_channel_tells_the_agent_the_empty_move_exists():
     (tool,) = [t for t in tools_for("C", fake_upstream()) if t.name == SUBMIT_TOOL]
     assert "empty result is an answer" in tool.description
+
+
+async def test_a_later_submission_replaces_an_earlier_one():
+    # The tool says so, and the agent may act on it: a transcription slip it
+    # notices after submitting is fixed by submitting again.
+    log = CallLog()
+    server = build_server("A", log)
+    description = next(
+        t for t in tools_for("A", None) if t.name == SUBMIT_TOOL
+    ).description
+    assert "exactly once" not in description
+    assert "replaces" in description
+    await _call(server, SUBMIT_TOOL, {"csv": "a\n1\n"})
+    result = await _call(server, SUBMIT_TOOL, {"csv": "a\n2\n"})
+    assert "replaces" in result.content[0].text
+    assert log.submitted_csv == "a\n2\n"
