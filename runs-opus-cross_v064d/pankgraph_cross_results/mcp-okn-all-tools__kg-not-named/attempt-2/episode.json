@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 30.94,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I saved the top 10 processes as a CSV, led by carbohydrate metabolic process (173 proteins) and glucose homeostasis (91).\n\n- **Where the data came from:** GCK's process annotations come from pankgraph, the pancreatic-islet graph. The protein counts come from ProKN, a separate protein graph.\n- **What counts:** Only the GO \"involved in\" relation counts. \"Acts upstream of or within\" and other links are left out. I limited GCK's annotations to biological processes and took the process names from the GO ontology.\n- **NOT annotations:** ProKN stores its GO NOT annotations as if they were positive, so I removed any protein recorded as NOT involved in that process. Without this, glucose homeostasis would read 92 instead of 91.\n- **Ties:** There were none at the cutoff. Number 10 has 25 proteins and number 11 has 21.\n\nGCK has 22 processes that have at least one such protein in ProKN, so 12 fall outside the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

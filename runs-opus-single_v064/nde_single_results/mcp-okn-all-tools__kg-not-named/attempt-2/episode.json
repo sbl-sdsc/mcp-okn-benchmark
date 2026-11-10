@@ -1,0 +1,11 @@
+{
+  "id": "nde_single",
+  "wall_s": 27.04,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 20 cardiovascular conditions, each with its dataset count, drawn from the NDE (dataset catalog) graph. Counts run from 1,409 datasets for cardiac arrest down to 101 for situs inversus.\n\n- **How it was built:** I took \"cardiovascular disorder\" (MONDO_0004995) plus every condition below it at any depth in the ubergraph hierarchy. For each one I counted the distinct datasets tagged with it under `schema:healthCondition`.\n- **Other ontologies:** Conditions are also tagged with NCIT, DOID and HP terms. I checked the NCIT cardiovascular branch separately; its largest term has 94 datasets, so none would make the top 20. I did not run that check for DOID or HP terms.\n- **Odd entries:** The hierarchy places Kaposi's sarcoma and situs inversus under cardiovascular disease, so they appear in the list.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

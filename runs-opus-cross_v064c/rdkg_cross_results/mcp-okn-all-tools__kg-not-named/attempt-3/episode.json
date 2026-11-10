@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 27.24,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the 10 Fabry disease phenotypes that have the largest total sample sizes, one row per supporting study result. 65 study results matched in all.\n\nPhenotypes come from the rare-disease graph's \"has phenotype\" links for Fabry disease (MONDO_0010526). Each was kept only if the EHR co-occurrence graph has an association with Fabry disease as the subject and that phenotype as the object, whose study result reports both a sample size and a log odds ratio. None of the matches ran the other way round (phenotype first, Fabry disease second).\n\nThe top two rows, Seizure (459) and Angiokeratoma corporis diffusum (427), have a log odds ratio stored as `INF` (infinite). I kept them because the source does report a value, but they aren't finite numbers. Dropping them would bring in Nausea and vomiting (180) and Stroke (173) instead.\n\nFatigue and Hypertension tie at 328 and are ordered alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

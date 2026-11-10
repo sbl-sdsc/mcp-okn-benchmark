@@ -1,0 +1,11 @@
+{
+  "id": "gene-expression-atlas-okn_cross",
+  "wall_s": 42.47,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 genes.\n\n| symbol | log2FC | adj. p | beta cells, T1D |\n|---|---|---|---|\n| INHBA | 4.9 | 4.2e-14 | Upregulated |\n| JADE1 | 3.4 | 3.3e-57 | Upregulated |\n| ZNF608 | 3.4 | 8.2e-65 | Upregulated |\n| HIVEP1 | 3.3 | 6.0e-32 | Upregulated |\n| PNN | 3.3 | 7.6e-24 | Downregulated |\n| RNF6 | 3.3 | 5.4e-27 | Downregulated |\n| CTTNBP2NL | 3.2 | 1.9e-40 | Upregulated |\n| MAML2 | 3.2 | 3.3e-37 | Downregulated |\n| ONECUT2 | 3.1 | 7.8e-30 | Upregulated |\n| ZC3H12C | 3.1 | 9.1e-47 | Upregulated |\n\n- **The study:** E-MTAB-5477 is not a diabetes study. It is RNA-seq of purified P-bodies (RNA granules) from HEK293 cells, compared with the unsorted extract. It has one contrast, so all the fold changes come from that single comparison.\n- **The second source:** the up/down-regulation in beta cells comes from PanKgraph, a pancreas knowledge graph. I matched genes on their Ensembl IDs.\n- **The gene IRIs:** these are the NCBI Gene IRIs that the study's results point to (`https://www.ncbi.nlm.nih.gov/gene/...`), not the Ensembl IRIs.\n- **Matches:** 623 study results passed the 0.05 cutoff and also have a recorded direction in beta cells. A few genes carry two symbols for the same IRI (e.g. KIAA1551/RESF1), but none of those are in the top 10, and there are no ties at the 3.1 cutoff.\n- **Direction:** the beta-cell direction often doesn't agree with the study's fold change. PNN, RNF6 and MAML2 go up in the study but are recorded as down in T1D beta cells.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

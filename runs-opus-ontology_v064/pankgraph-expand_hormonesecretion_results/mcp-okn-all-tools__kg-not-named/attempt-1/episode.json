@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 46.22,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 genes.\n\n| symbol | contrasts | max \\|log2FC\\| |\n|---|---|---|\n| IL6 | 11 | 12.7 |\n| INHBA | 8 | 9.4 |\n| IL1RN | 5 | 7.2 |\n| EDN1 | 4 | 7.7 |\n| HNF1B | 4 | 7.2 |\n| NEUROD1 | 4 | 9.7 |\n| ANXA1 | 3 | 6.9 |\n| AQP1 | 3 | 8.4 |\n| HNF1A | 3 | 7.3 |\n| PTPRN | 3 | 7.9 |\n| CPLX1 | 2 | 6.5 |\n| EXOC3L1 | 1 | 7.4 |\n| FFAR4 | 1 | 6.7 |\n| FZD4 | 1 | 6.5 |\n| GHRL | 1 | 7.2 |\n\nThe process term column is http://purl.obolibrary.org/obo/GO_0046879 (hormone secretion) on every row.\n\n- **Islet genes:** I counted every gene in the PanKgraph islet graph annotated to hormone secretion or any of its subtypes, such as insulin secretion. That gives 71 genes across 21 terms. I didn't separately require a gene to be expressed in a particular islet cell type.\n- **Expression data:** I matched the genes by Ensembl ID to the Gene Expression Atlas. I kept only human studies that list a PubMed ID, and a contrast counts if |log2FC| ≥ 6 and adjusted p < 1e-20.\n- **Cut-off:** 19 genes met the thresholds. LEP, RIMS2, SLC16A10 and VGF (one contrast each) were left out by the top-15 limit, because ties are broken alphabetically by symbol.\n\nSeveral of the top hits, such as IL6, INHBA and IL1RN, are general secreted or inflammatory genes. They may come from contrasts in non-islet tissues.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

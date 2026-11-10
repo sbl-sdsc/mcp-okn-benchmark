@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 33.38,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 15 cardiovascular conditions that have both research datasets and EHR-derived links to phenotypic features. Cardiomyopathy leads with 384 distinct datasets, followed by dilated cardiomyopathy (215) and preeclampsia (144).\n\nThe 15th place was a tie at 33 datasets between angiosarcoma and mucocutaneous lymph node syndrome. Angiosarcoma has the lower IRI, so it made the cut.\n\n- **How it was built:** \"Cardiovascular disease\" covers every subtype of the MONDO cardiovascular disorder term (MONDO_0004995) in the ontology hierarchy. The datasets come from the NIAID Data Ecosystem, linked through MONDO IDs only. The EHR evidence comes from the Open Annotations for Rare Diseases graph, where the condition is the disease in a disease-to-phenotype association.\n- **Unexpected members:** The hierarchy puts some conditions under cardiovascular disease that you might not expect, such as Kaposi's sarcoma, adrenal cortex carcinoma and preeclampsia. I kept them as the ontology classifies them.\n- **Possible undercount:** Datasets tagged only with other disease vocabularies (such as DOID or HP) and not MONDO aren't counted.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph-expand_hormonesecretion",
+  "wall_s": 37.84,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the table: the 15 islet genes with the most contrasts meeting your cutoffs (absolute log2 fold change of at least 6 and adjusted p-value below 1e-20). IL6 and INHBA lead with 15 contrasts each. In total 28 genes met the cutoffs.\n\nHow I got there:\n- **Islet genes:** taken from PanKgraph, a pancreatic islet knowledge graph. A gene counts if it is annotated to \"hormone secretion\" (http://purl.obolibrary.org/obo/GO_0046879) or to any of its more specific subtypes. That IRI is the process term reported on every row.\n- **Expression data:** the EMBL-EBI Gene Expression Atlas, limited to human (Homo sapiens) studies. A \"contrast\" is one comparison between two conditions within a study.\n\n**Decision for you:** I counted every human study in the atlas, not only those that list a PubMed ID. If \"published\" should mean studies with a linked PubMed record, the counts could drop; that's a quick re-run.\n\nFiles are in the working directory:\n- results.csv",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

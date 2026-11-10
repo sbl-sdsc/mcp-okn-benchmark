@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 36.03,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals. Toluene is first, found at 5,059 distinct locations, followed by ammonia (4,763) and naphthalene (4,256). Chloroform is tenth at 3,651.\n\nThe detection records come from the SPOKE-OKN graph, which links each chemical to the places it was found. The compound catalogue is ProKN, which holds ChEMBL compounds. The two are matched on InChIKey, a standard code derived from a chemical's structure. 143 chemicals appear in both, and the top 10 are taken from those.\n\n- **Structure identifier:** I gave the bare InChIKey code, not a full web address. It is the value the two graphs actually share. In SPOKE-OKN it sits inside the chemical's address, but in ProKN it is plain text.\n- **Chemical name:** taken from SPOKE-OKN.\n- **Molecular weight:** taken from ProKN's ChEMBL entry. Each of the 10 has a single value.\n\nNo ties came up within the top 10, so the tie-break ordering didn't come into play.\n\nThere is a wider matching route through an identifier-mapping graph (Babel) that reaches 278 SPOKE-OKN chemicals instead of 143. I didn't use it, because it matches on other database IDs rather than on structure, which the question asked for.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

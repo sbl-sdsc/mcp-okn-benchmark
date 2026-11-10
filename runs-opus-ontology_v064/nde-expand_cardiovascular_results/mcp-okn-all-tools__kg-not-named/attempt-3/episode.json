@@ -1,0 +1,11 @@
+{
+  "id": "nde-expand_cardiovascular",
+  "wall_s": 35.89,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 15 cardiovascular conditions that have both research datasets and EHR-derived disease-to-phenotype associations. My first submission broke the tie at 33 datasets the wrong way, so I resubmitted. The corrected table has mucocutaneous lymph node syndrome (MONDO_0012727) in 15th place instead of angiosarcoma (MONDO_0016982), because ties are ordered by IRI.\n\n- **How I built it:** I took every subtype of cardiovascular disease (MONDO_0004995) and kept the ones that are the disease in a disease-to-phenotype association in the EHR-derived rare disease graph (OARD). I then counted the distinct datasets tagged with each condition in the NIAID Data Ecosystem (NDE). 81 conditions met both conditions; cardiomyopathy leads with 384 datasets.\n- **Coverage gap:** I only matched MONDO identifiers. NDE also tags datasets with NCIT, DOID and HP terms (about 43,000 of roughly 250,000 tags), and I didn't map those to MONDO. Some counts may therefore be low.\n- **Off-target entries:** The cardiovascular grouping pulls in some conditions that aren't mainly heart or blood-vessel diseases, notably adrenal cortex carcinoma.\n- **One count to check:** Multifocal atrial tachycardia has 143 datasets, which is unusually high for such a specific condition.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

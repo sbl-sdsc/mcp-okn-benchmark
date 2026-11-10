@@ -1,0 +1,11 @@
+{
+  "id": "rdkg-expand_neurological",
+  "wall_s": 63.79,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've saved the top 15 genes as a CSV. TRANK1 leads with 68 contrasts, followed by DYSF with 53 and LDLR with 49.\n\n| gene_symbol | neurological_feature_count | disease_count | contrast_count | max_abs_log2fc |\n|---|---|---|---|---|\n| TRANK1 | 24 | 1 | 68 | 5.0 |\n| DYSF | 7 | 1 | 53 | 7.5 |\n| LDLR | 3 | 1 | 49 | 4.4 |\n| ACVRL1 | 10 | 1 | 41 | 6.7 |\n| ITGB3 | 2 | 2 | 36 | 8.0 |\n| ENG | 13 | 2 | 35 | 9.7 |\n| BRCA2 | 27 | 5 | 34 | 6.0 |\n| ADA | 2 | 2 | 32 | 8.1 |\n| BRCA1 | 6 | 2 | 32 | 5.3 |\n| MYO7A | 32 | 2 | 32 | 8.3 |\n| KCNQ1 | 5 | 1 | 31 | 6.1 |\n| ANO5 | 1 | 1 | 30 | 9.4 |\n| FBN1 | 32 | 3 | 27 | 8.0 |\n| RUNX1 | 1 | 2 | 27 | 8.2 |\n| GATM | 5 | 1 | 26 | 9.3 |\n\nHow I defined things:\n- **Causal genes:** I used the Rare Disease Knowledge Graph and took only genes linked to a variant recorded as causing a disease. Genes listed only as associated with a disease or as contributing to it were left out.\n- **Neurological involvement:** a disease qualified if it has at least one recorded feature that falls under \"Abnormality of the nervous system\" in the Human Phenotype Ontology. The feature and disease counts include only these features and diseases. 78 causal genes qualified.\n- **Expression:** I joined those genes to the Gene Expression Atlas and counted distinct contrasts with an absolute log2 fold change of at least 2 and an adjusted p-value below 1e-10. 75 of the 78 genes had at least one such contrast. All the qualifying contrasts came from human studies.\n\n**Decision for you:** I read \"published\" as describing the Expression Atlas experiments in general. I did not require a PubMed ID on each study. If you do, the contrast counts drop sharply (TRANK1 goes from 68 to 40, ITGB3 from 36 to 12), and the ranking would change.\n\nTies at the cutoff: GATM, HNF4A and OTOF all have 26 contrasts, and GATM takes the 15th spot alphabetically.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

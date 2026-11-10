@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 32.52,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 8 diseases appear both as a dataset's recorded health condition and as a disease treated by at least one compound.\n\n```\ndisease_name,disease_iri,dataset_count,compound_count\nskin cancer,http://purl.obolibrary.org/obo/DOID_4159,129,2\nbreast cancer,http://purl.obolibrary.org/obo/DOID_1612,79,8\nacne,http://purl.obolibrary.org/obo/DOID_6543,7,4\nbrain cancer,http://purl.obolibrary.org/obo/DOID_1319,6,2\nbipolar disorder,http://purl.obolibrary.org/obo/DOID_3312,2,4\ncervical cancer,http://purl.obolibrary.org/obo/DOID_4362,1,2\nschizophrenia,http://purl.obolibrary.org/obo/DOID_5419,1,2\nurinary bladder cancer,http://purl.obolibrary.org/obo/DOID_11054,1,2\n```\n\nThe question doesn't name a treatment source, so I picked one. I used the \"compound treats disease\" links in spoke-okn, which records diseases as Disease Ontology (DOID) terms. Rows match only where a dataset records that exact DOID term. Equivalent terms in other vocabularies and subtypes are not counted. Other graphs in the federation, such as rdkg, also hold treatment data, and using one of those would give a different list.\n\nThe dataset catalogue is the NIAID Data Ecosystem (nde). Every matched record there is a dataset.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

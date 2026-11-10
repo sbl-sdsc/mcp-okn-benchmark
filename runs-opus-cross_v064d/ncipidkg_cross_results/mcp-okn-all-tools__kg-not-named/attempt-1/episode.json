@@ -1,0 +1,11 @@
+{
+  "id": "ncipidkg_cross",
+  "wall_s": 35.64,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the top 10 table. TP53 is far ahead with 1,363 variants. INSR is next with 82 and PIK3CA has 51.\n\n- **Sources:** proteins come from the NCI-PID signaling graph and variants from the ProKN protein graph.\n- **Which relationships count:** I took the \"directly regulates\" relationships tagged with the process \"protein ubiquitination\". A protein counts if it appears on either side, and both sides must be proteins.\n- **Own accession only:** variants are counted only under the accession the signaling graph uses for that protein. I did not follow any alias to another entry's variants.\n- **Tie at the cutoff:** ATR and TGFBR1 both have 21 variants. ATR takes 10th place because it comes first alphabetically, so TGFBR1 is left out.\n- **Robustness check:** dropping the both-sides-are-proteins condition gives the same top 10.\n\nThe submitted file has three columns: symbol, protein IRI and variant count.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "biomarkerkg_cross",
+  "wall_s": 41.27,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 proteins below. Twenty proteins qualify in total, and the rest appear in only 1 or 2 pathways.\n\n| gene_symbol | protein_accession | pathway_count |\n|---|---|---|\n| IL6 | P05231 | 52 |\n| BCL2 | P10415 | 46 |\n| TP53 | P04637 | 45 |\n| CXCL8 | P10145 | 21 |\n| NEFL | P07196 | 7 |\n| SLPI | P03973 | 5 |\n| IL1B | P01584 | 4 |\n| SIGLEC1 | Q9BZZ2 | 4 |\n| CTSB | P07858 | 3 |\n| SREBF1 | P36956 | 2 |\n\n- **Tie at the 10th place:** SREBF1 shares a count of 2 with STAT3 and THBD. It makes the list only because the alphabetical tiebreak puts it first.\n- **Diagnostic biomarkers:** I counted any biomarker linked to a disease with the \"diagnostic for\" relation, whose protein shows an above- or below-normal level. Biomarkers that only indicate risk, prognosis or ongoing status were left out.\n- **Pathway count:** this is the number of distinct pathways containing a key event that targets the protein. Including a pathway's starting and outcome events gave the same counts.\n- **Identifiers:** gene symbols come from the HGNC identifiers in the pathway graph. Accessions are plain UniProt IDs rather than full IRIs (e.g. P05231 is `http://purl.uniprot.org/uniprot/P05231`).",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

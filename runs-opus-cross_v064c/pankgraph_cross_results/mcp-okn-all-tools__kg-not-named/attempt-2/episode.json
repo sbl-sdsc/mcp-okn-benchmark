@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 33.32,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes. Carbohydrate metabolic process ranks first with 173 proteins, followed by glucose homeostasis with 91.\n\n- **GCK's processes:** in the islet gene graph (pankgraph), GCK is annotated with 37 GO terms. 22 of them are biological processes; the rest are functions or cellular locations, which I dropped. I used the GO ontology graph (ubergraph) to tell the process terms apart and to get their names.\n- **Protein counts:** the counts come from a separate protein graph (ProKN). I counted only the \"actively involved in\" link, the GO \"involved in\" relation. Weaker links such as \"acts upstream of or within\" were left out.\n- **NOT annotations:** ProKN also stores \"NOT involved in\" annotations as ordinary positive links. I removed any protein with a NOT-involved record for that process. The glucose homeostasis count of 91 matches the figure documented for this join with that correction applied (92 without it).\n- **Ties:** there were no ties within the top 10.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

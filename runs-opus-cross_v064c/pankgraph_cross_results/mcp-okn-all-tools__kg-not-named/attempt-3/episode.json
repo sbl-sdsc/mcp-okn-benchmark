@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 30.81,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV with the top 10 GCK biological processes; there were no ties to break.\n\n- **GCK's processes** come from the pancreatic-islet graph (pankgraph). It does not say which GO branch a term belongs to, so I used the protein graph's (prokn) \"Biological Process\" tag to keep 22 processes. The process names also come from prokn.\n- **Protein counts** come from prokn. I counted only the \"involved in\" relation and left out \"acts upstream of or within\" and other weaker links.\n- **NOT annotations:** prokn also stores \"NOT involved in\" annotations as ordinary positive links, so I removed those separately. As a check, glucose homeostasis comes out at 91 proteins, which matches prokn's documented figure with the NOT annotations removed (92 with them left in).\n\nThe highest count is carbohydrate metabolic process with 173 proteins; carbohydrate phosphorylation is 10th with 25.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

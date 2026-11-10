@@ -1,0 +1,11 @@
+{
+  "id": "nde_cross",
+  "wall_s": 27.62,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV: 8 diseases, ordered by dataset count, then compound count, then name.\n\n**Interpretation:**\n- **Treatment side:** I used SPOKE-OKN's \"compound treats disease\" links, which name diseases with Disease Ontology (DOID) terms. I chose it because it is the only graph that calls the treating agents compounds. Another graph (rdkg) also has treatment links, but it calls them drugs and names diseases with MONDO terms. Using it would give a different list.\n- **Dataset side:** a dataset counts only if the NIAID Data Ecosystem catalogue records that exact DOID term as its health condition. I didn't map to equivalent terms in other vocabularies or include subtypes.\n\n**Results:**\n- Skin cancer has the most datasets (129, with 2 compounds).\n- Breast cancer has the most compounds (8, with 79 datasets).\n- The other six have between 1 and 7 datasets each.\n\nDisease names come from SPOKE-OKN's own labels.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

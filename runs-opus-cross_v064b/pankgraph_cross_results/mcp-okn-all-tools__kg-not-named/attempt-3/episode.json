@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 52.93,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted the CSV of the top 10 processes for GCK. My first submission had a typo in the IRI for \"carbohydrate phosphorylation\" (GO_0045835 instead of GO_0046835), so I sent the table again. Only the corrected version counts.\n\n| process_name | process_iri | protein_count |\n|---|---|---|\n| carbohydrate metabolic process | http://purl.obolibrary.org/obo/GO_0005975 | 173 |\n| glucose homeostasis | http://purl.obolibrary.org/obo/GO_0042593 | 91 |\n| cellular response to insulin stimulus | http://purl.obolibrary.org/obo/GO_0032869 | 86 |\n| response to glucose | http://purl.obolibrary.org/obo/GO_0009749 | 46 |\n| positive regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0032024 | 45 |\n| glucose metabolic process | http://purl.obolibrary.org/obo/GO_0006006 | 44 |\n| regulation of insulin secretion | http://purl.obolibrary.org/obo/GO_0050796 | 42 |\n| glycolytic process | http://purl.obolibrary.org/obo/GO_0006096 | 41 |\n| intracellular glucose homeostasis | http://purl.obolibrary.org/obo/GO_0001678 | 26 |\n| carbohydrate phosphorylation | http://purl.obolibrary.org/obo/GO_0046835 | 25 |\n\n- **Sources:** GCK's GO annotations come from the pancreatic-islet graph (pankgraph). The protein counts come from a separate protein graph (ProKN).\n- **Which links count:** only ProKN's \"actively involved in\" link, which is GO's \"involved in\". \"Acts upstream of or within\" and other links are not counted.\n- **NOT annotations:** ProKN also stores its NOT annotations as ordinary links. I removed any protein recorded as NOT involved in a process. Glucose homeostasis comes to 91, which matches the documented figure for this graph pair with those proteins removed.\n- **Processes only:** I kept only GO terms that ProKN labels \"Biological Process\". GCK has 22 such processes, and the table shows the top 10.\n- **One term left out:** GCK's annotation GO_0141089 doesn't appear among them because ProKN doesn't list it as a biological process.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

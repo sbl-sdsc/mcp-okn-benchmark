@@ -1,0 +1,11 @@
+{
+  "id": "rdkg_cross",
+  "wall_s": 45.94,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with 10 rows: the Fabry disease features that also have a health-record association with Fabry disease itself, ranked by total sample size. The top row is Seizure (459), and the 10th is Hearing impairment (222).\n\n- **How I matched them:** the curated features came from the Rare Disease Knowledge Graph. The co-occurrence associations came from the Open Annotations for Rare Diseases graph, and I matched them on Fabry disease's own identifier (MONDO_0010526). I counted an association whether Fabry disease was its subject or its object. In every row returned, Fabry disease was the subject, so no association between the phenotype and some other disease was included.\n- **Infinite log odds ratios:** the first two rows, Seizure and Angiokeratoma corporis diffusum, have a log odds ratio stored as \"INF\" (infinite). I kept them because the study does report a value. If you'd rather drop them, Hypertension (2.00853) has the largest sample size of the finite rows, tied with Fatigue at 328.\n- **Ties:** Fatigue and Hypertension both have 328, so they're in alphabetical order.\n\nOverall, 65 study results matched. Some phenotypes have more than one supporting study result, but in the top 10 each phenotype appears once.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

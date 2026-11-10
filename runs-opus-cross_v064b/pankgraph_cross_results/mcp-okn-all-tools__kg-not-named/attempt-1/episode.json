@@ -1,0 +1,11 @@
+{
+  "id": "pankgraph_cross",
+  "wall_s": 100.7,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 processes.\n\n- **Source:** GCK (ENSG00000106633) has 37 GO annotations in pankgraph, the pancreatic-islet graph. Using GO's namespace labels in ubergraph, 22 of them are biological processes.\n- **Protein counts:** the counts come from ProKN, a protein graph. I counted only the GO \"involved in\" relation (biolink:actively_involved_in) and left out \"acts upstream of or within\" and other links.\n- **NOT annotations removed:** ProKN also stores \"NOT involved in\" annotations as ordinary triples, so I filtered those statements out. Without that step, glucose homeostasis would count 92 instead of 91 and would wrongly include SLC30A8.\n- **Ties:** there are no ties among the top 10.\n\n| Process | Proteins |\n|---|---|\n| carbohydrate metabolic process | 173 |\n| glucose homeostasis | 91 |\n| cellular response to insulin stimulus | 86 |\n| response to glucose | 46 |\n| positive regulation of insulin secretion | 45 |\n| glucose metabolic process | 44 |\n| regulation of insulin secretion | 42 |\n| glycolytic process | 41 |\n| intracellular glucose homeostasis | 26 |\n| carbohydrate phosphorylation | 25 |\n\nThe submitted file also has each process's full GO IRI.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

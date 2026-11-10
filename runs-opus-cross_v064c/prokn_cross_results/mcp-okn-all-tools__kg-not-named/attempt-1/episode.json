@@ -1,0 +1,11 @@
+{
+  "id": "prokn_cross",
+  "wall_s": 35.97,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I've submitted the CSV with the top 10 chemicals; Toluene leads with 5,059 distinct locations.\n\n| Chemical | InChIKey | Mol. weight | Locations |\n|---|---|---|---|\n| Toluene | YXFVVABEGXRONW-UHFFFAOYSA-N | 92.14 | 5059 |\n| Ammonia | QGZKDVFQNNGYKY-UHFFFAOYSA-N | 17.03 | 4763 |\n| Naphthalene | UFWIBTONFRDIAS-UHFFFAOYSA-N | 128.17 | 4256 |\n| Trichloroethylene | XSTXAVWGXDQKEL-UHFFFAOYSA-N | 131.39 | 3987 |\n| Tetrachloroethylene | CYTYCFOTNPOANT-UHFFFAOYSA-N | 165.83 | 3935 |\n| Ethylene Glycol | LYCAIKOWRPUZTN-UHFFFAOYSA-N | 62.07 | 3904 |\n| Phenol | ISWSIDIOOBJBQZ-UHFFFAOYSA-N | 94.11 | 3796 |\n| Formaldehyde | WSFSSNUMVMOOMR-UHFFFAOYSA-N | 30.03 | 3774 |\n| Vinyl Chloride | BZHJMEDXRYGGRV-UHFFFAOYSA-N | 62.5 | 3682 |\n| Chloroform | HEDRZPFGACZZDS-UHFFFAOYSA-N | 119.38 | 3651 |\n\n- **Sources:** I took \"detected at monitored locations\" to be SPOKE-OKN's \"found in location\" records. The curated compound catalogue is ProKN's ChEMBL compound set.\n- **Match:** the two are joined on the exact InChIKey (a fixed-length code computed from the chemical structure). The CSV gives it as the bare key, not as an IRI.\n- **Coverage:** this direct match finds 143 shared chemicals. A wider route through an identifier-mapping graph reaches 278, but it doesn't match on structure, so I left it out.\n- **Molecular weight:** comes from ProKN.\n- **Ties:** none of the top 10 share a location count, so the tie-break ordering wasn't needed.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}

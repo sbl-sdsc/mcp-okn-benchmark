@@ -1,0 +1,11 @@
+{
+  "id": "nde-exact_cardiovascular",
+  "wall_s": 28.5,
+  "exit_code": 0,
+  "error": null,
+  "model_resolved": "claude-opus-5-5",
+  "result_text": "I submitted a CSV with only the header row because no condition meets both criteria.\n\nThe research datasets come from the NIAID Data Ecosystem graph, and the health-record evidence comes from the Open Annotations for Rare Diseases graph, which links diseases to phenotypic features. \"Cardiovascular disease\" matches the ontology term `http://purl.obolibrary.org/obo/MONDO_0004995`. That term does not appear anywhere in the health-record graph, as either side of an association. That graph only uses MONDO disease and HP phenotype identifiers, so the other matching term (NCIT_C2931) can't be there either. I also didn't count how many datasets are tagged with the term, since without health-record links it can't be in the result.\n\nYou asked me not to expand the term, which is why the result is empty. If you include its subtypes, such as specific heart and vessel diseases, many conditions would probably have both kinds of data.\n\nThe file has the columns `condition_name,condition_iri,dataset_count`.",
+  "timed_out": false,
+  "agent_timeout_s": 900.0,
+  "source": "measured"
+}
