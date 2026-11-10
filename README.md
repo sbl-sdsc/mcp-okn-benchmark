@@ -654,6 +654,14 @@ servers' serializations diverge, which is worth seeing rather than hiding.
 Order matters too: the summaries state a total `ORDER BY` with named tie-breakers, so an
 order-sensitive exact match is reported alongside the order-insensitive one.
 
+A third figure, **exact on requested columns** (`requested` in the report,
+`exact_on_requested` in the JSON), counts an answer that has every column the key has, adds
+columns of its own, and matches the key's rows once those extras are dropped. Row-level
+matching gives such an answer F1 0 — no row with an extra field equals a key row — the same
+score as a failed query. The score itself is unchanged: whether an extra column is wrong is
+the question's call. The figure only separates "the right table plus a column" from a wrong
+answer.
+
 ## Where the results go
 
 Results are organized **by question**, so every condition's answer to one question sits beside

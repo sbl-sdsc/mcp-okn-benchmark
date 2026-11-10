@@ -297,7 +297,8 @@ def render(root: Path) -> str:
     out.append("Scores")
     out.append(
         f"  {'server':<14} {'tools':<12} {'kg-hint':<8} {'n':>3}  "
-        f"{'exact':>10} {'ordered':>10} {'strict':>10} {'mean F1':>8} {'answered':>10}"
+        f"{'exact':>10} {'ordered':>10} {'strict':>10} {'requested':>10} "
+        f"{'mean F1':>8} {'answered':>10}"
     )
     for meta, s in sorted(cells, key=lambda c: _display_key(c[0])):
         n = s.get("n", 0)
@@ -308,6 +309,7 @@ def render(root: Path) -> str:
             f"{_fmt_pct(s.get('exact', 0), n):>10} "
             f"{_fmt_pct(s.get('ordered_exact', 0), n):>10} "
             f"{_fmt_pct(s.get('strict_exact', 0), n):>10} "
+            f"{_fmt_pct(s.get('exact_on_requested', s.get('exact', 0)), n):>10} "
             f"{s.get('mean_f1', 0):>8.2f} "
             f"{_fmt_pct(s.get('submitted', 0), n):>10}"
             + (f"   {flaky} flaky" if flaky else "")
